@@ -10,7 +10,7 @@
 reviewed: false
 
 cases:
-  # --- Exchange rates ---
+  # --- Exchange rates (Derja approved by the project owner, 2026-12-26) ---
   - id: rate-pound
     call: { tool: tunisia_exchange_rate, currency: GBP }
     arabizi: "b9addech el livre sterling tawa?"
@@ -77,7 +77,7 @@ cases:
     fr: "Je pars faire la omra, 2000 riyals saoudiens font combien en dinars ?"
     en: "I'm going on umrah, how much are 2000 Saudi riyals in dinars?"
 
-  # --- Weather ---
+  # --- Weather (Derja approved by the project owner, 2026-12-26) ---
   - id: weather-sfax-now
     call: { tool: tunisia_weather, place: Sfax, days: 1 }
     arabizi: "kifech ed-denya fi sfa9es tawa?"

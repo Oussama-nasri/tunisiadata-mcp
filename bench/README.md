@@ -2,7 +2,7 @@
 
 **When a Tunisian asks in Derja, does the AI still pick the right tool?**
 
-> **Draft.** An AI wrote the Derja, and no Tunisian speaker has checked it yet. No model has been scored.
+> **Draft.** An AI wrote the Derja. The project owner has approved the money and weather questions; trains and "no tool fits" are still to be checked. No model has been scored.
 
 There are 32 questions about rates, weather and trains. Each is asked in five forms that mean the same thing:
 
