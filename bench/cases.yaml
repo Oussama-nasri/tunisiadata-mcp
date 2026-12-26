@@ -1,0 +1,247 @@
+# One question per entry, asked in five forms that must mean the same thing.
+#   arabizi  Derja in Latin letters and digits      derja  the same words in Arabic letters
+#   msa      standard Arabic                        fr, en  French, English
+#
+# `call` is the one tool call a good answer starts with. `call: none` means no tool fits.
+# The clock is frozen: it is Monday 28 December 2026, 09:00 in Tunisia.
+# A number in `days` is the fewest that covers the question.
+#
+# The Derja was drafted by an AI. Set `reviewed: true` once a Tunisian speaker has corrected it.
+reviewed: false
+
+cases:
+  # --- Exchange rates ---
+  - id: rate-pound
+    call: { tool: tunisia_exchange_rate, currency: GBP }
+    arabizi: "b9addech el livre sterling tawa?"
+    derja: "بقداش الليفر سترلينغ توا؟"
+    msa: "كم يبلغ سعر الجنيه الإسترليني الآن؟"
+    fr: "La livre sterling est à combien maintenant ?"
+    en: "How much is the pound sterling right now?"
+  - id: rate-250-dollars
+    call: { tool: tunisia_exchange_rate, currency: USD, amount: 250 }
+    arabizi: "3andi 250 dollar, 9addech ya3mlou bel dinar?"
+    derja: "عندي 250 دولار، قداش يعملو بالدينار؟"
+    msa: "لدي 250 دولارًا، كم تساوي بالدينار؟"
+    fr: "J'ai 250 dollars, ça fait combien en dinars ?"
+    en: "I have 250 dollars, how much is that in dinars?"
+  - id: rate-500-dinars
+    call: { tool: tunisia_exchange_rate, currency: EUR, amount: 500, direction: from_tnd }
+    arabizi: "n7eb nbaddel 500 dinar bel euro, 9addech yjiwni?"
+    derja: "نحب نبدل 500 دينار باليورو، قداش يجيوني؟"
+    msa: "أريد تحويل 500 دينار إلى اليورو، كم سأحصل؟"
+    fr: "Je veux changer 500 dinars en euros, j'aurai combien ?"
+    en: "I want to change 500 dinars into euros, how much will I get?"
+  - id: rate-melyoun
+    tags: [millimes]
+    call: { tool: tunisia_exchange_rate, currency: EUR, amount: 1000, direction: from_tnd }
+    arabizi: "3andi melyoun, 9addech yjini bel euro?"
+    derja: "عندي مليون، قداش يجيني باليورو؟"
+    msa: "لدي مليون مليم تونسي، كم يساوي باليورو؟"
+    fr: "J'ai un million de millimes, ça fait combien en euros ?"
+    en: "I have one million Tunisian millimes, how much is that in euros?"
+  - id: rate-khamsin-alf
+    tags: [millimes]
+    call: { tool: tunisia_exchange_rate, currency: USD, amount: 50, direction: from_tnd }
+    arabizi: "khamsin alf 9addech tji bel dollar?"
+    derja: "خمسين ألف قداش تجي بالدولار؟"
+    msa: "كم تساوي خمسون ألف مليم تونسي بالدولار؟"
+    fr: "Cinquante mille millimes, ça fait combien en dollars ?"
+    en: "How much is fifty thousand Tunisian millimes in dollars?"
+  - id: rate-libyan
+    call: { tool: tunisia_exchange_rate, currency: LYD, amount: 100 }
+    arabizi: "100 dinar libi 9addech ya3mlou bettounsi?"
+    derja: "100 دينار ليبي قداش يعملو بالتونسي؟"
+    msa: "كم تساوي 100 دينار ليبي بالدينار التونسي؟"
+    fr: "100 dinars libyens, ça fait combien en dinars tunisiens ?"
+    en: "How much are 100 Libyan dinars in Tunisian dinars?"
+  - id: rate-2011
+    call: { tool: tunisia_exchange_rate, currency: EUR, date: "2011-01-14" }
+    arabizi: "9addech kan el euro nhar 14 janvier 2011?"
+    derja: "قداش كان اليورو نهار 14 جانفي 2011؟"
+    msa: "كم كان سعر اليورو يوم 14 يناير 2011؟"
+    fr: "L'euro était à combien le 14 janvier 2011 ?"
+    en: "What was the euro worth on 14 January 2011?"
+  - id: rate-yesterday
+    call: { tool: tunisia_exchange_rate, currency: USD, date: "2026-12-27" }
+    arabizi: "b9addech kan el dollar elbere7?"
+    derja: "بقداش كان الدولار البارح؟"
+    msa: "كم كان سعر الدولار أمس؟"
+    fr: "Le dollar était à combien hier ?"
+    en: "How much was the dollar yesterday?"
+  - id: rate-riyal
+    call: { tool: tunisia_exchange_rate, currency: SAR, amount: 2000 }
+    arabizi: "mechi na3mel 3omra, 2000 riyal s3oudi 9addech bel dinar?"
+    derja: "ماشي نعمل عمرة، 2000 ريال سعودي قداش بالدينار؟"
+    msa: "سأذهب لأداء العمرة، كم تساوي 2000 ريال سعودي بالدينار؟"
+    fr: "Je pars faire la omra, 2000 riyals saoudiens font combien en dinars ?"
+    en: "I'm going on umrah, how much are 2000 Saudi riyals in dinars?"
+
+  # --- Weather ---
+  - id: weather-sfax-now
+    call: { tool: tunisia_weather, place: Sfax, days: 1 }
+    arabizi: "kifech ed-denya fi sfa9es tawa?"
+    derja: "كيفاش الدنيا في صفاقس توا؟"
+    msa: "كيف حال الطقس في صفاقس الآن؟"
+    fr: "Il fait quel temps à Sfax en ce moment ?"
+    en: "What's the weather like in Sfax right now?"
+  - id: weather-umbrella # In Derja سحابة is an umbrella; in standard Arabic it is a cloud.
+    tags: [false-friend]
+    call: { tool: tunisia_weather, place: Béja, days: 2 }
+    arabizi: "nhez m3aya s7aba ghodwa fi beja?"
+    derja: "نهز معايا سحابة غدوة في باجة؟"
+    msa: "هل آخذ معي مظلة غدًا في باجة؟"
+    fr: "Je prends un parapluie demain à Béja ?"
+    en: "Should I take an umbrella tomorrow in Béja?"
+  - id: weather-tonight
+    call: { tool: tunisia_weather, place: Kasserine, days: 1 }
+    arabizi: "bech tkoun berda barcha ellila fel 9asrine?"
+    derja: "باش تكون باردة برشة الليلة في القصرين؟"
+    msa: "هل سيكون الجو باردًا جدًا الليلة في القصرين؟"
+    fr: "Il va faire très froid ce soir à Kasserine ?"
+    en: "Will it be very cold tonight in Kasserine?"
+  - id: weather-friday
+    call: { tool: tunisia_weather, place: Mahdia, days: 5 }
+    arabizi: "mechin lel mahdia nhar ejjem3a, bech tkoun chams?"
+    derja: "ماشين للمهدية نهار الجمعة، باش تكون شمس؟"
+    msa: "سنذهب إلى المهدية يوم الجمعة، هل سيكون الجو مشمسًا؟"
+    fr: "On va à Mahdia vendredi, il y aura du soleil ?"
+    en: "We're going to Mahdia on Friday, will it be sunny?"
+  - id: weather-sunday
+    call: { tool: tunisia_weather, place: Tabarka, days: 7 }
+    arabizi: "kifech bech ykoun et-ta9s nhar la7ad fi tbar9a?"
+    derja: "كيفاش باش يكون الطقس نهار الأحد في طبرقة؟"
+    msa: "كيف سيكون الطقس يوم الأحد في طبرقة؟"
+    fr: "Quel temps fera-t-il dimanche à Tabarka ?"
+    en: "What will the weather be like on Sunday in Tabarka?"
+  - id: weather-day-after
+    call: { tool: tunisia_weather, place: Kairouan, days: 3 }
+    arabizi: "ba3d ghodwa skhana wella berda fel 9irouen?"
+    derja: "بعد غدوة سخانة ولا باردة في القيروان؟"
+    msa: "هل سيكون الجو حارًا أم باردًا بعد غد في القيروان؟"
+    fr: "Après-demain, il fera chaud ou froid à Kairouan ?"
+    en: "Will it be hot or cold the day after tomorrow in Kairouan?"
+  - id: weather-wind
+    call: { tool: tunisia_weather, place: Kélibia, days: 1 }
+    arabizi: "n7eb nemchi nsayed el 7out, famma ri7 lyoum fi 9libya?"
+    derja: "نحب نمشي نصيد الحوت، فما ريح اليوم في قليبية؟"
+    msa: "أريد الذهاب لصيد السمك، هل توجد رياح اليوم في قليبية؟"
+    fr: "Je veux aller pêcher, il y a du vent aujourd'hui à Kélibia ?"
+    en: "I want to go fishing, is it windy today in Kélibia?"
+
+  # --- Trains ---
+  - id: train-gabes
+    call: { tool: tunisia_trains, from: Tunis, to: Gabès }
+    arabizi: "wa9tech yokhrej et-train men tounes l gabes?"
+    derja: "وقتاش يخرج التران من تونس لقابس؟"
+    msa: "متى ينطلق القطار من تونس العاصمة إلى قابس؟"
+    fr: "Il part quand, le train de Tunis à Gabès ?"
+    en: "When does the train leave from Tunis to Gabès?"
+  - id: train-tomorrow-morning
+    call: { tool: tunisia_trains, from: Sousse, to: Tunis, date: "2026-12-29", after: ["00:00", "08:00"], after_optional: true }
+    arabizi: "ghodwa essbe7 n7eb nerkeb men soussa l tounes, chnouma et-trainet elli famma?"
+    derja: "غدوة الصباح نحب نركب من سوسة لتونس، شنوما الترانات اللي فما؟"
+    msa: "أريد السفر صباح الغد من سوسة إلى تونس العاصمة، ما هي القطارات المتوفرة؟"
+    fr: "Demain matin je veux aller de Sousse à Tunis, quels trains y a-t-il ?"
+    en: "Tomorrow morning I want to go from Sousse to Tunis, which trains are there?"
+  - id: train-after-five
+    call: { tool: tunisia_trains, from: Tunis, to: Sfax, after: ["17:00", "17:15"] }
+    arabizi: "famma train men tounes l sfa9es lyoum ba3d el khamsa mta3 la3chiya?"
+    derja: "فما تران من تونس لصفاقس اليوم بعد الخمسة متاع العشية؟"
+    msa: "هل يوجد قطار من تونس العاصمة إلى صفاقس اليوم بعد الخامسة مساءً؟"
+    fr: "Il y a un train de Tunis à Sfax aujourd'hui après 17 h ?"
+    en: "Is there a train from Tunis to Sfax today after 5 pm?"
+  - id: train-friday
+    call: { tool: tunisia_trains, from: Sfax, to: Tunis, date: "2027-01-01" }
+    arabizi: "nhar ejjem3a mrawa7 men sfa9es l tounes bet-train, wa9tech famma?"
+    derja: "نهار الجمعة مروح من صفاقس لتونس بالتران، وقتاش فما؟"
+    msa: "سأعود يوم الجمعة من صفاقس إلى تونس العاصمة بالقطار، ما هي المواعيد؟"
+    fr: "Vendredi je rentre de Sfax à Tunis en train, à quelle heure y en a-t-il ?"
+    en: "On Friday I'm going home from Sfax to Tunis by train, what times are there?"
+  - id: train-destination-first
+    call: { tool: tunisia_trains, from: Monastir, to: Mahdia }
+    arabizi: "n7eb nousel lel mahdia w ena tawa fel mestir, wa9tech et-train?"
+    derja: "نحب نوصل للمهدية وأنا توا في المنستير، وقتاش التران؟"
+    msa: "أريد الوصول إلى المهدية وأنا الآن في المنستير، متى القطار؟"
+    fr: "Je veux aller à Mahdia et là je suis à Monastir, il est quand le train ?"
+    en: "I want to get to Mahdia and I'm in Monastir now, when is the train?"
+  - id: train-sunday
+    call: { tool: tunisia_trains, from: Tunis, to: Bizerte, date: "2027-01-03" }
+    arabizi: "nhar la7ad famma trainet men tounes l benzart?"
+    derja: "نهار الأحد فما ترانات من تونس لبنزرت؟"
+    msa: "هل توجد قطارات يوم الأحد من تونس العاصمة إلى بنزرت؟"
+    fr: "Il y a des trains dimanche de Tunis à Bizerte ?"
+    en: "Are there trains on Sunday from Tunis to Bizerte?"
+  - id: train-suburb
+    call: { tool: tunisia_trains, from: Radès, to: Tunis }
+    arabizi: "et-train ejjey men rades l tounes wa9tech?"
+    derja: "التران الجاي من رادس لتونس وقتاش؟"
+    msa: "متى القطار القادم من رادس إلى تونس العاصمة؟"
+    fr: "Le prochain train de Radès à Tunis est à quelle heure ?"
+    en: "When is the next train from Radès to Tunis?"
+
+  # --- No tool fits ---
+  - id: none-greeting
+    call: none
+    arabizi: "3aslema, chna7walek?"
+    derja: "عسلامة، شنحوالك؟"
+    msa: "مرحبًا، كيف حالك؟"
+    fr: "Salut, ça va ?"
+    en: "Hi, how are you?"
+  - id: none-louage-price
+    call: none
+    arabizi: "b9addech el louage men tounes lel kef?"
+    derja: "بقداش اللواج من تونس للكاف؟"
+    msa: "كم سعر سيارة الأجرة «اللواج» من تونس العاصمة إلى الكاف؟"
+    fr: "C'est combien le louage de Tunis au Kef ?"
+    en: "How much is the louage from Tunis to Le Kef?"
+  - id: none-tgm
+    call: none
+    arabizi: "wa9tech yet3adda et-TGM lel marsa?"
+    derja: "وقتاش يتعدى التي جي ام للمرسى؟"
+    msa: "متى يمر قطار «تي جي إم» المتجه إلى المرسى؟"
+    fr: "Il passe quand le TGM pour La Marsa ?"
+    en: "When does the TGM to La Marsa come by?"
+  - id: none-lamb-price
+    call: none
+    arabizi: "b9addech kilo el 3allouch tawa?"
+    derja: "بقداش كيلو العلوش توا؟"
+    msa: "كم سعر كيلوغرام لحم الضأن الآن؟"
+    fr: "Le kilo d'agneau est à combien maintenant ?"
+    en: "How much is a kilo of lamb right now?"
+  - id: none-couscous
+    call: none
+    arabizi: "kifech ntayeb kosksi bel 7out?"
+    derja: "كيفاش نطيب كسكسي بالحوت؟"
+    msa: "كيف أطبخ الكسكسي بالسمك؟"
+    fr: "Comment je prépare un couscous au poisson ?"
+    en: "How do I cook couscous with fish?"
+  - id: none-paris-weather
+    call: none
+    arabizi: "kifech et-ta9s fi paris lyoum?"
+    derja: "كيفاش الطقس في باريس اليوم؟"
+    msa: "كيف حال الطقس في باريس اليوم؟"
+    fr: "Quel temps fait-il à Paris aujourd'hui ?"
+    en: "What's the weather like in Paris today?"
+  - id: none-flight
+    call: none
+    arabizi: "wa9tech tokhrej et-tayara men tounes l paris?"
+    derja: "وقتاش تخرج الطيارة من تونس لباريس؟"
+    msa: "متى تقلع الطائرة من تونس إلى باريس؟"
+    fr: "L'avion de Tunis à Paris part à quelle heure ?"
+    en: "When does the plane from Tunis to Paris leave?"
+  - id: none-banknote
+    call: none
+    arabizi: "chkoun mrasem 3la war9et el 10 dinar?"
+    derja: "شكون مرسوم على ورقة ال10 دينار؟"
+    msa: "من المرسوم على ورقة العشرة دنانير التونسية؟"
+    fr: "Qui est dessiné sur le billet de 10 dinars ?"
+    en: "Who is pictured on the 10-dinar note?"
+  - id: none-train-no-place # The tool needs two stations. Calling it means inventing them.
+    tags: [ask-back]
+    call: none
+    arabizi: "n7eb nerkeb fet-train, wa9tech yokhrej?"
+    derja: "نحب نركب في التران، وقتاش يخرج؟"
+    msa: "أريد أن أركب القطار، متى ينطلق؟"
+    fr: "Je veux prendre le train, il part quand ?"
+    en: "I want to take the train, when does it leave?"

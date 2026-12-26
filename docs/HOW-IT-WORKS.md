@@ -55,4 +55,4 @@ Every result has `source`, `freshness` and `notes`. When something fails, the to
 2. Accept Derja currency names such as `frank` in the exchange tool. Where should that go: the schema, the description or the code?
 3. Add a `tunisia_holidays` tool. The dates are already in `trains.json`.
 4. Plan a trip with one change. Start with a test: Bizerte to Sfax through Tunis.
-5. Write 20 questions in Derja, note the right tool for each, and count how often an AI picks it. That is your first **evaluation**.
+5. Add a question of your own to `bench/cases.yaml`, in all five forms, and run `npm test`. The [benchmark guide](../bench/README.md) explains how it is scored. That is an **evaluation**.

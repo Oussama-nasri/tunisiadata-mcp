@@ -16,7 +16,7 @@ const conditions: Record<number, string> = {
 };
 const describe = (code: number) => conditions[code] ?? `unknown (WMO code ${code})`;
 
-const input = z.object({
+export const input = z.object({
   place: z.string().trim().min(2).max(80).describe('A town in Tunisia in Latin, Arabic or Arabizi letters: Sfax, صفاقس, sfa9es'),
   days: z.number().int().min(1).max(7).default(3).describe('Days to return, starting today. Use 2 for tomorrow.'),
 });

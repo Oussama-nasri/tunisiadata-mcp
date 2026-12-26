@@ -4,7 +4,7 @@ import { addDays, isoDate, provenance, ToolError, tunisNow, type Deps } from '..
 import { findStations, holidayOn, lineById, ramadanOn, rideOn, ridesOn, stationById, timetable, type Ride } from '../timetable.ts';
 
 const stationName = z.string().trim().min(2).max(80);
-const input = z.object({
+export const input = z.object({
   from: stationName.describe('Departure town or station in Latin, Arabic or Arabizi letters: Tunis, تونس, sfa9es'),
   to: stationName.describe('Arrival town or station'),
   date: isoDate.optional().describe('Day of travel. Leave out for today in Tunisia.'),

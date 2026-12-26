@@ -15,6 +15,7 @@
     "typecheck": "tsc",
     "test": "vitest run test/unit",
     "test:live": "vitest run test/live",
+    "bench": "node bench/run.ts",
     "data:trains": "node scripts/build-trains.ts"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "^22.20.8",
     "typescript": "^7.1.2",

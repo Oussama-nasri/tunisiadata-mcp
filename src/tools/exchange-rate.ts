@@ -8,7 +8,7 @@ const currencies = [
   'LYD', 'MAD', 'MRU', 'NOK', 'OMR', 'QAR', 'SAR', 'SEK', 'USD',
 ] as const;
 
-const input = z.object({
+export const input = z.object({
   currency: z.enum(currencies).describe('The foreign currency'),
   amount: z.number().positive().max(1e12).default(1).describe('How much to convert'),
   direction: z

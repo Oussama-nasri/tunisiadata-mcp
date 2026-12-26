@@ -60,6 +60,10 @@ npm run deploy
 
 The command prints your address. Open it for a home page with setup steps; the MCP endpoint is the same address plus `/mcp`.
 
+## Does AI understand Derja?
+
+[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. The questions are a draft, and no model has been scored yet.
+
 ## Limits
 
 - **Trains:** the printed winter timetable, valid 1 September 2026 to 30 June 2027. No delays, fares or trips with a change. No Ramadan timetable: the tool warns on those dates. The Sahel metro poster prints no dates or running days, so the source assumes the same period and a daily service.
@@ -74,6 +78,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 | `npm test` | Tests, without the network |
 | `npm run test:live` | Calls the real providers |
 | `npm run typecheck` | Checks the types |
+| `npm run bench` | Shows what a benchmark run would send and cost, without sending it |
 | `npm run dev` | Runs the Cloudflare version locally |
 | `npm run data:trains -- <thniya clone>` | Rebuilds the train data |
 
