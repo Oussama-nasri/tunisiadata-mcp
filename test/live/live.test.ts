@@ -1,0 +1,17 @@
+// Calls the real providers. Run by hand or on a schedule, not on every push: it can fail when they are down.
+import { expect, test } from 'vitest';
+import { connect } from '../helpers.ts';
+
+const live = () => connect({ fetch: (url, init) => fetch(url, init), now: () => new Date() });
+
+test('central bank rate', async () => {
+  const { data, error } = await (await live()).call('tunisia_exchange_rate', { currency: 'EUR' });
+  expect(error).toBeUndefined();
+  expect(data.rate).toBeGreaterThan(1);
+});
+
+test('forecast for a searched town', async () => {
+  const { data, error } = await (await live()).call('tunisia_weather', { place: 'Djemmal', days: 2 });
+  expect(error).toBeUndefined();
+  expect(data.days).toHaveLength(2);
+});

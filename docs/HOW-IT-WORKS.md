@@ -1,0 +1,58 @@
+# How it works
+
+Follow one question through the code: *"wa9tech el train el jey l Sousse?"*
+
+## 1. The AI reads the menu
+
+When an AI app connects, it asks the server for its tools. Each tool in `src/tools/` has:
+
+- a **name** and a **description**, which the AI uses to pick a tool. The Derja examples in the descriptions are there to help it match questions like the one above;
+- an **input schema** (Zod), which says what the tool accepts. Each `.describe()` is a hint the AI reads;
+- an **output schema**, which promises the shape of the answer.
+
+The AI never sees your code. These texts are its whole user manual, so changing a sentence changes behaviour. That is **tool design**.
+
+**Try it:** remove the Derja examples from one description and ask the same questions again.
+
+## 2. The AI fills in the form
+
+The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK checks it against the schema before our code runs. A bad value goes back as an error the AI can read and fix.
+
+## 3. The server understands the names
+
+`src/text.ts` folds spellings that mean the same: accents, `ة`/`ه`, double letters, and Arabizi digits (`9` → `k`). `src/places.ts` lists what folding cannot guess, such as `benzart` for Bizerte.
+
+**Try it:** add a spelling your family uses to `places.ts`, then a line for it in `test/unit/text.test.ts`.
+
+## 4. It gets the facts
+
+- Rates and weather call an outside API, through `getJson` in `src/core.ts`. It has a time limit and a cache, and `expectShape` checks the answer.
+- Trains need no network. `scripts/build-trains.ts` turned the timetables into `src/data/trains.json` beforehand.
+
+`src/timetable.ts` holds the hard part. A holiday runs the Sunday service. A train at 26:15 leaves at 02:15 the next day. Some trains skip the eve of a holiday, and two call twice at the same station.
+
+## 5. It answers honestly
+
+Every result has `source`, `freshness` and `notes`. When something fails, the tool throws a `ToolError` that tells the AI what to say, and not to guess. An AI left with an empty result may invent one.
+
+## 6. The same server, two ways in
+
+- `src/stdio.ts`: the app starts the server on your computer and talks over stdin and stdout.
+- `src/index.ts`: a Cloudflare Worker answers over HTTP. It builds a new server for each request and remembers nothing, so any machine can answer. That is what **stateless** means.
+
+## Words to know
+
+| Word | Meaning here |
+|---|---|
+| Client, server | The AI app; this program |
+| Tool call | The AI asking the server to run one tool |
+| Schema | The agreed shape of data, checked by code |
+| Fixture | A real answer saved in `test/fixtures`, replayed in tests |
+
+## Exercises, from easy to hard
+
+1. Add the town your family comes from.
+2. Accept Derja currency names such as `frank` in the exchange tool. Where should that go: the schema, the description or the code?
+3. Add a `tunisia_holidays` tool. The dates are already in `trains.json`.
+4. Plan a trip with one change. Start with a test: Bizerte to Sfax through Tunis.
+5. Write 20 questions in Derja, note the right tool for each, and count how often an AI picks it. That is your first **evaluation**.
