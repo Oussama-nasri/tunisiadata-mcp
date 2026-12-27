@@ -1,0 +1,80 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { parse } from 'yaml';
+import { draw } from '../../public/render.js';
+import worker from '../../src/index.ts';
+import examples from '../../src/site/examples.json' with { type: 'json' };
+import { addresses } from '../../src/site/pages.ts';
+import questions from '../../src/site/questions.json' with { type: 'json' };
+import { langs, strings, toolIds } from '../../src/site/strings.ts';
+import { places } from '../../src/places.ts';
+import { timetable } from '../../src/timetable.ts';
+import { input as rates } from '../../src/tools/exchange-rate.ts';
+import { input as trains } from '../../src/tools/trains.ts';
+import { input as weather } from '../../src/tools/weather.ts';
+
+const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
+
+test('every page opens, and no link between pages is broken', async () => {
+  expect(addresses).toHaveLength(15);
+  const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
+  for (const [path, html] of pages) {
+    expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
+    for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      const [target, hash] = href!.split('#') as [string, string?];
+      const page = pages.get(target);
+      expect(page !== undefined || existsSync(`public${target}`), `${path} links to ${href}`).toBe(true);
+      if (hash) expect(page, `${path} links to ${href}`).toContain(`id="${hash}"`);
+    }
+  }
+  for (const path of ['/', '/fr/', '/ar/docs/']) expect(pages.get(path)).toContain('https://example.test/mcp');
+  expect(pages.get('/ar/')).toContain('<html lang="ar" dir="rtl">');
+});
+
+test('fixes a missing slash, and says when a page does not exist', async () => {
+  expect((await get('/fr')).headers.get('Location')).toBe('/fr/');
+  expect((await get('/ar/docs/trains')).headers.get('Location')).toBe('/ar/docs/trains/');
+  const missing = await get('/fr/<script>');
+  expect(missing.status).toBe(404);
+  const html = await missing.text();
+  expect(html).toContain(strings.fr.missing.title);
+  expect(html).not.toContain('<script>"');
+  expect((await get('/french')).status).toBe(404);
+});
+
+test('what the site says about the tools is true', () => {
+  const shapes = { rates, weather, trains };
+  for (const lang of langs)
+    for (const id of toolIds)
+      expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
+  for (const id of toolIds) shapes[id].parse(examples[id].input);
+  expect(rates.shape.currency.options).toHaveLength(20);
+  expect(places).toHaveLength(31);
+  expect(new Set(timetable.lines.map((line) => line.valid_to))).toEqual(new Set(['2027-06-30']));
+});
+
+test('the Derja examples are the benchmark’s own', () => {
+  const { cases } = parse(readFileSync('bench/cases.yaml', 'utf8'));
+  expect(cases).toHaveLength(32);
+  for (const [id, forms] of Object.entries(questions)) expect(cases.find((item: any) => item.id === id)).toMatchObject(forms);
+});
+
+test('every kind of sky has a French and an Arabic name', () => {
+  const source = readFileSync('src/tools/weather.ts', 'utf8');
+  const names = [...source.matchAll(/^\s+\d+: '([^']+)'|, \d+: '([^']+)'/gm)].map((match) => match[1] ?? match[2]!);
+  expect(names.length).toBeGreaterThan(20);
+  for (const lang of ['fr', 'ar'] as const) expect(Object.keys(strings[lang].sky)).toEqual(expect.arrayContaining(names));
+});
+
+test('draws hostile, empty and overnight answers safely', () => {
+  const evil = '<img src=x onerror=alert(1)>';
+  const sky = { ...examples.weather.answer, place: evil, current: { ...examples.weather.answer.current, conditions: evil } };
+  expect(draw('weather', sky, 'en', strings.en)).not.toContain('<img');
+  const ride = { ...examples.trains.answer.trains[0], from: evil, arrives_next_day: true };
+  const late = { ...examples.trains.answer, trains: [], next_service: { date: '2026-12-29', first_train: ride } };
+  const html = draw('trains', late, 'en', strings.en);
+  expect(html).not.toContain('<img');
+  expect(html).toContain('29 December');
+  expect(html).toContain('next day');
+  expect(draw('trains', { ...examples.trains.answer, trains: [], next_service: null }, 'en', strings.en)).not.toContain('<table');
+});

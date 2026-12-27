@@ -12,6 +12,8 @@
 | *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
 | *Prochain train Tunis – Sousse ?* | `tunisia_trains` | SNCFT timetables, transcribed by [Thniya](https://github.com/mohamedelhafi/thniya) |
 
+The same server also has a website, in English, French and Arabic, where people can set up their app and try the three lookups.
+
 Town names work in any spelling people use: `Sfax`, `صفاقس` and `sfa9es` are the same place.
 
 ## Run it on your computer
@@ -84,6 +86,15 @@ The command prints your address. Open it for a home page with setup steps; the M
 
 New to MCP? [How it works](docs/HOW-IT-WORKS.md) walks through the code, with exercises.
 
+The website is plain HTML, CSS and JavaScript, with no framework:
+
+- `src/site/strings.ts` holds every word, in the three languages.
+- `src/site/pages.ts` builds the pages.
+- `public/` holds the styles, scripts and fonts. `public/render.js` draws an answer, both for the saved examples and for live ones.
+
+Run `npm run dev` and open the address it prints.
+
 ## Credits and licences
 
 The code is [MIT](LICENSE). The train data is [ODbL](src/data/LICENSE.md), a different licence. The project was inspired by [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp). It is independent of every organisation named here.
+- Fonts: [Reem Kufi](https://github.com/aliftype/reem-kufi) and [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License. The licences are in `public/fonts/`.

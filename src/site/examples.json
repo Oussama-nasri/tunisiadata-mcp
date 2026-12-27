@@ -1,0 +1,150 @@
+{
+ "recorded": "2026-12-27",
+ "rates": {
+  "input": {
+   "currency": "EUR",
+   "amount": 100
+  },
+  "answer": {
+   "rate": 3.3263,
+   "amount": 100,
+   "from": "EUR",
+   "to": "TND",
+   "converted": 332.63,
+   "rate_date": "2026-12-24",
+   "source": {
+    "name": "Banque Centrale de Tunisie, through Frankfurter",
+    "url": "https://frankfurter.dev/providers/bct/",
+    "licence": "No reuse terms found; the central bank publishes the rates"
+   },
+   "freshness": "published",
+   "notes": [
+    "Reference rate between banks. Banks and exchange offices apply their own rate, and may charge fees.",
+    "The rate is from 2026-12-24: none was published for 2026-12-27."
+   ]
+  }
+ },
+ "weather": {
+  "input": {
+   "place": "sfa9es",
+   "days": 3
+  },
+  "answer": {
+   "place": "Sfax",
+   "latitude": 34.741,
+   "longitude": 10.76,
+   "current": {
+    "time": "2026-12-27T03:00",
+    "conditions": "mainly clear",
+    "temperature_c": 9.5,
+    "wind_kmh": 8.2
+   },
+   "days": [
+    {
+     "date": "2026-12-27",
+     "conditions": "partly cloudy",
+     "min_c": 9,
+     "max_c": 17.9,
+     "rain_mm": 0,
+     "rain_chance_percent": 0,
+     "max_wind_kmh": 10.5
+    },
+    {
+     "date": "2026-12-28",
+     "conditions": "light rain",
+     "min_c": 11.5,
+     "max_c": 17.7,
+     "rain_mm": 0.8,
+     "rain_chance_percent": 23,
+     "max_wind_kmh": 12.6
+    },
+    {
+     "date": "2026-12-29",
+     "conditions": "overcast",
+     "min_c": 10.8,
+     "max_c": 18.3,
+     "rain_mm": 0,
+     "rain_chance_percent": 5,
+     "max_wind_kmh": 12.6
+    }
+   ],
+   "source": {
+    "name": "Weather data by Open-Meteo.com",
+    "url": "https://open-meteo.com/",
+    "licence": "CC BY 4.0; free for non-commercial use"
+   },
+   "freshness": "forecast",
+   "notes": [
+    "Computed by weather models, the current conditions included. For official warnings, check the national weather service (INM, meteo.tn)."
+   ]
+  }
+ },
+ "trains": {
+  "input": {
+   "from": "tounes",
+   "to": "soussa",
+   "date": "2026-12-28",
+   "limit": 4
+  },
+  "answer": {
+   "date": "2026-12-28",
+   "trains": [
+    {
+     "train": "5-13/57",
+     "line": "Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur",
+     "from": "Tunis Ville",
+     "departs": "07:25",
+     "to": "Sousse",
+     "arrives": "09:55",
+     "arrives_next_day": false,
+     "duration_min": 150,
+     "runs": "Tous les jours"
+    },
+    {
+     "train": "5-12/79",
+     "line": "Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur",
+     "from": "Tunis Ville",
+     "departs": "15:45",
+     "to": "Sousse",
+     "arrives": "18:17",
+     "arrives_next_day": false,
+     "duration_min": 152,
+     "runs": "Tous les jours sauf les samedis et les veilles de fêtes"
+    },
+    {
+     "train": "5/87",
+     "line": "Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur",
+     "from": "Tunis Ville",
+     "departs": "17:20",
+     "to": "Sousse",
+     "arrives": "19:59",
+     "arrives_next_day": false,
+     "duration_min": 159,
+     "runs": "Tous les jours"
+    },
+    {
+     "train": "5/97",
+     "line": "Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur",
+     "from": "Tunis Ville",
+     "departs": "21:15",
+     "to": "Sousse",
+     "arrives": "23:33",
+     "arrives_next_day": false,
+     "duration_min": 138,
+     "runs": "Tous les jours"
+    }
+   ],
+   "more_trains": 0,
+   "next_service": null,
+   "source": {
+    "name": "SNCFT timetables, transcribed by Thniya",
+    "url": "https://github.com/mohamedelhafi/thniya",
+    "licence": "ODbL 1.0"
+   },
+   "freshness": "published",
+   "notes": [
+    "Times come from the printed winter 2026-2027 timetable. Delays and cancellations are not included; check with the station for an important trip."
+   ]
+  }
+ }
+}

@@ -34,9 +34,3 @@ test('turns away other websites, floods and oversized bodies', async () => {
   expect((await post('x'.repeat(70_000))).status).toBe(413);
   expect((await worker.fetch(new Request('https://example.test/mcp'))).status).toBe(405);
 });
-
-test('the home page shows the address to connect to', async () => {
-  const response = await worker.fetch(new Request('https://example.test/'));
-  expect(await response.text()).toContain('https://example.test/mcp');
-  expect((await worker.fetch(new Request('https://example.test/nope'))).status).toBe(404);
-});

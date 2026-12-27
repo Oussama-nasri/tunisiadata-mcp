@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tunisiadata-mcp",
   "main": "src/index.ts",
+  // The website's styles, scripts and fonts. Its pages come from src/site/.
+  "assets": { "directory": "public" },
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   // 60 requests a minute for each IP address.
