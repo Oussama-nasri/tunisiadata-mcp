@@ -96,7 +96,7 @@ Run `npm run dev` and open the address it prints.
 
 ## Credits and licences
 
-The code is [MIT](LICENSE). The train data is [ODbL](src/data/LICENSE.md), a different licence. It is independent of every organisation named here.
+The code is [MIT](LICENSE). The train data is [ODbL](src/data/LICENSE.md), a different licence. This project is independent of every organisation named here.
 
 - Website fonts: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [IBM Plex Sans Arabic](https://github.com/IBM/plex), under the SIL Open Font License. The licences are in `public/fonts/`.
 - App logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They belong to their owners and only show which app the steps are for.
