@@ -124,9 +124,13 @@ if (words) {
     const button = form.querySelector('.run');
     const [problem, answer, src] = ['.problem', '.answer', '.src'].map((query) => form.querySelector(query));
     const input = () => {
+      /** @type {Record<string, unknown>} */
       const values = Object.fromEntries(new FormData(form));
-      return tool === 'rates' ? { ...values, amount: Number(values.amount) } : values;
+      for (const field of all('[type=number]', form)) values[field.name] = Number(field.value);
+      for (const field of all('[data-json]', form)) values[field.name] = JSON.parse(field.value);
+      return values;
     };
+    const sourceName = src.querySelector('a').textContent;
     const showQuestion = () => {
       form.querySelector('.q').innerHTML = ask(tool, input(), lang, t);
       form.querySelector('.call pre').innerHTML = callText(input());
@@ -163,6 +167,11 @@ if (words) {
           src.querySelector('.state').textContent = t.demo.live;
           src.querySelector('.state').dataset.live = '';
           src.querySelector('time').hidden = true;
+          // Prayer times can come from a calculation, and must not carry the institute's name then.
+          const { source, official } = result.structuredContent;
+          const link = src.querySelector('a');
+          link.href = source.url;
+          link.textContent = official === false ? source.name : sourceName;
           showAnswer(true);
         }
       } catch {

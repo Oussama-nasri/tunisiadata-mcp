@@ -67,9 +67,9 @@ const placesShape = z.object({
 });
 
 /** Known towns resolve without a network call; the rest go to the provider's place search. */
-async function locate(deps: Deps, name: string) {
+export async function locate(deps: Deps, name: string) {
   const known = findPlace(name);
-  if (known) return { label: known.name, lat: known.lat, lon: known.lon };
+  if (known) return { label: known.name, lat: known.lat, lon: known.lon, inm: known.inm };
 
   const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
   url.search = new URLSearchParams({ name, count: '10', countryCode: 'TN' }).toString();

@@ -15,3 +15,8 @@ test('forecast for a searched town', async () => {
   expect(error).toBeUndefined();
   expect(data.days).toHaveLength(2);
 });
+
+test('official prayer times', async () => {
+  const { data } = await (await live()).call('tunisia_prayer_times', { place: 'Djerba' });
+  expect(data.official).toBe(true);
+});

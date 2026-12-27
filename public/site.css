@@ -126,7 +126,7 @@ label:has(:focus-visible) { outline: 2px solid var(--accent); } fieldset input {
 
 /* The chat */
 .chat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; position: relative; }
-.tabs { display: flex; gap: 18px; margin-inline-end: 130px; margin-bottom: 26px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-inline-end: 130px; margin-bottom: 26px; }
 .tabs button { padding: 0 0 4px; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs button:hover, .tabs [aria-selected=true] { color: var(--ink); } .tabs [aria-selected=true] { border-color: var(--accent); }
 .turn { display: flex; flex-direction: column; gap: 14px; }
@@ -137,7 +137,7 @@ label:has(:focus-visible) { outline: 2px solid var(--accent); } fieldset input {
 .call summary { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--faint); } :is(.edit, .call) summary:hover { color: var(--ink); }
 .edit .icon, .call .icon { width: 14px; height: 14px; }
 .call pre { margin-top: 8px; padding: 10px 12px; max-height: 15rem; font-size: 12px; background: var(--soft); border-radius: 8px; color: var(--muted); }
-.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 12px; margin-top: 10px; }
+.fields { display: grid; align-items: end; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 12px; margin-top: 10px; }
 .fields label { display: block; margin-bottom: 4px; font-weight: 500; color: var(--faint); }
 .fields :is(input, select) { width: 100%; height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); font-size: 14px; }
 .problem { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; }
@@ -147,7 +147,7 @@ label:has(:focus-visible) { outline: 2px solid var(--accent); } fieldset input {
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: start; font-size: 12px; font-weight: 500; color: var(--faint); padding: 0 0 4px; } td { padding: 6px 0; padding-inline-end: 12px; }
 .rides td:first-child { font: 500 13px var(--mono); } .answer td small { color: var(--accent-ink); }
-.days th { padding: 6px 0; padding-inline-end: 12px; font-size: 13px; }
+:is(.days, .pairs) th { padding: 6px 0; padding-inline-end: 12px; font-size: 13px; } .pairs td { text-align: end; padding-inline-end: 0; }
 .src { display: flex; flex-wrap: wrap; font-size: 12px; color: var(--faint); } .src > * + *::before { content: '·'; display: inline-block; padding-inline: 8px; }
 .src [data-live] { color: var(--ok); } .note { font-size: 12px; color: var(--faint); margin-top: -10px; }
 
@@ -157,7 +157,7 @@ th { text-align: start; font-size: 12px; font-weight: 500; color: var(--faint); 
 .rows a { justify-self: start; text-decoration: none; } .rows a::after { content: ''; position: absolute; inset: 0; } .rows li:has(a):hover { background: var(--soft); }
 :is(.rows, .inputs) code { padding: 2px 7px; font-size: 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); overflow-wrap: anywhere; }
 .rows span { color: var(--muted); } .rows small { font-size: 12px; color: var(--faint); } .rows small b { font-weight: 500; margin-inline-end: 6px; }
-[data-kind=trains] { color: var(--info); } [data-kind=weather] { color: var(--warn); } [data-kind=rates] { color: var(--ok); }
+:is([data-kind=trains], [data-kind=holidays]) { color: var(--info); } :is([data-kind=weather], [data-kind=salary]) { color: var(--warn); } :is([data-kind=rates], [data-kind=prayer], [data-kind=fuel]) { color: var(--ok); }
 .forms li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); } .forms span { color: var(--ink); font-size: 16px; font-weight: 500; } [dir=ltr] .forms span { text-align: left; } [dir=rtl] .forms span { text-align: right; }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
 dt { font-weight: 600; margin-bottom: 8px; } [dir=ltr] dt { text-align: left; } [dir=rtl] dt { text-align: right; } dd { font-size: 15px; color: var(--muted); }

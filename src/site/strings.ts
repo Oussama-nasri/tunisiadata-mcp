@@ -5,9 +5,9 @@ export const langs = ['en', 'fr', 'ar'] as const;
 export type Lang = (typeof langs)[number];
 export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français', ar: 'العربية' };
 
-export const toolIds = ['trains', 'weather', 'rates'] as const;
+export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains' };
+export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices' };
 
 interface Tool {
   name: string;
@@ -46,9 +46,13 @@ export interface Strings {
   demo: {
     title: string; intro: string; edit: string; amount: string; currency: string; toTnd: string; fromTnd: string; direction: string; place: string; from: string; to: string; date: string;
     /** The question in the speech bubble. {name} is the value of that field. */
-    asks: { rates: string; ratesBack: string; weather: string; trains: string };
-    check: string; checking: string; saved: string; live: string; failed: string; answered: string; rateNote: string; weatherNote: string; trainNote: string;
+    asks: Record<ToolId | 'ratesBack' | 'salaryFamily', string>;
+    check: string; checking: string; saved: string; live: string; failed: string; answered: string; notes: Record<ToolId, string>;
     rate: string; now: string; wind: string; rain: string; noTrain: string; nextTrain: string; more: string; nextDay: string; departs: string; arrives: string; duration: string; train: string;
+    prayers: Record<'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', string>; iftar: string; official: string; calculated: string;
+    gross: string; year: string; family: string; yes: string; no: string; children: string; net: string; social: string; tax: string; solidarity: string;
+    holiday: string; noHoliday: string; expected: string; days: string; ramadan: string;
+    fuel: string; litres: string; perLitre: string; gas: string; confirmed: string; fuels: Record<'unleaded' | 'diesel_sans_soufre' | 'diesel_ordinaire', string>;
   };
   tools: { title: string; intro: string; list: Record<ToolId, Tool> };
   derja: { title: string; intro: string; forms: Record<'arabizi' | 'derja' | 'msa' | 'fr' | 'en', string>; trap: string; traps: [id: string, why: string][]; status: string; link: string };
@@ -65,13 +69,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Dinar rates, weather and train times for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Dinar rates, weather and trains, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -90,16 +94,62 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?' },
+      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
-      rateNote: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
-      weatherNote: 'A forecast from weather models, not an official warning.',
-      trainNote: 'Printed winter timetable, without delays. Check with the station before an important trip.',
+      notes: {
+        rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
+        weather: 'A forecast from weather models, not an official warning.',
+        trains: 'Printed winter timetable, without delays. Check with the station before an important trip.',
+        prayer: 'Official for 31 towns, calculated elsewhere. In Ramadan, wait for the call to prayer.',
+        salary: 'An estimate for the private sector. Your payslip can differ. The amount is worked out on our server and goes to no other provider.',
+        holidays: 'Days off of the public administration. Religious dates can move by a day.',
+        fuel: 'Set by the government, not live. Premium grades cost more.',
+      },
       rate: 'Rate', now: 'Now', wind: 'wind', rain: 'rain', noTrain: 'No direct train left on this day.', nextTrain: 'Next one:', more: 'more later that day', nextDay: 'next day', departs: 'Departs', arrives: 'Arrives', duration: 'Time', train: 'Train',
+      prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' }, iftar: 'Iftar', official: 'Official times', calculated: 'Calculated, can be a few minutes off',
+      gross: 'Gross a month', year: 'Year', family: 'Head of the family for tax?', yes: 'Yes', no: 'No', children: 'Children under 20 (head of the family only)', net: 'net a month', social: 'Social security', tax: 'Income tax', solidarity: 'Solidarity contribution',
+      holiday: 'This day is a public holiday.', noHoliday: 'This day is not a public holiday.', expected: 'expected', days: 'days', ramadan: 'Ramadan',
+      fuel: 'Fuel', litres: 'Litres', perLitre: 'A litre', gas: 'Gas bottle, 13 kg', confirmed: 'Last official confirmation:', fuels: { unleaded: 'Unleaded petrol', diesel_sans_soufre: 'Sulphur-free diesel', diesel_ordinaire: 'Ordinary diesel' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Three lookups for now. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Seven lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
+        prayer: {
+          name: 'Prayer times', short: 'The five prayers, and so iftar, for any town and day.',
+          status: 'published', covers: '31 towns official, others calculated',
+          about: 'Gives the five prayer times for a town in Tunisia on any day. In Ramadan, maghrib is iftar and fajr starts the fast.',
+          source: 'Institut National de la Météorologie', kind: 'Official times for 31 towns, calculated elsewhere',
+          limits: ['For other towns, or when the institute does not answer, the times are calculated and the answer says so. They can be a few minutes off.', 'For iftar, wait for the call to prayer.'],
+          inputs: [['place', 'A town, in Latin letters, Arabic or Arabizi'], ['date', 'The day. Today if left out']],
+          asks: ['wa9tech el maghreb lyoum fi nabeul?', 'When does the fast start tomorrow in Tunis?'],
+        },
+        salary: {
+          name: 'Net salary', short: 'From gross to take-home pay, with 2026 and 2027 rules. Also the minimum wage.',
+          status: 'calculated', covers: 'Private sector, 2026 and 2027',
+          about: 'Works out the take-home pay from a gross salary in the private sector: social security, income tax and the solidarity contribution, with the family deductions.',
+          source: 'Tax code, finance laws and decree 2026-67', kind: 'Calculated from the published rules',
+          limits: ['An estimate. It leaves out untaxed allowances, company insurance, loans and other personal deductions.', 'Private-sector employees only: civil servants pay other rates.', 'It starts from the gross, not from the net.'],
+          inputs: [['gross_monthly', 'Gross monthly pay in dinars. The minimum wage if left out'], ['head_of_family', 'Whether this person is the head of the family for tax. No if left out'], ['children', 'Children under 20. 0 if left out'], ['students', 'Children under 25 in higher education without a grant'], ['disabled_children', 'Disabled children, of any age'], ['payments_per_year', 'Monthly payments a year, from 12 to 16. 12 if left out'], ['year', '2026 or 2027. This year if left out']],
+          asks: ['nekhou 1800 brut, 9addech yo93odli net?', 'What is the minimum wage in 2027?'],
+        },
+        holidays: {
+          name: 'Public holidays', short: 'Is it a day off? What comes next? Ramadan and both Eids.',
+          status: 'calendar', covers: '2026 and 2027',
+          about: 'Says whether a day is a public holiday and which come next, with the expected dates of Ramadan.',
+          source: 'Decree 2021-223, dates from Thniya', kind: 'Calendar for 2026 and 2027',
+          limits: ['Religious dates follow the moon, so they can move by a day until the official announcement.', 'These are the days off of the public administration. In the private sector, not all of them are off or paid.'],
+          inputs: [['date', 'The day to check or to start from. Today if left out'], ['limit', 'How many holidays, from 1 to 20. 4 if left out']],
+          asks: ['wa9tech el 3id sghir el 3am ejjey?', 'Is 9 April a day off?'],
+        },
+        fuel: {
+          name: 'Fuel prices', short: 'Petrol, diesel and the gas bottle. Cost of a full tank.',
+          status: 'published', covers: 'Prices since 24 November 2022',
+          about: 'Gives the regulated price of petrol, diesel and the household gas bottle. It can work out what some litres cost, or how many litres an amount buys.',
+          source: 'Ministry of Industry, Mines and Energy', kind: 'Official bulletin for the end of July 2026',
+          limits: ['Not live. If the government changes the prices, this stays wrong until we update it. Every answer says when they were last confirmed.', 'Premium grades are not covered.'],
+          inputs: [['fuel', 'unleaded, diesel_sans_soufre or diesel_ordinaire. All three if left out'], ['litres', 'Gives the cost of this many litres'], ['dinars', 'Gives the litres this amount buys']],
+          asks: ['7attit 30 dinar lessence, 9addech men litre?', 'How much is a gas bottle?'],
+        },
         rates: {
           name: 'Dinar rates', short: 'Between the dinar and 20 currencies, today or on a past day.',
           status: 'published', covers: 'Working days, since 2004',
@@ -140,6 +190,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'Questions',
       list: [
         ['Is it free?', 'Yes. There is no account and no key. Your AI app may have its own price.'],
+        ['Is the net salary exact?', 'It is an estimate from the published rules. Your company may add allowances or insurance that change it.'],
         ['Are the train times live?', 'No. They come from the printed timetable. SNCFT’s delays are not included.'],
         ['Why does my bank give me another rate?', 'This is the reference rate between banks. A bank or exchange office sets its own rate and may add a fee.'],
         ['What about the metro, TGM, buses and louages?', 'Not yet. We only add data we can name a source for.'],
@@ -162,13 +213,13 @@ export const strings: Record<Lang, Strings> = {
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Cours du dinar, météo et horaires des trains pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar et prix des carburants pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Cours du dinar, météo et trains, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar et prix des carburants, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -187,16 +238,62 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?' },
+      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
-      rateNote: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
-      weatherNote: 'Prévision issue de modèles météo, pas une alerte officielle.',
-      trainNote: 'Horaires d’hiver imprimés, sans les retards. Vérifiez à la gare avant un trajet important.',
+      notes: {
+        rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
+        weather: 'Prévision issue de modèles météo, pas une alerte officielle.',
+        trains: 'Horaires d’hiver imprimés, sans les retards. Vérifiez à la gare avant un trajet important.',
+        prayer: 'Officielles pour 31 villes, calculées ailleurs. Pendant le Ramadan, attendez l’appel à la prière.',
+        salary: 'Estimation pour le secteur privé. Votre fiche de paie peut différer. Le calcul se fait sur notre serveur et le montant ne va chez aucun autre fournisseur.',
+        holidays: 'Jours chômés de l’administration. Les dates religieuses peuvent changer d’un jour.',
+        fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
+      },
       rate: 'Cours', now: 'Maintenant', wind: 'vent', rain: 'pluie', noTrain: 'Plus de train direct ce jour-là.', nextTrain: 'Le prochain :', more: 'autres plus tard ce jour-là', nextDay: 'le lendemain', departs: 'Départ', arrives: 'Arrivée', duration: 'Durée', train: 'Train',
+      prayers: { fajr: 'Fajr', dhuhr: 'Dhohr', asr: 'Asr', maghrib: 'Maghreb', isha: 'Icha' }, iftar: 'Iftar', official: 'Heures officielles', calculated: 'Heures calculées, à quelques minutes près',
+      gross: 'Brut par mois', year: 'Année', family: 'Chef de famille pour l’impôt ?', yes: 'Oui', no: 'Non', children: 'Enfants de moins de 20 ans (chef de famille seulement)', net: 'net par mois', social: 'Sécurité sociale (CNSS)', tax: 'Impôt sur le revenu', solidarity: 'Contribution de solidarité',
+      holiday: 'Ce jour est férié.', noHoliday: 'Ce jour n’est pas férié.', expected: 'prévu', days: 'jours', ramadan: 'Ramadan',
+      fuel: 'Carburant', litres: 'Litres', perLitre: 'Le litre', gas: 'Bouteille de gaz, 13 kg', confirmed: 'Dernière confirmation officielle :', fuels: { unleaded: 'Essence sans plomb', diesel_sans_soufre: 'Gasoil sans soufre', diesel_ordinaire: 'Gasoil ordinaire' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Trois recherches pour l’instant. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Sept recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
+        prayer: {
+          name: 'Heures de prière', short: 'Les cinq prières, donc l’iftar, pour toute ville et tout jour.',
+          status: 'publié', covers: '31 villes officielles, calcul ailleurs',
+          about: 'Donne les cinq heures de prière d’une ville de Tunisie, pour n’importe quel jour. Pendant le Ramadan, le maghreb est l’iftar et le fajr commence le jeûne.',
+          source: 'Institut National de la Météorologie', kind: 'Heures officielles pour 31 villes, calculées ailleurs',
+          limits: ['Pour les autres villes, ou si l’institut ne répond pas, les heures sont calculées et la réponse le dit. L’écart peut être de quelques minutes.', 'Pour l’iftar, attendez l’appel à la prière.'],
+          inputs: [['place', 'Une ville, en lettres latines, en arabe ou en arabizi'], ['date', 'Le jour. Aujourd’hui par défaut']],
+          asks: ['À quelle heure est le maghreb aujourd’hui à Nabeul ?', 'wa9tech el fajr ghodwa fi tounes?'],
+        },
+        salary: {
+          name: 'Salaire net', short: 'Du brut au net, avec les règles de 2026 et 2027. Aussi le SMIG.',
+          status: 'calculé', covers: 'Secteur privé, 2026 et 2027',
+          about: 'Calcule le net à partir d’un salaire brut du secteur privé : CNSS, impôt sur le revenu et contribution sociale de solidarité, avec les déductions familiales.',
+          source: 'Code de l’IRPP, lois de finances et décret 2026-67', kind: 'Calculé à partir des règles publiées',
+          limits: ['C’est une estimation, sans les indemnités exonérées, l’assurance d’entreprise, les crédits ni les autres déductions personnelles.', 'Salariés du privé seulement : les fonctionnaires cotisent à d’autres taux.', 'Le calcul part du brut, pas du net.'],
+          inputs: [['gross_monthly', 'Le salaire brut mensuel en dinars. Le SMIG par défaut'], ['head_of_family', 'Si la personne est chef de famille pour l’impôt. Non par défaut'], ['children', 'Enfants de moins de 20 ans. 0 par défaut'], ['students', 'Enfants de moins de 25 ans, étudiants non boursiers'], ['disabled_children', 'Enfants handicapés, sans limite d’âge'], ['payments_per_year', 'Le nombre de paies par an, de 12 à 16. 12 par défaut'], ['year', '2026 ou 2027. L’année en cours par défaut']],
+          asks: ['1 800 dinars brut, marié avec deux enfants, ça fait combien en net ?', '9addech el smig fi 2027?'],
+        },
+        holidays: {
+          name: 'Jours fériés', short: 'Est-ce férié ? Quel est le prochain ? Le Ramadan et les deux Aïds.',
+          status: 'calendrier', covers: '2026 et 2027',
+          about: 'Dit si un jour est férié et quels sont les suivants, avec les dates prévues du Ramadan.',
+          source: 'Décret 2021-223, dates de Thniya', kind: 'Calendrier 2026 et 2027',
+          limits: ['Les dates religieuses suivent la lune : elles peuvent changer d’un jour jusqu’à l’annonce officielle.', 'Ce sont les jours chômés de l’administration. Dans le privé, tous ne sont pas chômés ou payés.'],
+          inputs: [['date', 'Le jour à vérifier, ou à partir duquel chercher. Aujourd’hui par défaut'], ['limit', 'Le nombre de jours fériés, de 1 à 20. 4 par défaut']],
+          asks: ['Le 9 avril est-il férié ?', 'wa9tech el 3id sghir el 3am ejjey?'],
+        },
+        fuel: {
+          name: 'Carburants', short: 'Essence, gasoil et bouteille de gaz. Le prix d’un plein.',
+          status: 'publié', covers: 'Prix depuis le 24 novembre 2022',
+          about: 'Donne le prix réglementé de l’essence, du gasoil et de la bouteille de gaz. Il calcule aussi le coût d’un nombre de litres, ou les litres pour un montant.',
+          source: 'Ministère de l’Industrie, des Mines et de l’Énergie', kind: 'Bulletin officiel à fin juillet 2026',
+          limits: ['Pas en temps réel. Si l’État change les prix, ils restent faux ici jusqu’à notre mise à jour. Chaque réponse dit quand ils ont été confirmés.', 'Les carburants premium ne sont pas couverts.'],
+          inputs: [['fuel', 'unleaded, diesel_sans_soufre ou diesel_ordinaire. Les trois par défaut'], ['litres', 'Donne le coût de ce nombre de litres'], ['dinars', 'Donne les litres pour ce montant']],
+          asks: ['Combien coûte un plein de 45 litres de gasoil ?', 'b9addech dabbouzet el gaz?'],
+        },
         rates: {
           name: 'Cours du dinar', short: 'Entre le dinar et 20 devises, aujourd’hui ou à une date passée.',
           status: 'publié', covers: 'Jours ouvrés, depuis 2004',
@@ -237,6 +334,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'Questions',
       list: [
         ['Est-ce gratuit ?', 'Oui. Il n’y a ni compte ni clé. Votre application IA peut avoir son propre prix.'],
+        ['Le salaire net est-il exact ?', 'C’est une estimation à partir des règles publiées. Votre entreprise peut ajouter des indemnités ou une assurance qui le changent.'],
         ['Les horaires des trains sont-ils en temps réel ?', 'Non. Ils viennent des horaires imprimés. Les retards de la SNCFT n’y sont pas.'],
         ['Pourquoi ma banque donne-t-elle un autre cours ?', 'Il s’agit du cours de référence entre banques. Une banque ou un bureau de change fixe le sien et peut ajouter des frais.'],
         ['Et le métro, le TGM, les bus et les louages ?', 'Pas encore. Nous n’ajoutons que des données dont nous pouvons citer la source.'],
@@ -265,13 +363,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'أسعار الدينار والطقس ومواعيد القطارات لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'أسعار الدينار والطقس والقطارات، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -290,16 +388,62 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟' },
+      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
-      rateNote: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
-      weatherNote: 'توقعات من نماذج جوية، وليست تحذيرًا رسميًا.',
-      trainNote: 'جدول الشتاء المطبوع، دون التأخيرات. تأكد من المحطة قبل رحلة مهمة.',
+      notes: {
+        rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
+        weather: 'توقعات من نماذج جوية، وليست تحذيرًا رسميًا.',
+        trains: 'جدول الشتاء المطبوع، دون التأخيرات. تأكد من المحطة قبل رحلة مهمة.',
+        prayer: 'رسمية لـ31 مدينة، ومحسوبة لغيرها. في رمضان، انتظر الأذان.',
+        salary: 'تقدير للقطاع الخاص، وقد تختلف بطاقة الخلاص. يُحسب المبلغ على خادمنا ولا يُرسل إلى أي مزوّد آخر.',
+        holidays: 'أيام عطل الإدارة العمومية. قد تتغير التواريخ الدينية بيوم.',
+        fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
+      },
       rate: 'السعر', now: 'الآن', wind: 'الرياح', rain: 'المطر', noTrain: 'لم يبق قطار مباشر في هذا اليوم.', nextTrain: 'القطار التالي:', more: 'قطارات أخرى لاحقًا في اليوم نفسه', nextDay: 'اليوم التالي', departs: 'الانطلاق', arrives: 'الوصول', duration: 'المدة', train: 'القطار',
+      prayers: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, iftar: 'الإفطار', official: 'مواقيت رسمية', calculated: 'مواقيت محسوبة، بفارق دقائق ممكن',
+      gross: 'الأجر الخام في الشهر', year: 'السنة', family: 'رئيس العائلة في نظر الجباية؟', yes: 'نعم', no: 'لا', children: 'الأبناء دون 20 سنة (لرئيس العائلة فقط)', net: 'صافٍ في الشهر', social: 'الضمان الاجتماعي (CNSS)', tax: 'الضريبة على الدخل', solidarity: 'المساهمة التضامنية',
+      holiday: 'هذا اليوم عطلة رسمية.', noHoliday: 'هذا اليوم ليس عطلة رسمية.', expected: 'متوقع', days: 'أيام', ramadan: 'رمضان',
+      fuel: 'المحروقات', litres: 'اللترات', perLitre: 'اللتر', gas: 'قارورة الغاز، 13 كغ', confirmed: 'آخر تأكيد رسمي:', fuels: { unleaded: 'بنزين خالٍ من الرصاص', diesel_sans_soufre: 'غازوال دون كبريت', diesel_ordinaire: 'غازوال عادي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'ثلاث خدمات حاليًا. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'سبع خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
+        prayer: {
+          name: 'مواقيت الصلاة', short: 'الصلوات الخمس، ومنها موعد الإفطار، لأي مدينة وأي يوم.',
+          status: 'منشور', covers: '31 مدينة رسميًا، وغيرها بالحساب',
+          about: 'تعطي مواقيت الصلوات الخمس لمدينة في تونس في أي يوم. في رمضان، المغرب هو موعد الإفطار والفجر بداية الصيام.',
+          source: 'المعهد الوطني للرصد الجوي', kind: 'مواقيت رسمية لـ31 مدينة، ومحسوبة لغيرها',
+          limits: ['للمدن الأخرى، أو إن لم يجب المعهد، تُحسب المواقيت وتقول الإجابة ذلك. قد يبلغ الفارق بضع دقائق.', 'للإفطار، انتظر الأذان.'],
+          inputs: [['place', 'مدينة، بحروف لاتينية أو عربية أو بالعربيزي'], ['date', 'اليوم المطلوب. اليوم الحالي إن لم يُذكر']],
+          asks: ['وقتاش المغرب اليوم في نابل؟', 'متى يبدأ الصيام غدًا في تونس العاصمة؟'],
+        },
+        salary: {
+          name: 'الأجر الصافي', short: 'من الخام إلى الصافي بقواعد 2026 و2027، مع الأجر الأدنى.',
+          status: 'محسوب', covers: 'القطاع الخاص، 2026 و2027',
+          about: 'تحسب الأجر الصافي انطلاقًا من الأجر الخام في القطاع الخاص: الضمان الاجتماعي والضريبة على الدخل والمساهمة الاجتماعية التضامنية، مع الطرح العائلي.',
+          source: 'مجلة الضريبة وقوانين المالية والأمر عدد 67 لسنة 2026', kind: 'محسوب من القواعد المنشورة',
+          limits: ['هذا تقدير، دون المنح المعفاة وتأمين المؤسسة والقروض وغيرها من الطروحات الشخصية.', 'لأجراء القطاع الخاص فقط، فنسب الموظفين العموميين مختلفة.', 'ينطلق الحساب من الخام لا من الصافي.'],
+          inputs: [['gross_monthly', 'الأجر الخام الشهري بالدينار. الأجر الأدنى إن لم يُذكر'], ['head_of_family', 'هل الشخص رئيس العائلة في نظر الجباية. لا إن لم يُذكر'], ['children', 'الأبناء دون 20 سنة. 0 إن لم يُذكر'], ['students', 'الأبناء دون 25 سنة في التعليم العالي دون منحة'], ['disabled_children', 'الأبناء ذوو الإعاقة، في أي سن'], ['payments_per_year', 'عدد الأجور في السنة من 12 إلى 16. 12 إن لم يُذكر'], ['year', '2026 أو 2027. السنة الحالية إن لم تُذكر']],
+          asks: ['ناخو 1800 بروت، قداش يقعدلي نات؟', 'كم الأجر الأدنى سنة 2027؟'],
+        },
+        holidays: {
+          name: 'العطل الرسمية', short: 'هل اليوم عطلة؟ وما العطلة القادمة؟ مع رمضان والعيدين.',
+          status: 'رزنامة', covers: '2026 و2027',
+          about: 'تقول هل اليوم عطلة رسمية وما العطل التالية، مع التواريخ المتوقعة لرمضان.',
+          source: 'الأمر عدد 223 لسنة 2021، والتواريخ من Thniya', kind: 'رزنامة 2026 و2027',
+          limits: ['تتبع التواريخ الدينية الهلال، فقد تتغير بيوم إلى حين الإعلان الرسمي.', 'هذه عطل الإدارة العمومية. في القطاع الخاص، ليست كلها أيام راحة أو خالصة الأجر.'],
+          inputs: [['date', 'اليوم المراد التحقق منه أو البدء منه. اليوم الحالي إن لم يُذكر'], ['limit', 'عدد العطل من 1 إلى 20. 4 إن لم يُذكر']],
+          asks: ['وقتاش العيد الصغير العام الجاي؟', 'هل يوم 9 أفريل عطلة؟'],
+        },
+        fuel: {
+          name: 'أسعار المحروقات', short: 'البنزين والغازوال وقارورة الغاز، وكلفة ملء الخزان.',
+          status: 'منشور', covers: 'أسعار سارية منذ 24 نوفمبر 2022',
+          about: 'تعطي السعر المقنن للبنزين والغازوال وقارورة الغاز المنزلي. وتحسب كلفة عدد من اللترات، أو كم لترًا يشتري مبلغ ما.',
+          source: 'وزارة الصناعة والمناجم والطاقة', kind: 'النشرة الرسمية إلى موفى جويلية 2026',
+          limits: ['ليست مباشرة. إن غيّرت الدولة الأسعار، تبقى خاطئة هنا حتى نحدّثها. تذكر كل إجابة تاريخ آخر تأكيد.', 'لا تشمل الأصناف الممتازة.'],
+          inputs: [['fuel', '‏unleaded أو diesel_sans_soufre أو diesel_ordinaire. الثلاثة إن لم يُذكر'], ['litres', 'يعطي كلفة هذا العدد من اللترات'], ['dinars', 'يعطي عدد اللترات مقابل هذا المبلغ']],
+          asks: ['حطيت 30 دينار ليسونس، قداش من ليترة؟', 'كم سعر قارورة الغاز؟'],
+        },
         rates: {
           name: 'أسعار الدينار', short: 'بين الدينار و20 عملة، اليوم أو في يوم سابق.',
           status: 'منشور', covers: 'أيام العمل، منذ 2004',
@@ -340,6 +484,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'أسئلة',
       list: [
         ['هل هو مجاني؟', 'نعم. لا حساب ولا مفتاح. قد يكون لتطبيقك الذكي سعره الخاص.'],
+        ['هل الأجر الصافي دقيق؟', 'هو تقدير من القواعد المنشورة. قد تضيف مؤسستك منحًا أو تأمينًا يغيّرانه.'],
         ['هل مواعيد القطارات مباشرة؟', 'لا. هي من الجدول المطبوع، ولا تشمل التأخيرات.'],
         ['لماذا يعطيني البنك سعرًا آخر؟', 'هذا هو السعر المرجعي بين البنوك. يحدد كل بنك أو مكتب صرف سعره وقد يضيف رسومًا.'],
         ['وماذا عن المترو وTGM والحافلات واللواج؟', 'ليس بعد. لا نضيف إلا بيانات نستطيع ذكر مصدرها.'],

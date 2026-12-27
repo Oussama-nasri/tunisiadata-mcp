@@ -10,13 +10,17 @@ import { langs, strings, toolIds } from '../../src/site/strings.ts';
 import { places } from '../../src/places.ts';
 import { timetable } from '../../src/timetable.ts';
 import { input as rates } from '../../src/tools/exchange-rate.ts';
+import { input as fuel } from '../../src/tools/fuel.ts';
+import { input as holidays } from '../../src/tools/holidays.ts';
+import { input as prayer } from '../../src/tools/prayer.ts';
+import { input as salary } from '../../src/tools/salary.ts';
 import { input as trains } from '../../src/tools/trains.ts';
 import { input as weather } from '../../src/tools/weather.ts';
 
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(15);
+  expect(addresses).toHaveLength(27);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -45,7 +49,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { rates, weather, trains };
+  const shapes = { rates, weather, trains, prayer, salary, holidays, fuel };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -71,6 +75,7 @@ test('every kind of sky has a French and an Arabic name', () => {
 test('the question in the bubble follows the form, and escapes it', () => {
   const text = (html: string) => html.replace(/<[^>]*>/g, '');
   expect(text(ask('rates', { amount: 5, currency: 'USD', direction: 'from_tnd' }, 'en', strings.en))).toBe('How much is 5 dinars in USD?');
+  expect(text(ask('salary', { gross_monthly: 2000, year: 2027, head_of_family: true, children: 2 }, 'en', strings.en))).toContain('children: 2');
   expect(ask('trains', { from: '<img src=x>', to: 'Sfax', date: '' }, 'en', strings.en)).not.toContain('<img');
   for (const lang of langs) for (const id of toolIds) expect(ask(id, examples[id].input, lang, strings[lang])).not.toMatch(/[{}…]/);
 });
@@ -85,5 +90,9 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(html).not.toContain('<img');
   expect(html).toContain('29 December');
   expect(html).toContain('next day');
+  expect(draw('prayer', { ...examples.prayer.answer, place: evil, maghrib: evil }, 'en', strings.en)).not.toContain('<img');
+  const feast = { ...examples.holidays.answer.holidays[0], name: evil };
+  expect(draw('holidays', { ...examples.holidays.answer, is_holiday: true, holidays: [feast], ramadan: null }, 'en', strings.en)).not.toContain('<img');
+  expect(draw('fuel', { ...examples.fuel.answer, fuels: [{ fuel: 'new', name: evil, dinars_per_litre: 1 }] }, 'en', strings.en)).not.toContain('<img');
   expect(draw('trains', { ...examples.trains.answer, trains: [], next_service: null }, 'en', strings.en)).not.toContain('<table');
 });

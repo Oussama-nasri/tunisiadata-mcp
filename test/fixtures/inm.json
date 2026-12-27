@@ -1,0 +1,34 @@
+{
+  "data": {
+    "id": 1080786,
+    "gouvernorat": {
+      "id": 359,
+      "intituleFr": "Sfax",
+      "intituleAr": "صفاقس",
+      "intituleAn": "Sfax"
+    },
+    "delegation": {
+      "id": 632,
+      "intituleFr": "Sfax",
+      "intituleAr": "صفاقس",
+      "intituleAn": "Sfax",
+      "parent": {
+        "id": 359,
+        "intituleFr": "Sfax",
+        "intituleAr": "صفاقس",
+        "intituleAn": "Sfax"
+      }
+    },
+    "date": "2027-02-15 00:00",
+    "sobh": "05:38",
+    "dhohr": "12:38",
+    "aser": "15:35",
+    "magreb": "18:02",
+    "isha": "19:25",
+    "lat": "34.733",
+    "lng": "10.750",
+    "annee": 2027,
+    "active": true
+  },
+  "method": "GET"
+}

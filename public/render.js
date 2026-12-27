@@ -3,6 +3,7 @@
 // @ts-check
 
 /** @typedef {import('../src/site/strings.ts').Strings} Strings */
+/** @typedef {import('../src/site/strings.ts').ToolId} ToolId */
 
 /** Everything from outside goes through here before it joins HTML. @param {unknown} value */
 export const esc = (value) => String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
@@ -60,15 +61,58 @@ function trains(answer, lang, t) {
   ${answer.more_trains ? `<p class="line">+ ${esc(answer.more_trains)} ${esc(t.demo.more)}</p>` : ''}`;
 }
 
+/** One label and one value a line. @param {[label: string, value: string][]} rows Values are HTML already. */
+const facts = (rows) => `<table class="pairs"><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td>${value}</td></tr>`).join('')}</tbody></table>`;
+/** @param {string} lang @param {number} value */
+const dinars = (lang, value) => ltr(`${esc(number(lang, value, 3))} TND`);
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function prayer(answer, lang, t) {
+  const names = /** @type {const} */ (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+  return `<p class="figure">${ltr(esc(answer.maghrib))} <small>${esc(answer.ramadan ? t.demo.iftar : t.demo.prayers.maghrib)} · ${esc(answer.place)}</small></p>
+  <p class="line">${esc(day(lang, answer.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} · ${esc(answer.official ? t.demo.official : t.demo.calculated)}</p>
+  ${facts(names.map((name) => [t.demo.prayers[name], ltr(esc(answer[name]))]))}`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function salary(answer, lang, t) {
+  const { social_security, income_tax, solidarity_contribution } = answer.monthly_deductions;
+  return `<p class="figure">${ltr(`${esc(number(lang, answer.net_monthly, 3))} <small>TND</small>`)} <small>${esc(t.demo.net)}</small></p>
+  ${facts([[`${t.demo.gross} · ${answer.year}`, dinars(lang, answer.gross_monthly)], [t.demo.social, dinars(lang, -social_security)], [t.demo.tax, dinars(lang, -income_tax)], [t.demo.solidarity, dinars(lang, -solidarity_contribution)]])}`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function holidays(answer, lang, t) {
+  /** @param {string} date */
+  const short = (date) => day(lang, date, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  /** @param {any} item */
+  const name = (item) => (lang === 'en' ? item.name : item[`name_${lang}`]);
+  const { ramadan } = answer;
+  return `<p class="line"><b>${esc(answer.is_holiday ? t.demo.holiday : t.demo.noHoliday)}</b></p>
+  ${facts(answer.holidays.map((/** @type {any} */ item) => [name(item), `${esc(short(item.from))}${item.days > 1 ? ` · ${ltr(esc(item.days))} ${esc(t.demo.days)}` : ''}${item.estimated ? ` <small>${esc(t.demo.expected)}</small>` : ''}`]))}
+  ${ramadan ? `<p class="line">${esc(t.demo.ramadan)}: ${esc(day(lang, ramadan.from))} <small>${esc(t.demo.expected)}</small></p>` : ''}`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function fuel(answer, lang, t) {
+  const [first] = answer.fuels;
+  /** @param {any} item */
+  const name = (item) => t.demo.fuels[/** @type {keyof Strings['demo']['fuels']} */ (item.fuel)] ?? item.name;
+  return `${first.cost === undefined ? '' : `<p class="figure">${ltr(`${esc(number(lang, first.cost, 3))} <small>TND</small>`)}</p>`}
+  ${facts([...answer.fuels.map((/** @type {any} */ item) => [`${name(item)} · ${t.demo.perLitre}`, dinars(lang, item.dinars_per_litre)]), [t.demo.gas, dinars(lang, answer.gas_bottle_13kg)]])}
+  <p class="line">${esc(t.demo.confirmed)} ${esc(day(lang, answer.confirmed_on))}</p>`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
- * @param {'rates'|'weather'|'trains'} tool @param {any} input @param {string} lang @param {Strings} t */
+ * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? t.demo.asks.ratesBack : t.demo.asks[tool];
+  const { asks } = t.demo;
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : asks[tool];
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains };
-/** @param {'rates'|'weather'|'trains'} tool @param {any} answer @param {string} lang @param {Strings} t */
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel };
+/** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
 export const callText = (input) => esc(JSON.stringify(input, null, 2));

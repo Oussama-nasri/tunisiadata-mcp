@@ -17,8 +17,8 @@ export const provenance = {
     licence: z.string().describe('Terms of the data, or what is known about them'),
   }),
   freshness: z
-    .enum(['published', 'forecast'])
-    .describe('published: a figure or timetable someone published, not live. forecast: computed by a model.'),
+    .enum(['published', 'forecast', 'calculated'])
+    .describe('published: a figure or timetable someone published, not live. forecast: computed by a model. calculated: worked out here from published rules.'),
   notes: z.array(z.string()).describe('Caveats. Tell the user the ones that affect the answer.'),
 };
 

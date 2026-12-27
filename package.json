@@ -1,7 +1,7 @@
 {
   "name": "tunisiadata-mcp",
-  "version": "0.1.0",
-  "description": "Everyday Tunisia for AI assistants: dinar rates, weather and trains, asked in Derja, Arabic, French or English.",
+  "version": "0.2.0",
+  "description": "Everyday Tunisia for AI assistants: trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices, asked in Derja, Arabic, French or English.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
+    "adhan": "^4.4.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -2,17 +2,21 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: dinar rates, weather and trains, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them three. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them seven. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
 | *9addech el euro lyoum?* | `tunisia_exchange_rate` | Banque Centrale de Tunisie, through [Frankfurter](https://frankfurter.dev/providers/bct/) |
 | *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
 | *Prochain train Tunis – Sousse ?* | `tunisia_trains` | SNCFT timetables, transcribed by [Thniya](https://github.com/mohamedelhafi/thniya) |
+| *وقتاش شقان الفطر في سوسة؟* | `tunisia_prayer_times` | [Institut National de la Météorologie](https://www.meteo.tn/fr/heures-prieres), or calculated with [adhan-js](https://github.com/batoulapps/adhan-js) |
+| *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
+| *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
+| *b9addech litre lessence?* | `tunisia_fuel_prices` | [Ministry of Energy](https://www.energiemines.gov.tn/) bulletin |
 
-The same server also has a website, in English, French and Arabic, where people can set up their app and try the three lookups.
+The same server also has a website, in English, French and Arabic, where people can set up their app and try the lookups.
 
 Town names work in any spelling people use: `Sfax`, `صفاقس` and `sfa9es` are the same place.
 
@@ -64,13 +68,17 @@ The command prints your address. Open it for a home page with setup steps; the M
 
 ## Does AI understand Derja?
 
-[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. No model has been scored yet.
+[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions on rates, weather and trains, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. No model has been scored yet.
 
 ## Limits
 
 - **Trains:** the printed winter timetable, valid 1 September 2026 to 30 June 2027. No delays, fares or trips with a change. No Ramadan timetable: the tool warns on those dates. The Sahel metro poster prints no dates or running days, so the source assumes the same period and a daily service.
 - **Not covered:** Tunis light metro, TGM, buses and louages.
 - **Exchange rates:** reference rates between banks. An exchange office applies its own.
+- **Prayer times:** official for the 31 towns the server knows. For other towns, or when INM does not answer, they are calculated: within 3 minutes of INM's in our checks, and leaning to the safe side for fasting.
+- **Net salary:** an estimate for private-sector employees in 2026 and 2027. No civil servants, untaxed allowances or company insurance.
+- **Holidays:** 2026 and 2027, for the public administration. Religious dates can move by a day.
+- **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Weather:** a model forecast, not an official warning. Open-Meteo's free service is for non-commercial use, up to 10,000 calls a day.
 
 ## Develop

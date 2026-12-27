@@ -27,6 +27,8 @@ The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK c
 ## 4. It gets the facts
 
 - Rates and weather call an outside API, through `getJson` in `src/core.ts`. It has a time limit and a cache, and `expectShape` checks the answer.
+- Prayer times ask the weather institute first. If it does not answer, `src/tools/prayer.ts` calculates them and says so. That is a **fallback**.
+- Salaries, holidays and fuel prices need no network: the rules and prices are in the code, each with the document it was read in.
 - Trains need no network. `scripts/build-trains.ts` turned the timetables into `src/data/trains.json` beforehand.
 
 `src/timetable.ts` holds the hard part. A holiday runs the Sunday service. A train at 26:15 leaves at 02:15 the next day. Some trains skip the eve of a holiday, and two call twice at the same station.
@@ -53,6 +55,6 @@ Every result has `source`, `freshness` and `notes`. When something fails, the to
 
 1. Add the town your family comes from.
 2. Accept Derja currency names such as `frank` in the exchange tool. Where should that go: the schema, the description or the code?
-3. Add a `tunisia_holidays` tool. The dates are already in `trains.json`.
+3. `tunisia_net_salary` starts from the gross. Let it start from the net too. Which tests would prove it right?
 4. Plan a trip with one change. Start with a test: Bizerte to Sfax through Tunis.
 5. Add a question of your own to `bench/cases.yaml`, in all five forms, and run `npm test`. The [benchmark guide](../bench/README.md) explains how it is scored. That is an **evaluation**.
