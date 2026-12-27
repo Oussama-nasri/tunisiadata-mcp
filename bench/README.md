@@ -2,7 +2,7 @@
 
 **When a Tunisian asks in Derja, does the AI still pick the right tool?**
 
-> **Draft.** An AI wrote the Derja. The project owner has approved the money, weather and train questions; the "no tool fits" group is still to be checked. No model has been scored.
+> No model has been scored yet. An AI drafted the Derja, and the project owner approved every question.
 
 There are 32 questions about rates, weather and trains. Each is asked in five forms that mean the same thing:
 
@@ -16,9 +16,9 @@ There are 32 questions about rates, weather and trains. Each is asked in five fo
 
 Only the language changes, so a drop in the score comes from the language. That drop is the **Derja gap**. This example is a trap: سحابة is an umbrella in Derja and a cloud in standard Arabic.
 
-## Correct the Derja
+## Improve the Derja
 
-This needs a Tunisian speaker, not a programmer. Open [`cases.yaml`](cases.yaml), read the `arabizi` and `derja` lines, and fix anything you would not say. Keep the meaning equal to the English line. When the whole file is done, change `reviewed: false` to `reviewed: true`.
+This needs someone who speaks Derja, not a programmer. Open [`cases.yaml`](cases.yaml) and read the `arabizi` and `derja` lines. If you would say one differently, fix it or open an issue. Keep the meaning equal to the English line.
 
 ## How it scores
 

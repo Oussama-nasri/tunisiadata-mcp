@@ -62,7 +62,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 
 ## Does AI understand Derja?
 
-[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. The questions are a draft, and no model has been scored yet.
+[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. No model has been scored yet.
 
 ## Limits
 

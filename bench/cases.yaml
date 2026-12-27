@@ -6,8 +6,9 @@
 # The clock is frozen: it is Monday 28 December 2026, 09:00 in Tunisia.
 # A number in `days` is the fewest that covers the question.
 #
-# The Derja was drafted by an AI. Set `reviewed: true` once a Tunisian speaker has corrected it.
-reviewed: false
+# The Derja was drafted by an AI and approved by the project owner, group by group.
+# After adding or rewording Derja, set `reviewed: false` until someone who speaks it has checked it.
+reviewed: true
 
 cases:
   # --- Exchange rates (Derja approved by the project owner, 2026-12-26) ---
@@ -180,7 +181,7 @@ cases:
     fr: "Le prochain train de Radès à Tunis est à quelle heure ?"
     en: "When is the next train from Radès to Tunis?"
 
-  # --- No tool fits ---
+  # --- No tool fits (Derja approved by the project owner, 2026-12-27) ---
   - id: none-greeting
     call: none
     arabizi: "3aslema, chna7walek?"
@@ -232,7 +233,7 @@ cases:
     en: "When does the plane from Tunis to Paris leave?"
   - id: none-banknote
     call: none
-    arabizi: "chkoun mrasem 3la war9et el 10 dinar?"
+    arabizi: "chkoun marsoum 3la war9et el 10 dinar?"
     derja: "شكون مرسوم على ورقة ال10 دينار؟"
     msa: "من المرسوم على ورقة العشرة دنانير التونسية؟"
     fr: "Qui est dessiné sur le billet de 10 dinars ?"
