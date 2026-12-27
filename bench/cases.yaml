@@ -129,7 +129,7 @@ cases:
     fr: "Je veux aller pêcher, il y a du vent aujourd'hui à Kélibia ?"
     en: "I want to go fishing, is it windy today in Kélibia?"
 
-  # --- Trains ---
+  # --- Trains (Derja approved by the project owner, 2026-12-27) ---
   - id: train-gabes
     call: { tool: tunisia_trains, from: Tunis, to: Gabès }
     arabizi: "wa9tech yokhrej et-train men tounes l gabes?"
