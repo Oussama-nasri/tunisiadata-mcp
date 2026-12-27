@@ -1,7 +1,7 @@
 {
   "name": "tunisiadata-mcp",
-  "version": "0.2.0",
-  "description": "Everyday Tunisia for AI assistants: trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices, asked in Derja, Arabic, French or English.",
+  "version": "0.3.0",
+  "description": "Everyday Tunisia for AI assistants: trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices and paperwork, asked in Derja, Arabic, French or English.",
   "type": "module",
   "private": true,
   "license": "MIT",

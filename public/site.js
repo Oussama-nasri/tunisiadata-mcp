@@ -167,11 +167,11 @@ if (words) {
           src.querySelector('.state').textContent = t.demo.live;
           src.querySelector('.state').dataset.live = '';
           src.querySelector('time').hidden = true;
-          // Prayer times can come from a calculation, and must not carry the institute's name then.
+          // Calculated prayer times must not carry the institute's name, and each paper has its own ministry.
           const { source, official } = result.structuredContent;
           const link = src.querySelector('a');
           link.href = source.url;
-          link.textContent = official === false ? source.name : sourceName;
+          link.textContent = official === false || tool === 'paperwork' ? source.name : sourceName;
           showAnswer(true);
         }
       } catch {

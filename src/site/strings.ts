@@ -5,9 +5,11 @@ export const langs = ['en', 'fr', 'ar'] as const;
 export type Lang = (typeof langs)[number];
 export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français', ar: 'العربية' };
 
-export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel'] as const;
+import { procedureNames, type Procedure } from '../tools/paperwork.ts';
+
+export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'paperwork'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices' };
+export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork' };
 
 interface Tool {
   name: string;
@@ -52,6 +54,7 @@ export interface Strings {
     prayers: Record<'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', string>; iftar: string; official: string; calculated: string;
     gross: string; year: string; family: string; yes: string; no: string; children: string; net: string; social: string; tax: string; solidarity: string;
     holiday: string; noHoliday: string; expected: string; days: string; ramadan: string;
+    procedure: string; papers: Record<Procedure, string>; fee: string; time: string; where: string; abroad: string; online: string; unknown: string; lastRead: string;
     fuel: string; litres: string; perLitre: string; gas: string; confirmed: string; fuels: Record<'unleaded' | 'diesel_sans_soufre' | 'diesel_ordinaire', string>;
   };
   tools: { title: string; intro: string; list: Record<ToolId, Tool> };
@@ -69,13 +72,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices and paperwork for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates and fuel prices, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices and paperwork, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -94,7 +97,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?' },
+      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
@@ -104,15 +107,17 @@ export const strings: Record<Lang, Strings> = {
         salary: 'An estimate for the private sector. Your payslip can differ. The amount is worked out on our server and goes to no other provider.',
         holidays: 'Days off of the public administration. Religious dates can move by a day.',
         fuel: 'Set by the government, not live. Premium grades cost more.',
+        paperwork: 'These are the ministries’ own lists, but some are old. Check with the office before you go. ID cards and passports will change when the biometric ones start.',
       },
       rate: 'Rate', now: 'Now', wind: 'wind', rain: 'rain', noTrain: 'No direct train left on this day.', nextTrain: 'Next one:', more: 'more later that day', nextDay: 'next day', departs: 'Departs', arrives: 'Arrives', duration: 'Time', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' }, iftar: 'Iftar', official: 'Official times', calculated: 'Calculated, can be a few minutes off',
       gross: 'Gross a month', year: 'Year', family: 'Head of the family for tax?', yes: 'Yes', no: 'No', children: 'Children under 20 (head of the family only)', net: 'net a month', social: 'Social security', tax: 'Income tax', solidarity: 'Solidarity contribution',
       holiday: 'This day is a public holiday.', noHoliday: 'This day is not a public holiday.', expected: 'expected', days: 'days', ramadan: 'Ramadan',
+      procedure: 'Paper', papers: procedureNames('en'), fee: 'Fee', time: 'Time', where: 'Where', abroad: 'If you live abroad', online: 'Online', unknown: 'No official figure found', lastRead: 'We last read the official pages on',
       fuel: 'Fuel', litres: 'Litres', perLitre: 'A litre', gas: 'Gas bottle, 13 kg', confirmed: 'Last official confirmation:', fuels: { unleaded: 'Unleaded petrol', diesel_sans_soufre: 'Sulphur-free diesel', diesel_ordinaire: 'Ordinary diesel' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Seven lookups. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Eight lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
         prayer: {
           name: 'Prayer times', short: 'The five prayers, and so iftar, for any town and day.',
@@ -140,6 +145,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['Religious dates follow the moon, so they can move by a day until the official announcement.', 'These are the days off of the public administration. In the private sector, not all of them are off or paid.'],
           inputs: [['date', 'The day to check or to start from. Today if left out'], ['limit', 'How many holidays, from 1 to 20. 4 if left out']],
           asks: ['wa9tech el 3id sghir el 3am ejjey?', 'Is 9 April a day off?'],
+        },
+        paperwork: {
+          name: 'Paperwork', short: 'What to bring, the fee and where to go, for 12 common papers.',
+          status: 'published', covers: 'ID, passport, B3, licence and more',
+          about: 'Lists what to bring for an official paper, with the fee, the place and the time limit. It covers ID cards, passports, the B3, residence and loss certificates, driving licence renewal and the online birth certificate.',
+          source: 'Ministry of the Interior', kind: 'Ministries’ own pages, with fees from the 2026 stamp duty code',
+          limits: ['The Interior Ministry’s lists date from 2016. An office can ask for more, so check before you go.', 'Biometric ID cards and passports are announced. When they start, the lists can change.', 'We found no official fee for the driving licence or the birth certificate, and the answer says so.', 'Only these 12 papers. For any other, the AI should say it does not know.'],
+          inputs: [['procedure', 'The paper: passport, passport_lost, id_card_renewal, police_record and so on'], ['language', 'Language of the answer: en, fr or ar. English if left out']],
+          asks: ['chnowa lazemni bech njadded el passeport?', 'I lost my ID card. What do I do?'],
         },
         fuel: {
           name: 'Fuel prices', short: 'Petrol, diesel and the gas bottle. Cost of a full tank.',
@@ -190,6 +204,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'Questions',
       list: [
         ['Is it free?', 'Yes. There is no account and no key. Your AI app may have its own price.'],
+        ['Are the paperwork lists up to date?', 'Fees come from the 2026 law. The document lists are the ministries’ own, but some of those pages are old. Check with the office before you go.'],
         ['Is the net salary exact?', 'It is an estimate from the published rules. Your company may add allowances or insurance that change it.'],
         ['Are the train times live?', 'No. They come from the printed timetable. SNCFT’s delays are not included.'],
         ['Why does my bank give me another rate?', 'This is the reference rate between banks. A bank or exchange office sets its own rate and may add a fee.'],
@@ -213,13 +228,13 @@ export const strings: Record<Lang, Strings> = {
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar et prix des carburants pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et papiers administratifs pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar et prix des carburants, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et papiers administratifs, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -238,7 +253,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?' },
+      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
@@ -248,15 +263,17 @@ export const strings: Record<Lang, Strings> = {
         salary: 'Estimation pour le secteur privé. Votre fiche de paie peut différer. Le calcul se fait sur notre serveur et le montant ne va chez aucun autre fournisseur.',
         holidays: 'Jours chômés de l’administration. Les dates religieuses peuvent changer d’un jour.',
         fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
+        paperwork: 'Ces listes sont celles des ministères, mais certaines sont anciennes. Vérifiez auprès du bureau avant d’y aller. La carte d’identité et le passeport changeront avec les versions biométriques.',
       },
       rate: 'Cours', now: 'Maintenant', wind: 'vent', rain: 'pluie', noTrain: 'Plus de train direct ce jour-là.', nextTrain: 'Le prochain :', more: 'autres plus tard ce jour-là', nextDay: 'le lendemain', departs: 'Départ', arrives: 'Arrivée', duration: 'Durée', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhohr', asr: 'Asr', maghrib: 'Maghreb', isha: 'Icha' }, iftar: 'Iftar', official: 'Heures officielles', calculated: 'Heures calculées, à quelques minutes près',
       gross: 'Brut par mois', year: 'Année', family: 'Chef de famille pour l’impôt ?', yes: 'Oui', no: 'Non', children: 'Enfants de moins de 20 ans (chef de famille seulement)', net: 'net par mois', social: 'Sécurité sociale (CNSS)', tax: 'Impôt sur le revenu', solidarity: 'Contribution de solidarité',
       holiday: 'Ce jour est férié.', noHoliday: 'Ce jour n’est pas férié.', expected: 'prévu', days: 'jours', ramadan: 'Ramadan',
+      procedure: 'Papier', papers: procedureNames('fr'), fee: 'Prix', time: 'Délai', where: 'Où', abroad: 'Si vous vivez à l’étranger', online: 'En ligne', unknown: 'Pas de chiffre officiel trouvé', lastRead: 'Dernière lecture des pages officielles :',
       fuel: 'Carburant', litres: 'Litres', perLitre: 'Le litre', gas: 'Bouteille de gaz, 13 kg', confirmed: 'Dernière confirmation officielle :', fuels: { unleaded: 'Essence sans plomb', diesel_sans_soufre: 'Gasoil sans soufre', diesel_ordinaire: 'Gasoil ordinaire' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Sept recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Huit recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
         prayer: {
           name: 'Heures de prière', short: 'Les cinq prières, donc l’iftar, pour toute ville et tout jour.',
@@ -284,6 +301,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['Les dates religieuses suivent la lune : elles peuvent changer d’un jour jusqu’à l’annonce officielle.', 'Ce sont les jours chômés de l’administration. Dans le privé, tous ne sont pas chômés ou payés.'],
           inputs: [['date', 'Le jour à vérifier, ou à partir duquel chercher. Aujourd’hui par défaut'], ['limit', 'Le nombre de jours fériés, de 1 à 20. 4 par défaut']],
           asks: ['Le 9 avril est-il férié ?', 'wa9tech el 3id sghir el 3am ejjey?'],
+        },
+        paperwork: {
+          name: 'Papiers', short: 'Les pièces à fournir, le prix et le lieu, pour 12 papiers courants.',
+          status: 'publié', covers: 'CIN, passeport, B3, permis…',
+          about: 'Liste les pièces à fournir pour un papier officiel, avec le prix, le lieu et le délai. Il couvre la carte d’identité, le passeport, le B3, les attestations de résidence et de perte, le renouvellement du permis et l’extrait de naissance en ligne.',
+          source: 'Ministère de l’Intérieur', kind: 'Pages des ministères, avec les prix du code du timbre 2026',
+          limits: ['Les listes du ministère de l’Intérieur datent de 2016. Un bureau peut demander d’autres pièces : vérifiez avant d’y aller.', 'La carte d’identité et le passeport biométriques sont annoncés. À leur lancement, les listes peuvent changer.', 'Nous n’avons pas trouvé de prix officiel pour le permis ni pour l’extrait de naissance, et la réponse le dit.', 'Ces 12 papiers seulement. Pour un autre, l’IA doit dire qu’elle ne sait pas.'],
+          inputs: [['procedure', 'Le papier : passport, passport_lost, id_card_renewal, police_record, etc.'], ['language', 'La langue de la réponse : en, fr ou ar. Anglais par défaut']],
+          asks: ['J’ai perdu ma CIN, que faire ?', 'chnowa lazemni bech njadded el passeport?'],
         },
         fuel: {
           name: 'Carburants', short: 'Essence, gasoil et bouteille de gaz. Le prix d’un plein.',
@@ -334,6 +360,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'Questions',
       list: [
         ['Est-ce gratuit ?', 'Oui. Il n’y a ni compte ni clé. Votre application IA peut avoir son propre prix.'],
+        ['Les listes de papiers sont-elles à jour ?', 'Les prix viennent de la loi de 2026. Les listes de pièces sont celles des ministères, mais certaines pages sont anciennes. Vérifiez auprès du bureau avant d’y aller.'],
         ['Le salaire net est-il exact ?', 'C’est une estimation à partir des règles publiées. Votre entreprise peut ajouter des indemnités ou une assurance qui le changent.'],
         ['Les horaires des trains sont-ils en temps réel ?', 'Non. Ils viennent des horaires imprimés. Les retards de la SNCFT n’y sont pas.'],
         ['Pourquoi ma banque donne-t-elle un autre cours ?', 'Il s’agit du cours de référence entre banques. Une banque ou un bureau de change fixe le sien et peut ajouter des frais.'],
@@ -363,13 +390,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -388,7 +415,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟' },
+      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
@@ -398,15 +425,17 @@ export const strings: Record<Lang, Strings> = {
         salary: 'تقدير للقطاع الخاص، وقد تختلف بطاقة الخلاص. يُحسب المبلغ على خادمنا ولا يُرسل إلى أي مزوّد آخر.',
         holidays: 'أيام عطل الإدارة العمومية. قد تتغير التواريخ الدينية بيوم.',
         fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
+        paperwork: 'هذه قائمات الوزارات نفسها، لكن بعضها قديم. تثبّت لدى المركز قبل الذهاب. ستتغير بطاقة التعريف وجواز السفر عند بدء العمل بالنسخ البيومترية.',
       },
       rate: 'السعر', now: 'الآن', wind: 'الرياح', rain: 'المطر', noTrain: 'لم يبق قطار مباشر في هذا اليوم.', nextTrain: 'القطار التالي:', more: 'قطارات أخرى لاحقًا في اليوم نفسه', nextDay: 'اليوم التالي', departs: 'الانطلاق', arrives: 'الوصول', duration: 'المدة', train: 'القطار',
       prayers: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, iftar: 'الإفطار', official: 'مواقيت رسمية', calculated: 'مواقيت محسوبة، بفارق دقائق ممكن',
       gross: 'الأجر الخام في الشهر', year: 'السنة', family: 'رئيس العائلة في نظر الجباية؟', yes: 'نعم', no: 'لا', children: 'الأبناء دون 20 سنة (لرئيس العائلة فقط)', net: 'صافٍ في الشهر', social: 'الضمان الاجتماعي (CNSS)', tax: 'الضريبة على الدخل', solidarity: 'المساهمة التضامنية',
       holiday: 'هذا اليوم عطلة رسمية.', noHoliday: 'هذا اليوم ليس عطلة رسمية.', expected: 'متوقع', days: 'أيام', ramadan: 'رمضان',
+      procedure: 'الوثيقة', papers: procedureNames('ar'), fee: 'المعلوم', time: 'الأجل', where: 'المكان', abroad: 'إن كنت تقيم بالخارج', online: 'عن بعد', unknown: 'لم نجد رقمًا رسميًا', lastRead: 'آخر اطلاع على الصفحات الرسمية:',
       fuel: 'المحروقات', litres: 'اللترات', perLitre: 'اللتر', gas: 'قارورة الغاز، 13 كغ', confirmed: 'آخر تأكيد رسمي:', fuels: { unleaded: 'بنزين خالٍ من الرصاص', diesel_sans_soufre: 'غازوال دون كبريت', diesel_ordinaire: 'غازوال عادي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'سبع خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'ثماني خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
         prayer: {
           name: 'مواقيت الصلاة', short: 'الصلوات الخمس، ومنها موعد الإفطار، لأي مدينة وأي يوم.',
@@ -434,6 +463,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['تتبع التواريخ الدينية الهلال، فقد تتغير بيوم إلى حين الإعلان الرسمي.', 'هذه عطل الإدارة العمومية. في القطاع الخاص، ليست كلها أيام راحة أو خالصة الأجر.'],
           inputs: [['date', 'اليوم المراد التحقق منه أو البدء منه. اليوم الحالي إن لم يُذكر'], ['limit', 'عدد العطل من 1 إلى 20. 4 إن لم يُذكر']],
           asks: ['وقتاش العيد الصغير العام الجاي؟', 'هل يوم 9 أفريل عطلة؟'],
+        },
+        paperwork: {
+          name: 'الوثائق الإدارية', short: 'الوثائق المطلوبة والمعلوم والمكان، لـ12 وثيقة شائعة.',
+          status: 'منشور', covers: 'بطاقة التعريف والجواز وبطاقة عدد 3 وغيرها',
+          about: 'تعطي الوثائق المطلوبة لاستخراج وثيقة رسمية مع المعلوم والمكان والأجل. تشمل بطاقة التعريف وجواز السفر وبطاقة عدد 3 وشهادتي الإقامة والضياع وتجديد رخصة السياقة ومضمون الولادة عن بعد.',
+          source: 'وزارة الداخلية', kind: 'صفحات الوزارات، والمعاليم من مجلة الطابع الجبائي لسنة 2026',
+          limits: ['تعود قائمات وزارة الداخلية إلى سنة 2016. قد يطلب المركز وثائق أخرى، فتثبّت قبل الذهاب.', 'أُعلن عن بطاقة تعريف وجواز سفر بيومتريين. قد تتغير القائمات عند بدء العمل بهما.', 'لم نجد معلومًا رسميًا لرخصة السياقة ولا لمضمون الولادة، وتقول الإجابة ذلك.', 'هذه الوثائق الاثنتا عشرة فقط. لغيرها، على المساعد أن يقول إنه لا يعرف.'],
+          inputs: [['procedure', '‏الوثيقة: passport أو passport_lost أو id_card_renewal أو police_record وغيرها'], ['language', '‏لغة الإجابة: en أو fr أو ar. الإنجليزية إن لم تُذكر']],
+          asks: ['شنوة يلزمني باش نجدد الباسبور؟', 'ضاعت بطاقة تعريفي، ماذا أفعل؟'],
         },
         fuel: {
           name: 'أسعار المحروقات', short: 'البنزين والغازوال وقارورة الغاز، وكلفة ملء الخزان.',
@@ -484,6 +522,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'أسئلة',
       list: [
         ['هل هو مجاني؟', 'نعم. لا حساب ولا مفتاح. قد يكون لتطبيقك الذكي سعره الخاص.'],
+        ['هل قائمات الوثائق محيّنة؟', 'المعاليم من قانون 2026. أما قائمات الوثائق فهي من مواقع الوزارات، وبعض صفحاتها قديمة. تثبّت لدى المركز قبل الذهاب.'],
         ['هل الأجر الصافي دقيق؟', 'هو تقدير من القواعد المنشورة. قد تضيف مؤسستك منحًا أو تأمينًا يغيّرانه.'],
         ['هل مواعيد القطارات مباشرة؟', 'لا. هي من الجدول المطبوع، ولا تشمل التأخيرات.'],
         ['لماذا يعطيني البنك سعرًا آخر؟', 'هذا هو السعر المرجعي بين البنوك. يحدد كل بنك أو مكتب صرف سعره وقد يضيف رسومًا.'],

@@ -22,7 +22,7 @@ test.each(['2026-07-28', '2025-11-25'])('serves a real client speaking %s', asyn
     }),
   );
   expect(client.getNegotiatedProtocolVersion()).toBe(version);
-  expect((await client.listTools()).tools).toHaveLength(7);
+  expect((await client.listTools()).tools).toHaveLength(8);
   const result: any = await client.callTool({ name: 'tunisia_trains', arguments: { from: 'Tunis', to: 'Sfax', date: '2026-12-30' } });
   expect(result.structuredContent.trains[0].departs).toBe('07:25');
   await client.close();

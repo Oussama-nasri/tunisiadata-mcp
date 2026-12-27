@@ -103,15 +103,30 @@ function fuel(answer, lang, t) {
   <p class="line">${esc(t.demo.confirmed)} ${esc(day(lang, answer.confirmed_on))}</p>`;
 }
 
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function paperwork(answer, lang, t) {
+  /** @type {[string, string][]} */
+  const rows = answer.fees.map((/** @type {any} */ fee) => [`${t.demo.fee} · ${fee.who}`, ltr(`${esc(number(lang, fee.dinars, 0))} TND`)]);
+  if (!rows.length) rows.push([t.demo.fee, esc(t.demo.unknown)]);
+  rows.push([t.demo.time, esc(answer.time ?? t.demo.unknown)], [t.demo.where, esc(answer.where)]);
+  if (answer.abroad) rows.push([t.demo.abroad, esc(answer.abroad)]);
+  if (answer.online) rows.push([t.demo.online, `${esc(answer.online.how)} <a href="${esc(answer.online.url)}">${ltr(esc(new URL(answer.online.url).host))}</a>`]);
+  return `<p class="line"><b>${esc(answer.title)}</b></p>
+  <ul class="papers">${answer.documents.map((/** @type {string} */ item) => `<li>${esc(item)}</li>`).join('')}</ul>
+  <div class="wide">${facts(rows)}</div>
+  <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
   const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : asks[tool];
+  if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

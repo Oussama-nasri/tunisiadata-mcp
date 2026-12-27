@@ -5,6 +5,7 @@ import { timetable } from '../timetable.ts';
 import { input as rateInput } from '../tools/exchange-rate.ts';
 import { fuels, input as fuelInput } from '../tools/fuel.ts';
 import { input as holidayInput, span as holidaySpan } from '../tools/holidays.ts';
+import { guide, input as paperInput, procedures } from '../tools/paperwork.ts';
 import { input as prayerInput } from '../tools/prayer.ts';
 import { input as salaryInput, salaryYears } from '../tools/salary.ts';
 import { input as trainInput } from '../tools/trains.ts';
@@ -15,7 +16,14 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput };
+const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput };
+/** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
+const example = (id: ToolId, lang: Lang) => {
+  if (id !== 'paperwork') return examples[id];
+  const procedure = 'passport';
+  return { input: { procedure, language: lang }, answer: guide(procedure, lang) };
+};
+
 const pages = ['', 'docs/', ...toolIds.map((id) => `docs/${id}/`)];
 
 interface View { lang: Lang; t: Strings; origin: string }
@@ -69,7 +77,7 @@ ${langs.map((other) => `<link rel="alternate" hreflang="${other}" href="${esc(or
   <div class="about"><a class="brand" href="${home}">${mark}<bdi>TunisiaData</bdi></a><p>${esc(t.footer.independent)}</p><p>${esc(t.footer.licence)}</p></div>
   <div><h2>${esc(t.footer.project)}</h2><ul><li>${outside(repo, esc(t.footer.code))}</li><li>${outside(`${repo}/issues`, esc(t.footer.issues))}</li><li>${outside(`${repo}/tree/main/bench`, esc(t.footer.questions))}</li></ul></div>
   <div><h2>${esc(t.footer.use)}</h2><ul><li>${link('docs/', t.docs.setup)}</li>${toolIds.map((id) => `<li>${link(`docs/${id}/`, t.tools.list[id].name)}</li>`).join('')}<li>${outside(`${repo}/blob/main/docs/HOW-IT-WORKS.md`, esc(t.footer.guide))}</li></ul></div>
-  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['prayer', 'salary', 'fuel'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
+  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['prayer', 'salary', 'fuel', 'paperwork'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
 </div><div class="wrap base"><span>${esc(t.footer.made)}</span><span>${esc(t.footer.unofficial)}</span></div></footer>
 </body>
 </html>`;
@@ -158,13 +166,14 @@ function demo({ lang, t }: View) {
     fuel:
       field('fuel', d.fuel, `<select id="fuel" name="fuel">${fuels.map((id) => `<option value="${id}"${id === examples.fuel.input.fuel ? ' selected' : ''}>${esc(d.fuels[id])}</option>`).join('')}</select>`) +
       field('litres', d.litres, `<input id="litres" name="litres" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="${examples.fuel.input.litres}" required>`),
+    paperwork: `<input type="hidden" name="language" value="${lang}">${field('procedure', d.procedure, `<select id="procedure" name="procedure">${procedures.map((id) => `<option value="${id}"${id === examples.paperwork.input.procedure ? ' selected' : ''}>${esc(d.papers[id])}</option>`).join('')}</select>`)}`,
   };
   const options = (list: string[]) => [...new Set(list)].map((name) => `<option value="${esc(name)}">`).join('');
   return `<section class="section demo wrap" id="demo" aria-labelledby="demo-title">
   <div><h2 id="demo-title">${esc(d.title)}</h2><p class="intro">${esc(d.intro)}</p></div>
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
-    const { input, answer } = examples[id];
+    const { input, answer } = example(id, lang);
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>
@@ -231,7 +240,7 @@ function docsSetup(view: View) {
 function docsTool(view: View, id: ToolId) {
   const { t, lang } = view;
   const tool = t.tools.list[id];
-  const { input, answer } = examples[id];
+  const { input, answer } = example(id, lang);
   // What is required comes from the tool itself, so the page cannot drift from it.
   const required = new Set(z.toJSONSchema(inputs[id], { io: 'input' }).required ?? []);
   return docsPage(view, `docs/${id}/`, tool.name, tool.about, [

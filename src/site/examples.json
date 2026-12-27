@@ -308,5 +308,49 @@
         "Premium grades cost more and are not covered."
       ]
     }
+  },
+  "paperwork": {
+    "input": {
+      "procedure": "passport",
+      "language": "en"
+    },
+    "answer": {
+      "title": "Passport, first or renewal",
+      "documents": [
+        "The passport form, filled in and signed inside the box",
+        "A copy of the ID card, with the original to show. For minors, a birth certificate",
+        "4 ID photos, 3.5 × 4.5 cm, on a white background",
+        "For pupils and students: proof of schooling",
+        "For minors: the guardian’s authorisation, with a copy of the guardian’s ID card",
+        "The receipt for the stamp duty",
+        "For a renewal: the old passport. To keep it, add a request on plain paper"
+      ],
+      "fees": [
+        {
+          "who": "Pupils and students with proof, and children under 7",
+          "dinars": 25
+        },
+        {
+          "who": "Everyone else",
+          "dinars": 80
+        }
+      ],
+      "where": "The police or National Guard station for the place of residence",
+      "time": "Within 15 days of applying",
+      "abroad": "Apply at the embassy or consulate, with proof of legal residence abroad. The fee is the same amount in foreign currency.",
+      "online": null,
+      "checked_on": "2026-12-27",
+      "source": {
+        "name": "Ministère de l’Intérieur",
+        "url": "https://services.interieur.gov.tn/wap/fr/docs/demarches/02.html",
+        "licence": "No reuse terms found; public information on procedures"
+      },
+      "freshness": "published",
+      "notes": [
+        "The ministry’s list was last changed in 2016. An office can ask for more, so the user should check there before going.",
+        "Biometric ID cards and passports were announced for the end of 2026 or early 2027. No sign was found that they have started; once they do, this list can change.",
+        "Fees are from the 2026 stamp duty code (https://jibaya.tn/wp-content/uploads/2026/04/%D9%85%D8%AC%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D8%A8%D8%B9-%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D8%A6%D9%8A-2026-1.pdf). The 2027 finance law does not change them."
+      ]
+    }
   }
 }
