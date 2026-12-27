@@ -111,6 +111,7 @@ if (words) {
           state.textContent = t.demo.live;
         }
       } catch {
+        answer.hidden = state.hidden = false;
         problem.textContent = t.demo.failed;
         problem.hidden = false;
       }
