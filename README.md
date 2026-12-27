@@ -97,4 +97,6 @@ Run `npm run dev` and open the address it prints.
 ## Credits and licences
 
 The code is [MIT](LICENSE). The train data is [ODbL](src/data/LICENSE.md), a different licence. The project was inspired by [Swiss Open Data MCP](https://github.com/mikeldev0/swiss-open-data-mcp). It is independent of every organisation named here.
-- Fonts: [Reem Kufi](https://github.com/aliftype/reem-kufi) and [Readex Pro](https://github.com/ThomasJockin/readexpro), under the SIL Open Font License. The licences are in `public/fonts/`.
+- Website fonts: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [IBM Plex Sans Arabic](https://github.com/IBM/plex), under the SIL Open Font License. The licences are in `public/fonts/`.
+- App logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They belong to their owners and only show which app the steps are for.
+- The website's design follows [Swiss Open Data MCP](https://swissdatamcp.ch/), the project that inspired this one. The two are not connected.

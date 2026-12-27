@@ -1,36 +1,78 @@
 // @ts-check
-import { callText, draw } from './render.js';
+import { ask, callText, draw } from './render.js';
 
 /** @param {string} query @param {ParentNode} [root] @returns {any[]} */
 const all = (query, root = document) => [...root.querySelectorAll(query)];
 
+// Light and dark. The first choice follows the device, until someone picks.
+document.querySelector('.theme')?.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch {}
+});
+
+const burger = document.querySelector('.burger');
+const menu = document.getElementById('menu');
+/** @param {boolean} open */
+const setMenu = (open) => { burger?.setAttribute('aria-expanded', String(open)); menu?.toggleAttribute('data-open', open); };
+burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+menu?.addEventListener('click', (event) => { if (/** @type {Element} */ (event.target).closest('a')) setMenu(false); });
+
 // The setup box shows the steps for one app, and remembers which.
-const picker = /** @type {HTMLSelectElement | null} */ (document.getElementById('app'));
+const picker = /** @type {HTMLDetailsElement | null} */ (document.querySelector('.picker'));
 if (picker) {
-  const show = () => all('[data-app]').forEach((box) => (box.hidden = box.dataset.app !== picker.value));
+  const choices = all('[name=app]');
+  /** @param {string} id */
+  const show = (id) => all('[data-app]').forEach((box) => (box.hidden = box.dataset.app !== id));
   try {
-    const last = localStorage.getItem('app');
-    if (last && [...picker.options].some((option) => option.value === last)) picker.value = last;
+    const last = choices.find((choice) => choice.value === localStorage.getItem('app'));
+    if (last) { last.checked = true; show(last.value); }
   } catch {}
-  show();
-  picker.addEventListener('change', () => {
-    show();
-    try { localStorage.setItem('app', picker.value); } catch {}
+  for (const choice of choices) {
+    choice.addEventListener('change', () => {
+      show(choice.value);
+      try { localStorage.setItem('app', choice.value); } catch {}
+    });
+    // A click closes the list. Arrow keys also "click" a radio button, with no pointer position.
+    choice.addEventListener('click', (/** @type {MouseEvent} */ event) => { if (event.detail) picker.open = false; });
+  }
+  picker.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' && !(event.key === 'Enter' && /** @type {Element} */ (event.target).matches('input'))) return;
+    event.preventDefault();
+    picker.open = false;
+    picker.querySelector('summary')?.focus();
   });
+  picker.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !picker.contains(/** @type {Node} */ (event.relatedTarget))) picker.open = false;
+  });
+  addEventListener('pointerdown', (event) => { if (!picker.contains(/** @type {Node} */ (event.target))) picker.open = false; });
 }
 
-for (const button of all('.copy')) {
-  const label = button.textContent;
+for (const button of all('.copier')) {
+  const box = button.closest('.code, .prompt');
+  const label = button.querySelector('span');
+  const hint = box.querySelector('.hint');
+  const before = label?.textContent;
+  /** @type {ReturnType<typeof setTimeout>} */
+  let timer;
   button.addEventListener('click', async () => {
-    const code = button.parentElement.querySelector('code');
+    const code = box.querySelector('code');
+    let done = true;
     try {
       await navigator.clipboard.writeText(code.textContent);
-      button.textContent = button.dataset.done;
     } catch {
+      done = false;
       getSelection()?.selectAllChildren(code);
-      button.textContent = button.dataset.select;
     }
-    setTimeout(() => (button.textContent = label), 2500);
+    button.toggleAttribute('data-copied', done);
+    if (label) label.textContent = done ? button.dataset.done : button.dataset.select;
+    if (hint) hint.textContent = done ? hint.dataset.copied : hint.dataset.selected;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.removeAttribute('data-copied');
+      if (label) label.textContent = before;
+      if (hint) hint.textContent = '';
+    }, 3000);
   });
 }
 
@@ -77,46 +119,59 @@ async function callTool(name, input) {
 const words = document.getElementById('words');
 if (words) {
   const { lang, t } = JSON.parse(words.textContent ?? '');
-  for (const panel of all('[data-tool]')) {
-    const { tool, name } = panel.dataset;
-    const form = panel.querySelector('form');
-    const button = form.querySelector('button');
-    const problem = panel.querySelector('.problem');
-    const state = panel.querySelector('.state');
-    const answer = panel.querySelector('.result');
+  for (const form of all('[data-tool]')) {
+    const { tool, name } = form.dataset;
+    const button = form.querySelector('.run');
+    const [problem, answer, src] = ['.problem', '.answer', '.src'].map((query) => form.querySelector(query));
     const input = () => {
       const values = Object.fromEntries(new FormData(form));
       return tool === 'rates' ? { ...values, amount: Number(values.amount) } : values;
     };
-    form.addEventListener('input', () => (panel.querySelector('.call').innerHTML = callText(name, input())));
+    const showQuestion = () => {
+      form.querySelector('.q').innerHTML = ask(tool, input(), lang, t);
+      form.querySelector('.call pre').innerHTML = callText(input());
+    };
+    /** Keeps an answer on screen only while it answers the question above it. @param {boolean} shown */
+    const showAnswer = (shown) => { answer.hidden = src.hidden = !shown; };
+    let answered = JSON.stringify(input());
+    const matches = () => JSON.stringify(input()) === answered;
+    form.addEventListener('input', () => { showQuestion(); problem.hidden = true; showAnswer(matches()); });
+    // A field that needs correcting must be visible for the browser to point at it.
+    form.addEventListener('invalid', () => { form.querySelector('.edit').open = true; }, true);
     form.addEventListener('submit', async (/** @type {SubmitEvent} */ event) => {
       event.preventDefault();
+      if (button.disabled) return;
+      const sent = input();
+      const text = button.querySelector('span');
       button.disabled = true;
-      button.textContent = t.demo.checking;
+      text.textContent = t.demo.checking;
       problem.hidden = true;
+      showQuestion();
       try {
-        const sent = input();
-        panel.querySelector('.call').innerHTML = callText(name, sent);
         const result = await callTool(name, sent);
+        if (JSON.stringify(sent) !== JSON.stringify(input())) return; // The question changed meanwhile.
         if (result.isError) {
           // The tools explain themselves in English, for the AI to translate.
           problem.innerHTML = '<span></span> <span lang="en" dir="ltr"></span>';
           problem.firstChild.textContent = t.demo.answered;
           problem.lastChild.textContent = result.content[0].text;
           problem.hidden = false;
-          answer.hidden = state.hidden = true; // An older answer would look like the reply to this question.
+          showAnswer(false);
         } else {
-          answer.hidden = state.hidden = false;
           answer.innerHTML = draw(tool, result.structuredContent, lang, t);
-          state.textContent = t.demo.live;
+          answered = JSON.stringify(sent);
+          src.querySelector('.state').textContent = t.demo.live;
+          src.querySelector('.state').dataset.live = '';
+          src.querySelector('time').hidden = true;
+          showAnswer(true);
         }
       } catch {
-        answer.hidden = state.hidden = false;
         problem.textContent = t.demo.failed;
         problem.hidden = false;
+      } finally {
+        button.disabled = false;
+        text.textContent = t.demo.check;
       }
-      button.disabled = false;
-      button.textContent = t.demo.check;
     });
   }
 }

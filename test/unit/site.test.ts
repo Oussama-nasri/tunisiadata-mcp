@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { parse } from 'yaml';
-import { draw } from '../../public/render.js';
+import { ask, draw } from '../../public/render.js';
 import worker from '../../src/index.ts';
 import examples from '../../src/site/examples.json' with { type: 'json' };
 import { addresses } from '../../src/site/pages.ts';
@@ -27,6 +27,8 @@ test('every page opens, and no link between pages is broken', async () => {
       if (hash) expect(page, `${path} links to ${href}`).toContain(`id="${hash}"`);
     }
   }
+  // Each install prompt carries the real address and the exact command that is shown for doing it by hand.
+  expect(pages.get('/')!.split('claude mcp add --transport http --scope user tunisiadata https://example.test/mcp')).toHaveLength(3);
   for (const path of ['/', '/fr/', '/ar/docs/']) expect(pages.get(path)).toContain('https://example.test/mcp');
   expect(pages.get('/ar/')).toContain('<html lang="ar" dir="rtl">');
 });
@@ -64,6 +66,13 @@ test('every kind of sky has a French and an Arabic name', () => {
   const names = [...source.matchAll(/^\s+\d+: '([^']+)'|, \d+: '([^']+)'/gm)].map((match) => match[1] ?? match[2]!);
   expect(names.length).toBeGreaterThan(20);
   for (const lang of ['fr', 'ar'] as const) expect(Object.keys(strings[lang].sky)).toEqual(expect.arrayContaining(names));
+});
+
+test('the question in the bubble follows the form, and escapes it', () => {
+  const text = (html: string) => html.replace(/<[^>]*>/g, '');
+  expect(text(ask('rates', { amount: 5, currency: 'USD', direction: 'from_tnd' }, 'en', strings.en))).toBe('How much is 5 dinars in USD?');
+  expect(ask('trains', { from: '<img src=x>', to: 'Sfax', date: '' }, 'en', strings.en)).not.toContain('<img');
+  for (const lang of langs) for (const id of toolIds) expect(ask(id, examples[id].input, lang, strings[lang])).not.toMatch(/[{}…]/);
 });
 
 test('draws hostile, empty and overnight answers safely', () => {
