@@ -352,5 +352,98 @@
         "Fees are from the 2026 stamp duty code (https://jibaya.tn/wp-content/uploads/2026/04/%D9%85%D8%AC%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D8%A8%D8%B9-%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D8%A6%D9%8A-2026-1.pdf). The 2027 finance law does not change them."
       ]
     }
+  },
+  "postal": {
+    "recorded": "2026-12-28",
+    "input": {
+      "search": "Hammamet"
+    },
+    "answer": {
+      "matched": "city",
+      "main_code": "8050",
+      "cities": [
+        {
+          "city": "Hammamet",
+          "city_ar": "الحمامات",
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "main_code": "8050",
+          "codes": [
+            {
+              "code": "8032",
+              "places": [
+                "Sidi Jedidi"
+              ],
+              "more_places": 0
+            },
+            {
+              "code": "8042",
+              "places": [
+                "Bir Bouregba",
+                "Cité Bir Chaaba",
+                "Cité Bouslama",
+                "Cité Chraf",
+                "Cité Ecole",
+                "Cité El Bekkey",
+                "Cité El Fawara",
+                "Cité El Intilaka",
+                "Cité El Mellassine",
+                "Cité Ennaim",
+                "Cité Essafsaf",
+                "Cité Garde Nationale"
+              ],
+              "more_places": 4
+            },
+            {
+              "code": "8050",
+              "places": [
+                "Chaabet El Mrezga",
+                "Chatt El Khalij",
+                "Cité Ennadhour",
+                "Cité Erriadh",
+                "Cité Ibn Badis",
+                "Cité Kheireddine Pacha",
+                "Cité Militaire",
+                "Cité Moussa Ibn Noussaier",
+                "Cité Okba Ibn Naafa",
+                "Cité Sanit Sheikh",
+                "Echak",
+                "Hammamet"
+              ],
+              "more_places": 4
+            },
+            {
+              "code": "8056",
+              "places": [
+                "Barraket Essahel",
+                "Cité AFH",
+                "Cité Chatteles",
+                "Cité El Izdihar",
+                "Cité El Kharroub",
+                "Cité El Ksour",
+                "Cité El Yasmine",
+                "Cité Estah",
+                "Cité Jawaher1",
+                "Cité Jawaher2",
+                "Cité Merzgui",
+                "Cité SNIT"
+              ],
+              "more_places": 0
+            }
+          ]
+        }
+      ],
+      "more_codes": 0,
+      "source": {
+        "name": "TuniPost list, with city names from map-tunisia",
+        "url": "https://github.com/walidsa3d/tunipost",
+        "licence": "Codes: MIT. City names: ODbL, © OpenStreetMap contributors"
+      },
+      "freshness": "published",
+      "notes": [
+        "An independent list from 2015, not the Tunisian Post’s own. It misses some post offices and recent neighbourhoods. For something important, check with the post office.",
+        "More than one code fits. Give the one of the person’s neighbourhood, or ask which it is; the main code is that of the centre."
+      ]
+    }
   }
 }

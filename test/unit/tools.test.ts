@@ -4,7 +4,7 @@ import { connect, fakeFetch, fixture } from '../helpers.ts';
 test('lists eight read-only tools, each with an output schema', async () => {
   const { client } = await connect();
   const { tools } = await client.listTools();
-  expect(tools.map((tool) => tool.name)).toEqual(['tunisia_exchange_rate', 'tunisia_weather', 'tunisia_trains', 'tunisia_prayer_times', 'tunisia_net_salary', 'tunisia_holidays', 'tunisia_fuel_prices', 'tunisia_paperwork']);
+  expect(tools.map((tool) => tool.name)).toEqual(['tunisia_exchange_rate', 'tunisia_weather', 'tunisia_trains', 'tunisia_prayer_times', 'tunisia_net_salary', 'tunisia_holidays', 'tunisia_fuel_prices', 'tunisia_paperwork', 'tunisia_postal_codes']);
   for (const tool of tools) {
     expect(tool.annotations?.readOnlyHint).toBe(true);
     expect(tool.outputSchema).toBeDefined();

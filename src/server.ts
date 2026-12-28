@@ -4,12 +4,13 @@ import { registerExchangeRate } from './tools/exchange-rate.ts';
 import { registerFuel } from './tools/fuel.ts';
 import { registerHolidays } from './tools/holidays.ts';
 import { registerPaperwork } from './tools/paperwork.ts';
+import { registerPostal } from './tools/postal.ts';
 import { registerPrayer } from './tools/prayer.ts';
 import { registerSalary } from './tools/salary.ts';
 import { registerTrains } from './tools/trains.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.3.0';
+export const version = '0.4.0';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */
@@ -18,7 +19,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
     { name: 'tunisiadata-mcp', version },
     {
       instructions:
-        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, prayer times, net salary, public holidays, fuel prices and what to bring for official papers. ' +
+        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, prayer times, net salary, public holidays, fuel prices, what to bring for official papers and postal codes. ' +
         'Users may write in Tunisian Derja, in Arabic letters or in Arabizi (9 = ق, 7 = ح, 3 = ع, 5 = خ). Answer in the language and script they used. ' +
         'Name the source, and mention any note that affects the answer. "lyoum" is today, "ghodwa" is tomorrow, "taw" is now.',
     },
@@ -31,5 +32,6 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerHolidays(server, deps);
   registerFuel(server);
   registerPaperwork(server);
+  registerPostal(server);
   return server;
 }

@@ -117,6 +117,22 @@ function paperwork(answer, lang, t) {
   <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
 }
 
+/** Cities with their codes. A whole governorate shows the codes alone; anything smaller also shows the places.
+ * @param {any} answer @param {string} lang @param {Strings} t */
+function postal(answer, lang, t) {
+  /** @param {any} item @param {'city' | 'governorate'} what */
+  const name = (item, what) => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
+  /** @param {any} city @param {string} code */
+  const mark = (city, code) => ltr(code === city.main_code ? `<b>${esc(code)}</b>` : esc(code));
+  const [first] = answer.cities;
+  const title = answer.main_code ? `<p class="figure">${ltr(esc(answer.main_code))} <small>${name(first, answer.matched === 'governorate' ? 'governorate' : 'city')} · ${esc(t.demo.centre)}</small></p>` : '';
+  if (answer.matched === 'governorate')
+    return `${title}${table([t.demo.city, t.demo.codes], answer.cities.map((/** @type {any} */ city) => `<tr><td>${name(city, 'city')}</td><td>${city.codes.map((/** @type {any} */ item) => mark(city, item.code)).join(' · ')}</td></tr>`).join(''), 'postal')}`;
+  return `${title}${answer.cities.map((/** @type {any} */ city) => `<p class="line"><b>${name(city, 'city')}</b> · ${name(city, 'governorate')}</p>
+  ${table([t.demo.code, t.demo.areas], city.codes.map((/** @type {any} */ item) => `<tr><td>${mark(city, item.code)}</td><td><bdi>${esc(item.places.join(', '))}</bdi>${item.more_places && answer.matched !== 'place' ? ` <small>+ ${esc(item.more_places)} ${esc(t.demo.others)}</small>` : ''}</td></tr>`).join(''), 'postal')}`).join('')}
+  ${answer.more_codes ? `<p class="line">+ ${esc(answer.more_codes)} ${esc(t.demo.others)}</p>` : ''}`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
@@ -126,7 +142,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, postal };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

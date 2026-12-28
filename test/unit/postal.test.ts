@@ -1,0 +1,57 @@
+import { expect, test } from 'vitest';
+import { governorates, search } from '../../src/tools/postal.ts';
+import { connect } from '../helpers.ts';
+
+const found = (text: string, governorate?: string) => search(text, governorate).cities.map(({ city, codes }) => `${city} ${codes.map(({ code }) => code).join(' ')}`);
+
+test('the list is complete and well formed', () => {
+  expect(governorates).toHaveLength(24);
+  const cities = governorates.flatMap((governorate) => governorate.cities);
+  expect(cities).toHaveLength(261);
+  expect(new Set(cities.flatMap((city) => Object.keys(city.codes))).size).toBe(971);
+  for (const governorate of governorates) {
+    expect(governorate.cities.some((city) => city.codes[governorate.main]), governorate.fr).toBe(true);
+    for (const city of governorate.cities) {
+      expect(city.ar, city.fr).toMatch(/^[\u0600-\u06ff\s-]+$/);
+      if (city.main) expect(Object.keys(city.codes), city.fr).toContain(city.main);
+      for (const [code, places] of Object.entries(city.codes)) {
+        expect(code).toMatch(/^\d{4}$/);
+        expect(places.length, `${city.fr} ${code}`).toBeGreaterThan(0);
+      }
+    }
+  }
+});
+
+test('has the codes that the Post prints on its own pages', () => {
+  const post = { Ariana: '2080', 'Ben Arous': '2013', Manouba: '2010', Nabeul: '8000', Zaghouan: '1100', Bizerte: '7000', Béja: '9000', Siliana: '6100', Sousse: '4000', Monastir: '5000', Sfax: '3000', Gafsa: '2100', Tozeur: '2200', Kébili: '4200', Gabès: '6000', Médenine: '4100', Tataouine: '3200', Kasserine: '1200', 'Sidi Bouzid': '9100', Hammamet: '8050', Zarzis: '4170', 'Menzel Bourguiba': '7050', 'Ras Jebel': '7070', 'Djerba Houmet Souk': '4180' };
+  for (const [name, code] of Object.entries(post)) expect(search(name).main_code, name).toBe(code);
+});
+
+test('knows governorates, cities, neighbourhoods and codes, in the spellings people use', () => {
+  expect(search('sfa9es')).toMatchObject({ matched: 'governorate', main_code: '3000' });
+  expect(search('wilayet gabes').main_code).toBe('6000');
+  for (const name of ['hammamet', 'الحمامات', '7ammamet']) expect(search(name)).toMatchObject({ matched: 'city', main_code: '8050' });
+  expect(search('djerba')).toMatchObject({ matched: 'city', main_code: null });
+  expect(found('djerba')).toHaveLength(3);
+  expect(found('menzah 6')).toEqual(['Ariana Ville 2091']);
+  expect(found('sidi bou said', 'tunis')).toEqual(['Carthage 2026']);
+  expect(found('laouina')).toEqual(['La Marsa 2045']);
+  expect(search('2037')).toMatchObject({ matched: 'code', cities: [{ city: 'Ariana Ville' }] });
+});
+
+test('a neighbourhood found in many places shows the numbered ones too, and can be narrowed', () => {
+  const all = search('ennasr');
+  expect(all.cities[0]).toMatchObject({ city: 'Ariana Ville', codes: [{ code: '2037', places: ['Cité Ennasr 1', 'Cité Ennasr 2'] }] });
+  expect(all.more_codes).toBeGreaterThan(0);
+  expect(found('hay ennasr', 'أريانة')).toEqual(['Ariana Ville 2037', 'Mnihla 2094', 'Raoued 2083']);
+});
+
+test('says so instead of guessing', async () => {
+  expect(() => search('حي النصر')).toThrow('Latin letters'); // not the town of Nasrallah
+  expect(() => search('kelibya')).toThrow('Kélibia');
+  expect(() => search('9999')).toThrow('do not guess');
+  expect(() => search('ennasr', 'atlantis')).toThrow('The 24 are');
+  expect(() => search('?!')).toThrow('Give a name');
+  const { call } = await connect();
+  expect((await call('tunisia_postal_codes', { search: 'hammamet' })).data.notes.join()).toContain('2015');
+});

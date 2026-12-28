@@ -1,7 +1,7 @@
 {
   "name": "tunisiadata-mcp",
-  "version": "0.3.0",
-  "description": "Everyday Tunisia for AI assistants: trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices and paperwork, asked in Derja, Arabic, French or English.",
+  "version": "0.4.0",
+  "description": "Everyday Tunisia for AI assistants: trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork and postal codes, asked in Derja, Arabic, French or English.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -16,7 +16,8 @@
     "test": "vitest run test/unit",
     "test:live": "vitest run test/live",
     "bench": "node bench/run.ts",
-    "data:trains": "node scripts/build-trains.ts"
+    "data:trains": "node scripts/build-trains.ts",
+    "data:postal": "node scripts/build-postal.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",

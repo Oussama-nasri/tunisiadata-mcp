@@ -43,3 +43,9 @@ export interface TrainData {
   holidays: Span[];
   ramadan: Span[];
 }
+
+/** `main` is the code of the centre of the chief town. */
+export interface Governorate { id: string; fr: string; ar: string; main: string; cities: City[] }
+/** A délégation. `main` is the code of the place that gives it its name, null when none does.
+ * Each code comes with the neighbourhoods and villages it serves, in Latin letters only. */
+export interface City { fr: string; ar: string; main: string | null; codes: Record<string, string[]> }
