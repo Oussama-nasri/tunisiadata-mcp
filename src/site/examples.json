@@ -961,7 +961,8 @@
     "input": {
       "cv": 5,
       "fuel": "diesel",
-      "plate": "odd"
+      "plate": "odd",
+      "first_registered": "2021-06-15"
     },
     "answer": {
       "vignette": {
@@ -1004,6 +1005,15 @@
           "total": 319.5
         }
       ],
+      "inspection": {
+        "price": 36.5,
+        "second_visit": 21,
+        "next": {
+          "date": "2027-06-15",
+          "days_left": 169,
+          "every_years": 2
+        }
+      },
       "source": {
         "name": "Ministry of Finance, texts on taxes 2026",
         "url": "https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf",
@@ -1018,7 +1028,9 @@
         "A sports car pays the highest price, 2100 dinars, whatever its power. Taxis, louages and goods vehicles that carry over 300 kg do not pay.",
         "Insurance: official price of circular 1/2017 of the Ministry of Finance (https://www.cga.gov.tn/index.php?id=117) for personal use. Insurers asked for 15 % more in April 2025; we found no sign that it was accepted. Taxis, rental cars and goods vehicles pay other prices.",
         "Insurance: only the compulsory part. Theft, fire, glass, assistance or full cover cost extra, and each insurer sets those prices. We have no official figure for them, so do not guess: suggest asking for several quotes. An insurer cannot refuse the compulsory part for good: the Bureau central de tarification then sets the price.",
-        "Bonus-malus: one class down after 2 years with no accident at fault, one class up for each accident with damage only, two or three for injuries."
+        "Bonus-malus: one class down after 2 years with no accident at fault, one class up for each accident with damage only, two or three for injuries.",
+        "Inspection: for private cars and motorcycles, 4 years after the first registration, then every 2 years, then every year from 10 years on. Taxis, louages, goods vehicles and rental cars go more often. If the vehicle fails, one return within 2 working days is free. Booking is on https://www.attt.com.tn.",
+        "Inspection: the next date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts."
       ]
     }
   }

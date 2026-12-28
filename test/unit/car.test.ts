@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { carTax, input, insurance } from '../../src/tools/car.ts';
+import { carTax, input, insurance, nextInspection } from '../../src/tools/car.ts';
 import { connect } from '../helpers.ts';
 
 // As published by Business News on 7 January 2026: petrol, diesel, LPG, electric. Our amounts come from the law.
@@ -44,4 +44,27 @@ test('insurance follows the official price, class and taxes', async () => {
   expect(of({ cv: 5, company: true })).toEqual([]);
   const { data } = await (await connect()).call('tunisia_car_costs', { cv: 5 });
   expect(data.notes.join()).toContain('do not guess');
+});
+
+test('the inspection comes after 4 years, then every 2, then every year from 10 on', () => {
+  const next = (first: string, last?: string) => { const { date, every_years } = nextInspection(first, '2026-12-28', last); return [date, every_years]; };
+  expect(next('2025-03-10')).toEqual(['2029-03-10', 2]);
+  expect(next('2022-12-28')).toEqual(['2026-12-28', 2]); // today counts
+  expect(next('2022-12-27')).toEqual(['2028-12-27', 2]);
+  expect(next('2017-02-01')).toEqual(['2027-02-01', 1]); // the 10-year one, yearly afterwards
+  expect(next('2010-06-15')).toEqual(['2027-06-15', 1]);
+  expect(next('2019-05-01', '2025-01-20')).toEqual(['2027-01-20', 2]);
+  expect(next('2010-06-15', '2025-10-01')).toEqual(['2026-10-01', 1]); // late
+  expect(next('2024-05-01', '2025-05-01')).toEqual(['2028-05-01', 2]); // checked early, for a sale
+});
+
+test('the inspection price is the sum of the official fees, and a wrong date is refused', async () => {
+  const { call } = await connect();
+  const { data } = await call('tunisia_car_costs', { cv: 5, first_registered: '2010-06-15', last_inspection: '2025-10-01' });
+  expect(data.inspection).toEqual({ price: 36.5, second_visit: 21, next: { date: '2026-10-01', days_left: -88, every_years: 1 } });
+  expect(data.inspection.price).toBeCloseTo(15.7 + 5 + 10 + 0.3 + 0.5 + 5, 6);
+  expect((await call('tunisia_car_costs', { cv: 5 })).data.inspection.next).toBeNull();
+  expect((await call('tunisia_car_costs', { cv: 5, leasing: true, first_registered: '2020-01-01' })).data.inspection.next).toBeNull();
+  for (const wrong of [{ last_inspection: '2025-01-01' }, { first_registered: '2030-01-01' }, { first_registered: '2020-01-01', last_inspection: '2019-01-01' }])
+    expect((await call('tunisia_car_costs', { cv: 5, ...wrong })).error).toBeDefined();
 });

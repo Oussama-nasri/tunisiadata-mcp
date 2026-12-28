@@ -189,7 +189,8 @@ function demo({ lang, t }: View) {
     car:
       field('car-cv', d.cv, `<input id="car-cv" name="cv" type="number" inputmode="numeric" min="1" max="100" step="1" value="${examples.car.input.cv}" required>`) +
       field('car-fuel', d.fuel, pickText('car-fuel', 'fuel', carFuels.map((id) => [id, d.carFuels[id]]), examples.car.input.fuel)) +
-      field('car-plate', d.plate, pickText('car-plate', 'plate', (['even', 'odd'] as const).map((id) => [id, d.plates[id]]), examples.car.input.plate)),
+      field('car-plate', d.plate, pickText('car-plate', 'plate', (['even', 'odd'] as const).map((id) => [id, d.plates[id]]), examples.car.input.plate)) +
+      field('car-first', d.firstRoad, `<input id="car-first" name="first_registered" type="date" data-optional min="1950-01-01" value="${examples.car.input.first_registered}">`),
     fuel:
       field('fuel', d.fuel, `<select id="fuel" name="fuel">${fuels.map((id) => `<option value="${id}"${id === examples.fuel.input.fuel ? ' selected' : ''}>${esc(d.fuels[id])}</option>`).join('')}</select>`) +
       field('litres', d.litres, `<input id="litres" name="litres" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="${examples.fuel.input.litres}" required>`),
@@ -318,7 +319,7 @@ function docsTool(view: View, id: ToolId) {
     ...(id === 'louage' ? [['all', t.docs.allFares, allFares(view)]] as [string, string, string][] : []),
     ...(id === 'metro' ? [['all', t.docs.allLines, cityDirectory(view)]] as [string, string, string][] : []),
     ...(id === 'coaches' ? [['all', t.docs.allCoaches, coachDirectory(view)]] as [string, string, string][] : []),
-    ['inputs', t.docs.inputs, `<table class="inputs"><thead><tr><th scope="col">${esc(t.docs.input)}</th><th scope="col">${esc(t.docs.meaning)}</th><th scope="col">${esc(t.docs.needed)}</th></tr></thead><tbody>${tool.inputs.map(([name, meaning]) => `<tr><td><code>${name}</code></td><td>${esc(meaning)}</td><td>${esc(required.has(name) ? t.docs.required : t.docs.optional)}</td></tr>`).join('')}</tbody></table>`],
+    ['inputs', t.docs.inputs, `<table class="inputs"><thead><tr><th scope="col">${esc(t.docs.input)}</th><th scope="col">${esc(t.docs.meaning)}</th><th scope="col">${esc(t.docs.needed)}</th></tr></thead><tbody>${tool.inputs.map(([name, meaning]) => `<tr><td><code>${name.replaceAll('_', '_<wbr>')}</code></td><td>${esc(meaning)}</td><td>${esc(required.has(name) ? t.docs.required : t.docs.optional)}</td></tr>`).join('')}</tbody></table>`],
     ['example', t.docs.example, `<p>${esc(t.docs.exampleText)}</p><div class="chat"><div class="turn"><p class="q">${ask(id, input, lang, t)}</p><details class="call" open><summary><code>${toolNames[id]}</code>${down}</summary><pre dir="ltr" tabindex="0">${callText(input)}</pre></details><div class="answer">${draw(id, answer, lang, t)}</div><details class="call"><summary><code>JSON</code>${down}</summary><pre dir="ltr" tabindex="0">${callText(answer)}</pre></details></div></div>`],
     ['limits', t.docs.limits, `<ul>${tool.limits.map((limit) => `<li>${esc(limit)}</li>`).join('')}</ul>`],
     ['source', t.docs.source, `<p><a href="${esc(answer.source.url)}">${esc(tool.source)}</a>. ${esc(tool.kind)}.</p>`],

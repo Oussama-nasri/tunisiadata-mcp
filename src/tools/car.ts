@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
-import { daysBetween, provenance, ToolError, tunisNow, type Deps } from '../core.ts';
+import { daysBetween, isoDate, provenance, ToolError, tunisNow, type Deps } from '../core.ts';
 
 // The tax office's collection of texts for 2026, pages 24 to 39 (decree of 31 March 1955, articles 19 and 20; decree-law
 // 60-22; law 84-84, article 34). Amounts in dinars a year. The finance law for 2027 has no article that changes them.
@@ -20,6 +20,14 @@ const percents = [70, 80, 90, 100, 120, 140, 160, 200, 250, 300, 350];
 // 12 % single tax on insurance (since 2018), 2 % paid by the insured to the victims' fund (law for 2025), 300 millimes a certificate.
 const insuranceTax = (premium: number) => premium * 0.14 + 0.3;
 
+// Technical inspection of a private car or a motorcycle: 36.500 dinars, as on the agency's own page (read through a search
+// engine, its site refuses our connection): https://www.attt.com.tn/page.php?code_menu=45. The official texts add up to it:
+// fee 15.700 + appointment 5 (decree of 11 October 2016, pages 425 to 428 of the collection above) + stamp 10 (stamp code,
+// article 117, II, 4 bis) + 0.300 and 0.500 to the road safety funds + 5 since the law for 2025. A second visit: 16 + 5.
+// How often: decree 2000-148 as amended, from https://www.lapresse.tn/2026/12/13/visite-technique-des-vehicules-ce-quil-faut-retenir/
+const inspectionPrice = 36.5;
+const secondVisit = 21;
+
 export const fuels = ['petrol', 'diesel', 'lpg', 'electric'] as const;
 export const input = z.object({
   cv: z.number().int().min(1).max(100).optional().describe('Fiscal power in CV ("chevaux fiscaux", "puissance fiscale"), printed on the carte grise. Needed for a car. It is not the engine power (ch, hp): ask, do not guess.'),
@@ -28,6 +36,8 @@ export const input = z.object({
   motorcycle: z.enum(Object.keys(bikes) as (keyof typeof bikes)[]).optional().describe('For a motorcycle, instead of cv'),
   company: z.boolean().default(false).describe('true when the vehicle belongs to a company or another legal entity'),
   bonus_class: z.number().int().min(1).max(11).optional().describe('Class of the car insurance (bonus-malus), 1 the cheapest to 11, on the insurance contract. Someone insured for the first time is in class 8, then 4 after 2 years with no accident at fault. Leave out if unknown: the answer then shows classes 1, 4 and 8.'),
+  first_registered: isoDate.optional().describe('Day the vehicle was first put on the road ("première mise en circulation", on the carte grise), YYYY-MM-DD. Gives the date of the next technical inspection. If only the month or year is known, use its first day and say that the date is approximate.'),
+  last_inspection: isoDate.optional().describe('Day of the last technical inspection, if known. Needs first_registered too, and makes the next date more exact.'),
   leasing: z.boolean().default(false).describe('true for a car on leasing (ijara), or a rental car'),
 });
 
@@ -50,8 +60,32 @@ const output = z.object({
       }),
     )
     .describe('Compulsory cover only: damage and injuries to others. The state sets its price, so it is the same at every insurer. Empty when no official price applies.'),
+  inspection: z.object({
+    price: z.number().describe('Dinars, by appointment'),
+    second_visit: z.number().describe('If the vehicle fails and comes back after the free period of 2 working days'),
+    next: z
+      .object({ date: z.string(), days_left: z.number().describe('Negative when it is late'), every_years: z.number().describe('From that inspection on') })
+      .nullable()
+      .describe('Null when first_registered was not given, or for a leased or rental car'),
+  }),
   ...provenance,
 });
+
+const addYears = (date: string, years: number) => {
+  const day = new Date(`${date}T00:00:00Z`);
+  day.setUTCFullYear(day.getUTCFullYear() + years);
+  return day.toISOString().slice(0, 10);
+};
+
+/** Private cars and motorcycles: after 4 years, then every 2 years, then every year from 10 years on. */
+export function nextInspection(first: string, today: string, last?: string) {
+  const old = addYears(first, 10);
+  const step = (date: string) => (date >= old ? 1 : 2);
+  let date = addYears(first, 4);
+  if (last) date = [date, addYears(last, step(last))].sort()[1]!;
+  else while (date < today) date = addYears(date, step(date));
+  return { date, days_left: daysBetween(today, date), every_years: step(date) };
+}
 
 export function carTax({ cv, fuel, motorcycle, company }: z.output<typeof input>) {
   if (motorcycle ? cv !== undefined : cv === undefined) throw new ToolError('Give cv for a car, or motorcycle for a motorcycle. For a car, ask the user for the "puissance fiscale" on the carte grise.');
@@ -79,17 +113,20 @@ export function registerCar(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_car_costs',
     {
-      title: 'Car tax and compulsory insurance in Tunisia',
+      title: 'Car tax, compulsory insurance and technical inspection in Tunisia',
       description:
-        'What a car or a motorcycle costs each year in Tunisia: the car tax (vignette, taxe de circulation, معلوم الجولان) with its last day to pay, and the official price of the compulsory insurance (RC, au tiers) by bonus-malus class. ' +
-        'For questions like "9addech el vignette mta3 karhba 5 chevaux mazout?", "وقتاش آخر أجل للفينيات؟" or "combien coûte l’assurance au tiers d’une 5 CV pour un nouveau conducteur ?".',
+        'What a car or a motorcycle costs each year in Tunisia: the car tax (vignette, taxe de circulation, معلوم الجولان) with its last day to pay, and the official price of the compulsory insurance (RC, au tiers) by bonus-malus class, and the technical inspection (visite technique, الفحص الفني): price and next date. ' +
+        'For questions like "9addech el vignette mta3 karhba 5 chevaux mazout?", "وقتاش آخر أجل للفينيات؟", "visite technique win w b9addech?" or "combien coûte l’assurance au tiers d’une 5 CV pour un nouveau conducteur ?".',
       inputSchema: input,
       outputSchema: output,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async (asked) => {
-      const { plate, motorcycle, company, leasing } = asked;
+      const { plate, motorcycle, company, leasing, first_registered, last_inspection } = asked;
       const today = tunisNow(deps.now()).date;
+      if (last_inspection && !first_registered) throw new ToolError('Give first_registered too: how often a vehicle is inspected depends on its age. Ask the user for the "première mise en circulation" on the carte grise.');
+      if (first_registered && first_registered > today) throw new ToolError('first_registered is in the future.');
+      if (last_inspection && (last_inspection > today || last_inspection < first_registered!)) throw new ToolError('last_inspection must be between first_registered and today.');
       const next = (rule: keyof typeof deadlines, of: 'even' | 'odd' | null) => {
         const year = Number(today.slice(0, 4));
         const date = [year, year + 1].map((one) => `${one}-${deadlines[rule]}`).find((one) => one >= today)!;
@@ -99,6 +136,7 @@ export function registerCar(server: McpServer, deps: Deps) {
       const structuredContent = {
         vignette: { ...carTax(asked), due },
         insurance: insurance(asked),
+        inspection: { price: inspectionPrice, second_visit: secondVisit, next: first_registered && !leasing ? nextInspection(first_registered, today, last_inspection) : null },
         source: { name: 'Ministry of Finance, texts on taxes 2026', url, licence: 'No reuse terms found; rules reused as facts' },
         freshness: 'calculated' as const,
         notes: [
@@ -114,6 +152,10 @@ export function registerCar(server: McpServer, deps: Deps) {
                 'Insurance: only the compulsory part. Theft, fire, glass, assistance or full cover cost extra, and each insurer sets those prices. We have no official figure for them, so do not guess: suggest asking for several quotes. An insurer cannot refuse the compulsory part for good: the Bureau central de tarification then sets the price.',
                 ...(motorcycle ? [] : ['Bonus-malus: one class down after 2 years with no accident at fault, one class up for each accident with damage only, two or three for injuries.']),
               ]),
+          'Inspection: for private cars and motorcycles, 4 years after the first registration, then every 2 years, then every year from 10 years on. Taxis, louages, goods vehicles and rental cars go more often. If the vehicle fails, one return within 2 working days is free. Booking is on https://www.attt.com.tn.',
+          ...(first_registered && !last_inspection && !leasing ? ['Inspection: the next date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts.'] : []),
+          ...(leasing ? ['Inspection: no date is given, because a rental car follows other rules (after 1 year, then every 6 months). A car on leasing used as a private car follows the rules above.'] : []),
+          ...(asked.fuel === 'electric' ? ['Inspection: the agency mentions a 50 % cut on some fees for electric cars. We could not confirm whether it covers the inspection.'] : []),
           ...(company && leasing ? ['A leased vehicle run by a person under their own name does not pay the double price of companies.'] : []),
         ],
       };
