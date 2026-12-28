@@ -20,7 +20,7 @@ import { registerTrains } from './tools/trains.ts';
 import { registerTrip } from './tools/trip.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.18.0';
+export const version = '0.18.1';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */

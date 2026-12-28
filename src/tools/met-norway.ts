@@ -4,8 +4,8 @@ import { expectShape, getJson, ToolError, tunisNow, type Deps } from '../core.ts
 export const provider = 'MET Norway';
 export const source = { name: 'Based on data from MET Norway', url: 'https://api.met.no/', licence: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); daily figures worked out by this server' };
 
-/** MET Norway asks every application to name itself here. */
-const agent = 'mcp-weather-server/1.0';
+/** MET Norway asks every application for its name and a link to its owner. Change both if you run your own copy. */
+const agent = 'tunisiadata-mcp github.com/Oussama-nasri/tunisiadata-mcp';
 
 const period = z.object({ summary: z.object({ symbol_code: z.string() }), details: z.object({ precipitation_amount: z.number().optional(), air_temperature_max: z.number().optional(), air_temperature_min: z.number().optional() }) });
 const step = z.object({

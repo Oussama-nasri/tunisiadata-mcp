@@ -36,7 +36,7 @@ test('takes over when Open-Meteo refuses, in days of Tunisia', async () => {
     { date: '2026-12-30', conditions: 'sleet', min_c: 5, max_c: 5, rain_mm: 1, rain_chance_percent: null, max_wind_kmh: 18 },
   ]);
   expect(data.notes[0]).toContain('backup');
-  expect(agents[0]).toBeTruthy();
+  expect(agents).toEqual(['tunisiadata-mcp github.com/Oussama-nasri/tunisiadata-mcp']);
   expect(asked.at(-1)!.search).toBe('?lat=34.74&lon=10.76');
   for (const lang of ['fr', 'ar'] as const) expect(strings[lang].sky.sleet).toBeTruthy();
 });
