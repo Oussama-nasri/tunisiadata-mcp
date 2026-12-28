@@ -1,4 +1,164 @@
 {
+  "trip": {
+    "recorded": "2026-12-28",
+    "input": {
+      "from": "Sfax",
+      "to": "Tunis",
+      "date": "2026-12-29"
+    },
+    "answer": {
+      "from": "Sfax",
+      "to": "Tunis",
+      "date": "2026-12-29",
+      "options": [
+        {
+          "mode": "train",
+          "from": "Sfax",
+          "to": "Tunis Ville",
+          "date": "2026-12-29",
+          "departures": [
+            {
+              "from": "Sfax",
+              "to": "Tunis Ville",
+              "departs": "05:15",
+              "arrives": "10:12",
+              "arrives_next_day": false,
+              "duration_min": 297,
+              "line": "5/58 (Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur)"
+            },
+            {
+              "from": "Sfax",
+              "to": "Tunis Ville",
+              "departs": "11:30",
+              "arrives": "16:29",
+              "arrives_next_day": false,
+              "duration_min": 299,
+              "line": "13-5/72 (Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur)"
+            },
+            {
+              "from": "Sfax",
+              "to": "Tunis Ville",
+              "departs": "13:25",
+              "arrives": "18:17",
+              "arrives_next_day": false,
+              "duration_min": 292,
+              "line": "5/76 (Tunis – Bir Bou Regba – Sousse – Monastir – Mahdia – Sfax – Gabès – Gafsa – Métlaoui – Tozeur)"
+            }
+          ],
+          "more_departures": 0,
+          "night_departures": 1,
+          "last_departure": "13:25",
+          "change_at": null,
+          "price": {
+            "dinars": 15,
+            "up_to": 20,
+            "basis": "indicative"
+          }
+        },
+        {
+          "mode": "coach",
+          "from": "Sfax",
+          "to": "Gare routière Tunis Sud (Bab Alioua)",
+          "date": "2026-12-29",
+          "departures": [
+            {
+              "from": "Sfax",
+              "to": "Gare routière Tunis Sud (Bab Alioua)",
+              "departs": "08:25",
+              "arrives": "13:40",
+              "arrives_next_day": false,
+              "duration_min": 315,
+              "line": "146"
+            },
+            {
+              "from": "Sfax",
+              "to": "Gare routière Tunis Sud (Bab Alioua)",
+              "departs": "11:00",
+              "arrives": "15:45",
+              "arrives_next_day": false,
+              "duration_min": 285,
+              "line": "527"
+            },
+            {
+              "from": "Sfax",
+              "to": "Gare routière Tunis Sud (Bab Alioua)",
+              "departs": "12:00",
+              "arrives": "16:15",
+              "arrives_next_day": false,
+              "duration_min": 255,
+              "line": "189"
+            },
+            {
+              "from": "Sfax",
+              "to": "Gare routière Tunis Sud (Bab Alioua)",
+              "departs": "14:45",
+              "arrives": "19:00",
+              "arrives_next_day": false,
+              "duration_min": 255,
+              "line": "104"
+            },
+            {
+              "from": "Sfax",
+              "to": "Gare routière Tunis Sud (Bab Alioua)",
+              "departs": "15:00",
+              "arrives": "19:15",
+              "arrives_next_day": false,
+              "duration_min": 255,
+              "line": "194"
+            }
+          ],
+          "more_departures": 0,
+          "night_departures": 5,
+          "last_departure": "15:00",
+          "change_at": null,
+          "price": {
+            "dinars": 18.9,
+            "up_to": 20.3,
+            "basis": "worked out"
+          }
+        },
+        {
+          "mode": "louage",
+          "from": "Sfax",
+          "to": "Tunis",
+          "date": null,
+          "departures": [],
+          "more_departures": 0,
+          "night_departures": 0,
+          "last_departure": null,
+          "change_at": null,
+          "price": {
+            "dinars": 21.6,
+            "up_to": 21.6,
+            "basis": "estimate"
+          }
+        }
+      ],
+      "unavailable": [],
+      "cheapest": "train",
+      "arrives_first": null,
+      "shortest": {
+        "mode": "coach",
+        "date": "2026-12-29",
+        "departs": "12:00",
+        "duration_min": 255
+      },
+      "source": {
+        "name": "SNCFT (trains, through Thniya), SNTRI (coaches), Ministère du Transport (louage fares of 2020)",
+        "url": "https://www.sncft.com.tn/voyageurs/tarifs/",
+        "licence": "Train times ODbL 1.0; no reuse terms found for the others"
+      },
+      "freshness": "published",
+      "notes": [
+        "Times come from printed timetables, without delays or cancellations. Check at the station before an important trip.",
+        "Train fares are the typical ones on SNCFT’s site, which gives no date and says they vary with the train. dinars is second class, up_to is first class. They are listed one way round; we take the way back to cost the same.",
+        "The coach price is worked out from the distance.",
+        "Tunis has two coach stations, Bab Saadoun and Bab Alioua. Say which one the coach uses.",
+        "The louage price is our own estimate: the official fare of 2020 plus the rise of December 2022. The real one can be higher. A louage leaves when it is full, so there is no time to give. Late in the evening there may be none.",
+        "Only direct trains and SNTRI coaches are compared. Regional buses, trips with a change of train and driving are not."
+      ]
+    }
+  },
   "day": {
     "recorded": "2026-12-28",
     "input": {

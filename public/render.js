@@ -283,6 +283,36 @@ function coaches(answer, lang, t) {
   ${answer.more_coaches ? `<p class="line">+ ${esc(answer.more_coaches)} ${esc(t.demo.more)}</p>` : ''}`;
 }
 
+/** One row for each way to travel, then the stops and the later departures. @param {any} answer @param {string} lang @param {Strings} t */
+function trip(answer, lang, t) {
+  const d = t.demo;
+  const ways = /** @type {Record<string, string>} */ (d.ways);
+  const long = /** @type {const} */ ({ weekday: 'long', day: 'numeric', month: 'long' });
+  /** @param {any} price */
+  const cost = (price) => ltr(`${[...new Set([price.dinars, price.up_to])].map((value) => esc(number(lang, value, value % 1 ? 1 : 0))).join(' – ')} TND`);
+  /** @param {number} minutes */
+  const time = (minutes) => ltr(`${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`);
+  const { shortest } = answer;
+  /** @param {any} item */
+  const row = (item) => {
+    const [first] = item.departures;
+    return `<tr><th scope="row">${esc(ways[item.mode])}${answer.cheapest === item.mode ? ` <small>${esc(d.cheapest)}</small>` : ''}</th>
+    <td>${first ? `${ltr(`${esc(first.departs)} → ${esc(first.arrives)}`)}${item.date === answer.date ? '' : ` <small>${esc(day(lang, item.date, { day: 'numeric', month: 'short' }))}</small>`}${first.arrives_next_day ? ` <small>${esc(d.nextDay)}</small>` : ''}` : esc(d.whenFull)}</td>
+    <td>${first ? time(first.duration_min) : '–'}</td><td>${item.price ? cost(item.price) : esc(d.noPrice)}</td></tr>`;
+  };
+  /** @param {any} item */
+  const more = (item) => {
+    const later = item.departures.slice(1).map((/** @type {any} */ one) => ltr(esc(one.departs)));
+    const parts = [`<bdi>${esc(item.from)}</bdi> ${lang === 'ar' ? '←' : '→'} <bdi>${esc(item.to)}</bdi>`, ...(later.length ? [`${esc(d.also)} ${later.join(', ')}${item.more_departures ? ` ${ltr(`+${esc(item.more_departures)}`)}` : ''}`] : []), ...(item.night_departures ? [`${ltr(`+${esc(item.night_departures)}`)} ${esc(d.nightRides)}`] : []), ...(item.change_at ? [`${esc(d.changeAt)} ${esc(item.change_at)}`] : [])];
+    return [ways[item.mode], parts.join(' · ')];
+  };
+  const reasons = /** @type {Record<string, string>} */ (d.noWays);
+  return `<p class="line"><b>${ltr(`${esc(answer.from)} → ${esc(answer.to)}`)}</b> · ${esc(day(lang, answer.date, long))}</p>
+  ${table([d.way, d.departs, d.duration, d.about], answer.options.map(row).join(''), 'ways')}
+  ${shortest ? `<p class="line">${esc(d.shortest)} <b>${esc(ways[shortest.mode])}, ${ltr(esc(shortest.departs))}</b> · ${time(shortest.duration_min)}${shortest.date === answer.date ? '' : ` · ${esc(day(lang, shortest.date, { day: 'numeric', month: 'short' }))}`}</p>` : ''}
+  <div class="wide next">${facts([...answer.options.map(more), ...answer.unavailable.map((/** @type {any} */ item) => [ways[item.mode], esc(reasons[item.reason])])])}</div>`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
@@ -295,7 +325,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
