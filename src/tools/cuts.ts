@@ -9,7 +9,7 @@ export const input = z.object({
   kind: z.enum(['water', 'power']).optional().describe('Leave out for both'),
 });
 const kinds = ['water', 'power', 'both'] as const;
-const notice = z.object({
+export const notice = z.object({
   kind: z.enum(kinds),
   title: z.string(),
   summary: z.string().nullable(),
@@ -40,16 +40,16 @@ const papers = [
   // Titles only, of the last two days. It has the notices that the paper forgot to tag.
   { paper: 'La Presse', url: 'https://www.lapresse.tn/news-sitemap.xml', link: 'https://www.lapresse.tn/' },
 ];
-const report = { water: 'SONEDE, free number 80 100 319', power: 'STEG, emergencies 80 100 444', map: 'https://winodhaw.com/coupures' };
+export const report = { water: 'SONEDE, free number 80 100 319', power: 'STEG, emergencies 80 100 444', map: 'https://winodhaw.com/coupures' };
 
 // ---- Is it about a cut? The paper also writes about budgets, bills and next summer.
 const cut = /coupures?|interruptions?|perturbations?|suspension|انقطاع|اضطراب|قطع|يقص|تقطع/i;
 const water = /\beau\b|sonede|الماء|المياه|بالماء|الصوناد/i;
 const power = /[ée]lectri|\bcourant\b|\bsteg\b|الكهرباء|الكهربائي|الضو|الستاغ/i;
 const supplier = /sonede|exploitation et de distribution des eaux|\bsteg\b|soci[ée]t[ée] tunisienne de l['’][ée]lectricit[ée]|الصوناد|استغلال وتوزيع المياه|الستاغ|الشركة التونسية للكهرباء/i;
-const announced = /annonc|pr[ée]vu|programm|attendue|jusqu|alerte|avis|touch[ée]|concern[ée]|أعلن|برمج|مبرمج|سيتم|ستشمل|سيترتب|المعنية|بلاغ|غدوة|إلى غاية/i;
+const planned = /annonc|pr[ée]vu|programm|attendue|jusqu|alerte|avis|touch[ée]|concern[ée]|أعلن|برمج|مبرمج|سيتم|ستشمل|سيترتب|المعنية|بلاغ|غدوة|إلى غاية/i;
 function kindOf(title: string, text: string): (typeof kinds)[number] | undefined {
-  if (!cut.test(text) || !supplier.test(text) || !announced.test(text) || /facture|paiement|فاتورة|فواتير|crédit|قرض/i.test(title)) return;
+  if (!cut.test(text) || !supplier.test(text) || !planned.test(text) || /facture|paiement|فاتورة|فواتير|crédit|قرض/i.test(title)) return;
   // The title says which one. A water cut can be caused by work on the power lines.
   for (const part of [title, text]) {
     const [w, p] = [water.test(part), power.test(part)];
@@ -139,6 +139,37 @@ function read(xml: string, { paper, link: home }: (typeof papers)[number], today
   return out;
 }
 
+const show = ({ at: _, named: __, text: ___, ...one }: Notice) => one;
+
+/** The notices of the last days for these governorates, newest first, and the ones that name no place. No governorate: the whole country. */
+async function announced(deps: Deps, today: string, areas: string[], place?: string, kind?: 'water' | 'power') {
+  const answers = await Promise.allSettled(papers.map((one) => getText(deps, one.paper, new URL(one.url), 600, '')));
+  if (answers.every(({ status }) => status === 'rejected')) throw new ToolError(`Neither newspaper answered, so nothing is known about announced cuts. Say so. If the supply is off now: ${report.water}; ${report.power}.`);
+  const not_read = [...new Set(papers.map(({ paper }) => paper))].filter((name) => papers.every(({ paper }, i) => paper !== name || answers[i]!.status === 'rejected'));
+
+  const seen = new Set<string>();
+  const all = answers
+    .flatMap((answer, i) => (answer.status === 'fulfilled' ? read(answer.value, papers[i]!, today) : []))
+    // The same article can be in three feeds. Keep the one with a summary.
+    .sort((a, b) => Number(!a.summary) - Number(!b.summary) || b.at - a.at)
+    .filter(({ link }) => !seen.has(link) && seen.add(link))
+    .filter((one) => !kind || one.kind === kind || one.kind === 'both')
+    .sort((a, b) => b.at - a.at);
+  const wanted = place ? key(place) : '';
+  const here = all.filter(({ named, text }) => !areas.length || named.some(({ governorates }) => governorates.some((name) => areas.includes(name))) || (wanted.length > 3 && ` ${key(text)} `.includes(` ${wanted} `)));
+  return { here, vague: areas.length ? all.filter((one) => !one.named.length && !here.includes(one)) : [], not_read };
+}
+
+/** For a briefing: the cuts that can still matter on `date`, the ones that name the town first, and one notice for each cut. */
+export async function cutsOn(deps: Deps, today: string, date: string, governorate: string, town: string) {
+  const { here, not_read } = await announced(deps, today, [governorate], town);
+  const current = here.filter(({ last_day_named, published }) => (last_day_named ? last_day_named >= date : published >= addDays(today, -1) && daysBetween(today, date) <= 1));
+  const same = (a: Notice, b: Notice) => a.kind === b.kind && a.last_day_named && a.last_day_named === b.last_day_named && a.places.some((name) => b.places.includes(name));
+  const near = ({ places }: Notice) => Number(places.includes(town));
+  const each = current.filter((one, i) => !current.slice(0, i).some((before) => same(before, one))).sort((a, b) => near(b) - near(a));
+  return { notices: each.slice(0, 3).map(show), more: Math.max(0, each.length - 3), not_read };
+}
+
 export function registerCuts(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_water_power_cuts',
@@ -157,29 +188,14 @@ export function registerCuts(server: McpServer, deps: Deps) {
       const spot = greater ? { name: 'Grand Tunis', governorate: 'Tunis' } : place ? point(place).end : null;
       const areas = greater ? capital : spot ? [spot.governorate] : [];
       const today = tunisNow(deps.now()).date;
-      const answers = await Promise.allSettled(papers.map((one) => getText(deps, one.paper, new URL(one.url), 600, '')));
-      const not_read = papers.filter((paper) => papers.every((one, i) => one.paper !== paper.paper || answers[i]!.status === 'rejected')).map(({ paper }) => paper);
-      const names = [...new Set(not_read)];
-      if (answers.every(({ status }) => status === 'rejected')) throw new ToolError(`Neither newspaper answered, so nothing is known about announced cuts. Say so. If the supply is off now: ${report.water}; ${report.power}.`);
-
-      const seen = new Set<string>();
-      const all = answers
-        .flatMap((answer, i) => (answer.status === 'fulfilled' ? read(answer.value, papers[i]!, today) : []))
-        // The same article can be in three feeds. Keep the one with a summary.
-        .sort((a, b) => Number(!a.summary) - Number(!b.summary) || b.at - a.at)
-        .filter(({ link }) => !seen.has(link) && seen.add(link))
-        .filter((one) => !kind || one.kind === kind || one.kind === 'both')
-        .sort((a, b) => b.at - a.at);
-      const wanted = place ? key(place) : '';
-      const here = all.filter(({ named, text }) => !spot || named.some(({ governorates }) => governorates.some((name) => areas.includes(name))) || (wanted.length > 3 && ` ${key(text)} `.includes(` ${wanted} `)));
-      const show = ({ at: _, named: __, text: ___, ...one }: Notice) => one;
+      const { here, vague, not_read: names } = await announced(deps, today, areas, place, kind);
 
       const structuredContent = {
         place: spot?.name ?? null,
         governorate: spot?.governorate ?? null,
         found: here.length > 0,
         notices: here.slice(0, 10).map(show),
-        elsewhere: spot ? all.filter((one) => !one.named.length && !here.includes(one)).slice(0, 5).map(show) : [],
+        elsewhere: vague.slice(0, 5).map(show),
         days_searched: days,
         not_read: names,
         report,

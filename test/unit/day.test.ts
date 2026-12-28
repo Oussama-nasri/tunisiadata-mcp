@@ -46,3 +46,28 @@ test('refuses days it has no forecast for, and impossible car dates', async () =
   for (const wrong of [{ date: '2026-12-25' }, { date: '2027-01-02' }, { last_inspection: '2025-01-01' }, { first_registered: '2030-01-01' }])
     expect((await day('2026-12-26T08:00:00Z', { place: 'Sfax', ...wrong })).error, JSON.stringify(wrong)).toBeDefined();
 });
+
+test('shows the announced cuts of the governorate that are not over, once each, the town first', async () => {
+  const item = (title: string, text: string, day: number, id: number) => `<item><title>${title}</title><link>https://www.tuniscope.com/article/${id}</link><pubDate>${new Date(Date.UTC(2026, 11, day, 9)).toUTCString()}</pubDate><description>${text}</description></item>`;
+  const news = `<rss>${[
+    item('Coupure d’eau à Agareb', 'La SONEDE a annoncé une coupure le 29 décembre 2026.', 26, 1),
+    item('انقطاع الماء في عقارب', 'أعلنت الصوناد عن انقطاع الماء يوم 29 ديسمبر 2026.', 26, 2),
+    item('Coupure d’électricité à Sfax', 'La STEG a annoncé une coupure le 27 décembre 2026.', 25, 3),
+    item('Coupure d’eau à Sfax', 'La SONEDE a annoncé une coupure le 24 décembre 2026.', 23, 4),
+    item('Coupure d’eau à Sousse', 'La SONEDE a annoncé une coupure le 29 décembre 2026.', 23, 5),
+    item('Coupure d’eau à Sfax', 'La SONEDE a annoncé une coupure ce mercredi.', 22, 6),
+  ].join('')}</rss>`;
+  const base = at('2026-12-26T10:00:00Z', { 'open-meteo': fixture('forecast'), 'meteo.tn': prayers('2026-12-26') });
+  const { call } = await connect({ ...base, fetch: async (url, init) => (url.includes('tuniscope') ? new Response(news) : url.includes('lapresse') ? new Response('', { status: 503 }) : base.fetch(url, init)) });
+  const { data } = await call('tunisia_my_day', { place: 'sfa9es' });
+  expect(data.cuts).toMatchObject({ more: 0, not_read: ['La Presse'], notices: [{ places: ['Sfax'], kind: 'power', last_day_named: '2026-12-27' }, { places: ['Agareb'], kind: 'water' }] });
+  expect(data.cuts.notices).toHaveLength(2);
+  expect((await call('tunisia_my_day', { place: 'Sfax', date: '2026-12-28' })).data.cuts.notices).toMatchObject([{ places: ['Agareb'] }]);
+  expect((await call('tunisia_my_day', { place: 'Bizerte' })).data).toMatchObject({ cuts: { notices: [] } });
+});
+
+test('without the newspapers, says that cuts could not be checked', async () => {
+  const { data } = await day('2026-12-26T08:00:00Z', { place: 'Sfax' });
+  expect(data.cuts).toBeNull();
+  expect(data.notes.join()).toContain('could not be checked');
+});

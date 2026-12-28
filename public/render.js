@@ -37,11 +37,12 @@ function myDay(answer, lang, t) {
   /** @param {any} item */
   const name = (item) => (lang === 'en' ? item.name : item[`name_${lang}`]);
   const count = new Intl.RelativeTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { numeric: 'auto' });
-  const { weather: sky, prayers, day_off: off } = answer;
+  const { weather: sky, prayers, day_off: off, cuts: planned } = answer;
   const names = /** @type {const} */ (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
   return `<p class="figure">${sky ? degrees(sky.now_c ?? sky.max_c) : ''} <small>${esc(answer.place)}</small></p>
   <p class="line">${sky ? [esc(t.sky[sky.conditions] ?? sky.conditions), `${degrees(sky.min_c)} – ${degrees(sky.max_c)}`, ...(sky.rain_mm ? [`${esc(t.demo.rain)} ${ltr(`${esc(number(lang, sky.rain_mm, 1))} mm`)}`] : [])].join(' · ') : esc(t.demo.noWeather)}</p>
   <p class="line">${esc(day(lang, answer.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${off ? `<b>${esc(t.demo.dayOff)}: ${esc(name(off))}</b>` : esc(t.demo.working)}</p>
+  ${planned?.notices.length ? `<p class="line"><b>${esc(t.demo.cutsPlanned)}</b></p><div class="wide next">${facts(planned.notices.map((/** @type {any} */ item) => cutRow(item, lang, t)))}</div>` : `<p class="line">${esc(planned ? t.demo.noCutsPlanned : t.demo.cutsUnread)}</p>`}
   ${facts(names.map((one) => [`${answer.ramadan && one === 'maghrib' ? t.demo.iftar : t.demo.prayers[one]}${one === prayers.next ? ` · ${t.demo.nextPrayer}` : ''}`, one === prayers.next ? `<b>${ltr(esc(prayers[one]))}</b>` : ltr(esc(prayers[one]))]))}
   ${answer.coming_up.length ? `<p class="line"><b>${esc(t.demo.comingUp)}</b></p><div class="wide next">${facts(answer.coming_up.map((/** @type {any} */ item) => [name(item), `${esc(day(lang, item.date))} <small>${esc(item.days_left < 0 ? t.demo.late : count.format(Number(item.days_left), 'day'))}${item.estimated ? ` · ${esc(t.demo.expected)}` : ''}</small>`]))}</div>` : ''}`;
 }
@@ -325,22 +326,26 @@ function pharmacy(answer, lang, t) {
   <p class="line">${answer.more ? `+ ${esc(answer.more)} ${esc(t.demo.others)} · ` : ''}${esc(t.demo.siteChecked)} ${ltr(esc(answer.site_checked))}</p>`;
 }
 
-/** @param {any} answer @param {string} lang @param {Strings} t */
-function cuts(answer, lang, t) {
+/** One notice of a cut: what and when, then the article. @param {any} item @param {string} lang @param {Strings} t @returns {[string, string]} */
+function cutRow(item, lang, t) {
   const d = t.demo;
   const short = /** @type {const} */ ({ day: 'numeric', month: 'short' });
   /** @param {string} url */
   const safe = (url) => (/^https:\/\//.test(url) ? esc(url) : '#');
-  /** @param {any} item @returns {[string, string]} */
-  const row = (item) => [
+  return [
     `${d.supplies[/** @type {'water' | 'power' | 'both'} */ (item.kind)]} · ${day(lang, item.published, short)}`,
     `<a href="${safe(item.link)}"><span dir="auto">${esc(item.title)}</span></a><br><small>${[...(item.places.length ? [`<span dir="auto">${esc(item.places.join(', '))}</span>`] : [esc(d.cutsElsewhere)]), ...(item.last_day_named ? [`${esc(d.cutLast)} ${esc(day(lang, item.last_day_named, short))}${item.day_passed ? ` <b>(${esc(d.cutPassed)})</b>` : ''}`] : []), esc(item.paper)].join(' · ')}</small>`,
   ];
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function cuts(answer, lang, t) {
+  const d = t.demo;
   /** @param {string} number */
   const call = (number) => `<a href="tel:${number}">${ltr(number.replace(/(\d{2})(\d{3})(\d{3})/, '$1 $2 $3'))}</a>`;
   const rows = [...answer.notices.slice(0, 5), ...answer.elsewhere.slice(0, 2)];
   return `${answer.found ? '' : `<p class="line"><b>${esc(d.noCuts)}</b></p>`}
-  ${rows.length ? `<div class="wide next">${facts(rows.map(row))}</div>` : ''}
+  ${rows.length ? `<div class="wide next">${facts(rows.map((item) => cutRow(item, lang, t)))}</div>` : ''}
   <p class="line">${esc(d.cutNow)} ${ltr(`SONEDE ${call('80100319')}`)} · ${ltr(`STEG ${call('80100444')}`)} · <a href="https://winodhaw.com/coupures">${esc(d.cutMap)}</a></p>`;
 }
 

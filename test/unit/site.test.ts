@@ -103,7 +103,7 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(html).toContain('29 December');
   expect(html).toContain('next day');
   const event = { ...examples.day.answer.coming_up[0], name: evil, days_left: -3 };
-  const mine = { ...examples.day.answer, place: evil, weather: null, day_off: event, coming_up: [event] };
+  const mine = { ...examples.day.answer, place: evil, weather: null, day_off: event, coming_up: [event], cuts: { notices: [{ ...examples.cuts.answer.notices[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' }], more: 0, not_read: [] } };
   const shop = { ...examples.pharmacy.answer.pharmacies[0], name: evil, address: evil, phone: `"${evil}` };
   expect(draw('pharmacy', { ...examples.pharmacy.answer, place: evil, site_checked: evil, pharmacies: [shop] }, 'en', strings.en)).not.toContain('<img');
   const news = { ...examples.cuts.answer.notices[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' };
@@ -114,6 +114,11 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(draw('trip', travel, 'en', strings.en)).toContain('price unknown');
   expect(draw('day', mine, 'en', strings.en)).not.toContain('<img');
   expect(draw('day', mine, 'en', strings.en)).toContain('late');
+  expect(draw('day', mine, 'en', strings.en)).not.toContain('javascript:');
+  for (const lang of languages) {
+    expect(draw('day', { ...mine, cuts: null }, lang, strings[lang])).toContain(strings[lang].demo.cutsUnread);
+    expect(draw('day', { ...mine, cuts: { notices: [], more: 0, not_read: [] } }, lang, strings[lang])).toContain(strings[lang].demo.noCutsPlanned);
+  }
   expect(draw('prayer', { ...examples.prayer.answer, place: evil, maghrib: evil }, 'en', strings.en)).not.toContain('<img');
   for (const procedure of procedures) for (const lang of languages) expect(draw('paperwork', guide(procedure, lang), lang, strings[lang])).not.toMatch(/undefined|null|NaN|\[object/);
   expect(draw('paperwork', { ...guide('passport', 'en'), title: evil, documents: [evil], where: evil }, 'en', strings.en)).not.toContain('<img');

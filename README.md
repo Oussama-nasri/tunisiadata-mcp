@@ -8,7 +8,7 @@
 
 | You ask | Tool | Source |
 |---|---|---|
-| *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, holidays and car dates in one answer, from the sources below |
+| *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, announced cuts, holidays and car dates in one answer, from the sources below |
 | *famma 9assan ma fi Gabès?* | `tunisia_water_power_cuts` | [Tuniscope](https://www.tuniscope.com/) and [La Presse](https://www.lapresse.tn/), read live |
 | *win famma pharmacie de nuit fi Sfax?* | `tunisia_pharmacies` | [pharmaciedegarde.tn](https://www.pharmaciedegarde.tn/), read live |
 | *kifech nemchi men sfax l tounes ghodwa?* | `tunisia_trip` | SNCFT and SNTRI timetables, SNCFT’s typical fares, the ministry’s louage fares with an estimate |
@@ -99,7 +99,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Water and power cuts:** SONEDE and STEG publish no list that a program can read, so this reads the feeds of two newspapers that carry their notices. It finds announced cuts only, and the papers miss some. No result never means that there is no cut.
 - **Pharmacies:** it reads pharmaciedegarde.tn, a private directory, at the moment of the question, and keeps no list of its own. It is not the official list of the pharmacists’ order. When the site’s last check is over a day old, or its list does not fit the hour, no pharmacy is named.
 - **Trip planner:** it compares direct trains, SNTRI coaches and louages only. SNCFT publishes four typical fares, so other train prices are given as unknown. Its page could not be opened from our tools; we read the four fares in a search engine’s copy on 28 December 2026.
-- **My day:** it reaches 6 days ahead. It cannot see whether a vignette is paid or when a bill is due, and it stores nothing.
+- **My day:** it reaches 6 days ahead. It shows announced cuts only, and finding none does not mean that there is no cut. It cannot see whether a vignette is paid or when a bill is due, and it stores nothing.
 - **Technical inspection:** private cars and motorcycles only. The next date supposes that earlier inspections were done on time. The agency's site refuses our connection, so its price was read through a search engine; the fees in the official texts add up to the same amount.
 - **Car insurance:** only the compulsory part, for personal use. The state sets that price, and the table of 2017 is the latest we found. We read it from the signed Arabic circular, because the French version on the same site has typing errors. Theft, fire or full cover have no official price, so the answer says to ask for quotes.
 - **Paperwork:** 13 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates. For a used car, no official rule or price was found for certifying the signatures on the sale contract.

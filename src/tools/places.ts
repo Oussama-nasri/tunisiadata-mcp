@@ -124,6 +124,13 @@ export function point(full: string, scope?: string): Point & { end: z.infer<type
   if (imada) return { lat: imada[2], lon: imada[3], end: { name: imada[0], name_ar: imada[1], ...where, position: 'middle of the area' } };
   return { lat: city.lat, lon: city.lon, end: { name: city.fr, name_ar: city.ar, ...where, position: city.middle ? 'middle of the area' : 'town' } };
 }
+
+/** The delegation whose town is nearest to a point. */
+export const nearestTown = (at: Point) => {
+  const best = cities.reduce((x, y) => (kilometres(y.city, at) < kilometres(x.city, at) ? y : x));
+  return { city: best.city.fr, governorate: best.governorate.fr };
+};
+
 /** From one place to another. */
 export function between(from: string, to: string, within?: string): NonNullable<Answer['distance']> {
   const [a, b] = [point(from, within), point(to)];
