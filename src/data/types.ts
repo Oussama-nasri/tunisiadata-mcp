@@ -67,3 +67,21 @@ export interface Louage {
   /** A line runs both ways at one fare. The lists disagree now and then: then there are several prices, in millimes, each with the lists that give it. */
   routes: [a: number, b: number, via: number[], prices: [millimes: number, lists: number[]][]][];
 }
+
+/** A stop of the metro, the TGM, a city bus or a coach. The two sides of a street are one stop. */
+export type Stop = [fr: string, ar: string, aliases: string[], lat: number, lon: number];
+/** From the centre: first and last. To the centre: first and last. Then the minutes between two at peak times. null is empty on the poster. */
+export type CityTimes = [firstOut: string | null, firstIn: string | null, lastOut: string | null, lastIn: string | null, peak: number | null];
+export interface CityLine {
+  line: string; ar: string; mode: 'metro' | 'tgm' | 'bus';
+  /** The end in the centre. null when the poster does not name it. */
+  from: [fr: string, ar: string] | null; to: [fr: string, ar: string];
+  times: CityTimes;
+  /** Stops in order, away from the centre and back to it. Empty when no list is published. */
+  out: number[]; back: number[];
+}
+/** `near` lists, for each stop, the other stops within 200 m, where people can change. */
+export interface CityData { commit: string; stops: Stop[]; near: number[][]; lines: CityLine[] }
+/** Minutes after midnight of the day it leaves; 25:10 is 1510. */
+export type Call = [stop: number, minutes: number, km: number];
+export interface CoachData { read: string; stops: Stop[]; trips: { line: string; not_on?: string; calls: Call[] }[] }

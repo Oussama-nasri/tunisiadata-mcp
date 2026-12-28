@@ -1,7 +1,7 @@
 {
   "name": "tunisiadata-mcp",
-  "version": "0.5.0",
-  "description": "Everyday Tunisia for AI assistants: trains, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, places and postal codes, asked in Derja, Arabic, French or English.",
+  "version": "0.6.0",
+  "description": "Everyday Tunisia for AI assistants: trains, metro, TGM and buses, coaches, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, places and postal codes, asked in Derja, Arabic, French or English.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -16,6 +16,7 @@
     "test": "vitest run test/unit",
     "test:live": "vitest run test/live",
     "bench": "node bench/run.ts",
+    "data:buses": "node scripts/build-buses.ts",
     "data:trains": "node scripts/build-trains.ts",
     "data:places": "node scripts/build-places.ts",
     "data:louage": "node scripts/build-louage.ts"

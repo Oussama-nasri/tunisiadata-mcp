@@ -4,7 +4,7 @@ import { provenance, ToolError } from '../core.ts';
 import data from '../data/louage.json' with { type: 'json' };
 import type { Louage } from '../data/types.ts';
 import { findPlace } from '../places.ts';
-import { distance, key } from '../text.ts';
+import { distance, loose } from '../text.ts';
 import { governorates } from './places.ts';
 
 const { names, governorates: lists, routes } = data as unknown as Louage;
@@ -40,8 +40,6 @@ type Route = Louage['routes'][number];
 export const estimate = (millimes: number) => (millimes <= 750 ? 850 : Math.round((millimes * 1.15) / 50) * 50);
 const dinars = (millimes: number) => millimes / 1000;
 
-/** "Souassi" is "Essouassi", and "Houmet Souk" is written with or without the space. */
-const loose = (text: string) => key(text).replaceAll(' ', '').replace(/ou/g, 'u').replace(/^e(?=[nsztrdl]|ch)/, '');
 const ends = [...new Set(routes.flatMap(([a, b]) => [a, b]))];
 const byName = new Map<string, number>();
 for (const id of ends) for (const name of names[id]!) byName.set(loose(name), id);

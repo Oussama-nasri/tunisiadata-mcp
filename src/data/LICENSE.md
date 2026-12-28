@@ -8,6 +8,22 @@
 
 The data is not official and may contain errors.
 
+# Metro, TGM and bus data
+
+`city.json` is made by `scripts/build-buses.ts`. It is under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+- **Times:** the winter 2026-2027 posters of [TRANSTU](https://www.transtu.tn/fr/0143-marche-horaire-hiver-2026-2027.html). We copied the 18 posters by eye into `scripts/transtu/`. We found no licence, and reuse the times as facts with their source and date.
+- **Stops and routes:** TRANSTU's open data and [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors, both through [Thniya](https://github.com/mohamedelhafi/thniya), ODbL 1.0. The Thniya commit used is in the file's `commit` field.
+- **What we changed:** two stops within 200 metres count as a place to change. A bus station called Carthage, on Avenue de Carthage in Tunis, is renamed so that it is not taken for the town.
+
+# Coach data
+
+`coaches.json` is made by the same script, from the public timetable search of [SNTRI](https://www.sntri.com.tn/), read on 28 December 2026 and kept in `scripts/sntri/`. We found no reuse terms, and reuse the times as facts with their source and date. Days without service, and some Arabic names, come from Thniya (ODbL 1.0), so the file is under the same licence.
+
+- Line 700 to Tripoli is left out: SNTRI says it is suspended.
+- 24 stops and two return trips are left out, because their times contradict the ones around them. The script prints them.
+- 17 small stops without an Arabic name are left out.
+
 # Places and postal codes
 
 `places.json` is made by `scripts/build-places.ts`. It is under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), from these sources:

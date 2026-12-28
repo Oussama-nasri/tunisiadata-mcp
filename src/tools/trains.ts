@@ -64,7 +64,7 @@ export function registerTrains(server: McpServer, deps: Deps) {
       description:
         'Next direct SNCFT trains between two stations: main lines, Tunis suburbs and the Sahel metro. Printed timetable, without delays. ' +
         'For questions like "wa9tech el train el jey men Tounes l Sousse?", "وقتاش التران لصفاقس؟" or "last train to Hammam Lif". ' +
-        'Not covered: Tunis light metro, TGM, buses, louages, fares and trips with a change.',
+        'Not covered: fares and trips with a change. The Tunis light metro and TGM are in tunisia_metro_bus, coaches in tunisia_intercity_bus, louages in tunisia_louage.',
       inputSchema: input,
       outputSchema: output,
       // The timetable ships with the server, so the tool reaches nothing outside.

@@ -24,7 +24,7 @@ export function findStations(name: string): string[] {
   const alias = where((station) => station.aliases.some((other) => key(other) === wanted));
   if (alias.length === 1) return alias;
   if (place)
-    throw new ToolError(`${place.name} has no station in the SNCFT timetable. Say so; a louage, bus, metro or the TGM may go there, but this server has no data on them.`);
+    throw new ToolError(`${place.name} has no station in the SNCFT timetable. Say so. Coaches are in tunisia_intercity_bus, louages in tunisia_louage, and the metro, TGM and buses of Tunis in tunisia_metro_bus.`);
 
   const close = timetable.stations
     .map((station) => {
@@ -41,7 +41,7 @@ export function findStations(name: string): string[] {
   throw new ToolError(
     close.length
       ? `No exact station "${name}". Did the user mean ${close.join(', ')}? Call again with one of these names, or ask.`
-      : `No SNCFT station "${name}". The town may have no train. Metro, TGM, buses and louages are not covered.`,
+      : `No SNCFT station "${name}". The town may have no train. For the metro, the TGM and buses of Tunis use tunisia_metro_bus, for coaches tunisia_intercity_bus.`,
   );
 }
 

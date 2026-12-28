@@ -597,5 +597,305 @@
         "Louages leave when they are full. There is no timetable, and we do not know the stations, so do not invent a departure time or a station."
       ]
     }
+  },
+  "metro": {
+    "recorded": "2026-12-28",
+    "input": {
+      "from": "Bardo",
+      "to": "La Marsa"
+    },
+    "answer": {
+      "asked_at": "2026-12-28 03:27",
+      "direct": [],
+      "with_change": [
+        {
+          "change_at": [
+            "Bab Saadoun",
+            "Tunis Marine"
+          ],
+          "change_at_ar": [
+            "باب سعدون",
+            "تونس البحرية"
+          ],
+          "legs": [
+            {
+              "line": "4",
+              "line_ar": "4",
+              "kind": "metro",
+              "centre_end": "Place de Barcelone",
+              "centre_end_ar": "ساحة برشلونة",
+              "outer_end": "Kheireddine",
+              "outer_end_ar": "خير الدين",
+              "from_centre": {
+                "first": "03:10",
+                "last": "22:36"
+              },
+              "to_centre": {
+                "first": "04:13",
+                "last": "23:30"
+              },
+              "peak_minutes": 20,
+              "way": "to_centre",
+              "board": "Le Bardo",
+              "board_ar": "باردو",
+              "alight": "Bab Saadoun",
+              "alight_ar": "باب سعدون",
+              "stops_on_the_way": 3
+            },
+            {
+              "line": "3",
+              "line_ar": "3",
+              "kind": "metro",
+              "centre_end": "Tunis Marine",
+              "centre_end_ar": "تونس البحرية",
+              "outer_end": "Ibn Khaldoun",
+              "outer_end_ar": "ابن خلدون",
+              "from_centre": {
+                "first": "06:40",
+                "last": "18:30"
+              },
+              "to_centre": {
+                "first": "07:15",
+                "last": "19:02"
+              },
+              "peak_minutes": 30,
+              "way": "to_centre",
+              "board": "Bab Saadoun",
+              "board_ar": "باب سعدون",
+              "alight": "Tunis Marine",
+              "alight_ar": "تونس البحرية",
+              "stops_on_the_way": 6
+            },
+            {
+              "line": "TGM",
+              "line_ar": "TGM",
+              "kind": "tgm",
+              "centre_end": "Tunis Marine",
+              "centre_end_ar": "تونس البحرية",
+              "outer_end": "La Marsa Plage",
+              "outer_end_ar": "المرسى الشاطئ",
+              "from_centre": {
+                "first": "03:30",
+                "last": "23:45"
+              },
+              "to_centre": {
+                "first": "04:15",
+                "last": "00:30"
+              },
+              "peak_minutes": 45,
+              "way": "from_centre",
+              "board": "Tunis Marine",
+              "board_ar": "تونس البحرية",
+              "alight": "La Marsa Plage",
+              "alight_ar": "المرسى الشاطئ",
+              "stops_on_the_way": 17
+            }
+          ]
+        },
+        {
+          "change_at": [
+            "Place de Barcelone",
+            "Tunis Marine"
+          ],
+          "change_at_ar": [
+            "ساحة برشلونة",
+            "تونس البحرية"
+          ],
+          "legs": [
+            {
+              "line": "4",
+              "line_ar": "4",
+              "kind": "metro",
+              "centre_end": "Place de Barcelone",
+              "centre_end_ar": "ساحة برشلونة",
+              "outer_end": "Kheireddine",
+              "outer_end_ar": "خير الدين",
+              "from_centre": {
+                "first": "03:10",
+                "last": "22:36"
+              },
+              "to_centre": {
+                "first": "04:13",
+                "last": "23:30"
+              },
+              "peak_minutes": 20,
+              "way": "to_centre",
+              "board": "Le Bardo",
+              "board_ar": "باردو",
+              "alight": "Place de Barcelone",
+              "alight_ar": "ساحة برشلونة",
+              "stops_on_the_way": 7
+            },
+            {
+              "line": "6",
+              "line_ar": "6",
+              "kind": "metro",
+              "centre_end": "Tunis Marine",
+              "centre_end_ar": "تونس البحرية",
+              "outer_end": "El Mourouj 4",
+              "outer_end_ar": "المروج 4",
+              "from_centre": {
+                "first": "03:40",
+                "last": "22:30"
+              },
+              "to_centre": {
+                "first": "04:22",
+                "last": "23:10"
+              },
+              "peak_minutes": 20,
+              "way": "to_centre",
+              "board": "Place de Barcelone",
+              "board_ar": "ساحة برشلونة",
+              "alight": "Tunis Marine",
+              "alight_ar": "تونس البحرية",
+              "stops_on_the_way": 2
+            },
+            {
+              "line": "TGM",
+              "line_ar": "TGM",
+              "kind": "tgm",
+              "centre_end": "Tunis Marine",
+              "centre_end_ar": "تونس البحرية",
+              "outer_end": "La Marsa Plage",
+              "outer_end_ar": "المرسى الشاطئ",
+              "from_centre": {
+                "first": "03:30",
+                "last": "23:45"
+              },
+              "to_centre": {
+                "first": "04:15",
+                "last": "00:30"
+              },
+              "peak_minutes": 45,
+              "way": "from_centre",
+              "board": "Tunis Marine",
+              "board_ar": "تونس البحرية",
+              "alight": "La Marsa Plage",
+              "alight_ar": "المرسى الشاطئ",
+              "stops_on_the_way": 17
+            }
+          ]
+        }
+      ],
+      "lines": [],
+      "more_lines": 0,
+      "tickets": {
+        "metro_and_bus": [
+          0.5,
+          1,
+          1.5
+        ],
+        "tgm_second_class": [
+          0.5,
+          0.8
+        ],
+        "tgm_first_class": [
+          0.9,
+          1.25
+        ]
+      },
+      "source": {
+        "name": "TRANSTU winter posters 2026-2027, copied by hand; stops from TRANSTU open data, through Thniya",
+        "url": "https://www.transtu.tn/fr/0143-marche-horaire-hiver-2026-2027.html",
+        "licence": "Posters: no licence stated. Stops: ODbL 1.0"
+      },
+      "freshness": "published",
+      "notes": [
+        "First and last times are when the vehicle leaves the end of the line, not when it reaches the stop you wait at. The frequency is for peak times only. No timetable gives the time of each departure: never invent one.",
+        "The posters do not say which days they are for. On Sundays and public holidays expect fewer departures, and some buses do not run at all. Delays and cuts are common and are not included.",
+        "No direct line found. The ways with a change are worked out here from the lists of stops, not published by TRANSTU."
+      ]
+    }
+  },
+  "coaches": {
+    "recorded": "2026-12-28",
+    "input": {
+      "from": "Tunis",
+      "to": "Djerba",
+      "date": "2026-12-29"
+    },
+    "answer": {
+      "date": "2026-12-29",
+      "coaches": [
+        {
+          "line": "527",
+          "from": "Gare routière Tunis Sud (Bab Alioua)",
+          "from_ar": "المحطة الجنوبية للنقل البري باب عليوة",
+          "departs": "07:15",
+          "to": "Djerba – Houmt Souk",
+          "to_ar": "جربة",
+          "arrives": "16:30",
+          "arrives_next_day": false,
+          "duration_min": 555,
+          "km": 541,
+          "price_about": 35.3
+        },
+        {
+          "line": "179",
+          "from": "Gare routière Tunis Sud (Bab Alioua)",
+          "from_ar": "المحطة الجنوبية للنقل البري باب عليوة",
+          "departs": "08:00",
+          "to": "Midoune",
+          "to_ar": "ميدون",
+          "arrives": "16:25",
+          "arrives_next_day": false,
+          "duration_min": 505,
+          "km": 564,
+          "price_about": 36.8
+        },
+        {
+          "line": "209",
+          "from": "Gare routière Tunis Sud (Bab Alioua)",
+          "from_ar": "المحطة الجنوبية للنقل البري باب عليوة",
+          "departs": "09:00",
+          "to": "Djerba – Houmt Souk",
+          "to_ar": "جربة",
+          "arrives": "16:45",
+          "arrives_next_day": false,
+          "duration_min": 465,
+          "km": 502,
+          "price_about": 32.9
+        },
+        {
+          "line": "517",
+          "from": "Gare routière Tunis Sud (Bab Alioua)",
+          "from_ar": "المحطة الجنوبية للنقل البري باب عليوة",
+          "departs": "19:45",
+          "to": "Djerba – Houmt Souk",
+          "to_ar": "جربة",
+          "arrives": "05:00",
+          "arrives_next_day": true,
+          "duration_min": 555,
+          "km": 541,
+          "price_about": 35.3
+        },
+        {
+          "line": "500",
+          "from": "Gare routière Tunis Sud (Bab Alioua)",
+          "from_ar": "المحطة الجنوبية للنقل البري باب عليوة",
+          "departs": "20:00",
+          "to": "Djerba – Houmt Souk",
+          "to_ar": "جربة",
+          "arrives": "03:45",
+          "arrives_next_day": true,
+          "duration_min": 465,
+          "km": 502,
+          "price_about": 32.9
+        }
+      ],
+      "more_coaches": 1,
+      "next_service": null,
+      "source": {
+        "name": "SNTRI, the national intercity bus company; stop positions and Arabic names from Thniya",
+        "url": "https://sntri.com.tn",
+        "licence": "No licence stated by SNTRI; Thniya’s part is under ODbL 1.0"
+      },
+      "freshness": "published",
+      "notes": [
+        "Times come from SNTRI’s own site, read on 2026-12-28. SNTRI gives no end date and can change them, and delays are not included. Check at the station before an important trip.",
+        "SNTRI prints no days of service. We take every coach as daily, except five lines that its open data says skip one day a week. Public holidays may differ.",
+        "Tunis has two coach stations: Bab Saadoun for the north and Bab Alioua for the south. Say which one the coach uses."
+      ]
+    }
   }
 }

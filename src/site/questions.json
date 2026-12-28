@@ -1,23 +1,23 @@
 {
- "weather-umbrella": {
-  "derja": "نهز معايا سحابة غدوة في باجة؟",
-  "arabizi": "nhez m3aya s7aba ghodwa fi beja?",
-  "msa": "هل آخذ معي مظلة غدًا في باجة؟",
-  "fr": "Je prends un parapluie demain à Béja ?",
-  "en": "Should I take an umbrella tomorrow in Béja?"
- },
- "rate-melyoun": {
-  "derja": "عندي مليون، قداش يجيني باليورو؟",
-  "arabizi": "3andi melyoun, 9addech yjini bel euro?",
-  "msa": "لدي مليون مليم تونسي، كم يساوي باليورو؟",
-  "fr": "J'ai un million de millimes, ça fait combien en euros ?",
-  "en": "I have one million Tunisian millimes, how much is that in euros?"
- },
- "none-tgm": {
-  "derja": "وقتاش يتعدى التي جي ام للمرسى؟",
-  "arabizi": "wa9tech yet3adda et-TGM lel marsa?",
-  "msa": "متى يمر قطار «تي جي إم» المتجه إلى المرسى؟",
-  "fr": "Il passe quand le TGM pour La Marsa ?",
-  "en": "When does the TGM to La Marsa come by?"
- }
+  "weather-umbrella": {
+    "derja": "نهز معايا سحابة غدوة في باجة؟",
+    "arabizi": "nhez m3aya s7aba ghodwa fi beja?",
+    "msa": "هل آخذ معي مظلة غدًا في باجة؟",
+    "fr": "Je prends un parapluie demain à Béja ?",
+    "en": "Should I take an umbrella tomorrow in Béja?"
+  },
+  "rate-melyoun": {
+    "derja": "عندي مليون، قداش يجيني باليورو؟",
+    "arabizi": "3andi melyoun, 9addech yjini bel euro?",
+    "msa": "لدي مليون مليم تونسي، كم يساوي باليورو؟",
+    "fr": "J'ai un million de millimes, ça fait combien en euros ?",
+    "en": "I have one million Tunisian millimes, how much is that in euros?"
+  },
+  "none-lamb-price": {
+    "derja": "بقداش كيلو العلوش توا؟",
+    "arabizi": "b9addech kilo el 3allouch tawa?",
+    "msa": "كم سعر كيلوغرام لحم الضأن الآن؟",
+    "fr": "Le kilo d'agneau est à combien maintenant ?",
+    "en": "How much is a kilo of lamb right now?"
+  }
 }

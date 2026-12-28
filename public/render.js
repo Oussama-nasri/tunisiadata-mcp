@@ -183,16 +183,65 @@ function louage(answer, lang, t) {
   ${fares(rows, lang, t)}${answer.more_fares ? `<p class="line">+ ${esc(answer.more_fares)} ${esc(t.demo.moreLines)}</p>` : ''}`;
 }
 
+/** The minutes between two at peak times. @param {any} item @param {Strings} t */
+const wait = (item, t) => (item.peak_minutes ? esc(t.demo.every).replace('{n}', ltr(esc(item.peak_minutes))) : '–');
+/** @param {any} item @param {string} lang */
+const badge = (item, lang) => ltr(`<b>${esc(lang === 'ar' ? item.line_ar : item.line)}</b>`);
+/** Metro, TGM and bus lines, one row a direction: the first and last one, and how often. @param {any[]} items @param {string} lang @param {Strings} t */
+export const cityLines = (items, lang, t) => {
+  const arrow = lang === 'ar' ? '←' : '→';
+  /** @param {any} item @param {string} what */
+  const name = (item, what) => esc((lang === 'ar' ? item[`${what}_ar`] : item[what]) ?? '…');
+  /** @param {any} times */
+  const cells = (times) => [times.first, times.last].map((time) => `<td>${time ? ltr(esc(time)) : '–'}</td>`).join('');
+  return table([t.demo.line, t.demo.first, t.demo.last, t.demo.peak], items.map((item) =>
+    item.board
+      ? `<tr><td>${badge(item, lang)} ${name(item, 'board')} ${arrow} ${name(item, 'alight')} <small>${ltr(esc(item.stops_on_the_way))} ${esc(t.demo.stops)}</small></td>${cells(item[item.way])}<td>${wait(item, t)}</td></tr>`
+      : `<tr><td>${badge(item, lang)} ${name(item, 'centre_end')} ${arrow} ${name(item, 'outer_end')}</td>${cells(item.from_centre)}<td rowspan="2">${wait(item, t)}</td></tr><tr><td>${name(item, 'outer_end')} ${arrow} ${name(item, 'centre_end')}</td>${cells(item.to_centre)}</tr>`).join(''), 'city');
+};
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function metro(answer, lang, t) {
+  const comma = lang === 'ar' ? '، ' : ', ';
+  const more = answer.more_lines ? `<p class="line">+ ${esc(answer.more_lines)} ${esc(t.demo.moreLines)}</p>` : '';
+  if (answer.lines.length) {
+    const [only, ...others] = answer.lines;
+    const stops = others.length ? [] : lang === 'ar' ? only.stops_ar : only.stops;
+    return `${cityLines(answer.lines, lang, t)}${stops.length ? `<p class="line">${esc(t.demo.allStops)}: ${esc(stops.join(comma))}</p>` : ''}${more}`;
+  }
+  if (answer.direct.length) return `${cityLines(answer.direct, lang, t)}${more}`;
+  if (!answer.with_change.length) return `<p class="line"><b>${esc(t.demo.noWay)}</b></p>`;
+  return answer.with_change.map((/** @type {any} */ way) => `<p class="line"><b>${esc(t.demo.changeAt)} ${esc((lang === 'ar' ? way.change_at_ar : way.change_at).join(comma))}</b></p>${cityLines(way.legs, lang, t)}`).join('');
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function coaches(answer, lang, t) {
+  const next = answer.next_service;
+  const list = answer.coaches.length ? answer.coaches : next ? [next.first_coach] : [];
+  const long = /** @type {const} */ ({ weekday: 'long', day: 'numeric', month: 'long' });
+  /** @param {any} item @param {string} what */
+  const name = (item, what) => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
+  /** @param {any} item */
+  const row = (item) => `<tr><td>${ltr(esc(item.departs))}</td><td>${ltr(esc(item.arrives))}${item.arrives_next_day ? ` <small>${esc(t.demo.nextDay)}</small>` : ''}</td>
+    <td>${ltr(`${Math.floor(item.duration_min / 60)} h ${String(item.duration_min % 60).padStart(2, '0')}`)}</td><td>${ltr(esc(item.line))}</td></tr>`;
+  const [first] = list;
+  return `<p class="line">${first ? `<b>${name(first, 'from')} ${lang === 'ar' ? '←' : '→'} ${name(first, 'to')}</b> · ` : ''}${esc(day(lang, answer.date, long))}</p>
+  ${answer.coaches.length ? '' : `<p class="line">${esc(t.demo.noCoach)}${next ? ` ${esc(t.demo.nextTrain)} ${esc(day(lang, next.date, long))}` : ''}</p>`}
+  ${first ? `${table([t.demo.departs, t.demo.arrives, t.demo.duration, t.demo.line], list.map(row).join(''), 'rides')}<p class="line">${esc(t.demo.ticket)} ${ltr(`${esc(number(lang, first.price_about, 1))} TND`)} · ${ltr(`${esc(first.km)} km`)}</p>` : ''}
+  ${answer.more_coaches ? `<p class="line">+ ${esc(answer.more_coaches)} ${esc(t.demo.more)}</p>` : ''}`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

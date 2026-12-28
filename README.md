@@ -2,15 +2,17 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them ten. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twelve. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
 | *9addech el euro lyoum?* | `tunisia_exchange_rate` | Banque Centrale de Tunisie, through [Frankfurter](https://frankfurter.dev/providers/bct/) |
 | *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
 | *Prochain train Tunis – Sousse ?* | `tunisia_trains` | SNCFT timetables, transcribed by [Thniya](https://github.com/mohamedelhafi/thniya) |
+| *wa9tech ekher TGM lel marsa?* | `tunisia_metro_bus` | [TRANSTU](https://www.transtu.tn/fr/0143-marche-horaire-hiver-2026-2027.html) winter posters, with stops from its open data through Thniya |
+| *Quel car pour Tozeur ce soir ?* | `tunisia_intercity_bus` | [SNTRI](https://www.sntri.com.tn/) timetables |
 | *بقداش اللواج من سوسة لصفاقس؟* | `tunisia_louage` | [Ministry of Transport](https://www.transport.tn/) fares of 2020, with our own estimate for today |
 | *وقتاش شقان الفطر في سوسة؟* | `tunisia_prayer_times` | [Institut National de la Météorologie](https://www.meteo.tn/fr/heures-prieres), or calculated with [adhan-js](https://github.com/batoulapps/adhan-js) |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
@@ -71,13 +73,14 @@ The command prints your address. Open it for a home page with setup steps; the M
 
 ## Does AI understand Derja?
 
-[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions on rates, weather and trains, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. No model has been scored yet.
+[`bench/`](bench/README.md) holds a benchmark: 32 everyday questions on rates, weather and transport, each in Arabizi, Derja in Arabic letters, standard Arabic, French and English. It measures how often a model picks the right tool and fills it in correctly, and how much it loses when the same question comes in Derja. No model has been scored yet.
 
 ## Limits
 
 - **Trains:** the printed winter timetable, valid 1 September 2026 to 30 June 2027. No delays, fares or trips with a change. No Ramadan timetable: the tool warns on those dates. The Sahel metro poster prints no dates or running days, so the source assumes the same period and a daily service.
 - **Louages:** 1,410 lines from the official lists of February 2020, for every governorate but Zaghouan. Fares rose in December 2022 without a new list, so the fare for today is an estimate: the 2020 fare plus 15%. It came within 50 millimes of six fares published for Sfax that month. Another rise was discussed in 2026, and we could not confirm it. No timetable and no stations. In 35 cases two official lists give different fares, and the answer shows both.
-- **Not covered:** Tunis light metro, TGM and buses.
+- **Metro, TGM and buses of Tunis:** all 219 lines of TRANSTU's winter 2026-2027 posters, with the first and last departure each way and the wait at peak times. Nobody publishes the time of each departure, so the tool cannot say when the next one comes. Winter times only: it warns in Ramadan and in summer. Lists of bus stops were mostly recorded before September 2023, and 41 lines have none. A trip has at most one change with buses, or two on rails alone. No private buses.
+- **Intercity buses:** 168 daily departures of SNTRI, read from its site on 28 December 2026. Direct coaches only, and no regional companies. The price is worked out from the distance, and came within 0.1 dinar of the 41 prices checked. SNTRI does not print running days: five lines skip a day according to its open data, and the others are taken as daily. 24 stops and two return trips are left out because their times contradict each other.
 - **Exchange rates:** reference rates between banks. An exchange office applies its own.
 - **Prayer times:** official for the 31 towns the server knows. For other towns, or when INM does not answer, they are calculated: within 3 minutes of INM's in our checks, and leaning to the safe side for fasting.
 - **Net salary:** an estimate for private-sector employees in 2026 and 2027. No civil servants, untaxed allowances or company insurance.
@@ -100,6 +103,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 | `npm run dev` | Runs the Cloudflare version locally |
 | `npm run data:trains -- <thniya clone>` | Rebuilds the train data |
 | `npm run data:places -- <tunipost clone> <map-tunisia package>` | Rebuilds the places and postal codes |
+| `npm run data:buses -- <thniya clone>` | Rebuilds the metro, bus and coach data |
 | `npm run data:louage -- <price lists>` | Rebuilds the louage fares |
 
 New to MCP? [How it works](docs/HOW-IT-WORKS.md) walks through the code, with exercises.
@@ -114,7 +118,7 @@ Run `npm run dev` and open the address it prints.
 
 ## Credits and licences
 
-The code is [MIT](LICENSE). The train and places data are [ODbL](src/data/LICENSE.md), a different licence. This project is independent of every organisation named here.
+The code is [MIT](LICENSE). The transport and places data are [ODbL](src/data/LICENSE.md), a different licence. This project is independent of every organisation named here.
 
 - Website fonts: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [IBM Plex Sans Arabic](https://github.com/IBM/plex), under the SIL Open Font License. The licences are in `public/fonts/`.
 - App logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They belong to their owners and only show which app the steps are for.

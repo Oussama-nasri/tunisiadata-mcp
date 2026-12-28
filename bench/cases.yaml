@@ -190,6 +190,15 @@ cases:
     fr: "C'est combien le louage de Tunis au Kef ?"
     en: "How much is the louage from Tunis to Le Kef?"
 
+  # --- Metro, TGM and buses (Derja approved by the project owner, 2026-12-27) ---
+  - id: tgm-marsa
+    call: { tool: tunisia_metro_bus, line: TGM, to: La Marsa }
+    arabizi: "wa9tech yet3adda et-TGM lel marsa?"
+    derja: "وقتاش يتعدى التي جي ام للمرسى؟"
+    msa: "متى يمر قطار «تي جي إم» المتجه إلى المرسى؟"
+    fr: "Il passe quand le TGM pour La Marsa ?"
+    en: "When does the TGM to La Marsa come by?"
+
   # --- No tool fits (Derja approved by the project owner, 2026-12-27) ---
   - id: none-greeting
     call: none
@@ -198,13 +207,6 @@ cases:
     msa: "مرحبًا، كيف حالك؟"
     fr: "Salut, ça va ?"
     en: "Hi, how are you?"
-  - id: none-tgm
-    call: none
-    arabizi: "wa9tech yet3adda et-TGM lel marsa?"
-    derja: "وقتاش يتعدى التي جي ام للمرسى؟"
-    msa: "متى يمر قطار «تي جي إم» المتجه إلى المرسى؟"
-    fr: "Il passe quand le TGM pour La Marsa ?"
-    en: "When does the TGM to La Marsa come by?"
   - id: none-lamb-price
     call: none
     arabizi: "b9addech kilo el 3allouch tawa?"

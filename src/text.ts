@@ -20,6 +20,9 @@ export function key(text: string): string {
     .replace(/([a-z])\1/g, '$1'); // soussa = sousa
 }
 
+/** "Souassi" is "Essouassi", and "Houmet Souk" is written with or without the space. */
+export const loose = (text: string) => key(text).replaceAll(' ', '').replace(/ou/g, 'u').replace(/^e(?=[nsztrdl]|ch)/, '');
+
 /** Number of single-letter edits between two strings, for "did you mean" suggestions. */
 export function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
