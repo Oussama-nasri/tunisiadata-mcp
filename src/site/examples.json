@@ -1014,6 +1014,12 @@
           "every_years": 2
         }
       },
+      "transfer": {
+        "total": 210,
+        "registration": 145,
+        "older_car_tax": 50,
+        "identification": 15
+      },
       "source": {
         "name": "Ministry of Finance, texts on taxes 2026",
         "url": "https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf",
@@ -1030,7 +1036,8 @@
         "Insurance: only the compulsory part. Theft, fire, glass, assistance or full cover cost extra, and each insurer sets those prices. We have no official figure for them, so do not guess: suggest asking for several quotes. An insurer cannot refuse the compulsory part for good: the Bureau central de tarification then sets the price.",
         "Bonus-malus: one class down after 2 years with no accident at fault, one class up for each accident with damage only, two or three for injuries.",
         "Inspection: for private cars and motorcycles, 4 years after the first registration, then every 2 years, then every year from 10 years on. Taxis, louages, goods vehicles and rental cars go more often. If the vehicle fails, one return within 2 working days is free. Booking is on https://www.attt.com.tn.",
-        "Inspection: the next date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts."
+        "Inspection: the next date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts.",
+        "Transfer: for a private car. For the papers to bring, call tunisia_paperwork with used_car."
       ]
     }
   }

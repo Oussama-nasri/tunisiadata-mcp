@@ -131,7 +131,12 @@ function car(answer, lang, t) {
   <p class="line"><b>${esc(t.demo.inspection)}</b></p>${facts([
     [t.demo.byBooking, dinars(lang, answer.inspection.price)],
     .../** @type {[string, string][]} */ (answer.inspection.next ? [[t.demo.nextOne, `<b>${esc(day(lang, answer.inspection.next.date))}</b>`]] : []),
-  ])}`;
+  ])}
+  ${answer.transfer ? `<p class="line"><b>${esc(t.demo.transfer)}</b></p>${facts([
+    [t.demo.toAttt, dinars(lang, answer.transfer.registration)],
+    .../** @type {[string, string][]} */ (answer.transfer.older_car_tax ? [[t.demo.olderCar, dinars(lang, answer.transfer.older_car_tax)]] : []),
+    [t.demo.identified, dinars(lang, answer.transfer.identification)],
+  ])}` : ''}`;
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */

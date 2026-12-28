@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { carTax, input, insurance, nextInspection } from '../../src/tools/car.ts';
+import { carTax, input, insurance, nextInspection, transferCost } from '../../src/tools/car.ts';
 import { connect } from '../helpers.ts';
 
 // As published by Business News on 7 January 2026: petrol, diesel, LPG, electric. Our amounts come from the law.
@@ -67,4 +67,14 @@ test('the inspection price is the sum of the official fees, and a wrong date is 
   expect((await call('tunisia_car_costs', { cv: 5, leasing: true, first_registered: '2020-01-01' })).data.inspection.next).toBeNull();
   for (const wrong of [{ last_inspection: '2025-01-01' }, { first_registered: '2030-01-01' }, { first_registered: '2020-01-01', last_inspection: '2019-01-01' }])
     expect((await call('tunisia_car_costs', { cv: 5, ...wrong })).error).toBeDefined();
+});
+
+test('the price of a new carte grise is the one the press publishes', async () => {
+  // https://www.tuniscope.com/article/438188: under 4 years, 4 to 10, over 10. It leaves out the 15 dinars of the certificate.
+  const table = { 5: [145, 195, 245], 6: [160, 210, 260], 7: [175, 275, 325], 8: [190, 290, 340], 9: [205, 305, 355], 10: [220, 370, 420], 11: [235, 385, 435], 12: [250, 400, 450] };
+  for (const [cv, prices] of Object.entries(table))
+    expect(['2024-01-01', '2020-01-01', '2010-01-01'].map((first) => transferCost(Number(cv), first, '2026-12-28').total - 15), cv).toEqual(prices);
+  const { call } = await connect();
+  expect((await call('tunisia_car_costs', { cv: 7, first_registered: '2015-03-01' })).data.transfer).toEqual({ total: 340, registration: 175, older_car_tax: 150, identification: 15 });
+  expect((await call('tunisia_car_costs', { cv: 7 })).data.transfer).toBeNull();
 });

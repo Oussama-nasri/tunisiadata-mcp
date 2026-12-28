@@ -28,6 +28,10 @@ const insuranceTax = (premium: number) => premium * 0.14 + 0.3;
 const inspectionPrice = 36.5;
 const secondVisit = 21;
 
+// Putting a used car in the buyer's name, all from the collection above. The agency's fee (page 426) + the budget's (page 55)
+// make 25 + 120 up to 5 CV, then 5 + 10 for each extra CV. The tax on older cars is article 74 of the law for 2017 (page 351).
+const identification = 15;
+
 export const fuels = ['petrol', 'diesel', 'lpg', 'electric'] as const;
 export const input = z.object({
   cv: z.number().int().min(1).max(100).optional().describe('Fiscal power in CV ("chevaux fiscaux", "puissance fiscale"), printed on the carte grise. Needed for a car. It is not the engine power (ch, hp): ask, do not guess.'),
@@ -68,6 +72,10 @@ const output = z.object({
       .nullable()
       .describe('Null when first_registered was not given, or for a leased or rental car'),
   }),
+  transfer: z
+    .object({ total: z.number(), registration: z.number(), older_car_tax: z.number(), identification: z.number().describe('Certificate of the inspection centre, needed for the file') })
+    .nullable()
+    .describe('What the new owner pays if the car is sold used today (mutation of the carte grise), in dinars, on top of the price. Null without cv and first_registered, or for a leased or rental car'),
   ...provenance,
 });
 
@@ -85,6 +93,13 @@ export function nextInspection(first: string, today: string, last?: string) {
   if (last) date = [date, addYears(last, step(last))].sort()[1]!;
   else while (date < today) date = addYears(date, step(date));
   return { date, days_left: daysBetween(today, date), every_years: step(date) };
+}
+
+export function transferCost(cv: number, first: string, today: string) {
+  const registration = 145 + 15 * Math.max(0, cv - 5);
+  const age = today > addYears(first, 10) ? 100 : today > addYears(first, 4) ? 50 : 0;
+  const older_car_tax = age && age + (cv > 9 ? 100 : cv > 6 ? 50 : 0);
+  return { total: registration + older_car_tax + identification, registration, older_car_tax, identification };
 }
 
 export function carTax({ cv, fuel, motorcycle, company }: z.output<typeof input>) {
@@ -113,9 +128,9 @@ export function registerCar(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_car_costs',
     {
-      title: 'Car tax, compulsory insurance and technical inspection in Tunisia',
+      title: 'Car tax, compulsory insurance, inspection and transfer in Tunisia',
       description:
-        'What a car or a motorcycle costs each year in Tunisia: the car tax (vignette, taxe de circulation, معلوم الجولان) with its last day to pay, and the official price of the compulsory insurance (RC, au tiers) by bonus-malus class, and the technical inspection (visite technique, الفحص الفني): price and next date. ' +
+        'What a car or a motorcycle costs each year in Tunisia: the car tax (vignette, taxe de circulation, معلوم الجولان) with its last day to pay, and the official price of the compulsory insurance (RC, au tiers) by bonus-malus class, and the technical inspection (visite technique, الفحص الفني): price and next date, and what it costs to put a used car in your name. ' +
         'For questions like "9addech el vignette mta3 karhba 5 chevaux mazout?", "وقتاش آخر أجل للفينيات؟", "visite technique win w b9addech?" or "combien coûte l’assurance au tiers d’une 5 CV pour un nouveau conducteur ?".',
       inputSchema: input,
       outputSchema: output,
@@ -137,6 +152,7 @@ export function registerCar(server: McpServer, deps: Deps) {
         vignette: { ...carTax(asked), due },
         insurance: insurance(asked),
         inspection: { price: inspectionPrice, second_visit: secondVisit, next: first_registered && !leasing ? nextInspection(first_registered, today, last_inspection) : null },
+        transfer: asked.cv && first_registered && !leasing ? transferCost(asked.cv, first_registered, today) : null,
         source: { name: 'Ministry of Finance, texts on taxes 2026', url, licence: 'No reuse terms found; rules reused as facts' },
         freshness: 'calculated' as const,
         notes: [
@@ -155,6 +171,7 @@ export function registerCar(server: McpServer, deps: Deps) {
           'Inspection: for private cars and motorcycles, 4 years after the first registration, then every 2 years, then every year from 10 years on. Taxis, louages, goods vehicles and rental cars go more often. If the vehicle fails, one return within 2 working days is free. Booking is on https://www.attt.com.tn.',
           ...(first_registered && !last_inspection && !leasing ? ['Inspection: the next date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts.'] : []),
           ...(leasing ? ['Inspection: no date is given, because a rental car follows other rules (after 1 year, then every 6 months). A car on leasing used as a private car follows the rules above.'] : []),
+          ...(asked.cv && first_registered && !leasing ? ['Transfer: for a private car. For the papers to bring, call tunisia_paperwork with used_car.'] : []),
           ...(asked.fuel === 'electric' ? ['Inspection: the agency mentions a 50 % cut on some fees for electric cars. We could not confirm whether it covers the inspection.'] : []),
           ...(company && leasing ? ['A leased vehicle run by a person under their own name does not pay the double price of companies.'] : []),
         ],

@@ -15,7 +15,7 @@ import { registerSalary } from './tools/salary.ts';
 import { registerTrains } from './tools/trains.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.10.0';
+export const version = '0.11.0';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */

@@ -62,7 +62,7 @@ export interface Strings {
     first: string; last: string; peak: string; every: string; noWay: string; stops: string; noCoach: string; ticket: string; optional: string; allStops: string;
     cv: string; plate: string; payBy: string; plates: Record<'even' | 'odd', string>; carFuels: Record<'petrol' | 'diesel' | 'lpg' | 'electric', string>;
     carLines: Record<'circulation' | 'diesel' | 'lpg', string>;
-    vignette: string; firstRoad: string; inspection: string; byBooking: string; nextOne: string;
+    vignette: string; firstRoad: string; inspection: string; byBooking: string; nextOne: string; transfer: string; toAttt: string; olderCar: string; identified: string;
     insurance: string; aYear: string; classes: Record<1 | 4 | 8 | 'any', string>;
     bill: string; used: string; months: string; stayUnder: string; toPay: string; billKinds: Record<'electricity' | 'gas' | 'water', string>;
     billLines: Record<'energy' | 'water' | 'fixed_charge' | 'vat' | 'local_tax' | 'energy_fund' | 'tv_tax' | 'sanitation', string>;
@@ -131,7 +131,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'First', last: 'Last', peak: 'At peak times', every: 'every {n} min', noWay: 'No way found with our lists of stops. One may still exist.', stops: 'stops', noCoach: 'No direct coach left on this day.', ticket: 'Ticket, about', optional: 'optional', allStops: 'Stops',
       cv: 'Fiscal power (CV)', plate: 'Plate number', payBy: 'Pay by', plates: { even: 'even', odd: 'odd' }, carFuels: { petrol: 'petrol', diesel: 'diesel', lpg: 'LPG', electric: 'electric' },
       carLines: { circulation: 'Car tax', diesel: 'Diesel supplement', lpg: 'LPG supplement' },
-      vignette: 'vignette', firstRoad: 'First registered', inspection: 'Technical inspection', byBooking: 'By appointment', nextOne: 'Next one by',
+      vignette: 'vignette', firstRoad: 'First registered', inspection: 'Technical inspection', byBooking: 'By appointment', nextOne: 'Next one by', transfer: 'If you buy it used', toAttt: 'New carte grise', olderCar: 'Tax on older cars', identified: 'Identification certificate',
       insurance: 'Compulsory insurance, a year', aYear: 'Taxes included', classes: { 1: 'Best record (class 1)', 4: 'Normal (class 4)', 8: 'First insurance (class 8)', any: 'Class' },
       bill: 'Bill', used: 'Used (kWh or m³)', months: 'Months', stayUnder: 'Stay within', toPay: 'to pay', billKinds: { electricity: 'electricity', gas: 'piped gas', water: 'water' },
       billLines: { energy: 'Energy', water: 'Water', fixed_charge: 'Fixed charge', vat: 'VAT', local_tax: 'Municipal tax', energy_fund: 'Energy fund (FTE)', tv_tax: 'Radio and TV tax', sanitation: 'Sanitation (ONAS)' },
@@ -188,20 +188,20 @@ export const strings: Record<Lang, Strings> = {
         car: {
           name: 'Car costs', short: 'Vignette, basic insurance and technical inspection: what you pay and when.',
           status: 'calculated', covers: 'Cars and motorcycles, people and companies',
-          about: 'Tells you what the yearly car tax costs for your car or motorcycle, and the last day to pay it. The price depends on the fiscal power on your carte grise and on the fuel. The date depends on whether your plate number is even or odd. It also gives the price of the compulsory insurance. The state sets that price, so it is the same at every insurer. It depends on your fiscal power and your accident record: a first insurance costs twice the normal price. Give the date your car was first registered to get its next technical inspection.',
+          about: 'Tells you what the yearly car tax costs for your car or motorcycle, and the last day to pay it. The price depends on the fiscal power on your carte grise and on the fuel. The date depends on whether your plate number is even or odd. It also gives the price of the compulsory insurance. The state sets that price, so it is the same at every insurer. It depends on your fiscal power and your accident record: a first insurance costs twice the normal price. Give the date your car was first registered to get its next technical inspection, and what a buyer pays to put it in their name.',
           source: 'Ministry of Finance and the insurance authority (CGA)', kind: 'Vignette and inspection: rules of 2026. Insurance: prices of 2017, the latest we found',
           limits: ['The inspection date supposes that earlier ones were done on time. The date on your last certificate is the one that counts.', 'The inspection agency’s site refuses our connection. We read its price through a search engine, and the official fees add up to the same amount.', 'Insurance is only the compulsory part, for damage and injuries to others. Theft, fire, glass or full cover cost extra, and each insurer sets those prices.', 'Insurance prices are for personal use, not for company cars, taxis, rental cars or goods vehicles.', 'We found no change in the finance law for 2027, but there is no official 2027 price list yet.', 'It does not calculate penalties for paying late.', 'It gives the price of a whole year. A new car pays only for the months left.', 'A sports car pays the highest price, whatever its power.', 'It cannot see whether you have paid, or your fines.'],
           inputs: [['cv', 'Fiscal power, on the carte grise. Needed for a car'], ['fuel', 'petrol, diesel, lpg or electric. A hybrid counts as its combustion engine'], ['plate', 'even or odd: the number after تونس. Both dates if left out'], ['motorcycle', 'Instead of cv: under_50cc, scooter_50_to_125cc, other_50_to_125cc or over_125cc'], ['bonus_class', 'Insurance class (bonus-malus), 1 to 11, on your contract. Shows 1, 4 and 8 if left out'], ['first_registered', 'Date of first registration, on the carte grise. Gives the next inspection'], ['last_inspection', 'Date of your last inspection, for a more exact date'], ['company', 'true if a company owns the vehicle'], ['leasing', 'true for a leased or rental car']],
           asks: ['9addech el vignette mta3 karhba 5 chevaux mazout?', 'How much is basic insurance for a new driver with a 5 CV car?'],
         },
         paperwork: {
-          name: 'Paperwork', short: 'What to bring, the fee and where to go, for 12 common papers.',
-          status: 'published', covers: 'ID, passport, B3, licence and more',
-          about: 'Lists what to bring for an official paper, with the fee, the place and the time limit. It covers ID cards, passports, the B3, residence and loss certificates, driving licence renewal and the online birth certificate.',
-          source: 'Ministry of the Interior', kind: 'Ministries’ own pages, with fees from the 2026 stamp duty code',
-          limits: ['The Interior Ministry’s lists date from 2016. An office can ask for more, so check before you go.', 'Biometric ID cards and passports are announced. When they start, the lists can change.', 'We found no official fee for the driving licence or the birth certificate, and the answer says so.', 'Only these 12 papers. For any other, the AI should say it does not know.'],
-          inputs: [['procedure', 'The paper: passport, passport_lost, id_card_renewal, police_record and so on'], ['language', 'Language of the answer: en, fr or ar. English if left out']],
-          asks: ['chnowa lazemni bech njadded el passeport?', 'I lost my ID card. What do I do?'],
+          name: 'Paperwork', short: 'What to bring, the fee and where to go, for 13 common papers.',
+          status: 'published', covers: 'ID, passport, B3, carte grise and more',
+          about: 'Lists what to bring for an official paper, with the fee, the place and the time limit. It covers ID cards, passports, the B3, residence and loss certificates, driving licence renewal, the online birth certificate and putting a used car in your name.',
+          source: 'Ministries of the Interior and Transport', kind: 'Ministries’ own pages, with fees from the 2026 tax texts',
+          limits: ['The Interior Ministry’s lists date from 2016. An office can ask for more, so check before you go.', 'Biometric ID cards and passports are announced. When they start, the lists can change.', 'We found no official fee for the driving licence or the birth certificate, and the answer says so.', 'For a used car, we found no official rule or price for certifying the signatures on the contract. Ask the transport agency (ATTT).', 'Only these 13 papers. For any other, the AI should say it does not know.'],
+          inputs: [['procedure', 'The paper: passport, passport_lost, id_card_renewal, police_record, used_car and so on'], ['language', 'Language of the answer: en, fr or ar. English if left out']],
+          asks: ['chnowa lazemni bech njadded el passeport?', 'I’m buying a used car. How do I put it in my name?'],
         },
         metro: {
           name: 'Metro, TGM & bus', short: 'Which line to take in Greater Tunis, and the first and last one each way.',
@@ -359,7 +359,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'Premier', last: 'Dernier', peak: 'Aux heures de pointe', every: 'toutes les {n} min', noWay: 'Aucun trajet trouvé avec nos listes d’arrêts. Il en existe peut-être un.', stops: 'arrêts', noCoach: 'Plus de car direct ce jour-là.', ticket: 'Billet, environ', optional: 'facultatif', allStops: 'Arrêts',
       cv: 'Puissance fiscale (CV)', plate: 'Numéro de plaque', payBy: 'À payer avant le', plates: { even: 'pair', odd: 'impair' }, carFuels: { petrol: 'essence', diesel: 'diesel', lpg: 'GPL', electric: 'électrique' },
       carLines: { circulation: 'Taxe de circulation', diesel: 'Supplément diesel', lpg: 'Supplément GPL' },
-      vignette: 'de vignette', firstRoad: '1re mise en circulation', inspection: 'Visite technique', byBooking: 'Sur rendez-vous', nextOne: 'Prochaine avant le',
+      vignette: 'de vignette', firstRoad: '1re mise en circulation', inspection: 'Visite technique', byBooking: 'Sur rendez-vous', nextOne: 'Prochaine avant le', transfer: 'Si vous l’achetez d’occasion', toAttt: 'Nouvelle carte grise', olderCar: 'Taxe sur les voitures âgées', identified: 'Certificat d’identification',
       insurance: 'Assurance obligatoire, par an', aYear: 'Taxes comprises', classes: { 1: 'Meilleur bonus (classe 1)', 4: 'Normal (classe 4)', 8: 'Première assurance (classe 8)', any: 'Classe' },
       bill: 'Facture', used: 'Consommation (kWh ou m³)', months: 'Mois', stayUnder: 'Ne dépassez pas', toPay: 'pour payer', billKinds: { electricity: 'électricité', gas: 'gaz de ville', water: 'eau' },
       billLines: { energy: 'Énergie', water: 'Eau', fixed_charge: 'Redevance fixe', vat: 'TVA', local_tax: 'Surtaxe municipale', energy_fund: 'Fonds de l’énergie (FTE)', tv_tax: 'Taxe radio et télé (RTT)', sanitation: 'Assainissement (ONAS)' },
@@ -416,20 +416,20 @@ export const strings: Record<Lang, Strings> = {
         car: {
           name: 'Frais de voiture', short: 'Vignette, assurance de base et visite technique : combien et quand.',
           status: 'calculé', covers: 'Voitures et motos, particuliers et sociétés',
-          about: 'Donne le prix de la vignette de votre voiture ou de votre moto, et le dernier jour pour la payer. Le prix dépend de la puissance fiscale inscrite sur la carte grise et du carburant. La date dépend de votre numéro de plaque, pair ou impair. Il donne aussi le prix de l’assurance obligatoire. L’État fixe ce prix, qui est donc le même chez tous les assureurs. Il dépend de la puissance fiscale et de vos accidents : une première assurance coûte le double du prix normal. Avec la date de première mise en circulation, il donne aussi votre prochaine visite technique.',
+          about: 'Donne le prix de la vignette de votre voiture ou de votre moto, et le dernier jour pour la payer. Le prix dépend de la puissance fiscale inscrite sur la carte grise et du carburant. La date dépend de votre numéro de plaque, pair ou impair. Il donne aussi le prix de l’assurance obligatoire. L’État fixe ce prix, qui est donc le même chez tous les assureurs. Il dépend de la puissance fiscale et de vos accidents : une première assurance coûte le double du prix normal. Avec la date de première mise en circulation, il donne aussi votre prochaine visite technique, et ce que paie un acheteur pour la mettre à son nom.',
           source: 'Ministère des Finances et autorité des assurances (CGA)', kind: 'Vignette et visite technique : règles de 2026. Assurance : tarif de 2017, le dernier trouvé',
           limits: ['La date de visite technique suppose que les précédentes ont été faites à temps. Seule compte la date de votre dernier certificat.', 'Le site de l’ATTT refuse notre connexion. Nous avons lu son prix par un moteur de recherche, et les droits officiels donnent le même total.', 'L’assurance est la seule partie obligatoire, pour les dommages causés aux autres. Le vol, l’incendie, les glaces ou le tous risques coûtent en plus, et chaque assureur fixe ces prix.', 'Le prix de l’assurance vaut pour un usage personnel, pas pour les sociétés, taxis, voitures de location ou transports de marchandises.', 'Nous n’avons trouvé aucun changement dans la loi de finances 2027, mais il n’y a pas encore de barème officiel 2027.', 'Les pénalités de retard ne sont pas calculées.', 'Le prix vaut pour une année entière. Une voiture neuve ne paie que les mois restants.', 'Une voiture de sport paie le prix le plus haut, quelle que soit sa puissance.', 'L’outil ne voit ni vos paiements ni vos amendes.'],
           inputs: [['cv', 'Puissance fiscale, sur la carte grise. Nécessaire pour une voiture'], ['fuel', 'petrol (essence), diesel, lpg (GPL) ou electric. Une hybride compte selon son moteur thermique'], ['plate', 'even (pair) ou odd (impair) : le numéro après تونس. Les deux dates si absent'], ['motorcycle', 'À la place de cv : under_50cc, scooter_50_to_125cc, other_50_to_125cc ou over_125cc'], ['bonus_class', 'Classe de bonus-malus, de 1 à 11, sur le contrat. Montre 1, 4 et 8 si absente'], ['first_registered', 'Date de première mise en circulation, sur la carte grise. Donne la prochaine visite technique'], ['last_inspection', 'Date de la dernière visite technique, pour une date plus exacte'], ['company', 'true si le véhicule appartient à une société'], ['leasing', 'true pour une voiture en leasing ou de location']],
           asks: ['Combien coûte l’assurance au tiers d’une 5 CV pour un nouveau conducteur ?', '9addech el vignette mta3 karhba 5 chevaux mazout?'],
         },
         paperwork: {
-          name: 'Papiers', short: 'Les pièces à fournir, le prix et le lieu, pour 12 papiers courants.',
-          status: 'publié', covers: 'CIN, passeport, B3, permis…',
-          about: 'Liste les pièces à fournir pour un papier officiel, avec le prix, le lieu et le délai. Il couvre la carte d’identité, le passeport, le B3, les attestations de résidence et de perte, le renouvellement du permis et l’extrait de naissance en ligne.',
-          source: 'Ministère de l’Intérieur', kind: 'Pages des ministères, avec les prix du code du timbre 2026',
-          limits: ['Les listes du ministère de l’Intérieur datent de 2016. Un bureau peut demander d’autres pièces : vérifiez avant d’y aller.', 'La carte d’identité et le passeport biométriques sont annoncés. À leur lancement, les listes peuvent changer.', 'Nous n’avons pas trouvé de prix officiel pour le permis ni pour l’extrait de naissance, et la réponse le dit.', 'Ces 12 papiers seulement. Pour un autre, l’IA doit dire qu’elle ne sait pas.'],
-          inputs: [['procedure', 'Le papier : passport, passport_lost, id_card_renewal, police_record, etc.'], ['language', 'La langue de la réponse : en, fr ou ar. Anglais par défaut']],
-          asks: ['J’ai perdu ma CIN, que faire ?', 'chnowa lazemni bech njadded el passeport?'],
+          name: 'Papiers', short: 'Les pièces à fournir, le prix et le lieu, pour 13 papiers courants.',
+          status: 'publié', covers: 'CIN, passeport, B3, carte grise…',
+          about: 'Liste les pièces à fournir pour un papier officiel, avec le prix, le lieu et le délai. Il couvre la carte d’identité, le passeport, le B3, les attestations de résidence et de perte, le renouvellement du permis, l’extrait de naissance en ligne et la carte grise d’une voiture d’occasion.',
+          source: 'Ministères de l’Intérieur et du Transport', kind: 'Pages des ministères, avec les prix des textes fiscaux de 2026',
+          limits: ['Les listes du ministère de l’Intérieur datent de 2016. Un bureau peut demander d’autres pièces : vérifiez avant d’y aller.', 'La carte d’identité et le passeport biométriques sont annoncés. À leur lancement, les listes peuvent changer.', 'Nous n’avons pas trouvé de prix officiel pour le permis ni pour l’extrait de naissance, et la réponse le dit.', 'Pour une voiture d’occasion, nous n’avons trouvé ni règle ni prix officiels pour la légalisation des signatures du contrat. Demandez à l’ATTT.', 'Ces 13 papiers seulement. Pour un autre, l’IA doit dire qu’elle ne sait pas.'],
+          inputs: [['procedure', 'Le papier : passport, passport_lost, id_card_renewal, police_record, used_car, etc.'], ['language', 'La langue de la réponse : en, fr ou ar. Anglais par défaut']],
+          asks: ['Comment mettre une voiture d’occasion à mon nom ?', 'chnowa lazemni bech njadded el passeport?'],
         },
         metro: {
           name: 'Métro, TGM et bus', short: 'Quelle ligne prendre dans le Grand Tunis, avec le premier et le dernier départ.',
@@ -593,7 +593,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'أول رحلة', last: 'آخر رحلة', peak: 'في الذروة', every: 'كل {n} دقيقة', noWay: 'لم نجد طريقًا في قوائم المحطات التي لدينا. قد يوجد طريق آخر.', stops: 'محطات', noCoach: 'لا توجد حافلة مباشرة أخرى في هذا اليوم.', ticket: 'التذكرة تقريبًا', optional: 'اختياري', allStops: 'المحطات',
       cv: 'القوة الجبائية (CV)', plate: 'رقم اللوحة', payBy: 'آخر أجل للدفع', plates: { even: 'زوجي', odd: 'فردي' }, carFuels: { petrol: 'بنزين', diesel: 'ديزل', lpg: 'غاز GPL', electric: 'كهربائية' },
       carLines: { circulation: 'معلوم الجولان', diesel: 'معلوم إضافي للديزل', lpg: 'معلوم إضافي للغاز' },
-      vignette: 'معلوم الجولان', firstRoad: 'أول جولان', inspection: 'الفحص الفني', byBooking: 'بموعد', nextOne: 'الموعد القادم قبل',
+      vignette: 'معلوم الجولان', firstRoad: 'أول جولان', inspection: 'الفحص الفني', byBooking: 'بموعد', nextOne: 'الموعد القادم قبل', transfer: 'إن اشتريتها مستعملة', toAttt: 'البطاقة الرمادية الجديدة', olderCar: 'معلوم السيارات القديمة', identified: 'شهادة المعاينة',
       insurance: 'التأمين الإجباري في السنة', aYear: 'مع الأداءات', classes: { 1: 'أفضل سجل (القسم 1)', 4: 'عادي (القسم 4)', 8: 'أول تأمين (القسم 8)', any: 'القسم' },
       bill: 'الفاتورة', used: 'الاستهلاك (kWh أو m³)', months: 'عدد الأشهر', stayUnder: 'لا تتجاوز', toPay: 'لتدفع', billKinds: { electricity: 'كهرباء', gas: 'غاز طبيعي', water: 'ماء' },
       billLines: { energy: 'الطاقة', water: 'الماء', fixed_charge: 'المعلوم القار', vat: 'الأداء على القيمة المضافة', local_tax: 'المعلوم البلدي', energy_fund: 'صندوق الانتقال الطاقي', tv_tax: 'معلوم الإذاعة والتلفزة', sanitation: 'التطهير (ONAS)' },
@@ -650,20 +650,20 @@ export const strings: Record<Lang, Strings> = {
         car: {
           name: 'مصاريف السيارة', short: 'معلوم الجولان والتأمين الإجباري والفحص الفني: كم تدفع ومتى.',
           status: 'محسوب', covers: 'السيارات والدراجات النارية، للأشخاص والشركات',
-          about: 'يعطيك معلوم الجولان السنوي لسيارتك أو دراجتك النارية، وآخر يوم لدفعه. يتوقف المبلغ على القوة الجبائية المكتوبة على البطاقة الرمادية وعلى الوقود. ويتوقف التاريخ على رقم اللوحة، زوجي أو فردي. ويعطيك أيضًا سعر التأمين الإجباري. تحدد الدولة هذا السعر، فهو نفسه عند كل شركات التأمين. ويتوقف على القوة الجبائية وعلى حوادثك: أول تأمين يكلف ضعف السعر العادي. وإذا أعطيته تاريخ أول جولان لسيارتك، يعطيك موعد الفحص الفني القادم.',
+          about: 'يعطيك معلوم الجولان السنوي لسيارتك أو دراجتك النارية، وآخر يوم لدفعه. يتوقف المبلغ على القوة الجبائية المكتوبة على البطاقة الرمادية وعلى الوقود. ويتوقف التاريخ على رقم اللوحة، زوجي أو فردي. ويعطيك أيضًا سعر التأمين الإجباري. تحدد الدولة هذا السعر، فهو نفسه عند كل شركات التأمين. ويتوقف على القوة الجبائية وعلى حوادثك: أول تأمين يكلف ضعف السعر العادي. وإذا أعطيته تاريخ أول جولان لسيارتك، يعطيك موعد الفحص الفني القادم، وما يدفعه المشتري ليسجلها باسمه.',
           source: 'وزارة المالية والهيئة العامة للتأمين', kind: 'معلوم الجولان والفحص الفني: قواعد 2026. التأمين: تعريفة 2017، آخر ما وجدناه',
           limits: ['موعد الفحص الفني يفترض أن الفحوص السابقة تمت في وقتها. التاريخ المكتوب على آخر شهادة هو الصحيح.', 'موقع الوكالة الفنية للنقل البري يرفض اتصالنا. قرأنا السعر عبر محرك بحث، ومجموع المعاليم الرسمية يعطي المبلغ نفسه.', 'التأمين هنا هو الجزء الإجباري فقط، أي الأضرار التي تلحق بالغير. السرقة والحريق والبلور والتأمين الشامل بسعر إضافي تحدده كل شركة.', 'سعر التأمين للاستعمال الشخصي، لا لسيارات الشركات أو التاكسي أو الكراء أو نقل البضائع.', 'لم نجد أي تغيير في قانون المالية لسنة 2027، لكن لا توجد بعد قائمة رسمية بأسعار 2027.', 'لا يحسب خطايا التأخير.', 'المبلغ لسنة كاملة. السيارة الجديدة تدفع الأشهر المتبقية فقط.', 'السيارة الرياضية تدفع أعلى مبلغ مهما كانت قوتها.', 'لا يرى هل دفعت، ولا يرى مخالفاتك.'],
           inputs: [['cv', 'القوة الجبائية على البطاقة الرمادية. ضرورية للسيارة'], ['fuel', '‏petrol (بنزين) أو diesel أو lpg (غاز) أو electric. السيارة الهجينة تُحسب حسب محركها الحراري'], ['plate', '‏even (زوجي) أو odd (فردي): الرقم بعد كلمة تونس. التاريخان معًا إن تُرك'], ['motorcycle', 'بدل cv: ‏under_50cc أو scooter_50_to_125cc أو other_50_to_125cc أو over_125cc'], ['bonus_class', 'قسم التأمين (bonus-malus) من 1 إلى 11، على العقد. يعرض 1 و4 و8 إن تُرك'], ['first_registered', 'تاريخ أول جولان على البطاقة الرمادية. يعطي موعد الفحص الفني القادم'], ['last_inspection', 'تاريخ آخر فحص فني، لموعد أدق'], ['company', '‏true إن كانت المركبة لشركة'], ['leasing', '‏true لسيارة بالإيجار المالي أو سيارة كراء']],
           asks: ['بقداش الفينيات متاع كرهبة 5 خيول مازوط؟', 'بقداش التأمين متاع كرهبة 5 خيول لأول مرة؟'],
         },
         paperwork: {
-          name: 'الوثائق الإدارية', short: 'الوثائق المطلوبة والمعلوم والمكان، لـ12 وثيقة شائعة.',
-          status: 'منشور', covers: 'بطاقة التعريف والجواز وبطاقة عدد 3 وغيرها',
-          about: 'تعطي الوثائق المطلوبة لاستخراج وثيقة رسمية مع المعلوم والمكان والأجل. تشمل بطاقة التعريف وجواز السفر وبطاقة عدد 3 وشهادتي الإقامة والضياع وتجديد رخصة السياقة ومضمون الولادة عن بعد.',
-          source: 'وزارة الداخلية', kind: 'صفحات الوزارات، والمعاليم من مجلة الطابع الجبائي لسنة 2026',
-          limits: ['تعود قائمات وزارة الداخلية إلى سنة 2016. قد يطلب المركز وثائق أخرى، فتثبّت قبل الذهاب.', 'أُعلن عن بطاقة تعريف وجواز سفر بيومتريين. قد تتغير القائمات عند بدء العمل بهما.', 'لم نجد معلومًا رسميًا لرخصة السياقة ولا لمضمون الولادة، وتقول الإجابة ذلك.', 'هذه الوثائق الاثنتا عشرة فقط. لغيرها، على المساعد أن يقول إنه لا يعرف.'],
-          inputs: [['procedure', '‏الوثيقة: passport أو passport_lost أو id_card_renewal أو police_record وغيرها'], ['language', '‏لغة الإجابة: en أو fr أو ar. الإنجليزية إن لم تُذكر']],
-          asks: ['شنوة يلزمني باش نجدد الباسبور؟', 'ضاعت بطاقة تعريفي، ماذا أفعل؟'],
+          name: 'الوثائق الإدارية', short: 'الوثائق المطلوبة والمعلوم والمكان، لـ13 وثيقة شائعة.',
+          status: 'منشور', covers: 'بطاقة التعريف والجواز والبطاقة الرمادية وغيرها',
+          about: 'تعطي الوثائق المطلوبة لاستخراج وثيقة رسمية مع المعلوم والمكان والأجل. تشمل بطاقة التعريف وجواز السفر وبطاقة عدد 3 وشهادتي الإقامة والضياع وتجديد رخصة السياقة ومضمون الولادة عن بعد وإحالة ملكية سيارة مستعملة.',
+          source: 'وزارتا الداخلية والنقل', kind: 'صفحات الوزارات، والمعاليم من النصوص الجبائية لسنة 2026',
+          limits: ['تعود قائمات وزارة الداخلية إلى سنة 2016. قد يطلب المركز وثائق أخرى، فتثبّت قبل الذهاب.', 'أُعلن عن بطاقة تعريف وجواز سفر بيومتريين. قد تتغير القائمات عند بدء العمل بهما.', 'لم نجد معلومًا رسميًا لرخصة السياقة ولا لمضمون الولادة، وتقول الإجابة ذلك.', 'للسيارة المستعملة، لم نجد قاعدة أو سعرًا رسميًا للتعريف بالإمضاء على العقد. اسأل الوكالة الفنية للنقل البري.', 'هذه الوثائق الثلاث عشرة فقط. لغيرها، على المساعد أن يقول إنه لا يعرف.'],
+          inputs: [['procedure', '‏الوثيقة: passport أو passport_lost أو id_card_renewal أو police_record أو used_car وغيرها'], ['language', '‏لغة الإجابة: en أو fr أو ar. الإنجليزية إن لم تُذكر']],
+          asks: ['شنوة يلزمني باش نجدد الباسبور؟', 'شريت كرهبة مستعملة، كيفاش نبدل الكارت قريز باسمي؟'],
         },
         metro: {
           name: 'المترو وTGM والحافلات', short: 'أي خط تأخذ في تونس الكبرى، مع أول رحلة وآخر رحلة.',

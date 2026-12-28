@@ -7,6 +7,8 @@ import { provenance } from '../core.ts';
 const checked = '2026-12-27';
 const stampCode = 'https://jibaya.tn/wp-content/uploads/2026/04/%D9%85%D8%AC%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D8%A8%D8%B9-%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D8%A6%D9%8A-2026-1.pdf';
 
+const feesUrl = 'https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf';
+
 export const languages = ['en', 'fr', 'ar'] as const;
 type Language = (typeof languages)[number];
 type Text = readonly [en: string, fr: string, ar: string];
@@ -21,6 +23,8 @@ interface Guide {
   online?: { how: Text; url: string };
   page: { name: string; url: (language: Language) => string };
   notes: string[];
+  /** When it was read, if not on the common date. */
+  checked?: string;
 }
 
 const interior = (page: string): Guide['page'] => ({
@@ -152,6 +156,40 @@ const guides = {
     page: { name: 'Ministère du Transport', url: () => 'https://www.transport.tn/ar/faq/17/2-m-hy-lwthy-q-lmtlwb-ltjdyd-rkhs-l' },
     notes: ['No official figure was found for the fee or the waiting time. Say so; do not guess them.', 'The ministry’s page has no date. The user should check with the ATTT before going.'],
   },
+  used_car: {
+    title: ['Putting a used car in your name (carte grise)', 'Carte grise d’une voiture d’occasion', 'إحالة ملكية سيارة مستعملة (البطاقة الرمادية)'],
+    documents: [
+      ['The registration request, on the form given by the ATTT', 'La demande d’immatriculation, sur l’imprimé délivré par l’ATTT', 'مطلب تسجيل عربة على مطبوعة تسلمها الوكالة الفنية للنقل البري'],
+      ['The car’s current carte grise', 'La carte grise actuelle de la voiture', 'البطاقة الرمادية الحالية للسيارة'],
+      ['The sale contract, or the paper that proves the car was legally passed on', 'Le contrat de vente, ou le document qui prouve la cession légale', 'عقد البيع، أو الوثيقة التي تثبت الإحالة بصفة قانونية'],
+      ['An identification certificate less than 1 month old, from a technical inspection centre', 'Un certificat d’identification de moins d’un mois, délivré par un centre de visite technique', 'شهادة معاينة مسلمة من مركز الفحص الفني منذ أقل من شهر'],
+      ['The receipt that shows you filed your income tax return', 'Le reçu du dépôt de la déclaration de l’impôt sur le revenu', 'وصل إيداع التصريح بالضريبة على الدخل'],
+      ['The receipt for the vignette', 'Le reçu de la vignette', 'وصل خلاص معلوم الجولان'],
+      ['The receipt for the fees below', 'Le reçu de paiement des droits ci-dessous', 'وصل دفع المعاليم المبينة أسفله'],
+    ],
+    fees: [
+      [['Car up to 5 CV', 'Voiture jusqu’à 5 CV', 'سيارة إلى حد 5 خيول'], 145],
+      [['Each CV above 5, added', 'Chaque CV au-delà de 5, en plus', 'كل حصان فوق 5، إضافة'], 15],
+      [['Car 4 to 10 years old, added', 'Voiture de 4 à 10 ans, en plus', 'سيارة عمرها من 4 إلى 10 سنوات، إضافة'], 50],
+      [['Car over 10 years old, added', 'Voiture de plus de 10 ans, en plus', 'سيارة عمرها أكثر من 10 سنوات، إضافة'], 100],
+      [['7 to 9 CV and over 4 years old, added', '7 à 9 CV et plus de 4 ans, en plus', 'من 7 إلى 9 خيول وأكثر من 4 سنوات، إضافة'], 50],
+      [['10 CV or more and over 4 years old, added', '10 CV ou plus et plus de 4 ans, en plus', '10 خيول فما فوق وأكثر من 4 سنوات، إضافة'], 100],
+      [['The identification certificate', 'Le certificat d’identification', 'شهادة المعاينة'], 15],
+    ],
+    where: ['A regional office of the ATTT, the land transport agency', 'Une direction régionale de l’ATTT', 'الإدارات الجهوية للوكالة الفنية للنقل البري'],
+    time: ['Apply within 15 days of the seller signing the contract. The new carte grise takes about 30 minutes', 'Dépôt dans les 15 jours après la signature du contrat par le vendeur. La nouvelle carte grise prend environ 30 minutes', 'يقدم المطلب خلال 15 يومًا من إمضاء البائع على العقد. وتُسلَّم البطاقة الجديدة في حوالي 30 دقيقة'],
+    page: { name: 'Ministère du Transport', url: (language) => `https://www.transport.tn/${language === 'ar' ? 'ar' : 'fr'}/faq/20/5-quels-sont-les-pieces-demandees-pour-la-mutation-dun-voiture` },
+    notes: [
+      `The fees add up. tunisia_car_costs gives the total for one car from its CV and its first registration date. They are from the Ministry of Finance’s 2026 collection (${feesUrl}).`,
+      'Motorcycle with a carte grise: 21 dinars up to 2 CV, then 5 for each extra CV. The tax on older vehicles is for private cars only.',
+      'The vignette receipt is on the ATTT’s own list, not on the ministry’s. Goods vehicles over 2 tonnes bring the certificate of the taxe unique de compensation instead.',
+      'Before paying the seller, the ATTT advises: check that the carte grise is in the seller’s name, have the car identified, and ask the ATTT for its administrative status (situation administrative), which shows a pledge or an objection (gage, opposition) that would block the transfer.',
+      'People usually have the signatures on the contract certified at the town hall. We found no official text on this, nor its price. Say so; do not guess.',
+      'Some sites say the contract must also be registered at the tax office. The list of contracts to register in the 2025 registration code (article 3) does not name car sales. The user should ask the ATTT.',
+      'The ministry’s page is not dated. The user should check with the ATTT before going.',
+    ],
+    checked: '2026-12-28',
+  },
   birth_certificate: {
     title: ['Birth certificate, online', 'Extrait de naissance, en ligne', 'مضمون ولادة عن بعد'],
     documents: [
@@ -172,16 +210,16 @@ export const procedureNames = (language: Language) =>
 
 export const input = z.object({
   procedure: z.enum(procedures).describe(
-    'passport covers a first passport and a renewal; passport_change is for a full or worn one, or changed details. police_record is the B3 (bulletin n° 3, "bita9a 3adad 3"). loss_certificate is the "chhedet dhaya3" that a lost ID card or passport needs first.',
+    'passport covers a first passport and a renewal; passport_change is for a full or worn one, or changed details. police_record is the B3 (bulletin n° 3, "bita9a 3adad 3"). loss_certificate is the "chhedet dhaya3" that a lost ID card or passport needs first. used_car is the change of owner on the carte grise (mutation, "nbaddel el carte grise besmi").',
   ),
   language: z.enum(languages).default('en').describe('Language of the answer. Use ar for someone who writes in Derja or Arabizi'),
 });
 const output = z.object({
   title: z.string(),
   documents: z.array(z.string()).describe('What to bring'),
-  fees: z.array(z.object({ who: z.string(), dinars: z.number() })).describe('Stamp duty. Empty when no official figure was found'),
+  fees: z.array(z.object({ who: z.string(), dinars: z.number() })).describe('Official fees. Empty when no official figure was found'),
   where: z.string(),
-  time: z.string().nullable().describe('The official time limit. null when no official figure was found'),
+  time: z.string().nullable().describe('The official time limits. null when no official figure was found'),
   abroad: z.string().nullable().describe('What changes for Tunisians who live abroad. null when the official page does not say'),
   online: z.object({ how: z.string(), url: z.string() }).nullable(),
   checked_on: z.string().describe('When we last read the official pages'),
@@ -189,7 +227,7 @@ const output = z.object({
 });
 
 export function guide(procedure: Procedure, language: Language): z.infer<typeof output> {
-  const { title, documents, fees = [], where, time, abroad, online, page, notes }: Guide = guides[procedure];
+  const { title, documents, fees = [], where, time, abroad, online, page, notes, checked: read = checked }: Guide = guides[procedure];
   const say = (text: Text) => text[languages.indexOf(language)]!;
   return {
     title: say(title),
@@ -199,7 +237,7 @@ export function guide(procedure: Procedure, language: Language): z.infer<typeof 
     time: time ? say(time) : null,
     abroad: abroad ? say(abroad) : null,
     online: online ? { how: say(online.how), url: online.url } : null,
-    checked_on: checked,
+    checked_on: read,
     source: { name: page.name, url: page.url(language), licence: 'No reuse terms found; public information on procedures' },
     freshness: 'published',
     notes,
@@ -212,7 +250,7 @@ export function registerPaperwork(server: McpServer) {
     {
       title: 'Paperwork in Tunisia',
       description:
-        'What to bring, what it costs, where to go and how long it takes, for common official papers in Tunisia: ID card, passport, B3 police record, residence and loss certificates, driving licence renewal, birth certificate. ' +
+        'What to bring, what it costs, where to go and how long it takes, for common official papers in Tunisia: ID card, passport, B3 police record, residence and loss certificates, driving licence renewal, birth certificate, putting a used car in your name (carte grise). ' +
         'For questions like "chnowa lazemni bech njadded el passeport?", "شنوة الأوراق متاع بطاقة عدد 3؟" or "j’ai perdu ma CIN, que faire ?". ' +
         'For any other paper, say that it is not covered; do not guess.',
       inputSchema: input,

@@ -3,7 +3,7 @@ import { guide, languages, procedures } from '../../src/tools/paperwork.ts';
 import { connect } from '../helpers.ts';
 
 test('every guide is complete in the three languages', () => {
-  expect(procedures).toHaveLength(12);
+  expect(procedures).toHaveLength(13);
   for (const procedure of procedures) {
     const [en, fr, ar] = languages.map((language) => guide(procedure, language));
     for (const other of [fr!, ar!]) {
@@ -17,12 +17,13 @@ test('every guide is complete in the three languages', () => {
   }
 });
 
-test('fees are those of the 2026 stamp duty code, article 117', () => {
+test('fees are those of the 2026 texts', () => {
   const fees = Object.fromEntries(procedures.map((id) => [id, guide(id, 'en').fees.map((fee) => fee.dinars)]));
   expect(fees).toEqual({
     id_card_first: [3], id_card_renewal: [3], id_card_change: [3], id_card_lost: [25],
     passport: [25, 80], passport_change: [150, 25, 80], passport_lost: [150],
     police_record: [3], residence_certificate: [5], loss_certificate: [5],
+    used_car: [145, 15, 50, 100, 50, 100, 15],
     driving_licence_renewal: [], birth_certificate: [], // no official figure found
   });
 });
