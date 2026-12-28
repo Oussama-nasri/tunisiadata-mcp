@@ -97,7 +97,10 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(draw('paperwork', { ...guide('passport', 'en'), title: evil, documents: [evil], where: evil }, 'en', strings.en)).not.toContain('<img');
   const [town] = examples.places.answer.cities;
   const hostile = { ...town, city: evil, governorate: evil, main_code: evil, codes: [{ code: evil, places: [evil], more_places: 1 }] };
-  for (const matched of ['country', 'governorate', 'city', 'place']) expect(draw('places', { ...examples.places.answer, matched, main_code: evil, governorates: [{ ...examples.places.answer.governorates[0], region: evil, neighbours: [evil], governorate: evil, phone_prefix: evil, lat: evil, main_code: evil }], cities: [hostile] }, 'en', strings.en)).not.toContain('<img');
+  const end = { name: evil, name_ar: evil, governorate: evil, governorate_ar: evil, position: evil };
+  for (const lang of ['en', 'ar'] as const) expect(draw('places', { ...examples.places.answer, distance: { from: end, to: end, km: 5, direction: evil }, nearest: [] }, lang, strings[lang])).not.toContain('<img');
+  Object.assign(hostile, { imadas: [{ imada: evil, imada_ar: evil }] });
+  for (const matched of ['country', 'governorate', 'city', 'place']) expect(draw('places', { ...examples.places.answer, matched, main_code: evil, nearest: [{ ...hostile, km: 5 }], governorates: [{ ...examples.places.answer.governorates[0], region: evil, neighbours: [evil], governorate: evil, phone_prefix: evil, lat: evil, main_code: evil }], cities: [hostile] }, 'en', strings.en)).not.toContain('<img');
   const feast = { ...examples.holidays.answer.holidays[0], name: evil };
   expect(draw('holidays', { ...examples.holidays.answer, is_holiday: true, holidays: [feast], ramadan: null }, 'en', strings.en)).not.toContain('<img');
   expect(draw('fuel', { ...examples.fuel.answer, fuels: [{ fuel: 'new', name: evil, dinars_per_litre: 1 }] }, 'en', strings.en)).not.toContain('<img');

@@ -50,4 +50,11 @@ export interface Facts { population_2024: number; population_2014: number; area_
 export interface Governorate extends Facts { id: string; fr: string; ar: string; region: string; phone: string; neighbours: string[]; main: string; cities: City[] }
 /** A délégation. `main` is the code of the place that gives it its name, null when none does.
  * Each code comes with the neighbourhoods and villages it serves, in Latin letters only. */
-export interface City extends Facts { fr: string; ar: string; main: string | null; codes: Record<string, string[]> }
+export interface City extends Facts {
+  fr: string; ar: string;
+  /** True when lat and lon are the middle of the area, because the map has no point for the town. */
+  middle?: true;
+  /** Its imadas, the smallest official areas: French name, Arabic name, and the middle of each. */
+  imadas: [fr: string, ar: string, lat: number, lon: number][];
+  main: string | null; codes: Record<string, string[]>;
+}

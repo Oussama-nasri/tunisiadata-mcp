@@ -374,6 +374,44 @@
           "people_per_km2": 296,
           "lat": 36.4007,
           "lon": 10.6191,
+          "imadas": [
+            {
+              "imada": "Bir Bouregba",
+              "imada_ar": "بير بورقبة"
+            },
+            {
+              "imada": "El Mrezga",
+              "imada_ar": "المرازقة"
+            },
+            {
+              "imada": "Hammamet Est",
+              "imada_ar": "الحمامات الشرقية"
+            },
+            {
+              "imada": "Hammamet Nord",
+              "imada_ar": "الحمامات الجوفية"
+            },
+            {
+              "imada": "Hammamet Ouest",
+              "imada_ar": "الحمامات الغربية"
+            },
+            {
+              "imada": "Latrach",
+              "imada_ar": "الاطرش"
+            },
+            {
+              "imada": "Manaret El Hammamet",
+              "imada_ar": "منارة الحمامات"
+            },
+            {
+              "imada": "Sidi Ejdidi",
+              "imada_ar": "سيدي الجديدي"
+            },
+            {
+              "imada": "Yasmine Hammamet",
+              "imada_ar": "ياسمين الحمامات"
+            }
+          ],
           "codes": [
             {
               "code": "8032",
@@ -465,6 +503,44 @@
           "lon": 10.7356
         }
       ],
+      "nearest": [
+        {
+          "city": "Nabeul",
+          "city_ar": "نابل",
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "km": 12
+        },
+        {
+          "city": "Dar Chaabane El Fehri",
+          "city_ar": "دار شعبان الفهري",
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "km": 15
+        },
+        {
+          "city": "Bou Argoub",
+          "city_ar": "بو عرقوب",
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "km": 16
+        },
+        {
+          "city": "Beni Khiar",
+          "city_ar": "بني خيار",
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "km": 16
+        },
+        {
+          "city": "Bouficha",
+          "city_ar": "بوفيشة",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "km": 18
+        }
+      ],
+      "distance": null,
       "source": {
         "name": "INS census and OpenStreetMap, through map-tunisia; postal codes from TuniPost",
         "url": "https://github.com/Alaa-Taieb/map-tunisia",
@@ -474,6 +550,7 @@
       "notes": [
         "Population: the statistics institute’s censuses of 2014 and 2024. Areas are measured on OpenStreetMap, so official ones can differ by a few percent, and more for Tunis with its lakes.",
         "Postal codes: an independent list from 2015, not the Tunisian Post’s own. It misses some post offices and recent neighbourhoods. For something important, check with the post office.",
+        "Distances are in a straight line. The road is longer, often by a quarter or more, and Djerba needs a ferry or a causeway. Do not turn them into a driving time or a fare.",
         "More than one postal code fits. Give the one of the person’s neighbourhood, or ask which it is; the main code is that of the centre."
       ]
     }

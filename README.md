@@ -83,7 +83,8 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Paperwork:** 12 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
-- **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.
+- **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.
+- **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only, except the 2,083 official areas (imadas), which also work in Arabic. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.
 - **Weather:** a model forecast, not an official warning. Open-Meteo's free service is for non-commercial use, up to 10,000 calls a day.
 
 ## Develop

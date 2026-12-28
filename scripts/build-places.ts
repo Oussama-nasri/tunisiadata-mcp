@@ -86,7 +86,10 @@ const cities: Named[] = [
 const made = new Map<string, City>();
 for (const item of cities) {
   const town = towns.find((other) => other.governorate === item.governorate && (other.delegation === item.id || douz.some(({ id }) => id === other.delegation && item.name_fr === 'Douz')) && [item.name_fr, item.name_fr_ins ?? ''].some((name) => loose(name) === loose(other.name_fr)));
-  const city: City = { fr: item.name_fr, ar: tidyAr(item.name_ar), ...facts(item, town), main: null, codes: {} };
+  const city: City = { fr: item.name_fr, ar: tidyAr(item.name_ar), ...facts(item, town), ...(town ? {} : { middle: true as const }),
+    imadas: villages.filter(({ delegation }) => delegation === item.id || (item.name_fr === 'Douz' && douz.some(({ id }) => id === delegation)))
+      .map((area): City['imadas'][number] => [area.name_fr, tidyAr(area.name_ar), Number(Number(area.label_lat).toFixed(3)), Number(Number(area.label_lon).toFixed(3))]).sort((a, b) => a[0].localeCompare(b[0], 'fr', { numeric: true })),
+    main: null, codes: {} };
   made.set(item.id, city);
   result.find(({ id }) => id === item.governorate)!.cities.push(city);
 }

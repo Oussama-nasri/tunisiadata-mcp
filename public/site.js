@@ -128,6 +128,7 @@ if (words) {
       const values = Object.fromEntries(new FormData(form));
       for (const field of all('[type=number]', form)) values[field.name] = Number(field.value);
       for (const field of all('[data-json]', form)) values[field.name] = JSON.parse(field.value);
+      for (const field of all('[data-optional]', form)) if (!field.value.trim()) delete values[field.name];
       return values;
     };
     const sourceName = src.querySelector('a').textContent;

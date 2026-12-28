@@ -168,7 +168,9 @@ function demo({ lang, t }: View) {
       field('fuel', d.fuel, `<select id="fuel" name="fuel">${fuels.map((id) => `<option value="${id}"${id === examples.fuel.input.fuel ? ' selected' : ''}>${esc(d.fuels[id])}</option>`).join('')}</select>`) +
       field('litres', d.litres, `<input id="litres" name="litres" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="${examples.fuel.input.litres}" required>`),
     paperwork: `<input type="hidden" name="language" value="${lang}">${field('procedure', d.procedure, `<select id="procedure" name="procedure">${procedures.map((id) => `<option value="${id}"${id === examples.paperwork.input.procedure ? ' selected' : ''}>${esc(d.papers[id])}</option>`).join('')}</select>`)}`,
-    places: field('search', d.search, text('search', 'cities', examples.places.input.search)),
+    places:
+      field('search', d.search, text('search', 'cities', examples.places.input.search)) +
+      field('place-to', d.distanceTo, `<input id="place-to" name="to" list="cities" minlength="2" maxlength="80" dir="auto" autocomplete="off" data-optional>`),
   };
   const options = (list: string[]) => [...new Set(list)].map((name) => `<option value="${esc(name)}">`).join('');
   return `<section class="section demo wrap" id="demo" aria-labelledby="demo-title">
@@ -246,7 +248,7 @@ function directory({ lang, t }: View) {
   const name = (item: { fr: string; ar: string }) => esc(lang === 'ar' ? item.ar : item.fr);
   const digits = (code: string, main: string | null) => `<bdi dir="ltr">${code === main ? `<b>${code}</b>` : code}</bdi>`;
   return `<p>${esc(t.docs.allCodesText)}</p>${governorates.map((governorate) => `<details class="codes"><summary><span>${name(governorate)}</span><bdi dir="ltr">${governorate.main}</bdi>${down}</summary>
-  ${placeFacts(about(governorate), lang, t)}${governorate.cities.map((city) => `<table class="postal"><caption>${name(city)} <small><bdi dir="ltr">${number(lang, city.population_2024, 0)}</bdi> ${esc(t.docs.people)} · <bdi dir="ltr">${number(lang, Math.round(city.area_km2), 0)} km²</bdi> · ${mapLink(city, t)}</small></caption><thead class="sr"><tr><th scope="col">${esc(t.demo.code)}</th><th scope="col">${esc(t.demo.areas)}</th></tr></thead><tbody>${Object.entries(city.codes).map(([code, places]) => `<tr><td>${digits(code, city.main)}</td><td><bdi>${esc(places.join(', '))}</bdi></td></tr>`).join('') || `<tr><td colspan="2">${esc(t.demo.noCode)}</td></tr>`}</tbody></table>`).join('')}</details>`).join('')}`;
+  ${placeFacts(about(governorate), lang, t)}${governorate.cities.map((city) => `<table class="postal"><caption>${name(city)} <small><bdi dir="ltr">${number(lang, city.population_2024, 0)}</bdi> ${esc(t.docs.people)} · <bdi dir="ltr">${number(lang, Math.round(city.area_km2), 0)} km²</bdi> · ${mapLink(city, t)}</small></caption><thead class="sr"><tr><th scope="col">${esc(t.demo.code)}</th><th scope="col">${esc(t.demo.areas)}</th></tr></thead><tbody>${Object.entries(city.codes).map(([code, places]) => `<tr><td>${digits(code, city.main)}</td><td><bdi>${esc(places.join(', '))}</bdi></td></tr>`).join('') || `<tr><td colspan="2">${esc(t.demo.noCode)}</td></tr>`}<tr><td colspan="2"><small>${esc(t.demo.imadas)}: ${esc(city.imadas.map(([fr, ar]) => (lang === 'ar' ? ar : fr)).join(lang === 'ar' ? '، ' : ', '))}</small></td></tr></tbody></table>`).join('')}</details>`).join('')}`;
 }
 
 function docsTool(view: View, id: ToolId) {

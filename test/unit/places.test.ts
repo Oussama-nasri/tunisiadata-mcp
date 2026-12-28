@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { governorates, search } from '../../src/tools/places.ts';
+import { between, governorates, kilometres, search } from '../../src/tools/places.ts';
 import { connect } from '../helpers.ts';
 
 const found = (text: string, governorate?: string) => search(text, governorate).cities.map(({ city, codes }) => `${city} ${codes.map(({ code }) => code).join(' ')}`);
@@ -70,8 +70,34 @@ test('a neighbourhood found in many places shows the numbered ones too, and can 
   expect(found('hay ennasr', 'أريانة')).toEqual(['Ariana Ville 2037', 'Mnihla 2094', 'Raoued 2083']);
 });
 
+test('knows the 2,083 official areas in Arabic, each inside its governorate', () => {
+  const all = governorates.flatMap((governorate) => governorate.cities.flatMap((city) => city.imadas.map((imada) => ({ governorate, city, imada }))));
+  expect(all).toHaveLength(2083);
+  for (const { governorate, city, imada: [fr, ar, lat, lon] } of all) {
+    expect(ar, fr).toMatch(/[\u0600-\u06ff]/);
+    expect(kilometres(city, { lat, lon }), `${governorate.fr}, ${city.fr}, ${fr}`).toBeLessThan(170); // Remada is that large
+  }
+  for (const name of ['سيدي بو سعيد', 'سيدي بوسعيد']) expect(found(name)).toEqual(['Carthage 2026']);
+  expect(found('خزندار')).toEqual(['Le Bardo 2017']);
+  expect(found('حي النصر')[0]).toBe('Ariana Ville 2037'); // and not the town of Nasrallah
+});
+
+test('measures from place to place, and asks when a name is not clear', () => {
+  expect(between('sousse', 'sfa9es')).toMatchObject({ km: 122, direction: 'south', from: { name: 'Sousse', position: 'town' }, to: { name: 'Sfax' } });
+  expect(between('sfax', 'sousse')).toMatchObject({ km: 122, direction: 'north' });
+  expect(between('tunis', 'djerba')).toMatchObject({ to: { name: 'Djerba', governorate: 'Médenine' } });
+  expect(() => between('sfax', 'ennasr')).toThrow('Ask which one');
+  expect(between('sfax', 'Khaznadar').to).toMatchObject({ name: 'Khaznadar', position: 'middle of the area' });
+  expect(between('tunis', 'sidi bou said, tunis').to.name).toBe('Sidi Bou Said');
+  expect(() => between('sfax', 'صفاقس')).toThrow('same place');
+  expect(() => between('sfax', '2037')).toThrow('not a code');
+  const [first] = search('hammamet').nearest;
+  expect(first).toMatchObject({ city: 'Nabeul', km: 12 });
+  expect(search('sfax').nearest).toEqual([]);
+});
+
 test('says so instead of guessing', async () => {
-  expect(() => search('حي النصر')).toThrow('Latin letters'); // not the town of Nasrallah
+  expect(() => search('حي الملاعب')).toThrow('Latin letters');
   expect(() => search('kelibya')).toThrow('Kélibia');
   expect(() => search('9999')).toThrow('do not guess');
   expect(() => search('ennasr', 'atlantis')).toThrow('The 24 are');

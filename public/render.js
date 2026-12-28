@@ -138,6 +138,12 @@ export const compare = (list, lang, t) =>
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
 function places(answer, lang, t) {
+  if (answer.distance) {
+    const { from, to, km, direction } = answer.distance;
+    /** @param {any} item */
+    const end = (item) => esc(lang === 'ar' ? item.name_ar : item.name);
+    return `<p class="figure">${ltr(`${[from, to].some((item) => item.position !== 'town') ? '≈ ' : ''}${esc(number(lang, km, km < 10 ? 1 : 0))} km`)} <small>${end(from)} ${lang === 'ar' ? '←' : '→'} ${end(to)}</small></p><p class="line">${esc(t.demo.straight)} · ${esc(t.demo.winds[direction] ?? direction)}</p>`;
+  }
   if (answer.matched === 'country') return compare(answer.governorates, lang, t);
   /** @param {any} item @param {'city' | 'governorate'} what */
   const name = (item, what) => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
@@ -149,7 +155,8 @@ function places(answer, lang, t) {
   if (whole)
     return `${title}${placeFacts(answer.governorates[0], lang, t)}${table([t.demo.city, t.demo.population, t.demo.codes], answer.cities.map((/** @type {any} */ city) => `<tr><td>${name(city, 'city')}</td><td>${ltr(esc(number(lang, city.population_2024, 0)))}</td><td>${city.codes.map((/** @type {any} */ item) => mark(city, item.code)).join(' · ')}</td></tr>`).join(''), 'postal cities')}`;
   return `${title}${answer.cities.map((/** @type {any} */ city) => `<p class="line"><b>${name(city, 'city')}</b> · ${name(city, 'governorate')}</p>
-  ${answer.matched === 'city' ? placeFacts(city, lang, t) : ''}${city.codes.length ? table([t.demo.code, t.demo.areas], city.codes.map((/** @type {any} */ item) => `<tr><td>${mark(city, item.code)}</td><td><bdi>${esc(item.places.join(', '))}</bdi>${item.more_places && answer.matched !== 'place' ? ` <small>+ ${esc(item.more_places)} ${esc(t.demo.others)}</small>` : ''}</td></tr>`).join(''), 'postal') : `<p class="line">${esc(t.demo.noCode)}</p>`}`).join('')}
+  ${answer.matched === 'city' ? placeFacts(city, lang, t) : ''}${city.imadas.length ? `<p class="line">${esc(t.demo.imadas)}: ${esc(city.imadas.map((/** @type {any} */ item) => (lang === 'ar' ? item.imada_ar : item.imada)).join(lang === 'ar' ? '، ' : ', '))}</p>` : ''}${city.codes.length ? table([t.demo.code, t.demo.areas], city.codes.map((/** @type {any} */ item) => `<tr><td>${mark(city, item.code)}</td><td><bdi>${esc(item.places.join(', '))}</bdi>${item.more_places && answer.matched !== 'place' ? ` <small>+ ${esc(item.more_places)} ${esc(t.demo.others)}</small>` : ''}</td></tr>`).join(''), 'postal') : `<p class="line">${esc(t.demo.noCode)}</p>`}`).join('')}
+  ${answer.nearest.length ? `<p class="line">${esc(t.demo.nearest)}: ${answer.nearest.map((/** @type {any} */ item) => `${name(item, 'city')} ${ltr(`${esc(number(lang, item.km, item.km < 10 ? 1 : 0))} km`)}`).join(lang === 'ar' ? '، ' : ', ')}</p>` : ''}
   ${answer.more_codes ? `<p class="line">+ ${esc(answer.more_codes)} ${esc(t.demo.others)}</p>` : ''}`;
 }
 
@@ -157,7 +164,7 @@ function places(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : asks[tool];
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
