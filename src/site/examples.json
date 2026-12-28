@@ -897,5 +897,63 @@
         "Tunis has two coach stations: Bab Saadoun for the north and Bab Alioua for the south. Say which one the coach uses."
       ]
     }
+  },
+  "bills": {
+    "recorded": "2026-12-28",
+    "input": {
+      "kind": "electricity",
+      "used": 420,
+      "months": 2
+    },
+    "answer": {
+      "kind": "electricity",
+      "used": 420,
+      "unit": "kWh",
+      "months": 2,
+      "total": 110.647,
+      "lines": [
+        {
+          "item": "energy",
+          "dinars": 91.56
+        },
+        {
+          "item": "fixed_charge",
+          "dinars": 4.2
+        },
+        {
+          "item": "vat",
+          "dinars": 7.207
+        },
+        {
+          "item": "local_tax",
+          "dinars": 2.1
+        },
+        {
+          "item": "energy_fund",
+          "dinars": 2.1
+        },
+        {
+          "item": "tv_tax",
+          "dinars": 3.48
+        }
+      ],
+      "price_per_unit": 0.218,
+      "cheaper": {
+        "use_at_most": 400,
+        "total": 87.726,
+        "saves": 22.921
+      },
+      "source": {
+        "name": "STEG",
+        "url": "https://www.steg.com.tn/fr/page/les-tarifs-d%C3%A9lectricit%C3%A9",
+        "licence": "No reuse terms found; prices reused as facts"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "An estimate, not the real bill. It leaves out arrears, earlier estimated bills, rounding and one-off fees. The prices were read on 28 December 2026 and can change.",
+        "The price of the level reached applies to everything used, not only to the part above the limit.",
+        "Assumes a home with a contract of 3 kVA. The TV tax is the least certain line: guides differ on it by a few hundred millimes."
+      ]
+    }
   }
 }

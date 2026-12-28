@@ -2,6 +2,7 @@ import * as z from 'zod';
 import { ask, callText, cityLines, compare, day, draw, esc, fares, mapLink, number, placeFacts } from '../../public/render.js';
 import { places as towns } from '../places.ts';
 import { timetable } from '../timetable.ts';
+import { input as billInput, kinds as billKinds } from '../tools/bills.ts';
 import { allCoaches, input as coachInput, towns as coachTowns } from '../tools/coaches.ts';
 import { input as rateInput } from '../tools/exchange-rate.ts';
 import { fuels, input as fuelInput } from '../tools/fuel.ts';
@@ -20,7 +21,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput };
+const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const example = (id: ToolId, lang: Lang) => {
   if (id !== 'paperwork') return examples[id];
@@ -81,7 +82,7 @@ ${langs.map((other) => `<link rel="alternate" hreflang="${other}" href="${esc(or
   <div class="about"><a class="brand" href="${home}">${mark}<bdi>TunisiaData</bdi></a><p>${esc(t.footer.independent)}</p><p>${esc(t.footer.licence)}</p></div>
   <div><h2>${esc(t.footer.project)}</h2><ul><li>${outside(repo, esc(t.footer.code))}</li><li>${outside(`${repo}/issues`, esc(t.footer.issues))}</li><li>${outside(`${repo}/tree/main/bench`, esc(t.footer.questions))}</li></ul></div>
   <div><h2>${esc(t.footer.use)}</h2><ul><li>${link('docs/', t.docs.setup)}</li>${toolIds.map((id) => `<li>${link(`docs/${id}/`, t.tools.list[id].name)}</li>`).join('')}<li>${outside(`${repo}/blob/main/docs/HOW-IT-WORKS.md`, esc(t.footer.guide))}</li></ul></div>
-  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['metro', 'coaches', 'louage', 'prayer', 'salary', 'fuel', 'paperwork', 'places'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
+  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['metro', 'coaches', 'louage', 'prayer', 'salary', 'fuel', 'bills', 'paperwork', 'places'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
 </div><div class="wrap base"><span>${esc(t.footer.made)}</span><span>${esc(t.footer.unofficial)}</span></div></footer>
 </body>
 </html>`;
@@ -146,6 +147,7 @@ function demo({ lang, t }: View) {
   const span = timetable.lines[0]!;
   const text = (name: string, list: string, value: string, id = name) => `<input id="${id}" name="${name}" list="${list}" value="${value}" minlength="2" maxlength="80" dir="auto" autocomplete="off" required>`;
   const optional = (id: string, name: string, list: string, value: string) => `<input id="${id}" name="${name}" list="${list}" value="${value}" maxlength="80" dir="auto" autocomplete="off" data-optional>`;
+  const pickText = (id: string, name: string, list: [string, string][], chosen: string) => `<select id="${id}" name="${name}">${list.map(([value, label]) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
   /** A list whose values are numbers or yes/no, not text. The page reads them back as such. */
   const pick = (id: string, name: string, values: [number | boolean, string][], chosen: number | boolean) =>
     `<select id="${id}" name="${name}" data-json>${values.map(([value, label]) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
@@ -179,6 +181,10 @@ function demo({ lang, t }: View) {
       field('family', d.family, pick('family', 'head_of_family', [[false, d.no], [true, d.yes]], examples.salary.input.head_of_family)) +
       field('children', d.children, `<input id="children" name="children" type="number" inputmode="numeric" min="0" max="20" step="1" value="${examples.salary.input.children}" required>`),
     holidays: field('holiday-date', d.date, `<input id="holiday-date" name="date" type="date" min="${holidaySpan.from}" max="${holidaySpan.to}" value="${examples.holidays.input.date}" required>`),
+    bills:
+      field('bill-kind', d.bill, pickText('bill-kind', 'kind', billKinds.map((id) => [id, d.billKinds[id]]), examples.bills.input.kind)) +
+      field('bill-used', d.used, `<input id="bill-used" name="used" type="number" inputmode="decimal" min="0" max="100000" step="any" value="${examples.bills.input.used}" required>`) +
+      field('bill-months', d.months, `<input id="bill-months" name="months" type="number" inputmode="numeric" min="1" max="12" step="1" value="${examples.bills.input.months}" required>`),
     fuel:
       field('fuel', d.fuel, `<select id="fuel" name="fuel">${fuels.map((id) => `<option value="${id}"${id === examples.fuel.input.fuel ? ' selected' : ''}>${esc(d.fuels[id])}</option>`).join('')}</select>`) +
       field('litres', d.litres, `<input id="litres" name="litres" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="${examples.fuel.input.litres}" required>`),
@@ -193,7 +199,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>

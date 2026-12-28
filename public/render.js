@@ -104,6 +104,17 @@ function fuel(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function bills(answer, lang, t) {
+  /** @param {any} item */
+  const name = (item) => t.demo.billLines[/** @type {keyof Strings['demo']['billLines']} */ (item.item)] ?? item.item;
+  const { cheaper } = answer;
+  return `<p class="figure">${ltr(`${esc(number(lang, answer.total, 3))} <small>TND</small>`)}</p>
+  <p class="line">${ltr(`${esc(answer.used)} ${esc(answer.unit)}`)} × ${dinars(lang, answer.price_per_unit)}</p>
+  ${facts(answer.lines.map((/** @type {any} */ item) => [name(item), dinars(lang, item.dinars)]))}
+  ${cheaper ? `<p class="line"><b>${esc(t.demo.stayUnder)} ${ltr(`${esc(cheaper.use_at_most)} ${esc(answer.unit)}`)}</b> ${esc(t.demo.toPay)} ${dinars(lang, cheaper.total)} <small>(${ltr(`−${esc(number(lang, cheaper.saves, 3))}`)})</small></p>` : ''}`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function paperwork(answer, lang, t) {
   /** @type {[string, string][]} */
   const rows = answer.fees.map((/** @type {any} */ fee) => [`${t.demo.fee} · ${fee.who}`, ltr(`${esc(number(lang, fee.dinars, 0))} TND`)]);
@@ -237,11 +248,12 @@ export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
   const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
+  if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
