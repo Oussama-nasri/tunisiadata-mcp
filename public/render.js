@@ -118,13 +118,16 @@ function bills(answer, lang, t) {
 function car(answer, lang, t) {
   /** @param {any} item */
   const name = (item) => t.demo.carLines[/** @type {keyof Strings['demo']['carLines']} */ (item.item)] ?? item.item;
+  /** @param {any} one */
+  const insured = (one) => one === null ? t.demo.aYear : t.demo.classes[/** @type {keyof Strings['demo']['classes']} */ (one)] ?? `${t.demo.classes.any} ${one}`;
   /** @param {any} item */
   const when = (item) => item.plate ? `${t.demo.payBy} (${t.demo.plates[/** @type {keyof Strings['demo']['plates']} */ (item.plate)] ?? item.plate})` : t.demo.payBy;
-  return `<p class="figure">${ltr(`${esc(number(lang, answer.total, Number.isInteger(answer.total) ? 0 : 3))} <small>TND</small>`)}</p>
+  return `<p class="figure">${ltr(`${esc(number(lang, answer.vignette.total, Number.isInteger(answer.vignette.total) ? 0 : 3))} <small>TND</small>`)}</p>
   ${facts([
-    ...answer.lines.map((/** @type {any} */ item) => [name(item), dinars(lang, item.dinars)]),
-    ...answer.due.map((/** @type {any} */ item) => [when(item), `<b>${esc(day(lang, item.date))}</b>`]),
-  ])}`;
+    ...answer.vignette.lines.map((/** @type {any} */ item) => [name(item), dinars(lang, item.dinars)]),
+    ...answer.vignette.due.map((/** @type {any} */ item) => [when(item), `<b>${esc(day(lang, item.date))}</b>`]),
+  ])}
+  ${answer.insurance.length ? `<p class="line"><b>${esc(t.demo.insurance)}</b></p>${facts(answer.insurance.map((/** @type {any} */ item) => [insured(item.bonus_class), dinars(lang, item.total)]))}` : ''}`;
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */

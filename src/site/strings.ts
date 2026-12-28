@@ -9,7 +9,7 @@ import { procedureNames, type Procedure } from '../tools/paperwork.ts';
 
 export const toolIds = ['trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'bills', 'car', 'paperwork', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_tax' };
+export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
 
 interface Tool {
   name: string;
@@ -62,6 +62,7 @@ export interface Strings {
     first: string; last: string; peak: string; every: string; noWay: string; stops: string; noCoach: string; ticket: string; optional: string; allStops: string;
     cv: string; plate: string; payBy: string; plates: Record<'even' | 'odd', string>; carFuels: Record<'petrol' | 'diesel' | 'lpg' | 'electric', string>;
     carLines: Record<'circulation' | 'diesel' | 'lpg', string>;
+    insurance: string; aYear: string; classes: Record<1 | 4 | 8 | 'any', string>;
     bill: string; used: string; months: string; stayUnder: string; toPay: string; billKinds: Record<'electricity' | 'gas' | 'water', string>;
     billLines: Record<'energy' | 'water' | 'fixed_charge' | 'vat' | 'local_tax' | 'energy_fund' | 'tv_tax' | 'sanitation', string>;
     /** By the English name, which is what the tool returns. */
@@ -82,13 +83,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax, paperwork, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax and insurance, paperwork, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax and insurance, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -107,7 +108,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'How much is the vignette for a {cv} CV car ({fuel}), and when is it due?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
+      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do the vignette and compulsory insurance cost for a {cv} CV car ({fuel})?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
@@ -118,7 +119,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'Days off of the public administration. Religious dates can move by a day.',
         fuel: 'Set by the government, not live. Premium grades cost more.',
         bills: 'An estimate from published prices. The highest price you reach applies to everything you used. Your real bill can also include arrears or corrections.',
-        car: 'Fiscal power (CV) is on your carte grise. It is not the engine power. Late payment costs extra.',
+        car: 'Fiscal power (CV) is on your carte grise. It is not the engine power. Insurance here is only the compulsory part, for personal use.',
         paperwork: 'These are the ministries’ own lists, but some are old. Check with the office before you go. ID cards and passports will change when the biometric ones start.',
         places: 'Population from the 2024 census. Postal codes are an independent list from 2015, not the Post’s own, so check anything important.',
         louage: 'The fare for today is our estimate. The official list is from 2020, and fares have risen since. The fare posted at the station is the right one.',
@@ -129,6 +130,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'First', last: 'Last', peak: 'At peak times', every: 'every {n} min', noWay: 'No way found with our lists of stops. One may still exist.', stops: 'stops', noCoach: 'No direct coach left on this day.', ticket: 'Ticket, about', optional: 'optional', allStops: 'Stops',
       cv: 'Fiscal power (CV)', plate: 'Plate number', payBy: 'Pay by', plates: { even: 'even', odd: 'odd' }, carFuels: { petrol: 'petrol', diesel: 'diesel', lpg: 'LPG', electric: 'electric' },
       carLines: { circulation: 'Car tax', diesel: 'Diesel supplement', lpg: 'LPG supplement' },
+      insurance: 'Compulsory insurance, a year', aYear: 'Taxes included', classes: { 1: 'Best record (class 1)', 4: 'Normal (class 4)', 8: 'First insurance (class 8)', any: 'Class' },
       bill: 'Bill', used: 'Used (kWh or m³)', months: 'Months', stayUnder: 'Stay within', toPay: 'to pay', billKinds: { electricity: 'electricity', gas: 'piped gas', water: 'water' },
       billLines: { energy: 'Energy', water: 'Water', fixed_charge: 'Fixed charge', vat: 'VAT', local_tax: 'Municipal tax', energy_fund: 'Energy fund (FTE)', tv_tax: 'Radio and TV tax', sanitation: 'Sanitation (ONAS)' },
       rate: 'Rate', now: 'Now', wind: 'wind', rain: 'rain', noTrain: 'No direct train left on this day.', nextTrain: 'Next one:', more: 'more later that day', nextDay: 'next day', departs: 'Departs', arrives: 'Arrives', duration: 'Time', train: 'Train',
@@ -182,13 +184,13 @@ export const strings: Record<Lang, Strings> = {
           asks: ['9addech tji fatourt edhaw ki nesta3mel 420 kWh fi chahrin?', 'Why did my water bill jump this quarter?'],
         },
         car: {
-          name: 'Car tax (vignette)', short: 'What your vignette costs and the last day to pay it.',
+          name: 'Car tax & insurance', short: 'Your vignette, its last day to pay, and the official price of basic insurance.',
           status: 'calculated', covers: 'Cars and motorcycles, people and companies',
-          about: 'Tells you what the yearly car tax costs for your car or motorcycle, and the last day to pay it. The price depends on the fiscal power on your carte grise and on the fuel. The date depends on whether your plate number is even or odd.',
-          source: 'Ministry of Finance', kind: 'Official texts of 2026',
-          limits: ['We found no change in the finance law for 2027, but there is no official 2027 price list yet.', 'It does not calculate penalties for paying late.', 'It gives the price of a whole year. A new car pays only for the months left.', 'A sports car pays the highest price, whatever its power.', 'It cannot see whether you have paid, or your fines.'],
-          inputs: [['cv', 'Fiscal power, on the carte grise. Needed for a car'], ['fuel', 'petrol, diesel, lpg or electric. A hybrid counts as its combustion engine'], ['plate', 'even or odd: the number after تونس. Both dates if left out'], ['motorcycle', 'Instead of cv: under_50cc, scooter_50_to_125cc, other_50_to_125cc or over_125cc'], ['company', 'true if a company owns the vehicle'], ['leasing', 'true for a leased or rental car']],
-          asks: ['9addech el vignette mta3 karhba 5 chevaux mazout?', 'When is the last day to pay my vignette? My plate is odd.'],
+          about: 'Tells you what the yearly car tax costs for your car or motorcycle, and the last day to pay it. The price depends on the fiscal power on your carte grise and on the fuel. The date depends on whether your plate number is even or odd. It also gives the price of the compulsory insurance. The state sets that price, so it is the same at every insurer. It depends on your fiscal power and your accident record: a first insurance costs twice the normal price.',
+          source: 'Ministry of Finance and the insurance authority (CGA)', kind: 'Vignette: texts of 2026. Insurance: prices of 2017, the latest we found',
+          limits: ['Insurance is only the compulsory part, for damage and injuries to others. Theft, fire, glass or full cover cost extra, and each insurer sets those prices.', 'Insurance prices are for personal use, not for company cars, taxis, rental cars or goods vehicles.', 'We found no change in the finance law for 2027, but there is no official 2027 price list yet.', 'It does not calculate penalties for paying late.', 'It gives the price of a whole year. A new car pays only for the months left.', 'A sports car pays the highest price, whatever its power.', 'It cannot see whether you have paid, or your fines.'],
+          inputs: [['cv', 'Fiscal power, on the carte grise. Needed for a car'], ['fuel', 'petrol, diesel, lpg or electric. A hybrid counts as its combustion engine'], ['plate', 'even or odd: the number after تونس. Both dates if left out'], ['motorcycle', 'Instead of cv: under_50cc, scooter_50_to_125cc, other_50_to_125cc or over_125cc'], ['bonus_class', 'Insurance class (bonus-malus), 1 to 11, on your contract. Shows 1, 4 and 8 if left out'], ['company', 'true if a company owns the vehicle'], ['leasing', 'true for a leased or rental car']],
+          asks: ['9addech el vignette mta3 karhba 5 chevaux mazout?', 'How much is basic insurance for a new driver with a 5 CV car?'],
         },
         paperwork: {
           name: 'Paperwork', short: 'What to bring, the fee and where to go, for 12 common papers.',
@@ -308,13 +310,13 @@ export const strings: Record<Lang, Strings> = {
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, vignette, papiers administratifs, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, vignette et assurance auto, papiers administratifs, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, vignette, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, vignette et assurance auto, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -333,7 +335,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Combien coûte la vignette d’une {cv} CV ({fuel}), et jusqu’à quand la payer ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
+      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Combien coûtent la vignette et l’assurance obligatoire d’une {cv} CV ({fuel}) ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
@@ -344,7 +346,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'Jours chômés de l’administration. Les dates religieuses peuvent changer d’un jour.',
         fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
         bills: 'Estimation d’après les prix publiés. Le prix le plus haut atteint s’applique à toute votre consommation. La vraie facture peut aussi comprendre des arriérés ou des corrections.',
-        car: 'La puissance fiscale (CV) est sur votre carte grise. Ce n’est pas la puissance du moteur. Un retard coûte plus cher.',
+        car: 'La puissance fiscale (CV) est sur votre carte grise. Ce n’est pas la puissance du moteur. L’assurance est ici la seule partie obligatoire, pour un usage personnel.',
         paperwork: 'Ces listes sont celles des ministères, mais certaines sont anciennes. Vérifiez auprès du bureau avant d’y aller. La carte d’identité et le passeport changeront avec les versions biométriques.',
         places: 'Population du recensement de 2024. Les codes postaux viennent d’une liste indépendante de 2015, pas de la Poste : vérifiez si c’est important.',
         louage: 'Le prix d’aujourd’hui est notre estimation. La liste officielle date de 2020 et les prix ont augmenté depuis. Le bon prix est celui affiché à la station.',
@@ -355,6 +357,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'Premier', last: 'Dernier', peak: 'Aux heures de pointe', every: 'toutes les {n} min', noWay: 'Aucun trajet trouvé avec nos listes d’arrêts. Il en existe peut-être un.', stops: 'arrêts', noCoach: 'Plus de car direct ce jour-là.', ticket: 'Billet, environ', optional: 'facultatif', allStops: 'Arrêts',
       cv: 'Puissance fiscale (CV)', plate: 'Numéro de plaque', payBy: 'À payer avant le', plates: { even: 'pair', odd: 'impair' }, carFuels: { petrol: 'essence', diesel: 'diesel', lpg: 'GPL', electric: 'électrique' },
       carLines: { circulation: 'Taxe de circulation', diesel: 'Supplément diesel', lpg: 'Supplément GPL' },
+      insurance: 'Assurance obligatoire, par an', aYear: 'Taxes comprises', classes: { 1: 'Meilleur bonus (classe 1)', 4: 'Normal (classe 4)', 8: 'Première assurance (classe 8)', any: 'Classe' },
       bill: 'Facture', used: 'Consommation (kWh ou m³)', months: 'Mois', stayUnder: 'Ne dépassez pas', toPay: 'pour payer', billKinds: { electricity: 'électricité', gas: 'gaz de ville', water: 'eau' },
       billLines: { energy: 'Énergie', water: 'Eau', fixed_charge: 'Redevance fixe', vat: 'TVA', local_tax: 'Surtaxe municipale', energy_fund: 'Fonds de l’énergie (FTE)', tv_tax: 'Taxe radio et télé (RTT)', sanitation: 'Assainissement (ONAS)' },
       rate: 'Cours', now: 'Maintenant', wind: 'vent', rain: 'pluie', noTrain: 'Plus de train direct ce jour-là.', nextTrain: 'Le prochain :', more: 'autres plus tard ce jour-là', nextDay: 'le lendemain', departs: 'Départ', arrives: 'Arrivée', duration: 'Durée', train: 'Train',
@@ -408,13 +411,13 @@ export const strings: Record<Lang, Strings> = {
           asks: ['Combien pour 420 kWh sur deux mois ?', '3lech fatourt el ma ghalya?'],
         },
         car: {
-          name: 'Vignette auto', short: 'Le prix de votre vignette et le dernier jour pour la payer.',
+          name: 'Vignette et assurance auto', short: 'Votre vignette, son dernier jour, et le prix officiel de l’assurance de base.',
           status: 'calculé', covers: 'Voitures et motos, particuliers et sociétés',
-          about: 'Donne le prix de la vignette de votre voiture ou de votre moto, et le dernier jour pour la payer. Le prix dépend de la puissance fiscale inscrite sur la carte grise et du carburant. La date dépend de votre numéro de plaque, pair ou impair.',
-          source: 'Ministère des Finances', kind: 'Textes officiels de 2026',
-          limits: ['Nous n’avons trouvé aucun changement dans la loi de finances 2027, mais il n’y a pas encore de barème officiel 2027.', 'Les pénalités de retard ne sont pas calculées.', 'Le prix vaut pour une année entière. Une voiture neuve ne paie que les mois restants.', 'Une voiture de sport paie le prix le plus haut, quelle que soit sa puissance.', 'L’outil ne voit ni vos paiements ni vos amendes.'],
-          inputs: [['cv', 'Puissance fiscale, sur la carte grise. Nécessaire pour une voiture'], ['fuel', 'petrol (essence), diesel, lpg (GPL) ou electric. Une hybride compte selon son moteur thermique'], ['plate', 'even (pair) ou odd (impair) : le numéro après تونس. Les deux dates si absent'], ['motorcycle', 'À la place de cv : under_50cc, scooter_50_to_125cc, other_50_to_125cc ou over_125cc'], ['company', 'true si le véhicule appartient à une société'], ['leasing', 'true pour une voiture en leasing ou de location']],
-          asks: ['Combien coûte la vignette d’une 7 CV essence ?', '9addech el vignette mta3 karhba 5 chevaux mazout?'],
+          about: 'Donne le prix de la vignette de votre voiture ou de votre moto, et le dernier jour pour la payer. Le prix dépend de la puissance fiscale inscrite sur la carte grise et du carburant. La date dépend de votre numéro de plaque, pair ou impair. Il donne aussi le prix de l’assurance obligatoire. L’État fixe ce prix, qui est donc le même chez tous les assureurs. Il dépend de la puissance fiscale et de vos accidents : une première assurance coûte le double du prix normal.',
+          source: 'Ministère des Finances et autorité des assurances (CGA)', kind: 'Vignette : textes de 2026. Assurance : tarif de 2017, le dernier trouvé',
+          limits: ['L’assurance est la seule partie obligatoire, pour les dommages causés aux autres. Le vol, l’incendie, les glaces ou le tous risques coûtent en plus, et chaque assureur fixe ces prix.', 'Le prix de l’assurance vaut pour un usage personnel, pas pour les sociétés, taxis, voitures de location ou transports de marchandises.', 'Nous n’avons trouvé aucun changement dans la loi de finances 2027, mais il n’y a pas encore de barème officiel 2027.', 'Les pénalités de retard ne sont pas calculées.', 'Le prix vaut pour une année entière. Une voiture neuve ne paie que les mois restants.', 'Une voiture de sport paie le prix le plus haut, quelle que soit sa puissance.', 'L’outil ne voit ni vos paiements ni vos amendes.'],
+          inputs: [['cv', 'Puissance fiscale, sur la carte grise. Nécessaire pour une voiture'], ['fuel', 'petrol (essence), diesel, lpg (GPL) ou electric. Une hybride compte selon son moteur thermique'], ['plate', 'even (pair) ou odd (impair) : le numéro après تونس. Les deux dates si absent'], ['motorcycle', 'À la place de cv : under_50cc, scooter_50_to_125cc, other_50_to_125cc ou over_125cc'], ['bonus_class', 'Classe de bonus-malus, de 1 à 11, sur le contrat. Montre 1, 4 et 8 si absente'], ['company', 'true si le véhicule appartient à une société'], ['leasing', 'true pour une voiture en leasing ou de location']],
+          asks: ['Combien coûte l’assurance au tiers d’une 5 CV pour un nouveau conducteur ?', '9addech el vignette mta3 karhba 5 chevaux mazout?'],
         },
         paperwork: {
           name: 'Papiers', short: 'Les pièces à fournir, le prix et le lieu, pour 12 papiers courants.',
@@ -540,13 +543,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومعلوم الجولان والوثائق الإدارية والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومعلوم الجولان وتأمين السيارات والوثائق الإدارية والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومعلوم الجولان والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومعلوم الجولان وتأمين السيارات والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -565,7 +568,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم معلوم الجولان لسيارة {cv} CV ({fuel})، وما آخر أجل للدفع؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
+      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم معلوم الجولان والتأمين الإجباري لسيارة {cv} CV ({fuel})؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
@@ -576,7 +579,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'أيام عطل الإدارة العمومية. قد تتغير التواريخ الدينية بيوم.',
         fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
         bills: 'تقدير من الأسعار المنشورة. أعلى سعر تصل إليه يُطبق على كل استهلاكك. قد تشمل الفاتورة الحقيقية متأخرات أو تصحيحات.',
-        car: 'القوة الجبائية (CV) مكتوبة على البطاقة الرمادية، وهي ليست قوة المحرك. التأخير يكلف أكثر.',
+        car: 'القوة الجبائية (CV) مكتوبة على البطاقة الرمادية، وهي ليست قوة المحرك. التأمين هنا هو الجزء الإجباري فقط، للاستعمال الشخصي.',
         paperwork: 'هذه قائمات الوزارات نفسها، لكن بعضها قديم. تثبّت لدى المركز قبل الذهاب. ستتغير بطاقة التعريف وجواز السفر عند بدء العمل بالنسخ البيومترية.',
         places: 'السكان حسب تعداد 2024. الترقيم البريدي من قائمة مستقلة من سنة 2015 وليست قائمة البريد التونسي، فتثبّت إن كان الأمر مهمًا.',
         louage: 'سعر اليوم تقدير منّا. القائمة الرسمية من سنة 2020، وارتفعت الأسعار بعدها. السعر الصحيح هو المعلّق في المحطة.',
@@ -587,6 +590,7 @@ export const strings: Record<Lang, Strings> = {
       first: 'أول رحلة', last: 'آخر رحلة', peak: 'في الذروة', every: 'كل {n} دقيقة', noWay: 'لم نجد طريقًا في قوائم المحطات التي لدينا. قد يوجد طريق آخر.', stops: 'محطات', noCoach: 'لا توجد حافلة مباشرة أخرى في هذا اليوم.', ticket: 'التذكرة تقريبًا', optional: 'اختياري', allStops: 'المحطات',
       cv: 'القوة الجبائية (CV)', plate: 'رقم اللوحة', payBy: 'آخر أجل للدفع', plates: { even: 'زوجي', odd: 'فردي' }, carFuels: { petrol: 'بنزين', diesel: 'ديزل', lpg: 'غاز GPL', electric: 'كهربائية' },
       carLines: { circulation: 'معلوم الجولان', diesel: 'معلوم إضافي للديزل', lpg: 'معلوم إضافي للغاز' },
+      insurance: 'التأمين الإجباري في السنة', aYear: 'مع الأداءات', classes: { 1: 'أفضل سجل (القسم 1)', 4: 'عادي (القسم 4)', 8: 'أول تأمين (القسم 8)', any: 'القسم' },
       bill: 'الفاتورة', used: 'الاستهلاك (kWh أو m³)', months: 'عدد الأشهر', stayUnder: 'لا تتجاوز', toPay: 'لتدفع', billKinds: { electricity: 'كهرباء', gas: 'غاز طبيعي', water: 'ماء' },
       billLines: { energy: 'الطاقة', water: 'الماء', fixed_charge: 'المعلوم القار', vat: 'الأداء على القيمة المضافة', local_tax: 'المعلوم البلدي', energy_fund: 'صندوق الانتقال الطاقي', tv_tax: 'معلوم الإذاعة والتلفزة', sanitation: 'التطهير (ONAS)' },
       rate: 'السعر', now: 'الآن', wind: 'الرياح', rain: 'المطر', noTrain: 'لم يبق قطار مباشر في هذا اليوم.', nextTrain: 'القطار التالي:', more: 'قطارات أخرى لاحقًا في اليوم نفسه', nextDay: 'اليوم التالي', departs: 'الانطلاق', arrives: 'الوصول', duration: 'المدة', train: 'القطار',
@@ -640,13 +644,13 @@ export const strings: Record<Lang, Strings> = {
           asks: ['بقداش تجي فاتورة الضو كي نستعمل 420 كيلوواط في شهرين؟', 'علاش فاتورة الماء غالية؟'],
         },
         car: {
-          name: 'معلوم الجولان (الفينيات)', short: 'كم تدفع لسيارتك، وما آخر أجل.',
+          name: 'الفينيات وتأمين السيارة', short: 'معلوم الجولان وآخر أجل لدفعه، والسعر الرسمي للتأمين الإجباري.',
           status: 'محسوب', covers: 'السيارات والدراجات النارية، للأشخاص والشركات',
-          about: 'يعطيك معلوم الجولان السنوي لسيارتك أو دراجتك النارية، وآخر يوم لدفعه. يتوقف المبلغ على القوة الجبائية المكتوبة على البطاقة الرمادية وعلى الوقود. ويتوقف التاريخ على رقم اللوحة، زوجي أو فردي.',
-          source: 'وزارة المالية', kind: 'النصوص الرسمية لسنة 2026',
-          limits: ['لم نجد أي تغيير في قانون المالية لسنة 2027، لكن لا توجد بعد قائمة رسمية بأسعار 2027.', 'لا يحسب خطايا التأخير.', 'المبلغ لسنة كاملة. السيارة الجديدة تدفع الأشهر المتبقية فقط.', 'السيارة الرياضية تدفع أعلى مبلغ مهما كانت قوتها.', 'لا يرى هل دفعت، ولا يرى مخالفاتك.'],
-          inputs: [['cv', 'القوة الجبائية على البطاقة الرمادية. ضرورية للسيارة'], ['fuel', '‏petrol (بنزين) أو diesel أو lpg (غاز) أو electric. السيارة الهجينة تُحسب حسب محركها الحراري'], ['plate', '‏even (زوجي) أو odd (فردي): الرقم بعد كلمة تونس. التاريخان معًا إن تُرك'], ['motorcycle', 'بدل cv: ‏under_50cc أو scooter_50_to_125cc أو other_50_to_125cc أو over_125cc'], ['company', '‏true إن كانت المركبة لشركة'], ['leasing', '‏true لسيارة بالإيجار المالي أو سيارة كراء']],
-          asks: ['بقداش الفينيات متاع كرهبة 5 خيول مازوط؟', 'وقتاش آخر أجل للفينيات؟ نمرتي فردية.'],
+          about: 'يعطيك معلوم الجولان السنوي لسيارتك أو دراجتك النارية، وآخر يوم لدفعه. يتوقف المبلغ على القوة الجبائية المكتوبة على البطاقة الرمادية وعلى الوقود. ويتوقف التاريخ على رقم اللوحة، زوجي أو فردي. ويعطيك أيضًا سعر التأمين الإجباري. تحدد الدولة هذا السعر، فهو نفسه عند كل شركات التأمين. ويتوقف على القوة الجبائية وعلى حوادثك: أول تأمين يكلف ضعف السعر العادي.',
+          source: 'وزارة المالية والهيئة العامة للتأمين', kind: 'معلوم الجولان: نصوص 2026. التأمين: تعريفة 2017، آخر ما وجدناه',
+          limits: ['التأمين هنا هو الجزء الإجباري فقط، أي الأضرار التي تلحق بالغير. السرقة والحريق والبلور والتأمين الشامل بسعر إضافي تحدده كل شركة.', 'سعر التأمين للاستعمال الشخصي، لا لسيارات الشركات أو التاكسي أو الكراء أو نقل البضائع.', 'لم نجد أي تغيير في قانون المالية لسنة 2027، لكن لا توجد بعد قائمة رسمية بأسعار 2027.', 'لا يحسب خطايا التأخير.', 'المبلغ لسنة كاملة. السيارة الجديدة تدفع الأشهر المتبقية فقط.', 'السيارة الرياضية تدفع أعلى مبلغ مهما كانت قوتها.', 'لا يرى هل دفعت، ولا يرى مخالفاتك.'],
+          inputs: [['cv', 'القوة الجبائية على البطاقة الرمادية. ضرورية للسيارة'], ['fuel', '‏petrol (بنزين) أو diesel أو lpg (غاز) أو electric. السيارة الهجينة تُحسب حسب محركها الحراري'], ['plate', '‏even (زوجي) أو odd (فردي): الرقم بعد كلمة تونس. التاريخان معًا إن تُرك'], ['motorcycle', 'بدل cv: ‏under_50cc أو scooter_50_to_125cc أو other_50_to_125cc أو over_125cc'], ['bonus_class', 'قسم التأمين (bonus-malus) من 1 إلى 11، على العقد. يعرض 1 و4 و8 إن تُرك'], ['company', '‏true إن كانت المركبة لشركة'], ['leasing', '‏true لسيارة بالإيجار المالي أو سيارة كراء']],
+          asks: ['بقداش الفينيات متاع كرهبة 5 خيول مازوط؟', 'بقداش التأمين متاع كرهبة 5 خيول لأول مرة؟'],
         },
         paperwork: {
           name: 'الوثائق الإدارية', short: 'الوثائق المطلوبة والمعلوم والمكان، لـ12 وثيقة شائعة.',

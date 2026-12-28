@@ -127,7 +127,7 @@ test('draws hostile, empty and overnight answers safely', () => {
   const feast = { ...examples.holidays.answer.holidays[0], name: evil };
   expect(draw('holidays', { ...examples.holidays.answer, is_holiday: true, holidays: [feast], ramadan: null }, 'en', strings.en)).not.toContain('<img');
   expect(draw('bills', { ...examples.bills.answer, unit: evil, used: evil, lines: [{ item: evil, dinars: 1 }], cheaper: { use_at_most: evil, total: 1, saves: 1 } }, 'en', strings.en)).not.toContain('<img');
-  expect(draw('car', { ...examples.car.answer, lines: [{ item: evil, dinars: 1 }], due: [{ plate: evil, date: '2027-03-05', days_left: evil }] }, 'en', strings.en)).not.toContain('<img');
+  expect(draw('car', { ...examples.car.answer, vignette: { total: 1, lines: [{ item: evil, dinars: 1 }], due: [{ plate: evil, date: '2027-03-05', days_left: evil }] }, insurance: [{ bonus_class: evil, total: 1 }] }, 'en', strings.en)).not.toContain('<img');
   expect(draw('fuel', { ...examples.fuel.answer, fuels: [{ fuel: 'new', name: evil, dinars_per_litre: 1 }] }, 'en', strings.en)).not.toContain('<img');
   expect(draw('trains', { ...examples.trains.answer, trains: [], next_service: null }, 'en', strings.en)).not.toContain('<table');
 });

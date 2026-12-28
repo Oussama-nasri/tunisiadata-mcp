@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { carTax, input } from '../../src/tools/car.ts';
+import { carTax, input, insurance } from '../../src/tools/car.ts';
 import { connect } from '../helpers.ts';
 
 // As published by Business News on 7 January 2026: petrol, diesel, LPG, electric. Our amounts come from the law.
@@ -13,7 +13,7 @@ test.each([[false, people], [true, companies]])('matches the published table (co
 
 test('gives the next last day to pay, by plate and owner', async () => {
   const at = async (now: string, args: Record<string, unknown>) =>
-    (await (await connect({ now: () => new Date(now) })).call('tunisia_car_tax', { cv: 5, ...args })).data.due;
+    (await (await connect({ now: () => new Date(now) })).call('tunisia_car_costs', { cv: 5, ...args })).data.vignette.due;
   const december = '2026-12-28T08:00:00Z';
   expect(await at(december, { plate: 'even' })).toEqual([{ plate: 'even', date: '2027-03-05', days_left: 67 }]);
   expect((await at(december, {})).map((one: any) => one.date)).toEqual(['2027-03-05', '2027-04-05']);
@@ -25,7 +25,23 @@ test('gives the next last day to pay, by plate and owner', async () => {
 
 test('takes motorcycles, and never guesses the fiscal power', async () => {
   const { call } = await connect();
-  expect((await call('tunisia_car_tax', { motorcycle: 'over_125cc' })).data).toMatchObject({ total: 250, due: [{ date: '2027-04-05' }] });
-  expect((await call('tunisia_car_tax', { fuel: 'diesel' })).error).toContain('carte grise');
-  expect((await call('tunisia_car_tax', { cv: 5, motorcycle: 'over_125cc' })).error).toBeDefined();
+  expect((await call('tunisia_car_costs', { motorcycle: 'over_125cc' })).data).toMatchObject({ vignette: { total: 250, due: [{ date: '2027-04-05' }] }, insurance: [{ bonus_class: null, before_tax: 168 }] });
+  expect((await call('tunisia_car_costs', { fuel: 'diesel' })).error).toContain('carte grise');
+  expect((await call('tunisia_car_costs', { cv: 5, motorcycle: 'over_125cc' })).error).toBeDefined();
+});
+
+test('insurance follows the official price, class and taxes', async () => {
+  const of = (args: object) => insurance(input.parse(args));
+  // The authority says the prices for personal use run from 94 to 264 dinars.
+  expect([2, 3, 4, 5, 6, 7, 10, 11, 14, 15, 40].map((cv) => of({ cv, bonus_class: 4 })[0]!.before_tax)).toEqual([94, 110, 110, 140, 140, 170, 170, 220, 220, 264, 264]);
+  expect(of({ cv: 5 })).toEqual([
+    { bonus_class: 1, percent: 70, before_tax: 98, total: 112.02 },
+    { bonus_class: 4, percent: 100, before_tax: 140, total: 159.9 },
+    { bonus_class: 8, percent: 200, before_tax: 280, total: 319.5 },
+  ]);
+  expect(of({ cv: 5, bonus_class: 11 })[0]!.percent).toBe(350);
+  expect(of({ motorcycle: 'under_50cc' })).toEqual([{ bonus_class: null, percent: 100, before_tax: 62, total: 70.98 }]);
+  expect(of({ cv: 5, company: true })).toEqual([]);
+  const { data } = await (await connect()).call('tunisia_car_costs', { cv: 5 });
+  expect(data.notes.join()).toContain('do not guess');
 });

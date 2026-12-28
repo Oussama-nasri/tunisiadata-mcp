@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax and insurance, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
 [MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them fourteen. It is read-only, needs no API key, and every answer names its source.
 
@@ -19,7 +19,7 @@
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *b9addech litre lessence?* | `tunisia_fuel_prices` | [Ministry of Energy](https://www.energiemines.gov.tn/) bulletin |
 | *9addech tji fatourt edhaw ki nesta3mel 420 kWh fi chahrin?* | `tunisia_bills` | [STEG](https://www.steg.com.tn/fr/page/les-tarifs-d%C3%A9lectricit%C3%A9) and [SONEDE](https://www.sonede.com.tn/tout-savoir-sur-leau/la-facture-deau-methodes-de-paiement/) prices, VAT from the 2025 finance law |
-| *9addech el vignette mta3 karhba 5 chevaux mazout?* | `tunisia_car_tax` | [Ministry of Finance](https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf) texts of 2026 |
+| *9addech el vignette mta3 karhba 5 chevaux mazout?* | `tunisia_car_costs` | [Ministry of Finance](https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf) texts of 2026, [CGA](https://www.cga.gov.tn/index.php?id=117) insurance prices |
 | *chnowa lazemni bech njadded el passeport?* | `tunisia_paperwork` | [Interior](https://services.interieur.gov.tn/) and [Transport](https://www.transport.tn/) ministries, fees from the [2026 stamp duty code](https://jibaya.tn/) |
 | *9addech men wa7ed yoskon fi sfax? w el code postal?* | `tunisia_places` | [INS](https://www.ins.tn/) census and [OpenStreetMap](https://www.openstreetmap.org/copyright), through [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia); postal codes from [TuniPost](https://github.com/walidsa3d/tunipost) |
 
@@ -90,6 +90,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Home bills:** an estimate for households, without arrears or corrections. STEG's site refuses our connection, so its prices (May 2022) were read through a search engine and checked against the press. The water calculation matches the example in SONEDE's 2023 report, the last source found for its fixed charge. Two things have no source: the sanitation fee above 100 m³ a quarter, and the fixed charge of the gas meter. The answer says so. The prices are in `src/tools/bills.ts`.
 - **Car tax:** the price of a whole year, without late penalties. The amounts are those of the official 2026 texts. We found no change in the finance law for 2027, but no official 2027 price list either. The amounts and dates are in `src/tools/car.ts`.
+- **Car insurance:** only the compulsory part, for personal use. The state sets that price, and the table of 2017 is the latest we found. We read it from the signed Arabic circular, because the French version on the same site has typing errors. Theft, fire or full cover have no official price, so the answer says to ask for quotes.
 - **Paperwork:** 12 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
 - **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.
