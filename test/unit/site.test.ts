@@ -18,6 +18,7 @@ import { input as metro } from '../../src/tools/metro.ts';
 import { input as coaches } from '../../src/tools/coaches.ts';
 import { input as bills } from '../../src/tools/bills.ts';
 import { input as day } from '../../src/tools/day.ts';
+import { input as pharmacy } from '../../src/tools/pharmacy.ts';
 import { input as trip } from '../../src/tools/trip.ts';
 import { input as car } from '../../src/tools/car.ts';
 import { input as places } from '../../src/tools/places.ts';
@@ -29,7 +30,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(54);
+  expect(addresses).toHaveLength(57);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -58,7 +59,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, trip, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+  const shapes = { day, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -101,6 +102,8 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(html).toContain('next day');
   const event = { ...examples.day.answer.coming_up[0], name: evil, days_left: -3 };
   const mine = { ...examples.day.answer, place: evil, weather: null, day_off: event, coming_up: [event] };
+  const shop = { ...examples.pharmacy.answer.pharmacies[0], name: evil, address: evil, phone: `"${evil}` };
+  expect(draw('pharmacy', { ...examples.pharmacy.answer, place: evil, site_checked: evil, pharmacies: [shop] }, 'en', strings.en)).not.toContain('<img');
   const [chosen] = examples.trip.answer.options;
   const travel = { ...examples.trip.answer, from: evil, to: evil, options: [{ ...chosen, from: evil, to: evil, change_at: evil, price: null }] };
   expect(draw('trip', travel, 'en', strings.en)).not.toContain('<img');

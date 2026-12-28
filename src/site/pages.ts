@@ -16,6 +16,7 @@ import { about, governorates, input as placesInput } from '../tools/places.ts';
 import { input as prayerInput } from '../tools/prayer.ts';
 import { input as salaryInput, salaryYears } from '../tools/salary.ts';
 import { input as trainInput } from '../tools/trains.ts';
+import { input as pharmacyInput } from '../tools/pharmacy.ts';
 import { input as tripInput } from '../tools/trip.ts';
 import { input as weatherInput } from '../tools/weather.ts';
 import examples from './examples.json' with { type: 'json' };
@@ -24,7 +25,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { day: dayInput, trip: tripInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
+const inputs = { day: dayInput, trip: tripInput, pharmacy: pharmacyInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const example = (id: ToolId, lang: Lang) => {
   if (id !== 'paperwork') return examples[id];
@@ -167,6 +168,7 @@ function demo({ lang, t }: View) {
       field('trip-from', d.from, text('from', 'towns', examples.trip.input.from, 'trip-from')) +
       field('trip-to', d.to, text('to', 'towns', examples.trip.input.to, 'trip-to')) +
       field('trip-date', d.date, `<input id="trip-date" name="date" type="date" min="${examples.trip.recorded}" value="${examples.trip.input.date}" required>`),
+    pharmacy: field('pharmacy-place', d.place, text('place', 'towns', examples.pharmacy.input.place, 'pharmacy-place')),
     weather: field('place', d.place, text('place', 'towns', examples.weather.input.place)),
     trains:
       field('from', d.from, text('from', 'stations', examples.trains.input.from)) +
@@ -215,7 +217,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'day' || id === 'trip' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'day' || id === 'trip' || id === 'pharmacy' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>

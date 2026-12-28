@@ -4,11 +4,12 @@
 
 **Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them sixteen. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them seventeen. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
 | *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, holidays and car dates in one answer, from the sources below |
+| *win famma pharmacie de nuit fi Sfax?* | `tunisia_pharmacies` | [pharmaciedegarde.tn](https://www.pharmaciedegarde.tn/), read live |
 | *kifech nemchi men sfax l tounes ghodwa?* | `tunisia_trip` | SNCFT and SNTRI timetables, SNCFT’s typical fares, the ministry’s louage fares with an estimate |
 | *9addech el euro lyoum?* | `tunisia_exchange_rate` | Banque Centrale de Tunisie, through [Frankfurter](https://frankfurter.dev/providers/bct/) |
 | *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
@@ -92,6 +93,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Home bills:** an estimate for households, without arrears or corrections. STEG's site refuses our connection, so its prices (May 2022) were read through a search engine and checked against the press. The water calculation matches the example in SONEDE's 2023 report, the last source found for its fixed charge. Two things have no source: the sanitation fee above 100 m³ a quarter, and the fixed charge of the gas meter. The answer says so. The prices are in `src/tools/bills.ts`.
 - **Car tax:** the price of a whole year, without late penalties. The amounts are those of the official 2026 texts. We found no change in the finance law for 2027, but no official 2027 price list either. The amounts and dates are in `src/tools/car.ts`.
+- **Pharmacies:** it reads pharmaciedegarde.tn, a private directory, at the moment of the question, and keeps no list of its own. It is not the official list of the pharmacists’ order. When the site’s last check is over a day old, or its list does not fit the hour, no pharmacy is named.
 - **Trip planner:** it compares direct trains, SNTRI coaches and louages only. SNCFT publishes four typical fares, so other train prices are given as unknown. Its page could not be opened from our tools; we read the four fares in a search engine’s copy on 28 December 2026.
 - **My day:** it reaches 6 days ahead. It cannot see whether a vignette is paid or when a bill is due, and it stores nothing.
 - **Technical inspection:** private cars and motorcycles only. The next date supposes that earlier inspections were done on time. The agency's site refuses our connection, so its price was read through a search engine; the fees in the official texts add up to the same amount.

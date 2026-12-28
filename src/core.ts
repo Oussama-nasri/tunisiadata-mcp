@@ -81,6 +81,21 @@ export async function getJson(
   return { status: response.status, body };
 }
 
+/** GET a web page with a time limit. `instead` tells the AI what to do when it fails. */
+export async function getText(deps: Deps, provider: string, url: URL, cacheSeconds: number, instead: string): Promise<string> {
+  try {
+    const response = await deps.fetch(url.href, {
+      signal: AbortSignal.timeout(8000),
+      cf: { cacheTtlByStatus: { '200-299': cacheSeconds, '300-599': 0 }, cacheEverything: true },
+    } as RequestInit);
+    if (response.ok) return await response.text();
+    console.error(`${provider}: HTTP ${response.status}`);
+  } catch (error) {
+    console.error(`${provider}:`, error);
+  }
+  throw new ToolError(`${provider} did not answer properly. Say so. ${instead}`);
+}
+
 /** Check the shape of a provider's answer, so a silent format change becomes a clear error. */
 export function expectShape<T>(provider: string, schema: z.ZodType<T>, body: unknown): T {
   const result = schema.safeParse(body);

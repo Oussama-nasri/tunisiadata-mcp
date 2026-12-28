@@ -28,6 +28,7 @@ The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK c
 
 - Rates and weather call an outside API, through `getJson` in `src/core.ts`. It has a time limit and a cache, and `expectShape` checks the answer.
 - My day (`src/tools/day.ts`) calls no source of its own. It asks for the weather and the prayers at the same time, then adds the calendar and the car dates. If the weather fails, the rest is still sent.
+- The pharmacies (`src/tools/pharmacy.ts`) come from one web page a question, kept five minutes. The page has its list in a form made for machines (JSON-LD). Our own clock works out which service is on, and the answer is refused when the page shows another one.
 - The trip planner (`src/tools/trip.ts`) reads the same lists as the train, coach and louage tools and puts them side by side. A name that one of them does not know only takes that way of travelling out. Four train fares are written in the file; the others stay unknown.
 - Prayer times ask the weather institute first. If it does not answer, `src/tools/prayer.ts` calculates them and says so. That is a **fallback**.
 - Salaries, holidays, fuel prices, bills, car costs and paperwork need no network: the rules and prices are in the code, each with the document it was read in.

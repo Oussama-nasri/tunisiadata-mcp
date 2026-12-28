@@ -79,7 +79,7 @@ function areas(city: City, limit: number, keep?: (place: string) => boolean): z.
   });
 }
 
-interface Point { lat: number; lon: number }
+export interface Point { lat: number; lon: number }
 /** Kilometres in a straight line, on a round Earth. */
 export function kilometres(a: Point, b: Point): number {
   const rad = Math.PI / 180;
@@ -99,7 +99,7 @@ const nearest = (from: City) =>
     .sort((a, b) => a.exact - b.exact).slice(0, 5).map(({ exact, ...item }) => ({ ...item, km: round(exact) }));
 
 /** The one point a name stands for. A name found in several cities is refused, not guessed. */
-function point(full: string, scope?: string): Point & { end: z.infer<typeof end> } {
+export function point(full: string, scope?: string): Point & { end: z.infer<typeof end> } {
   const [text = '', within = scope] = full.split(/[,،]/).map((part) => part.trim());
   // Djerba is three cities on the map, but one place to everybody.
   const known = within ? undefined : findPlace(text);

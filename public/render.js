@@ -313,6 +313,18 @@ function trip(answer, lang, t) {
   <div class="wide next">${facts([...answer.options.map(more), ...answer.unavailable.map((/** @type {any} */ item) => [ways[item.mode], esc(reasons[item.reason])])])}</div>`;
 }
 
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function pharmacy(answer, lang, t) {
+  /** Digits only, so nothing else can get into the link. @param {any} phone */
+  const call = (phone) => (phone ? `<a href="tel:${String(phone).replace(/[^+\d]/g, '')}">${ltr(esc(String(phone).replace(/^\+216(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3')))}</a>` : esc(t.demo.noPhone));
+  const [first] = answer.pharmacies;
+  /** @param {any} item @returns {[string, string]} */
+  const row = (item) => [item.name, `<b>${call(item.phone)}</b> <small><bdi>${esc(item.address ?? item.area)}</bdi>${item.km === null ? '' : ' · ' + ltr(`${esc(number(lang, item.km, 1))} km`)}</small>`];
+  return `<p class="line"><b>${esc(t.demo.openNow[/** @type {'night' | 'duty' | 'day'} */ (answer.service)])} · ${esc(answer.place)}</b>${first?.open_until ? ` · ${esc(t.demo.until)} ${ltr(esc(first.open_until))}` : ''}</p>
+  <div class="wide next">${facts(answer.pharmacies.map(row))}</div>
+  <p class="line">${answer.more ? `+ ${esc(answer.more)} ${esc(t.demo.others)} · ` : ''}${esc(t.demo.siteChecked)} ${ltr(esc(answer.site_checked))}</p>`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
@@ -325,7 +337,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
