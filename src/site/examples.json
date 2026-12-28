@@ -955,5 +955,46 @@
         "Assumes a home with a contract of 3 kVA. The TV tax is the least certain line: guides differ on it by a few hundred millimes."
       ]
     }
+  },
+  "car": {
+    "recorded": "2026-12-28",
+    "input": {
+      "cv": 5,
+      "fuel": "diesel",
+      "plate": "odd"
+    },
+    "answer": {
+      "total": 280,
+      "lines": [
+        {
+          "item": "circulation",
+          "dinars": 130
+        },
+        {
+          "item": "diesel",
+          "dinars": 150
+        }
+      ],
+      "due": [
+        {
+          "plate": "odd",
+          "date": "2027-04-05",
+          "days_left": 98
+        }
+      ],
+      "source": {
+        "name": "Ministry of Finance, texts on taxes 2026",
+        "url": "https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf",
+        "licence": "No reuse terms found; rules reused as facts"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "Amounts of the official 2026 texts. We found no change to them in the finance law for 2027, and no official 2027 price list yet.",
+        "Payment for a year opens in early January, at a tax office (recette des finances) or on https://taxe-circulation.finances.gov.tn, as the press reports. When the last day is a weekend day or a holiday, it moves to the next working day.",
+        "If the tax for the current year was not paid by its own last day, it is already late and penalties are added. This tool does not calculate them.",
+        "A new car pays one twelfth of the year for each month left, the first month included.",
+        "A sports car pays the highest price, 2100 dinars, whatever its power. Taxis, louages and goods vehicles that carry over 300 kg do not pay."
+      ]
+    }
   }
 }
