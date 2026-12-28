@@ -4,7 +4,7 @@
 
 > No model has been scored yet. An AI drafted the Derja, and the project owner approved every question.
 
-There are 32 questions about rates, weather and trains. Each is asked in five forms that mean the same thing:
+There are 32 questions about rates, weather, trains and louages. Each is asked in five forms that mean the same thing:
 
 | Form | Example |
 |---|---|
@@ -26,7 +26,7 @@ The model gets the real tools and instructions of this server, one question, and
 
 - **Pass:** the right tool with the right arguments.
 - **Places** are right when the server finds the right town, so `Sfax`, `صفاقس` and `sfa9es` all count.
-- **Nine questions fit no tool**, such as the price of a louage or a TGM time. There, a pass means no call.
+- **Eight questions fit no tool**, such as a TGM time. There, a pass means no call.
 - Code does the grading, not another AI. The rules are in [`grade.ts`](grade.ts).
 - Refusals count as misses and have their own column. Failed requests and answers cut off at the length limit are not scored.
 

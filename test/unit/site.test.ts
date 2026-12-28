@@ -13,6 +13,7 @@ import { input as rates } from '../../src/tools/exchange-rate.ts';
 import { input as fuel } from '../../src/tools/fuel.ts';
 import { input as holidays } from '../../src/tools/holidays.ts';
 import { guide, input as paperwork, languages, procedures } from '../../src/tools/paperwork.ts';
+import { input as louage } from '../../src/tools/louage.ts';
 import { input as places } from '../../src/tools/places.ts';
 import { input as prayer } from '../../src/tools/prayer.ts';
 import { input as salary } from '../../src/tools/salary.ts';
@@ -22,7 +23,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(33);
+  expect(addresses).toHaveLength(36);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -51,7 +52,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places };
+  const shapes = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -101,6 +102,12 @@ test('draws hostile, empty and overnight answers safely', () => {
   for (const lang of ['en', 'ar'] as const) expect(draw('places', { ...examples.places.answer, distance: { from: end, to: end, km: 5, direction: evil }, nearest: [] }, lang, strings[lang])).not.toContain('<img');
   Object.assign(hostile, { imadas: [{ imada: evil, imada_ar: evil }] });
   for (const matched of ['country', 'governorate', 'city', 'place']) expect(draw('places', { ...examples.places.answer, matched, main_code: evil, nearest: [{ ...hostile, km: 5 }], governorates: [{ ...examples.places.answer.governorates[0], region: evil, neighbours: [evil], governorate: evil, phone_prefix: evil, lat: evil, main_code: evil }], cities: [hostile] }, 'en', strings.en)).not.toContain('<img');
+  const [line] = examples.louage.answer.fares;
+  for (const lang of ['en', 'ar'] as const) {
+    expect(draw('louage', { ...examples.louage.answer, fares: [{ ...line, from: evil, from_ar: evil, to: evil, to_ar: evil, via: [evil], via_ar: [evil] }], more_fares: evil }, lang, strings[lang])).not.toContain('<img');
+    expect(draw('louage', { ...examples.louage.answer, fares: [], with_change: [{ at: evil, at_ar: evil, official_2020: 1, estimated_now: 1 }] }, lang, strings[lang])).not.toContain('<img');
+    expect(draw('louage', { ...examples.louage.answer, fares: [], with_change: [] }, lang, strings[lang])).toContain(strings[lang].demo.noChange);
+  }
   const feast = { ...examples.holidays.answer.holidays[0], name: evil };
   expect(draw('holidays', { ...examples.holidays.answer, is_holiday: true, holidays: [feast], ramadan: null }, 'en', strings.en)).not.toContain('<img');
   expect(draw('fuel', { ...examples.fuel.answer, fuels: [{ fuel: 'new', name: evil, dinars_per_litre: 1 }] }, 'en', strings.en)).not.toContain('<img');

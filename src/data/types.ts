@@ -58,3 +58,12 @@ export interface City extends Facts {
   imadas: [fr: string, ar: string, lat: number, lon: number][];
   main: string | null; codes: Record<string, string[]>;
 }
+
+/** Official louage fares. Places and lists are positions in `names` and `governorates`. */
+export interface Louage {
+  names: [fr: string, ar: string][];
+  /** Whose price lists were read. Zaghouan has none of its own. */
+  governorates: string[];
+  /** A line runs both ways at one fare. The lists disagree now and then: then there are several prices, in millimes, each with the lists that give it. */
+  routes: [a: number, b: number, via: number[], prices: [millimes: number, lists: number[]][]][];
+}

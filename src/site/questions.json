@@ -13,11 +13,11 @@
   "fr": "J'ai un million de millimes, ça fait combien en euros ?",
   "en": "I have one million Tunisian millimes, how much is that in euros?"
  },
- "none-louage-price": {
-  "derja": "بقداش اللواج من تونس للكاف؟",
-  "arabizi": "b9addech el louage men tounes lel kef?",
-  "msa": "كم سعر سيارة الأجرة «اللواج» من تونس العاصمة إلى الكاف؟",
-  "fr": "C'est combien le louage de Tunis au Kef ?",
-  "en": "How much is the louage from Tunis to Le Kef?"
+ "none-tgm": {
+  "derja": "وقتاش يتعدى التي جي ام للمرسى؟",
+  "arabizi": "wa9tech yet3adda et-TGM lel marsa?",
+  "msa": "متى يمر قطار «تي جي إم» المتجه إلى المرسى؟",
+  "fr": "Il passe quand le TGM pour La Marsa ?",
+  "en": "When does the TGM to La Marsa come by?"
  }
 }

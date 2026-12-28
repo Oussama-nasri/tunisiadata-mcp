@@ -24,6 +24,15 @@ What we changed, all of it in the script:
 - Kept Douz as one city, with the figures of Douz Nord and Douz Sud added up.
 - Moved a village to the city created around it since 2015, when their names match.
 
+# Louage fares
+
+`louage.json` is made by `scripts/build-louage.ts` from the price lists of the Tunisian [Ministry of Transport](https://www.transport.tn/), one PDF a governorate, in force since 15 February 2020. We found no reuse terms, and reuse the fares as facts with their source and date.
+
+- The lists of Tunis, Ariana, Ben Arous and Manouba have the same content. Zaghouan has no list.
+- The PDFs write Arabic backwards with broken letters, so the script puts the names back together. We wrote the French names of the places that `places.json` does not have.
+- 791 lines are in more than one list. 756 of them have the same fare everywhere; for the other 35, the file keeps both.
+- Gafsa's list gives 0 for Douz. That fare is left out, and Kébili's is used.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.

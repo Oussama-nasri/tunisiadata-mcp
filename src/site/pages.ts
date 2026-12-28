@@ -1,10 +1,11 @@
 import * as z from 'zod';
-import { ask, callText, compare, day, draw, esc, mapLink, number, placeFacts } from '../../public/render.js';
+import { ask, callText, compare, day, draw, esc, fares, mapLink, number, placeFacts } from '../../public/render.js';
 import { places as towns } from '../places.ts';
 import { timetable } from '../timetable.ts';
 import { input as rateInput } from '../tools/exchange-rate.ts';
 import { fuels, input as fuelInput } from '../tools/fuel.ts';
 import { input as holidayInput, span as holidaySpan } from '../tools/holidays.ts';
+import { byList, input as louageInput, towns as louageTowns } from '../tools/louage.ts';
 import { guide, input as paperInput, procedures } from '../tools/paperwork.ts';
 import { about, governorates, input as placesInput } from '../tools/places.ts';
 import { input as prayerInput } from '../tools/prayer.ts';
@@ -17,7 +18,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput };
+const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const example = (id: ToolId, lang: Lang) => {
   if (id !== 'paperwork') return examples[id];
@@ -78,7 +79,7 @@ ${langs.map((other) => `<link rel="alternate" hreflang="${other}" href="${esc(or
   <div class="about"><a class="brand" href="${home}">${mark}<bdi>TunisiaData</bdi></a><p>${esc(t.footer.independent)}</p><p>${esc(t.footer.licence)}</p></div>
   <div><h2>${esc(t.footer.project)}</h2><ul><li>${outside(repo, esc(t.footer.code))}</li><li>${outside(`${repo}/issues`, esc(t.footer.issues))}</li><li>${outside(`${repo}/tree/main/bench`, esc(t.footer.questions))}</li></ul></div>
   <div><h2>${esc(t.footer.use)}</h2><ul><li>${link('docs/', t.docs.setup)}</li>${toolIds.map((id) => `<li>${link(`docs/${id}/`, t.tools.list[id].name)}</li>`).join('')}<li>${outside(`${repo}/blob/main/docs/HOW-IT-WORKS.md`, esc(t.footer.guide))}</li></ul></div>
-  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['prayer', 'salary', 'fuel', 'paperwork', 'places'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
+  <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['louage', 'prayer', 'salary', 'fuel', 'paperwork', 'places'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
 </div><div class="wrap base"><span>${esc(t.footer.made)}</span><span>${esc(t.footer.unofficial)}</span></div></footer>
 </body>
 </html>`;
@@ -155,6 +156,9 @@ function demo({ lang, t }: View) {
       field('from', d.from, text('from', 'stations', examples.trains.input.from)) +
       field('to', d.to, text('to', 'stations', examples.trains.input.to)) +
       field('date', d.date, `<input id="date" name="date" type="date" min="${span.valid_from}" max="${span.valid_to}" value="${examples.trains.input.date}" required>`),
+    louage:
+      field('louage-from', d.from, text('from', 'louage-towns', examples.louage.input.from, 'louage-from')) +
+      field('louage-to', d.to, `<input id="louage-to" name="to" list="louage-towns" value="${examples.louage.input.to}" minlength="2" maxlength="80" dir="auto" autocomplete="off" data-optional>`),
     prayer:
       field('prayer-place', d.place, text('place', 'towns', examples.prayer.input.place, 'prayer-place')) +
       field('prayer-date', d.date, `<input id="prayer-date" name="date" type="date" value="${examples.prayer.input.date}" required>`),
@@ -178,7 +182,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'places' ? examples.places.recorded : examples.recorded;
+    const recorded = id === 'places' || id === 'louage' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>
@@ -191,6 +195,7 @@ function demo({ lang, t }: View) {
   }).join('\n  ')}</div>
   <datalist id="towns">${options(towns.map((place) => (lang === 'ar' ? place.ar : place.name)))}</datalist>
   <datalist id="cities">${options(governorates.flatMap((governorate) => [governorate, ...governorate.cities]).map((item) => (lang === 'ar' ? item.ar : item.fr)))}</datalist>
+  <datalist id="louage-towns">${options(louageTowns.map(([fr, ar]) => (lang === 'ar' ? ar : fr)))}</datalist>
   <datalist id="stations">${options(timetable.stations.map((station) => (lang === 'ar' ? station.ar : station.fr)))}</datalist>
   <script type="application/json" id="words">${JSON.stringify({ lang, t: { demo: t.demo, sky: t.sky } }).replace(/</g, '\\u003c')}</script>
 </section>`;
@@ -251,6 +256,14 @@ function directory({ lang, t }: View) {
   ${placeFacts(about(governorate), lang, t)}${governorate.cities.map((city) => `<table class="postal"><caption>${name(city)} <small><bdi dir="ltr">${number(lang, city.population_2024, 0)}</bdi> ${esc(t.docs.people)} · <bdi dir="ltr">${number(lang, Math.round(city.area_km2), 0)} km²</bdi> · ${mapLink(city, t)}</small></caption><thead class="sr"><tr><th scope="col">${esc(t.demo.code)}</th><th scope="col">${esc(t.demo.areas)}</th></tr></thead><tbody>${Object.entries(city.codes).map(([code, places]) => `<tr><td>${digits(code, city.main)}</td><td><bdi>${esc(places.join(', '))}</bdi></td></tr>`).join('') || `<tr><td colspan="2">${esc(t.demo.noCode)}</td></tr>`}<tr><td colspan="2"><small>${esc(t.demo.imadas)}: ${esc(city.imadas.map(([fr, ar]) => (lang === 'ar' ? ar : fr)).join(lang === 'ar' ? '، ' : ', '))}</small></td></tr></tbody></table>`).join('')}</details>`).join('')}`;
 }
 
+/** Every line of every official list, for people who would rather browse than ask. */
+function allFares({ lang, t }: View) {
+  const names = (list: string[]) => list.map((name) => governorates.find(({ fr }) => fr === name)!).map(({ fr, ar }) => esc(lang === 'ar' ? ar : fr)).join(lang === 'ar' ? '، ' : ', ');
+  const end = (item: Record<string, unknown>, what: 'from' | 'to') => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
+  return `<p>${esc(t.docs.allFaresText)}</p>${byList.map(({ governorates: list, url, rows }) => `<details class="codes"><summary><span>${names(list)}</span><small>${rows.length} ${esc(t.docs.lines)}</small>${down}</summary><p class="small"><a href="${esc(url)}">${esc(t.docs.list)}</a></p>
+  ${fares(rows.map((item) => ({ name: `${end(item, 'from')} – ${end(item, 'to')}`, item, official: [item.official_2020], now: [item.estimated_now] })), lang, t)}</details>`).join('')}`;
+}
+
 function docsTool(view: View, id: ToolId) {
   const { t, lang } = view;
   const tool = t.tools.list[id];
@@ -260,6 +273,7 @@ function docsTool(view: View, id: ToolId) {
   return docsPage(view, `docs/${id}/`, tool.name, tool.about, [
     ['asks', t.docs.asks, tool.asks.map((text) => say('p', text, ' class="said"')).join('')],
     ...(id === 'places' ? [['governorates', t.docs.compare, `<p>${esc(t.docs.compareText)}</p>${compare(governorates.map(about), lang, t)}`], ['all', t.docs.allCodes, directory(view)]] as [string, string, string][] : []),
+    ...(id === 'louage' ? [['all', t.docs.allFares, allFares(view)]] as [string, string, string][] : []),
     ['inputs', t.docs.inputs, `<table class="inputs"><thead><tr><th scope="col">${esc(t.docs.input)}</th><th scope="col">${esc(t.docs.meaning)}</th><th scope="col">${esc(t.docs.needed)}</th></tr></thead><tbody>${tool.inputs.map(([name, meaning]) => `<tr><td><code>${name}</code></td><td>${esc(meaning)}</td><td>${esc(required.has(name) ? t.docs.required : t.docs.optional)}</td></tr>`).join('')}</tbody></table>`],
     ['example', t.docs.example, `<p>${esc(t.docs.exampleText)}</p><div class="chat"><div class="turn"><p class="q">${ask(id, input, lang, t)}</p><details class="call" open><summary><code>${toolNames[id]}</code>${down}</summary><pre dir="ltr" tabindex="0">${callText(input)}</pre></details><div class="answer">${draw(id, answer, lang, t)}</div><details class="call"><summary><code>JSON</code>${down}</summary><pre dir="ltr" tabindex="0">${callText(answer)}</pre></details></div></div>`],
     ['limits', t.docs.limits, `<ul>${tool.limits.map((limit) => `<li>${esc(limit)}</li>`).join('')}</ul>`],

@@ -4,6 +4,7 @@ import * as z from 'zod';
 import { findPlace } from '../src/places.ts';
 import { findStations } from '../src/timetable.ts';
 import { input as rateInput } from '../src/tools/exchange-rate.ts';
+import { input as louageInput, stops } from '../src/tools/louage.ts';
 import { input as trainInput } from '../src/tools/trains.ts';
 import { input as weatherInput } from '../src/tools/weather.ts';
 
@@ -34,6 +35,7 @@ const expected = z.discriminatedUnion('tool', [
     after: z.tuple([time, time]).optional(),
     after_optional: z.boolean().default(false),
   }),
+  z.strictObject({ tool: z.literal('tunisia_louage'), from: z.string(), to: z.string() }),
 ]);
 const question = z.string().min(1);
 const caseShape = z.strictObject({
@@ -59,7 +61,15 @@ export interface Grade {
   why: string;
 }
 
-const inputs = { tunisia_exchange_rate: rateInput, tunisia_weather: weatherInput, tunisia_trains: trainInput };
+const inputs = { tunisia_exchange_rate: rateInput, tunisia_weather: weatherInput, tunisia_trains: trainInput, tunisia_louage: louageInput };
+/** A fare is the same both ways, but the model should still keep the direction. */
+const sameStop = (a: string, b: string | undefined) => {
+  try {
+    return b !== undefined && stops(a).join() === stops(b).join();
+  } catch {
+    return false;
+  }
+};
 const sameStations = (a: string, b: string) => {
   try {
     return findStations(a).join() === findStations(b).join();
@@ -85,6 +95,10 @@ function wrongFields(want: Expected, raw: unknown): string[] {
     const got = parsed.data as z.infer<typeof weatherInput>;
     check('place', findPlace(got.place) === findPlace(want.place));
     check('days', got.days >= want.days);
+  } else if (want.tool === 'tunisia_louage') {
+    const got = parsed.data as z.infer<typeof louageInput>;
+    check('from', sameStop(got.from, want.from));
+    check('to', sameStop(want.to, got.to));
   } else {
     const got = parsed.data as z.infer<typeof trainInput>;
     check('from', sameStations(got.from, want.from));

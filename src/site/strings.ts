@@ -7,9 +7,9 @@ export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français',
 
 import { procedureNames, type Procedure } from '../tools/paperwork.ts';
 
-export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'paperwork', 'places'] as const;
+export const toolIds = ['trains', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'paperwork', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places' };
+export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage' };
 
 interface Tool {
   name: string;
@@ -48,7 +48,7 @@ export interface Strings {
   demo: {
     title: string; intro: string; edit: string; amount: string; currency: string; toTnd: string; fromTnd: string; direction: string; place: string; from: string; to: string; date: string;
     /** The question in the speech bubble. {name} is the value of that field. */
-    asks: Record<ToolId | 'ratesBack' | 'salaryFamily' | 'placesTo', string>;
+    asks: Record<ToolId | 'ratesBack' | 'salaryFamily' | 'placesTo' | 'louageFrom', string>;
     check: string; checking: string; saved: string; live: string; failed: string; answered: string; notes: Record<ToolId, string>;
     rate: string; now: string; wind: string; rain: string; noTrain: string; nextTrain: string; more: string; nextDay: string; departs: string; arrives: string; duration: string; train: string;
     prayers: Record<'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', string>; iftar: string; official: string; calculated: string;
@@ -58,6 +58,7 @@ export interface Strings {
     fuel: string; litres: string; perLitre: string; gas: string; confirmed: string; fuels: Record<'unleaded' | 'diesel_sans_soufre' | 'diesel_ordinaire', string>;
     search: string; city: string; code: string; codes: string; areas: string; centre: string; others: string;
     governorate: string; population: string; since2014: string; area: string; density: string; perKm2: string; phone: string; neighbours: string; region: string; map: string; noCode: string; distanceTo: string; straight: string; nearest: string; imadas: string; winds: Record<string, string>;
+    estimated: string; fare2020: string; via: string; line: string; noLine: string; changeAt: string; noChange: string; moreLines: string; mainRoad: string; motorway: string; road: string;
     /** By the English name, which is what the tool returns. */
     regions: Record<string, string>;
   };
@@ -66,7 +67,7 @@ export interface Strings {
   faq: { title: string; list: [question: string, answer: string][] };
   docs: {
     title: string; start: string; onPage: string; intro: string; check: string; checkText: string; trouble: string; troubleText: string; own: string; ownText: string; learn: string; learnText: string; repo: string; guide: string;
-    asks: string; inputs: string; input: string; meaning: string; needed: string; optional: string; required: string; example: string; exampleText: string; compare: string; compareText: string; people: string; allCodes: string; allCodesText: string; source: string; limits: string; setup: string;
+    asks: string; inputs: string; input: string; meaning: string; needed: string; optional: string; required: string; example: string; exampleText: string; compare: string; compareText: string; people: string; allCodes: string; allCodesText: string; allFares: string; allFaresText: string; list: string; lines: string; source: string; limits: string; setup: string;
   };
   footer: { independent: string; project: string; use: string; data: string; code: string; issues: string; questions: string; guide: string; licence: string; made: string; unofficial: string; home: string };
   missing: { title: string; text: string };
@@ -82,7 +83,7 @@ export const strings: Record<Lang, Strings> = {
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -101,7 +102,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?' },
+      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
@@ -113,7 +114,9 @@ export const strings: Record<Lang, Strings> = {
         fuel: 'Set by the government, not live. Premium grades cost more.',
         paperwork: 'These are the ministries’ own lists, but some are old. Check with the office before you go. ID cards and passports will change when the biometric ones start.',
         places: 'Population from the 2024 census. Postal codes are an independent list from 2015, not the Post’s own, so check anything important.',
+        louage: 'The fare for today is our estimate. The official list is from 2020, and fares have risen since. The fare posted at the station is the right one.',
       },
+      estimated: 'estimated today', fare2020: 'Official, 2020', via: 'via', line: 'Line', noLine: 'No direct line on the official lists.', changeAt: 'With a change at', noChange: 'No trip with a single change either.', moreLines: 'more lines', mainRoad: 'main road', motorway: 'motorway', road: 'road',
       rate: 'Rate', now: 'Now', wind: 'wind', rain: 'rain', noTrain: 'No direct train left on this day.', nextTrain: 'Next one:', more: 'more later that day', nextDay: 'next day', departs: 'Departs', arrives: 'Arrives', duration: 'Time', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' }, iftar: 'Iftar', official: 'Official times', calculated: 'Calculated, can be a few minutes off',
       gross: 'Gross a month', year: 'Year', family: 'Head of the family for tax?', yes: 'Yes', no: 'No', children: 'Children under 20 (head of the family only)', net: 'net a month', social: 'Social security', tax: 'Income tax', solidarity: 'Solidarity contribution',
@@ -126,7 +129,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Greater Tunis', 'North East': 'North East', 'North West': 'North West', 'Centre East': 'Centre East', 'Centre West': 'Centre West', 'South East': 'South East', 'South West': 'South West' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Nine lookups. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Ten lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
         prayer: {
           name: 'Prayer times', short: 'The five prayers, and so iftar, for any town and day.',
@@ -163,6 +166,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['The Interior Ministry’s lists date from 2016. An office can ask for more, so check before you go.', 'Biometric ID cards and passports are announced. When they start, the lists can change.', 'We found no official fee for the driving licence or the birth certificate, and the answer says so.', 'Only these 12 papers. For any other, the AI should say it does not know.'],
           inputs: [['procedure', 'The paper: passport, passport_lost, id_card_renewal, police_record and so on'], ['language', 'Language of the answer: en, fr or ar. English if left out']],
           asks: ['chnowa lazemni bech njadded el passeport?', 'I lost my ID card. What do I do?'],
+        },
+        louage: {
+          name: 'Louage fares', short: 'What a seat costs between two towns, and where louages go from yours.',
+          status: 'estimate', covers: '1,410 lines, 395 places',
+          about: 'Gives the fare of a louage between two towns: the official one of 2020, and our estimate for today. It also lists where louages go from a town, and finds where to change when there is no direct line.',
+          source: 'Ministry of Transport', kind: 'Official lists of 15 February 2020, with our own estimate for today',
+          limits: ['Only the 2020 fare is official. Fares rose in December 2022, but we found no new list. We add 15%, which came within 50 millimes of six fares published for Sfax at the time.', 'Another rise was discussed in 2026. We could not confirm it, so the real fare may be higher.', 'Motorway tolls are not included. A bag over 10 kg costs 1 dinar more, and an air-conditioned car can cost more.', 'No departure times: a louage leaves when it is full. We do not know the stations either.', 'For 35 lines, the official lists contradict each other. We show both fares.', 'Zaghouan has no list of its own, so its local lines are missing.'],
+          inputs: [['from', 'Town where the trip starts, in any spelling'], ['to', 'Town where it ends. Every line from the first town if left out']],
+          asks: ['b9addech el louage men tounes lel kef?', 'Where can I go by louage from Béja?', '9addech louage sousse djerba?'],
         },
         places: {
           name: 'Places & postal codes', short: 'Population, area, neighbours and postal codes of every city.',
@@ -215,7 +227,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'Does AI understand Derja?', intro: 'We are testing it. The same 32 questions are asked in five forms, so any difference in the score comes from the language.',
       forms: { arabizi: 'Derja, Arabizi', derja: 'Derja, Arabic letters', msa: 'Standard Arabic', fr: 'French', en: 'English' },
       trap: 'In Derja, سحابة is an umbrella. In standard Arabic, it is a cloud.',
-      traps: [['rate-melyoun', '“Melyoun” counts millimes. It means 1,000 dinars, not a million.'], ['none-louage-price', 'No lookup covers louage prices. The right move is to say so, and call nothing.']],
+      traps: [['rate-melyoun', '“Melyoun” counts millimes. It means 1,000 dinars, not a million.'], ['none-tgm', 'No lookup covers the TGM. The right move is to say so, and call nothing.']],
       status: 'The questions are ready. No AI model has been scored yet.', link: 'See all 32 questions',
     },
     faq: {
@@ -226,7 +238,7 @@ export const strings: Record<Lang, Strings> = {
         ['Is the net salary exact?', 'It is an estimate from the published rules. Your company may add allowances or insurance that change it.'],
         ['Are the train times live?', 'No. They come from the printed timetable. SNCFT’s delays are not included.'],
         ['Why does my bank give me another rate?', 'This is the reference rate between banks. A bank or exchange office sets its own rate and may add a fee.'],
-        ['What about the metro, TGM, buses and louages?', 'Not yet. We only add data we can name a source for.'],
+        ['What about the metro, TGM and buses?', 'Not yet. We only add data we can name a source for.'],
         ['What do you see of my conversation?', 'Only what your AI sends to a lookup, such as a town or an amount. We keep no database of it. Our host, Cloudflare, keeps technical logs for a short time.'],
         ['Is this an official service?', 'No. It is an independent open-source project, not linked to the government, the central bank or SNCFT.'],
       ],
@@ -237,7 +249,7 @@ export const strings: Record<Lang, Strings> = {
       check: 'Check that it works', checkText: 'Start a new chat and ask this. The answer should name the Central Bank of Tunisia.',
       trouble: 'If it fails', troubleText: 'Start a new chat first, because most apps load tools only then. If a source is down, the answer says so. Adding the server a second time will not help.',
       own: 'Run it on your computer', ownText: 'You can also run the whole server yourself. The steps are on GitHub.', learn: 'See how it works', learnText: 'New to MCP? The guide follows one question through the code, with exercises.', repo: 'Open the repository', guide: 'Read the guide',
-      asks: 'You can ask', inputs: 'Inputs', input: 'Input', meaning: 'Meaning', needed: 'Needed?', optional: 'optional', required: 'required', example: 'Example', exampleText: 'A real call and its answer, saved in December 2026.', compare: 'The 24 governorates', compareText: 'From the most people to the fewest, in the census of November 2024.', people: 'people', allCodes: 'All cities and postal codes', allCodesText: 'Every governorate, then every city (délégation), then its postal codes and the places they serve. Open a governorate to see its cities. The code in bold is that of the city centre, when there is a clear one.', source: 'Source', limits: 'Limits', setup: 'Install',
+      asks: 'You can ask', inputs: 'Inputs', input: 'Input', meaning: 'Meaning', needed: 'Needed?', optional: 'optional', required: 'required', example: 'Example', exampleText: 'A real call and its answer, saved in December 2026.', compare: 'The 24 governorates', compareText: 'From the most people to the fewest, in the census of November 2024.', people: 'people', allCodes: 'All cities and postal codes', allCodesText: 'Every governorate, then every city (délégation), then its postal codes and the places they serve. Open a governorate to see its cities. The code in bold is that of the city centre, when there is a clear one.', allFares: 'All lines and fares', allFaresText: 'The official lists, governorate by governorate, in dinars a seat. The first figure is the official fare of 2020, the second our estimate for today. A line runs both ways at the same fare. Zaghouan has no list of its own: look for its lines in the other lists.', list: 'Official list (PDF, in Arabic)', lines: 'lines', source: 'Source', limits: 'Limits', setup: 'Install',
     },
     footer: { independent: 'Independent project. Questions go to the data providers, so leave out private details.', project: 'Project', use: 'Use', data: 'Data', code: 'Source on GitHub', issues: 'Issues', questions: 'Test questions', guide: 'How it works', licence: 'MIT licence. The train and places data are ODbL.', made: 'Made for Tunisia', unofficial: 'Not affiliated with the Tunisian government.', home: 'Home' },
     missing: { title: 'This page doesn’t exist', text: 'The address may be mistyped, or the page has moved.' },
@@ -252,7 +264,7 @@ export const strings: Record<Lang, Strings> = {
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -271,7 +283,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?' },
+      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
@@ -283,7 +295,9 @@ export const strings: Record<Lang, Strings> = {
         fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
         paperwork: 'Ces listes sont celles des ministères, mais certaines sont anciennes. Vérifiez auprès du bureau avant d’y aller. La carte d’identité et le passeport changeront avec les versions biométriques.',
         places: 'Population du recensement de 2024. Les codes postaux viennent d’une liste indépendante de 2015, pas de la Poste : vérifiez si c’est important.',
+        louage: 'Le prix d’aujourd’hui est notre estimation. La liste officielle date de 2020 et les prix ont augmenté depuis. Le bon prix est celui affiché à la station.',
       },
+      estimated: 'estimé aujourd’hui', fare2020: 'Officiel, 2020', via: 'par', line: 'Ligne', noLine: 'Pas de ligne directe dans les listes officielles.', changeAt: 'Avec un changement à', noChange: 'Aucun trajet avec un seul changement non plus.', moreLines: 'autres lignes', mainRoad: 'route nationale', motorway: 'autoroute', road: 'route',
       rate: 'Cours', now: 'Maintenant', wind: 'vent', rain: 'pluie', noTrain: 'Plus de train direct ce jour-là.', nextTrain: 'Le prochain :', more: 'autres plus tard ce jour-là', nextDay: 'le lendemain', departs: 'Départ', arrives: 'Arrivée', duration: 'Durée', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhohr', asr: 'Asr', maghrib: 'Maghreb', isha: 'Icha' }, iftar: 'Iftar', official: 'Heures officielles', calculated: 'Heures calculées, à quelques minutes près',
       gross: 'Brut par mois', year: 'Année', family: 'Chef de famille pour l’impôt ?', yes: 'Oui', no: 'Non', children: 'Enfants de moins de 20 ans (chef de famille seulement)', net: 'net par mois', social: 'Sécurité sociale (CNSS)', tax: 'Impôt sur le revenu', solidarity: 'Contribution de solidarité',
@@ -296,7 +310,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Grand Tunis', 'North East': 'Nord-Est', 'North West': 'Nord-Ouest', 'Centre East': 'Centre-Est', 'Centre West': 'Centre-Ouest', 'South East': 'Sud-Est', 'South West': 'Sud-Ouest' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Neuf recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Dix recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
         prayer: {
           name: 'Heures de prière', short: 'Les cinq prières, donc l’iftar, pour toute ville et tout jour.',
@@ -333,6 +347,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['Les listes du ministère de l’Intérieur datent de 2016. Un bureau peut demander d’autres pièces : vérifiez avant d’y aller.', 'La carte d’identité et le passeport biométriques sont annoncés. À leur lancement, les listes peuvent changer.', 'Nous n’avons pas trouvé de prix officiel pour le permis ni pour l’extrait de naissance, et la réponse le dit.', 'Ces 12 papiers seulement. Pour un autre, l’IA doit dire qu’elle ne sait pas.'],
           inputs: [['procedure', 'Le papier : passport, passport_lost, id_card_renewal, police_record, etc.'], ['language', 'La langue de la réponse : en, fr ou ar. Anglais par défaut']],
           asks: ['J’ai perdu ma CIN, que faire ?', 'chnowa lazemni bech njadded el passeport?'],
+        },
+        louage: {
+          name: 'Prix des louages', short: 'Le prix d’une place entre deux villes, et où vont les louages depuis la vôtre.',
+          status: 'estimation', covers: '1 410 lignes, 395 lieux',
+          about: 'Donne le prix d’un louage entre deux villes : le prix officiel de 2020 et notre estimation pour aujourd’hui. Liste aussi les lignes au départ d’une ville, et trouve où changer quand il n’y a pas de ligne directe.',
+          source: 'Ministère du Transport', kind: 'Listes officielles du 15 février 2020, avec notre estimation pour aujourd’hui',
+          limits: ['Seul le prix de 2020 est officiel. Les prix ont augmenté en décembre 2022, mais nous n’avons pas trouvé de nouvelle liste. Nous ajoutons 15 %, ce qui tombe à 50 millimes près sur six prix publiés à Sfax à l’époque.', 'Une autre hausse a été discutée en 2026. Nous n’avons pas pu la confirmer : le vrai prix peut être plus élevé.', 'Le péage de l’autoroute n’est pas compris. Un bagage de plus de 10 kg coûte 1 dinar de plus, et une voiture climatisée peut coûter plus cher.', 'Pas d’heures de départ : un louage part quand il est plein. Nous ne connaissons pas non plus les stations.', 'Pour 35 lignes, les listes officielles se contredisent. Nous montrons les deux prix.', 'Zaghouan n’a pas de liste : ses lignes locales manquent.'],
+          inputs: [['from', 'La ville de départ, dans l’orthographe que vous voulez'], ['to', 'La ville d’arrivée. Toutes les lignes au départ de la première par défaut']],
+          asks: ['C’est combien le louage de Tunis au Kef ?', '9addech louage sousse djerba?', 'Où peut-on aller en louage depuis Béja ?'],
         },
         places: {
           name: 'Villes et codes postaux', short: 'Population, superficie, voisins et codes postaux de chaque ville.',
@@ -385,7 +408,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'L’IA comprend-elle la derja ?', intro: 'Nous la testons. Les mêmes 32 questions sont posées sous cinq formes : toute différence de score vient donc de la langue.',
       forms: { arabizi: 'Derja, arabizi', derja: 'Derja, lettres arabes', msa: 'Arabe standard', fr: 'Français', en: 'Anglais' },
       trap: 'En derja, سحابة est un parapluie. En arabe standard, c’est un nuage.',
-      traps: [['rate-melyoun', '« Melyoun » compte en millimes. C’est 1 000 dinars, pas un million.'], ['none-louage-price', 'Aucune recherche ne couvre le prix des louages. Il faut le dire, et ne rien appeler.']],
+      traps: [['rate-melyoun', '« Melyoun » compte en millimes. C’est 1 000 dinars, pas un million.'], ['none-tgm', 'Aucune recherche ne couvre le TGM. Il faut le dire, et ne rien appeler.']],
       status: 'Les questions sont prêtes. Aucun modèle d’IA n’a encore été noté.', link: 'Voir les 32 questions',
     },
     faq: {
@@ -396,7 +419,7 @@ export const strings: Record<Lang, Strings> = {
         ['Le salaire net est-il exact ?', 'C’est une estimation à partir des règles publiées. Votre entreprise peut ajouter des indemnités ou une assurance qui le changent.'],
         ['Les horaires des trains sont-ils en temps réel ?', 'Non. Ils viennent des horaires imprimés. Les retards de la SNCFT n’y sont pas.'],
         ['Pourquoi ma banque donne-t-elle un autre cours ?', 'Il s’agit du cours de référence entre banques. Une banque ou un bureau de change fixe le sien et peut ajouter des frais.'],
-        ['Et le métro, le TGM, les bus et les louages ?', 'Pas encore. Nous n’ajoutons que des données dont nous pouvons citer la source.'],
+        ['Et le métro, le TGM et les bus ?', 'Pas encore. Nous n’ajoutons que des données dont nous pouvons citer la source.'],
         ['Que voyez-vous de ma conversation ?', 'Seulement ce que votre IA envoie à une recherche, comme une ville ou un montant. Nous n’en gardons aucune base de données. Notre hébergeur, Cloudflare, garde des journaux techniques pendant une courte durée.'],
         ['Est-ce un service officiel ?', 'Non. C’est un projet indépendant à code ouvert, sans lien avec l’État, la banque centrale ou la SNCFT.'],
       ],
@@ -407,7 +430,7 @@ export const strings: Record<Lang, Strings> = {
       check: 'Vérifier que ça marche', checkText: 'Ouvrez une nouvelle discussion et posez cette question. La réponse doit citer la Banque Centrale de Tunisie.',
       trouble: 'Si ça ne marche pas', troubleText: 'Ouvrez d’abord une nouvelle discussion, car la plupart des applications chargent les outils à ce moment-là. Si une source est en panne, la réponse le dit. Ajouter le serveur une deuxième fois n’aide pas.',
       own: 'Le lancer sur votre ordinateur', ownText: 'Vous pouvez aussi faire tourner tout le serveur vous-même. Les étapes sont sur GitHub.', learn: 'Voir comment ça marche', learnText: 'Vous découvrez MCP ? Le guide, en anglais, suit une question à travers le code, avec des exercices.', repo: 'Ouvrir le dépôt', guide: 'Lire le guide',
-      asks: 'Vous pouvez demander', inputs: 'Paramètres', input: 'Paramètre', meaning: 'Signification', needed: 'Requis ?', optional: 'facultatif', required: 'requis', example: 'Exemple', exampleText: 'Un appel réel et sa réponse, enregistrés en décembre 2026.', compare: 'Les 24 gouvernorats', compareText: 'Du plus peuplé au moins peuplé, au recensement de novembre 2024.', people: 'habitants', allCodes: 'Toutes les villes et tous les codes postaux', allCodesText: 'Chaque gouvernorat, puis chaque ville (délégation), puis ses codes postaux et les lieux desservis. Ouvrez un gouvernorat pour voir ses villes. Le code en gras est celui du centre-ville, quand il y en a un clair.', source: 'Source', limits: 'Limites', setup: 'Installer',
+      asks: 'Vous pouvez demander', inputs: 'Paramètres', input: 'Paramètre', meaning: 'Signification', needed: 'Requis ?', optional: 'facultatif', required: 'requis', example: 'Exemple', exampleText: 'Un appel réel et sa réponse, enregistrés en décembre 2026.', compare: 'Les 24 gouvernorats', compareText: 'Du plus peuplé au moins peuplé, au recensement de novembre 2024.', people: 'habitants', allCodes: 'Toutes les villes et tous les codes postaux', allCodesText: 'Chaque gouvernorat, puis chaque ville (délégation), puis ses codes postaux et les lieux desservis. Ouvrez un gouvernorat pour voir ses villes. Le code en gras est celui du centre-ville, quand il y en a un clair.', allFares: 'Toutes les lignes et tous les prix', allFaresText: 'Les listes officielles, gouvernorat par gouvernorat, en dinars par place. Le premier chiffre est le prix officiel de 2020, le deuxième notre estimation pour aujourd’hui. Le prix est le même dans les deux sens. Zaghouan n’a pas de liste : cherchez ses lignes dans les autres.', list: 'Liste officielle (PDF, en arabe)', lines: 'lignes', source: 'Source', limits: 'Limites', setup: 'Installer',
     },
     footer: { independent: 'Projet indépendant. Les questions partent vers les fournisseurs de données : n’y mettez rien de privé.', project: 'Projet', use: 'Utiliser', data: 'Données', code: 'Code sur GitHub', issues: 'Problèmes', questions: 'Questions de test', guide: 'Comment ça marche', licence: 'Licence MIT. Les données des trains et des villes sont sous ODbL.', made: 'Fait pour la Tunisie', unofficial: 'Sans lien avec l’État tunisien.', home: 'Accueil' },
     missing: { title: 'Cette page n’existe pas', text: 'L’adresse est peut-être mal écrite, ou la page a changé de place.' },
@@ -428,7 +451,7 @@ export const strings: Record<Lang, Strings> = {
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -447,7 +470,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟' },
+      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
@@ -459,7 +482,9 @@ export const strings: Record<Lang, Strings> = {
         fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
         paperwork: 'هذه قائمات الوزارات نفسها، لكن بعضها قديم. تثبّت لدى المركز قبل الذهاب. ستتغير بطاقة التعريف وجواز السفر عند بدء العمل بالنسخ البيومترية.',
         places: 'السكان حسب تعداد 2024. الترقيم البريدي من قائمة مستقلة من سنة 2015 وليست قائمة البريد التونسي، فتثبّت إن كان الأمر مهمًا.',
+        louage: 'سعر اليوم تقدير منّا. القائمة الرسمية من سنة 2020، وارتفعت الأسعار بعدها. السعر الصحيح هو المعلّق في المحطة.',
       },
+      estimated: 'تقدير اليوم', fare2020: 'الرسمي، 2020', via: 'عبر', line: 'الخط', noLine: 'لا يوجد خط مباشر في القائمات الرسمية.', changeAt: 'مع تغيير في', noChange: 'ولا توجد رحلة بتغيير واحد.', moreLines: 'خطوط أخرى', mainRoad: 'الطريق الوطنية', motorway: 'الطريق السيارة', road: 'الطريق',
       rate: 'السعر', now: 'الآن', wind: 'الرياح', rain: 'المطر', noTrain: 'لم يبق قطار مباشر في هذا اليوم.', nextTrain: 'القطار التالي:', more: 'قطارات أخرى لاحقًا في اليوم نفسه', nextDay: 'اليوم التالي', departs: 'الانطلاق', arrives: 'الوصول', duration: 'المدة', train: 'القطار',
       prayers: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, iftar: 'الإفطار', official: 'مواقيت رسمية', calculated: 'مواقيت محسوبة، بفارق دقائق ممكن',
       gross: 'الأجر الخام في الشهر', year: 'السنة', family: 'رئيس العائلة في نظر الجباية؟', yes: 'نعم', no: 'لا', children: 'الأبناء دون 20 سنة (لرئيس العائلة فقط)', net: 'صافٍ في الشهر', social: 'الضمان الاجتماعي (CNSS)', tax: 'الضريبة على الدخل', solidarity: 'المساهمة التضامنية',
@@ -472,7 +497,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'تونس الكبرى', 'North East': 'الشمال الشرقي', 'North West': 'الشمال الغربي', 'Centre East': 'الوسط الشرقي', 'Centre West': 'الوسط الغربي', 'South East': 'الجنوب الشرقي', 'South West': 'الجنوب الغربي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'تسع خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'عشر خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
         prayer: {
           name: 'مواقيت الصلاة', short: 'الصلوات الخمس، ومنها موعد الإفطار، لأي مدينة وأي يوم.',
@@ -509,6 +534,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['تعود قائمات وزارة الداخلية إلى سنة 2016. قد يطلب المركز وثائق أخرى، فتثبّت قبل الذهاب.', 'أُعلن عن بطاقة تعريف وجواز سفر بيومتريين. قد تتغير القائمات عند بدء العمل بهما.', 'لم نجد معلومًا رسميًا لرخصة السياقة ولا لمضمون الولادة، وتقول الإجابة ذلك.', 'هذه الوثائق الاثنتا عشرة فقط. لغيرها، على المساعد أن يقول إنه لا يعرف.'],
           inputs: [['procedure', '‏الوثيقة: passport أو passport_lost أو id_card_renewal أو police_record وغيرها'], ['language', '‏لغة الإجابة: en أو fr أو ar. الإنجليزية إن لم تُذكر']],
           asks: ['شنوة يلزمني باش نجدد الباسبور؟', 'ضاعت بطاقة تعريفي، ماذا أفعل؟'],
+        },
+        louage: {
+          name: 'أسعار اللواج', short: 'سعر المقعد بين مدينتين، وإلى أين يذهب اللواج من مدينتك.',
+          status: 'تقدير', covers: '1410 خطوط و395 مكانًا',
+          about: 'تعطي سعر اللواج بين مدينتين: السعر الرسمي لسنة 2020 وتقديرنا لليوم. وتذكر الخطوط المنطلقة من مدينة ما، وأين يمكن التغيير إن لم يوجد خط مباشر.',
+          source: 'وزارة النقل', kind: 'القائمات الرسمية بتاريخ 15 فيفري 2020، مع تقديرنا لليوم',
+          limits: ['سعر 2020 وحده رسمي. ارتفعت الأسعار في ديسمبر 2022 ولم نجد قائمة جديدة. نضيف 15%، وكان الفارق 50 مليمًا على الأكثر مع ستة أسعار نُشرت في صفاقس وقتها.', 'نوقشت زيادة أخرى سنة 2026 ولم نتمكن من تأكيدها، فقد يكون السعر الحقيقي أعلى.', 'معلوم الطريق السيارة غير محسوب. الحقيبة التي تتجاوز 10 كغ بدينار إضافي، وقد يكون سعر السيارة المكيفة أعلى.', 'دون مواعيد: ينطلق اللواج حين يمتلئ. ولا نعرف المحطات أيضًا.', 'في 35 خطًا تتناقض القائمات الرسمية، فنعرض السعرين.', 'ليست لزغوان قائمة خاصة بها، فخطوطها المحلية ناقصة.'],
+          inputs: [['from', 'مدينة الانطلاق، بأي كتابة'], ['to', 'مدينة الوصول. كل الخطوط من المدينة الأولى إن لم تُذكر']],
+          asks: ['بقداش اللواج من تونس للكاف؟', 'قداش اللواج من سوسة لجربة؟', 'وين نجم نمشي باللواج من باجة؟'],
         },
         places: {
           name: 'المدن والترقيم البريدي', short: 'السكان والمساحة والجيران والترقيم البريدي لكل مدينة.',
@@ -561,7 +595,7 @@ export const strings: Record<Lang, Strings> = {
       title: 'هل يفهم الذكاء الاصطناعي الدارجة؟', intro: 'نحن نختبره. تُطرح الأسئلة نفسها، وعددها 32، بخمس صيغ، فيكون كل فرق في النتيجة سببه اللغة.',
       forms: { arabizi: 'الدارجة بالعربيزي', derja: 'الدارجة بحروف عربية', msa: 'العربية الفصحى', fr: 'الفرنسية', en: 'الإنجليزية' },
       trap: 'السحابة في الدارجة هي المظلة، وفي الفصحى هي الغيمة.',
-      traps: [['rate-melyoun', '«المليون» هنا بالمليمات، أي 1000 دينار وليس مليون دينار.'], ['none-louage-price', 'لا توجد خدمة تعرف أسعار اللواج. الصواب أن يقول ذلك ولا يستدعي شيئًا.']],
+      traps: [['rate-melyoun', '«المليون» هنا بالمليمات، أي 1000 دينار وليس مليون دينار.'], ['none-tgm', 'لا توجد خدمة تعرف مواعيد TGM. الصواب أن يقول ذلك ولا يستدعي شيئًا.']],
       status: 'الأسئلة جاهزة. لم يُقيَّم أي نموذج بعد.', link: 'شاهد الأسئلة كلها',
     },
     faq: {
@@ -572,7 +606,7 @@ export const strings: Record<Lang, Strings> = {
         ['هل الأجر الصافي دقيق؟', 'هو تقدير من القواعد المنشورة. قد تضيف مؤسستك منحًا أو تأمينًا يغيّرانه.'],
         ['هل مواعيد القطارات مباشرة؟', 'لا. هي من الجدول المطبوع، ولا تشمل التأخيرات.'],
         ['لماذا يعطيني البنك سعرًا آخر؟', 'هذا هو السعر المرجعي بين البنوك. يحدد كل بنك أو مكتب صرف سعره وقد يضيف رسومًا.'],
-        ['وماذا عن المترو وTGM والحافلات واللواج؟', 'ليس بعد. لا نضيف إلا بيانات نستطيع ذكر مصدرها.'],
+        ['وماذا عن المترو وTGM والحافلات؟', 'ليس بعد. لا نضيف إلا بيانات نستطيع ذكر مصدرها.'],
         ['ماذا ترون من محادثتي؟', 'فقط ما يرسله مساعدك إلى الخدمة، مثل مدينة أو مبلغ. لا نحتفظ به في قاعدة بيانات. يحتفظ مستضيفنا Cloudflare بسجلات تقنية لمدة قصيرة.'],
         ['هل هذه خدمة رسمية؟', 'لا. هذا مشروع مستقل مفتوح المصدر، لا صلة له بالدولة أو البنك المركزي أو SNCFT.'],
       ],
@@ -583,7 +617,7 @@ export const strings: Record<Lang, Strings> = {
       check: 'تأكد من أنه يعمل', checkText: 'ابدأ محادثة جديدة واطرح هذا السؤال. يجب أن تذكر الإجابة البنك المركزي التونسي.',
       trouble: 'إن لم يعمل', troubleText: 'ابدأ محادثة جديدة أولًا، لأن معظم التطبيقات تحمّل الأدوات عندها. إن تعطل مصدر، فستقول الإجابة ذلك. إضافة الخادم مرة ثانية لن تفيد.',
       own: 'شغّله على حاسوبك', ownText: 'يمكنك أيضًا تشغيل الخادم كله بنفسك. الخطوات على GitHub.', learn: 'اعرف كيف يعمل', learnText: 'هل MCP جديد عليك؟ يتتبع الدليل، بالإنجليزية، سؤالًا واحدًا عبر الشيفرة مع تمارين.', repo: 'افتح المستودع', guide: 'اقرأ الدليل',
-      asks: 'يمكنك أن تسأل', inputs: 'المدخلات', input: 'المدخل', meaning: 'المعنى', needed: 'مطلوب؟', optional: 'اختياري', required: 'مطلوب', example: 'مثال', exampleText: 'استدعاء حقيقي وإجابته، حُفظا في ديسمبر 2026.', compare: 'الولايات الأربع والعشرون', compareText: 'من الأكثر سكانًا إلى الأقل، حسب تعداد نوفمبر 2024.', people: 'ساكن', allCodes: 'كل المدن والرموز البريدية', allCodesText: 'كل ولاية، ثم كل مدينة (معتمدية)، ثم رموزها والأماكن التابعة لها. افتح ولاية لترى مدنها. الرمز المكتوب بخط غليظ هو رمز مركز المدينة، إن كان واضحًا. أسماء الأحياء متوفرة بالحروف اللاتينية فقط، أما العمادات فبالعربية.', source: 'المصدر', limits: 'الحدود', setup: 'التركيب',
+      asks: 'يمكنك أن تسأل', inputs: 'المدخلات', input: 'المدخل', meaning: 'المعنى', needed: 'مطلوب؟', optional: 'اختياري', required: 'مطلوب', example: 'مثال', exampleText: 'استدعاء حقيقي وإجابته، حُفظا في ديسمبر 2026.', compare: 'الولايات الأربع والعشرون', compareText: 'من الأكثر سكانًا إلى الأقل، حسب تعداد نوفمبر 2024.', people: 'ساكن', allCodes: 'كل المدن والرموز البريدية', allCodesText: 'كل ولاية، ثم كل مدينة (معتمدية)، ثم رموزها والأماكن التابعة لها. افتح ولاية لترى مدنها. الرمز المكتوب بخط غليظ هو رمز مركز المدينة، إن كان واضحًا. أسماء الأحياء متوفرة بالحروف اللاتينية فقط، أما العمادات فبالعربية.', allFares: 'كل الخطوط والأسعار', allFaresText: 'القائمات الرسمية ولاية بولاية، بالدينار للمقعد الواحد. الرقم الأول هو السعر الرسمي لسنة 2020، والثاني تقديرنا لليوم. السعر نفسه في الاتجاهين. ليست لزغوان قائمة خاصة بها، فابحث عن خطوطها في بقية القائمات.', list: 'القائمة الرسمية (PDF)', lines: 'خطًا', source: 'المصدر', limits: 'الحدود', setup: 'التركيب',
     },
     footer: { independent: 'مشروع مستقل. تُرسل الأسئلة إلى مزوّدي البيانات، فلا تضع فيها معلومات خاصة.', project: 'المشروع', use: 'الاستعمال', data: 'البيانات', code: 'الشيفرة على GitHub', issues: 'المشاكل', questions: 'أسئلة الاختبار', guide: 'كيف يعمل', licence: 'رخصة MIT. بيانات القطارات والمدن برخصة ODbL.', made: 'صُنع من أجل تونس', unofficial: 'لا صلة له بالدولة التونسية.', home: 'الرئيسية' },
     missing: { title: 'هذه الصفحة غير موجودة', text: 'ربما كُتب العنوان خطأ، أو نُقلت الصفحة.' },

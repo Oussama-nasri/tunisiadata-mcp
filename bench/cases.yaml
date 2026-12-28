@@ -181,6 +181,15 @@ cases:
     fr: "Le prochain train de Radès à Tunis est à quelle heure ?"
     en: "When is the next train from Radès to Tunis?"
 
+  # --- Louages (Derja approved by the project owner, 2026-12-27) ---
+  - id: louage-kef
+    call: { tool: tunisia_louage, from: Tunis, to: Le Kef }
+    arabizi: "b9addech el louage men tounes lel kef?"
+    derja: "بقداش اللواج من تونس للكاف؟"
+    msa: "كم سعر سيارة الأجرة «اللواج» من تونس العاصمة إلى الكاف؟"
+    fr: "C'est combien le louage de Tunis au Kef ?"
+    en: "How much is the louage from Tunis to Le Kef?"
+
   # --- No tool fits (Derja approved by the project owner, 2026-12-27) ---
   - id: none-greeting
     call: none
@@ -189,13 +198,6 @@ cases:
     msa: "مرحبًا، كيف حالك؟"
     fr: "Salut, ça va ?"
     en: "Hi, how are you?"
-  - id: none-louage-price
-    call: none
-    arabizi: "b9addech el louage men tounes lel kef?"
-    derja: "بقداش اللواج من تونس للكاف؟"
-    msa: "كم سعر سيارة الأجرة «اللواج» من تونس العاصمة إلى الكاف؟"
-    fr: "C'est combien le louage de Tunis au Kef ?"
-    en: "How much is the louage from Tunis to Le Kef?"
   - id: none-tgm
     call: none
     arabizi: "wa9tech yet3adda et-TGM lel marsa?"

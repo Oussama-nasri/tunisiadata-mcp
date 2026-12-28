@@ -56,6 +56,7 @@ describe('the grader', () => {
     ['a dropped hour', 'train-after-five', trains({ from: 'Tunis', to: 'Sfax' }), 'after'],
     ['a town the server cannot find', 'train-gabes', trains({ from: 'Tunis', to: 'Atlantis' }), 'to'],
     ['millimes read as dinars', 'rate-melyoun', [{ name: 'tunisia_exchange_rate', input: { currency: 'EUR', amount: 1e6, direction: 'from_tnd' } }], 'amount'],
+    ['a louage the wrong way round', 'louage-kef', [{ name: 'tunisia_louage', input: { from: 'el kef', to: 'tounes' } }], 'from, to'],
     ['too few days', 'weather-friday', [{ name: 'tunisia_weather', input: { place: 'Mahdia' } }], 'days'],
     ['input the server would reject', 'weather-friday', [{ name: 'tunisia_weather', input: { place: 'Mahdia', days: 30 } }], 'invalid input'],
   ])('rejects %s', (_, id, calls, why) => {
@@ -78,7 +79,7 @@ describe('a run', () => {
     expect(new Set(list.map((request) => request.custom_id)).size).toBe(list.length);
     for (const { custom_id } of list) expect(custom_id).toMatch(/^[\w-]{1,64}$/);
     expect(list[0]!.params.system).toContain('Monday 28 December 2026');
-    expect(list[0]!.params.tools).toHaveLength(9);
+    expect(list[0]!.params.tools).toHaveLength(10);
   });
 
   test('collects batch answers in order and keeps failures out of the score', async () => {
@@ -114,8 +115,8 @@ describe('the report', () => {
     const rows = cases.flatMap((item) => forms.map((form) => row(item, form, form === 'arabizi' ? [] : gold(item.call))));
     const text = report(cases, rows, false);
     expect(text).toContain('Draft.');
-    expect(text).toMatch(/\| m \| 28% \| 100% \| 100% \| 100% \| 100% \|/);
-    expect(text).toMatch(/\| m \| -72 \(-\d+ to -\d+\) \| 0 \(0 to 0\) \|/);
+    expect(text).toMatch(/\| m \| 25% \| 100% \| 100% \| 100% \| 100% \|/);
+    expect(text).toMatch(/\| m \| -75 \(-\d+ to -\d+\) \| 0 \(0 to 0\) \|/);
   });
   test('refuses answers to a question that was reworded since', () => {
     expect(() => report(cases, [{ ...row(cases[0]!, 'en', []), question: 'old' }], true)).toThrow('changed since');

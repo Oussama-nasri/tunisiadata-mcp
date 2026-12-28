@@ -160,16 +160,39 @@ function places(answer, lang, t) {
   ${answer.more_codes ? `<p class="line">+ ${esc(answer.more_codes)} ${esc(t.demo.others)}</p>` : ''}`;
 }
 
+/** Towns and roads a line passes. The tool names roads in English. @param {any} item @param {string} lang @param {Strings} t */
+const passing = (item, lang, t) => item.via.map((/** @type {string} */ name, /** @type {number} */ i) => esc(name === 'motorway' ? t.demo.motorway : name === 'main road' ? t.demo.mainRoad : name.startsWith('road ') ? `${t.demo.road} ${name.slice(5)}` : lang === 'ar' ? item.via_ar[i] : name)).join(lang === 'ar' ? '، ' : ', ');
+/** Louage lines, with the official fare and the estimate. @param {{ name: string, item: any, official: number[], now: number[] }[]} rows Names are HTML already. @param {string} lang @param {Strings} t */
+export const fares = (rows, lang, t) =>
+  table([t.demo.line, t.demo.fare2020, `≈ ${t.demo.estimated}`], rows.map(({ name, item, official, now }) => `<tr><td>${name}${item.via?.length ? ` <small>${esc(t.demo.via)} ${passing(item, lang, t)}</small>` : ''}</td>${[official, now].map((list) => `<td>${ltr(list.map((value) => esc(number(lang, value, 3))).join(' / '))}</td>`).join('')}</tr>`).join(''), 'fares');
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function louage(answer, lang, t) {
+  const arrow = lang === 'ar' ? '←' : '→';
+  /** @param {any} item @param {string} what */
+  const name = (item, what) => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
+  if (!answer.fares.length)
+    return `<p class="line"><b>${esc(t.demo.noLine)}</b></p>${answer.with_change.length ? fares(answer.with_change.map((/** @type {any} */ item) => ({ name: `${esc(t.demo.changeAt)} ${name(item, 'at')}`, item, official: [item.official_2020], now: [item.estimated_now] })), lang, t) : `<p class="line">${esc(t.demo.noChange)}</p>`}`;
+  const [first] = answer.fares;
+  const ends = new Set(answer.fares.map((/** @type {any} */ item) => item.to));
+  const one = ends.size === 1 && answer.fares.every((/** @type {any} */ item) => item.from === first.from);
+  const all = answer.fares.flatMap((/** @type {any} */ item) => item.prices.map((/** @type {any} */ price) => price.estimated_now));
+  const range = [...new Set([Math.min(...all), Math.max(...all)])];
+  const rows = answer.fares.map((/** @type {any} */ item) => ({ name: `${name(item, 'from')} ${arrow} ${name(item, 'to')}`, item, official: item.prices.map((/** @type {any} */ price) => price.official_2020), now: item.prices.map((/** @type {any} */ price) => price.estimated_now) }));
+  return `${one ? `<p class="figure">${ltr(`≈ ${range.map((value) => esc(number(lang, value, 3))).join(' – ')} <small>TND</small>`)} <small>${esc(t.demo.estimated)}</small></p>` : ''}
+  ${fares(rows, lang, t)}${answer.more_fares ? `<p class="line">+ ${esc(answer.more_fares)} ${esc(t.demo.moreLines)}</p>` : ''}`;
+}
+
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : asks[tool];
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

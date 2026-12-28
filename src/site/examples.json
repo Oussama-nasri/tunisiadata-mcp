@@ -554,5 +554,48 @@
         "More than one postal code fits. Give the one of the person’s neighbourhood, or ask which it is; the main code is that of the centre."
       ]
     }
+  },
+  "louage": {
+    "recorded": "2026-12-28",
+    "input": {
+      "from": "Tunis",
+      "to": "Sfax"
+    },
+    "answer": {
+      "fares": [
+        {
+          "from": "Tunis",
+          "from_ar": "تونس",
+          "to": "Sfax",
+          "to_ar": "صفاقس",
+          "via": [],
+          "via_ar": [],
+          "prices": [
+            {
+              "official_2020": 18.8,
+              "estimated_now": 21.6,
+              "lists": [
+                "Tunis",
+                "Sfax"
+              ]
+            }
+          ]
+        }
+      ],
+      "more_fares": 0,
+      "with_change": [],
+      "source": {
+        "name": "Ministère du Transport, louage fares of 15 February 2020",
+        "url": "https://www.transport.tn/uploads/tarif/2020/Tunis-2020.pdf",
+        "licence": "No reuse terms found; the ministry publishes the fares"
+      },
+      "freshness": "published",
+      "notes": [
+        "Two prices, and only one is official. official_2020 is the ministry’s last full list that we found. Fares rose on 15 December 2022 without a new list, so estimated_now is our own estimate: the 2020 fare plus 15%. It came within 50 millimes of six fares published for Sfax that month. Say \"about\", and that the fare posted at the station is the right one.",
+        "Another rise was under discussion in 2026. We could not confirm that it was applied, so the real fare may be higher.",
+        "For one seat, one way; the fare back is the same. Motorway tolls are not included. Since December 2022, a bag over 10 kg costs 1 dinar more, and an air-conditioned car can cost 12 to 15% more.",
+        "Louages leave when they are full. There is no timetable, and we do not know the stations, so do not invent a departure time or a station."
+      ]
+    }
   }
 }
