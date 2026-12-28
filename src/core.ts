@@ -62,11 +62,13 @@ export async function getJson(
   provider: string,
   url: URL,
   cacheSeconds: number,
+  headers: Record<string, string> = {},
 ): Promise<{ status: number; body: unknown }> {
   let response: Response;
   let body: unknown;
   try {
     response = await deps.fetch(url.href, {
+      headers,
       signal: AbortSignal.timeout(8000),
       // Keep errors out of the cache: a short outage should not last an hour.
       cf: { cacheTtlByStatus: { '200-299': cacheSeconds, '300-599': 0 }, cacheEverything: true },

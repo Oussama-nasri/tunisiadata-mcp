@@ -13,7 +13,7 @@
 | *win famma pharmacie de nuit fi Sfax?* | `tunisia_pharmacies` | [pharmaciedegarde.tn](https://www.pharmaciedegarde.tn/), read live |
 | *kifech nemchi men sfax l tounes ghodwa?* | `tunisia_trip` | SNCFT and SNTRI timetables, SNCFT’s typical fares, the ministry’s louage fares with an estimate |
 | *9addech el euro lyoum?* | `tunisia_exchange_rate` | Banque Centrale de Tunisie, through [Frankfurter](https://frankfurter.dev/providers/bct/) |
-| *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
+| *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/), or [MET Norway](https://api.met.no/) when it does not answer |
 | *Prochain train Tunis – Sousse ?* | `tunisia_trains` | SNCFT timetables, transcribed by [Thniya](https://github.com/mohamedelhafi/thniya) |
 | *wa9tech ekher TGM lel marsa?* | `tunisia_metro_bus` | [TRANSTU](https://www.transtu.tn/fr/0143-marche-horaire-hiver-2026-2027.html) winter posters, with stops from its open data through Thniya |
 | *Quel car pour Tozeur ce soir ?* | `tunisia_intercity_bus` | [SNTRI](https://www.sntri.com.tn/) timetables |
@@ -106,7 +106,8 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
 - **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.
 - **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only, except the 2,083 official areas (imadas), which also work in Arabic. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.
-- **Weather:** a model forecast, not an official warning. Open-Meteo's free service is for non-commercial use, up to 10,000 calls a day.
+- **Weather:** a model forecast, not an official warning. Open-Meteo's free service is for non-commercial use, up to 10,000 calls a day. When it refuses or is down, the forecast comes from MET Norway (CC BY 4.0), without the chance of rain, and for today only from the present hour on.
+- **INM (prayer times):** its [terms](https://www.meteo.tn/fr/droits-de-reproduction) ask for a written agreement before its services are passed on to others. We have not asked for it yet.
 
 ## Develop
 

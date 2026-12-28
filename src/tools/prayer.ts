@@ -94,7 +94,7 @@ export function registerPrayer(server: McpServer, deps: Deps) {
         ...times,
         ramadan,
         source: official
-          ? { name: 'Institut National de la Météorologie (INM)', url: 'https://www.meteo.tn/fr/heures-prieres', licence: 'No reuse terms found; INM publishes the times' }
+          ? { name: 'Institut National de la Météorologie (INM)', url: 'https://www.meteo.tn/fr/heures-prieres', licence: 'INM asks for its written agreement before its services are passed on: https://www.meteo.tn/fr/droits-de-reproduction' }
           : { name: 'Calculated with adhan-js, at sun angles of 18°', url: 'https://github.com/batoulapps/adhan-js', licence: 'MIT' },
         freshness: official ? ('published' as const) : ('calculated' as const),
         notes,

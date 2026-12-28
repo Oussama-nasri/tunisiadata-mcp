@@ -2,6 +2,8 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { expectShape, getJson, provenance, ToolError, type Deps } from '../core.ts';
 import { findPlace, places } from '../places.ts';
+import { metForecast, source as metSource } from './met-norway.ts';
+import { point } from './places.ts';
 
 const provider = 'Open-Meteo';
 
@@ -38,7 +40,7 @@ const output = z.object({
       min_c: z.number(),
       max_c: z.number(),
       rain_mm: z.number(),
-      rain_chance_percent: z.number().nullable(),
+      rain_chance_percent: z.number().nullable().describe('Null: the source does not give it'),
       max_wind_kmh: z.number(),
     }),
   ),
@@ -73,10 +75,19 @@ export async function locate(deps: Deps, name: string) {
 
   const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
   url.search = new URLSearchParams({ name, count: '10', countryCode: 'TN' }).toString();
-  const { status, body } = await getJson(deps, provider, url, 86_400);
-  if (status !== 200) throw new ToolError(`${provider} could not search for "${name}" (HTTP ${status}).`);
+  let answer: z.infer<typeof placesShape>;
+  try {
+    const { status, body } = await getJson(deps, provider, url, 86_400);
+    if (status !== 200) throw new ToolError(`HTTP ${status}`);
+    answer = expectShape(provider, placesShape, body);
+  } catch (error) {
+    if (!(error instanceof ToolError)) throw error;
+    // Without their search, our own map still knows the delegations and neighbourhoods.
+    const { lat, lon, end } = point(name);
+    return { label: end.name === end.governorate ? end.name : `${end.name}, ${end.governorate}`, lat, lon };
+  }
   // PPL* = populated places. This drops airports, mountain passes and the country itself.
-  const found = expectShape(provider, placesShape, body).results.find(
+  const found = answer.results.find(
     (result) => result.country_code === 'TN' && result.feature_code.startsWith('PPL'),
   );
   if (!found)
@@ -84,8 +95,7 @@ export async function locate(deps: Deps, name: string) {
   return { label: [found.name, found.admin1].filter(Boolean).join(', '), lat: found.latitude, lon: found.longitude };
 }
 
-/** The forecast from today on. */
-export async function forecast(deps: Deps, spot: { label: string; lat: number; lon: number }, days: number) {
+async function openMeteo(deps: Deps, spot: { lat: number; lon: number }, days: number) {
   const url = new URL('https://api.open-meteo.com/v1/forecast');
   url.search = new URLSearchParams({
     latitude: String(spot.lat),
@@ -100,9 +110,6 @@ export async function forecast(deps: Deps, spot: { label: string; lat: number; l
   const { current, daily } = expectShape(provider, forecastShape, body);
 
   return {
-    place: spot.label,
-    latitude: spot.lat,
-    longitude: spot.lon,
     current: {
       time: current.time,
       conditions: describe(current.weather_code),
@@ -121,6 +128,17 @@ export async function forecast(deps: Deps, spot: { label: string; lat: number; l
   };
 }
 
+/** The forecast from today on. When Open-Meteo is down or its free calls of the day are used up, it comes from MET Norway. */
+export async function forecast(deps: Deps, spot: { label: string; lat: number; lon: number }, days: number) {
+  const where = { place: spot.label, latitude: spot.lat, longitude: spot.lon };
+  try {
+    return { ...where, ...(await openMeteo(deps, spot, days)), source: { name: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/', licence: 'CC BY 4.0; free for non-commercial use' }, notes: [] };
+  } catch (error) {
+    if (!(error instanceof ToolError)) throw error;
+  }
+  return { ...where, ...(await metForecast(deps, spot, days)), source: metSource, notes: ['The weather comes from MET Norway, the backup source. It gives no chance of rain, and for today only the hours that are left.'] };
+}
+
 export function registerWeather(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_weather',
@@ -135,11 +153,11 @@ export function registerWeather(server: McpServer, deps: Deps) {
     },
     async ({ place, days }) => {
       const spot = await locate(deps, place);
+      const { notes, ...sky } = await forecast(deps, spot, days);
       const structuredContent = {
-        ...(await forecast(deps, spot, days)),
-        source: { name: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/', licence: 'CC BY 4.0; free for non-commercial use' },
+        ...sky,
         freshness: 'forecast' as const,
-        notes: ['Computed by weather models, the current conditions included. For official warnings, check the national weather service (INM, meteo.tn).'],
+        notes: [...notes, 'Computed by weather models, the current conditions included. For official warnings, check the national weather service (INM, meteo.tn).'],
       };
       return { content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
     },
