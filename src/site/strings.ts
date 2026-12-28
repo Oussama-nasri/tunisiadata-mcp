@@ -7,9 +7,9 @@ export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français',
 
 import { procedureNames, type Procedure } from '../tools/paperwork.ts';
 
-export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'paperwork', 'postal'] as const;
+export const toolIds = ['trains', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'paperwork', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', postal: 'tunisia_postal_codes' };
+export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places' };
 
 interface Tool {
   name: string;
@@ -57,13 +57,16 @@ export interface Strings {
     procedure: string; papers: Record<Procedure, string>; fee: string; time: string; where: string; abroad: string; online: string; unknown: string; lastRead: string;
     fuel: string; litres: string; perLitre: string; gas: string; confirmed: string; fuels: Record<'unleaded' | 'diesel_sans_soufre' | 'diesel_ordinaire', string>;
     search: string; city: string; code: string; codes: string; areas: string; centre: string; others: string;
+    governorate: string; population: string; since2014: string; area: string; density: string; perKm2: string; phone: string; neighbours: string; region: string; map: string; noCode: string;
+    /** By the English name, which is what the tool returns. */
+    regions: Record<string, string>;
   };
   tools: { title: string; intro: string; list: Record<ToolId, Tool> };
   derja: { title: string; intro: string; forms: Record<'arabizi' | 'derja' | 'msa' | 'fr' | 'en', string>; trap: string; traps: [id: string, why: string][]; status: string; link: string };
   faq: { title: string; list: [question: string, answer: string][] };
   docs: {
     title: string; start: string; onPage: string; intro: string; check: string; checkText: string; trouble: string; troubleText: string; own: string; ownText: string; learn: string; learnText: string; repo: string; guide: string;
-    asks: string; inputs: string; input: string; meaning: string; needed: string; optional: string; required: string; example: string; exampleText: string; allCodes: string; allCodesText: string; source: string; limits: string; setup: string;
+    asks: string; inputs: string; input: string; meaning: string; needed: string; optional: string; required: string; example: string; exampleText: string; compare: string; compareText: string; people: string; allCodes: string; allCodesText: string; source: string; limits: string; setup: string;
   };
   footer: { independent: string; project: string; use: string; data: string; code: string; issues: string; questions: string; guide: string; licence: string; made: string; unofficial: string; home: string };
   missing: { title: string; text: string };
@@ -73,13 +76,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -98,7 +101,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', postal: 'Postal code: {search}' },
+      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
@@ -109,7 +112,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'Days off of the public administration. Religious dates can move by a day.',
         fuel: 'Set by the government, not live. Premium grades cost more.',
         paperwork: 'These are the ministries’ own lists, but some are old. Check with the office before you go. ID cards and passports will change when the biometric ones start.',
-        postal: 'An independent list from 2015, not the Post’s own. It misses some offices, so check anything important.',
+        places: 'Population from the 2024 census. Postal codes are an independent list from 2015, not the Post’s own, so check anything important.',
       },
       rate: 'Rate', now: 'Now', wind: 'wind', rain: 'rain', noTrain: 'No direct train left on this day.', nextTrain: 'Next one:', more: 'more later that day', nextDay: 'next day', departs: 'Departs', arrives: 'Arrives', duration: 'Time', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' }, iftar: 'Iftar', official: 'Official times', calculated: 'Calculated, can be a few minutes off',
@@ -118,6 +121,8 @@ export const strings: Record<Lang, Strings> = {
       procedure: 'Paper', papers: procedureNames('en'), fee: 'Fee', time: 'Time', where: 'Where', abroad: 'If you live abroad', online: 'Online', unknown: 'No official figure found', lastRead: 'We last read the official pages on',
       fuel: 'Fuel', litres: 'Litres', perLitre: 'A litre', gas: 'Gas bottle, 13 kg', confirmed: 'Last official confirmation:', fuels: { unleaded: 'Unleaded petrol', diesel_sans_soufre: 'Sulphur-free diesel', diesel_ordinaire: 'Ordinary diesel' },
       search: 'City, neighbourhood or code', city: 'City', code: 'Code', codes: 'Postal codes', areas: 'Neighbourhoods and villages', centre: 'centre', others: 'more',
+      governorate: 'Governorate', population: 'Population', since2014: 'since 2014', area: 'Area', density: 'Density', perKm2: 'people per km²', phone: 'Landlines start with', neighbours: 'Next to', region: 'Region', map: 'Map', noCode: 'No postal code in our list',
+      regions: { 'Greater Tunis': 'Greater Tunis', 'North East': 'North East', 'North West': 'North West', 'Centre East': 'Centre East', 'Centre West': 'Centre West', 'South East': 'South East', 'South West': 'South West' },
     },
     tools: {
       title: 'What your AI can look up', intro: 'Nine lookups. Each one says where its facts come from and what it can’t tell you.',
@@ -158,14 +163,14 @@ export const strings: Record<Lang, Strings> = {
           inputs: [['procedure', 'The paper: passport, passport_lost, id_card_renewal, police_record and so on'], ['language', 'Language of the answer: en, fr or ar. English if left out']],
           asks: ['chnowa lazemni bech njadded el passeport?', 'I lost my ID card. What do I do?'],
         },
-        postal: {
-          name: 'Postal codes', short: 'By governorate, city or neighbourhood. Or where a code belongs.',
-          status: 'published', covers: '24 governorates, 261 cities',
-          about: 'Finds the postal code of a governorate, a city, a neighbourhood or a village in Tunisia. It also works the other way: give it a code and it says which places have it.',
-          source: 'TuniPost and map-tunisia', kind: 'Independent list from 2015, with official city names',
-          limits: ['It is not the Tunisian Post’s own list. It misses some post offices and recent neighbourhoods, so check anything important with the post office.', 'A city often has several codes. The one you need is that of the neighbourhood.', 'Governorates and cities work in Arabic too. Neighbourhoods are in Latin letters only.'],
-          inputs: [['search', 'A governorate, city, neighbourhood or 4-digit code'], ['governorate', 'Search in this governorate only. All of Tunisia if left out']],
-          asks: ['chnowa el code postal mta3 hammamet?', 'Where is 2037?'],
+        places: {
+          name: 'Places & postal codes', short: 'Population, area, neighbours and postal codes of every city.',
+          status: 'published', covers: '24 governorates, 278 cities',
+          about: 'Gives the facts about a governorate or a city: how many people live there, its area, its region, its neighbours, its phone area code, where it is, and its postal codes. It also finds the postal code of a neighbourhood or a village, and says where a code belongs.',
+          source: 'INS census, OpenStreetMap and TuniPost', kind: 'Census of 2024, map areas, and an independent list of postal codes from 2015',
+          limits: ['The postal codes are not the Tunisian Post’s own list. It misses some post offices and recent neighbourhoods, so check anything important with the post office.', 'A city often has several postal codes. The one you need is that of the neighbourhood.', 'Areas are measured on the map. Official figures can differ a little, and more for Tunis, with its lakes.', 'Governorates and cities work in Arabic too. Neighbourhoods are in Latin letters only.', 'About 20 cities were created after 2015, so some of their neighbourhoods are still listed under the city next door.'],
+          inputs: [['search', 'A governorate, city, neighbourhood or 4-digit postal code. Tunisia compares all 24 governorates'], ['governorate', 'Search in this governorate only. All of Tunisia if left out']],
+          asks: ['chnowa el code postal mta3 hammamet?', 'Which governorate grew the most since 2014?'],
         },
         fuel: {
           name: 'Fuel prices', short: 'Petrol, diesel and the gas bottle. Cost of a full tank.',
@@ -231,22 +236,22 @@ export const strings: Record<Lang, Strings> = {
       check: 'Check that it works', checkText: 'Start a new chat and ask this. The answer should name the Central Bank of Tunisia.',
       trouble: 'If it fails', troubleText: 'Start a new chat first, because most apps load tools only then. If a source is down, the answer says so. Adding the server a second time will not help.',
       own: 'Run it on your computer', ownText: 'You can also run the whole server yourself. The steps are on GitHub.', learn: 'See how it works', learnText: 'New to MCP? The guide follows one question through the code, with exercises.', repo: 'Open the repository', guide: 'Read the guide',
-      asks: 'You can ask', inputs: 'Inputs', input: 'Input', meaning: 'Meaning', needed: 'Needed?', optional: 'optional', required: 'required', example: 'Example', exampleText: 'A real call and its answer, saved in December 2026.', allCodes: 'All postal codes', allCodesText: 'Every governorate, then every city (délégation), then its codes and the places they serve. Open a governorate to see its cities. The code in bold is that of the city centre, when there is a clear one.', source: 'Source', limits: 'Limits', setup: 'Install',
+      asks: 'You can ask', inputs: 'Inputs', input: 'Input', meaning: 'Meaning', needed: 'Needed?', optional: 'optional', required: 'required', example: 'Example', exampleText: 'A real call and its answer, saved in December 2026.', compare: 'The 24 governorates', compareText: 'From the most people to the fewest, in the census of November 2024.', people: 'people', allCodes: 'All cities and postal codes', allCodesText: 'Every governorate, then every city (délégation), then its postal codes and the places they serve. Open a governorate to see its cities. The code in bold is that of the city centre, when there is a clear one.', source: 'Source', limits: 'Limits', setup: 'Install',
     },
-    footer: { independent: 'Independent project. Questions go to the data providers, so leave out private details.', project: 'Project', use: 'Use', data: 'Data', code: 'Source on GitHub', issues: 'Issues', questions: 'Test questions', guide: 'How it works', licence: 'MIT licence. The train data and city names are ODbL.', made: 'Made for Tunisia', unofficial: 'Not affiliated with the Tunisian government.', home: 'Home' },
+    footer: { independent: 'Independent project. Questions go to the data providers, so leave out private details.', project: 'Project', use: 'Use', data: 'Data', code: 'Source on GitHub', issues: 'Issues', questions: 'Test questions', guide: 'How it works', licence: 'MIT licence. The train and places data are ODbL.', made: 'Made for Tunisia', unofficial: 'Not affiliated with the Tunisian government.', home: 'Home' },
     missing: { title: 'This page doesn’t exist', text: 'The address may be mistyped, or the page has moved.' },
     sky: {},
   },
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -265,7 +270,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', postal: 'Code postal : {search}' },
+      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
@@ -276,7 +281,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'Jours chômés de l’administration. Les dates religieuses peuvent changer d’un jour.',
         fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
         paperwork: 'Ces listes sont celles des ministères, mais certaines sont anciennes. Vérifiez auprès du bureau avant d’y aller. La carte d’identité et le passeport changeront avec les versions biométriques.',
-        postal: 'Une liste indépendante de 2015, pas celle de la Poste. Il y manque des bureaux : vérifiez si c’est important.',
+        places: 'Population du recensement de 2024. Les codes postaux viennent d’une liste indépendante de 2015, pas de la Poste : vérifiez si c’est important.',
       },
       rate: 'Cours', now: 'Maintenant', wind: 'vent', rain: 'pluie', noTrain: 'Plus de train direct ce jour-là.', nextTrain: 'Le prochain :', more: 'autres plus tard ce jour-là', nextDay: 'le lendemain', departs: 'Départ', arrives: 'Arrivée', duration: 'Durée', train: 'Train',
       prayers: { fajr: 'Fajr', dhuhr: 'Dhohr', asr: 'Asr', maghrib: 'Maghreb', isha: 'Icha' }, iftar: 'Iftar', official: 'Heures officielles', calculated: 'Heures calculées, à quelques minutes près',
@@ -285,6 +290,8 @@ export const strings: Record<Lang, Strings> = {
       procedure: 'Papier', papers: procedureNames('fr'), fee: 'Prix', time: 'Délai', where: 'Où', abroad: 'Si vous vivez à l’étranger', online: 'En ligne', unknown: 'Pas de chiffre officiel trouvé', lastRead: 'Dernière lecture des pages officielles :',
       fuel: 'Carburant', litres: 'Litres', perLitre: 'Le litre', gas: 'Bouteille de gaz, 13 kg', confirmed: 'Dernière confirmation officielle :', fuels: { unleaded: 'Essence sans plomb', diesel_sans_soufre: 'Gasoil sans soufre', diesel_ordinaire: 'Gasoil ordinaire' },
       search: 'Ville, quartier ou code', city: 'Ville', code: 'Code', codes: 'Codes postaux', areas: 'Quartiers et villages', centre: 'centre', others: 'de plus',
+      governorate: 'Gouvernorat', population: 'Population', since2014: 'depuis 2014', area: 'Superficie', density: 'Densité', perKm2: 'hab. par km²', phone: 'Les fixes commencent par', neighbours: 'À côté de', region: 'Région', map: 'Carte', noCode: 'Pas de code postal dans notre liste',
+      regions: { 'Greater Tunis': 'Grand Tunis', 'North East': 'Nord-Est', 'North West': 'Nord-Ouest', 'Centre East': 'Centre-Est', 'Centre West': 'Centre-Ouest', 'South East': 'Sud-Est', 'South West': 'Sud-Ouest' },
     },
     tools: {
       title: 'Ce que votre IA peut chercher', intro: 'Neuf recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
@@ -325,14 +332,14 @@ export const strings: Record<Lang, Strings> = {
           inputs: [['procedure', 'Le papier : passport, passport_lost, id_card_renewal, police_record, etc.'], ['language', 'La langue de la réponse : en, fr ou ar. Anglais par défaut']],
           asks: ['J’ai perdu ma CIN, que faire ?', 'chnowa lazemni bech njadded el passeport?'],
         },
-        postal: {
-          name: 'Codes postaux', short: 'Par gouvernorat, ville ou quartier. Ou à quel lieu correspond un code.',
-          status: 'publié', covers: '24 gouvernorats, 261 villes',
-          about: 'Trouve le code postal d’un gouvernorat, d’une ville, d’un quartier ou d’un village en Tunisie. Cela marche aussi dans l’autre sens : donnez un code, et vous aurez les lieux qui l’utilisent.',
-          source: 'TuniPost et map-tunisia', kind: 'Liste indépendante de 2015, avec les noms officiels des villes',
-          limits: ['Ce n’est pas la liste de la Poste tunisienne. Il y manque des bureaux et des quartiers récents : vérifiez auprès de la poste si c’est important.', 'Une ville a souvent plusieurs codes. Le bon est celui du quartier.', 'Les gouvernorats et les villes marchent aussi en arabe. Les quartiers sont en lettres latines seulement.'],
-          inputs: [['search', 'Un gouvernorat, une ville, un quartier ou un code à 4 chiffres'], ['governorate', 'Chercher dans ce gouvernorat seulement. Toute la Tunisie par défaut']],
-          asks: ['chnowa el code postal mta3 hammamet?', 'Le 2037, c’est où ?'],
+        places: {
+          name: 'Villes et codes postaux', short: 'Population, superficie, voisins et codes postaux de chaque ville.',
+          status: 'publié', covers: '24 gouvernorats, 278 villes',
+          about: 'Donne les informations sur un gouvernorat ou une ville : le nombre d’habitants, la superficie, la région, les voisins, l’indicatif téléphonique, l’emplacement et les codes postaux. Trouve aussi le code postal d’un quartier ou d’un village, et dit où se trouve un code.',
+          source: 'Recensement de l’INS, OpenStreetMap et TuniPost', kind: 'Recensement de 2024, superficies de la carte et liste indépendante de codes postaux de 2015',
+          limits: ['Les codes postaux ne viennent pas de la Poste tunisienne. Il manque des bureaux et des quartiers récents : vérifiez auprès de la poste si c’est important.', 'Une ville a souvent plusieurs codes postaux. Le bon est celui du quartier.', 'Les superficies sont mesurées sur la carte. Les chiffres officiels peuvent différer un peu, et davantage pour Tunis, avec ses lacs.', 'Les gouvernorats et les villes marchent aussi en arabe. Les quartiers sont en lettres latines seulement.', 'Une vingtaine de villes ont été créées après 2015 : une partie de leurs quartiers reste classée dans la ville voisine.'],
+          inputs: [['search', 'Un gouvernorat, une ville, un quartier ou un code postal à 4 chiffres. Tunisie compare les 24 gouvernorats'], ['governorate', 'Chercher dans ce gouvernorat seulement. Toute la Tunisie par défaut']],
+          asks: ['chnowa el code postal mta3 hammamet?', 'Quel gouvernorat a le plus grandi depuis 2014 ?'],
         },
         fuel: {
           name: 'Carburants', short: 'Essence, gasoil et bouteille de gaz. Le prix d’un plein.',
@@ -398,9 +405,9 @@ export const strings: Record<Lang, Strings> = {
       check: 'Vérifier que ça marche', checkText: 'Ouvrez une nouvelle discussion et posez cette question. La réponse doit citer la Banque Centrale de Tunisie.',
       trouble: 'Si ça ne marche pas', troubleText: 'Ouvrez d’abord une nouvelle discussion, car la plupart des applications chargent les outils à ce moment-là. Si une source est en panne, la réponse le dit. Ajouter le serveur une deuxième fois n’aide pas.',
       own: 'Le lancer sur votre ordinateur', ownText: 'Vous pouvez aussi faire tourner tout le serveur vous-même. Les étapes sont sur GitHub.', learn: 'Voir comment ça marche', learnText: 'Vous découvrez MCP ? Le guide, en anglais, suit une question à travers le code, avec des exercices.', repo: 'Ouvrir le dépôt', guide: 'Lire le guide',
-      asks: 'Vous pouvez demander', inputs: 'Paramètres', input: 'Paramètre', meaning: 'Signification', needed: 'Requis ?', optional: 'facultatif', required: 'requis', example: 'Exemple', exampleText: 'Un appel réel et sa réponse, enregistrés en décembre 2026.', allCodes: 'Tous les codes postaux', allCodesText: 'Chaque gouvernorat, puis chaque ville (délégation), puis ses codes et les lieux desservis. Ouvrez un gouvernorat pour voir ses villes. Le code en gras est celui du centre-ville, quand il y en a un clair.', source: 'Source', limits: 'Limites', setup: 'Installer',
+      asks: 'Vous pouvez demander', inputs: 'Paramètres', input: 'Paramètre', meaning: 'Signification', needed: 'Requis ?', optional: 'facultatif', required: 'requis', example: 'Exemple', exampleText: 'Un appel réel et sa réponse, enregistrés en décembre 2026.', compare: 'Les 24 gouvernorats', compareText: 'Du plus peuplé au moins peuplé, au recensement de novembre 2024.', people: 'habitants', allCodes: 'Toutes les villes et tous les codes postaux', allCodesText: 'Chaque gouvernorat, puis chaque ville (délégation), puis ses codes postaux et les lieux desservis. Ouvrez un gouvernorat pour voir ses villes. Le code en gras est celui du centre-ville, quand il y en a un clair.', source: 'Source', limits: 'Limites', setup: 'Installer',
     },
-    footer: { independent: 'Projet indépendant. Les questions partent vers les fournisseurs de données : n’y mettez rien de privé.', project: 'Projet', use: 'Utiliser', data: 'Données', code: 'Code sur GitHub', issues: 'Problèmes', questions: 'Questions de test', guide: 'Comment ça marche', licence: 'Licence MIT. Les données des trains et les noms des villes sont sous ODbL.', made: 'Fait pour la Tunisie', unofficial: 'Sans lien avec l’État tunisien.', home: 'Accueil' },
+    footer: { independent: 'Projet indépendant. Les questions partent vers les fournisseurs de données : n’y mettez rien de privé.', project: 'Projet', use: 'Utiliser', data: 'Données', code: 'Code sur GitHub', issues: 'Problèmes', questions: 'Questions de test', guide: 'Comment ça marche', licence: 'Licence MIT. Les données des trains et des villes sont sous ODbL.', made: 'Fait pour la Tunisie', unofficial: 'Sans lien avec l’État tunisien.', home: 'Accueil' },
     missing: { title: 'Cette page n’existe pas', text: 'L’adresse est peut-être mal écrite, ou la page a changé de place.' },
     sky: {
       'clear sky': 'ciel dégagé', 'mainly clear': 'plutôt dégagé', 'partly cloudy': 'partiellement nuageux', overcast: 'couvert', fog: 'brouillard', 'freezing fog': 'brouillard givrant',
@@ -413,13 +420,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -438,7 +445,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', postal: 'ما الترقيم البريدي؟ {search}' },
+      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
@@ -449,7 +456,7 @@ export const strings: Record<Lang, Strings> = {
         holidays: 'أيام عطل الإدارة العمومية. قد تتغير التواريخ الدينية بيوم.',
         fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
         paperwork: 'هذه قائمات الوزارات نفسها، لكن بعضها قديم. تثبّت لدى المركز قبل الذهاب. ستتغير بطاقة التعريف وجواز السفر عند بدء العمل بالنسخ البيومترية.',
-        postal: 'قائمة مستقلة من سنة 2015 وليست قائمة البريد التونسي. تنقصها بعض المكاتب، فتثبّت إن كان الأمر مهمًا.',
+        places: 'السكان حسب تعداد 2024. الترقيم البريدي من قائمة مستقلة من سنة 2015 وليست قائمة البريد التونسي، فتثبّت إن كان الأمر مهمًا.',
       },
       rate: 'السعر', now: 'الآن', wind: 'الرياح', rain: 'المطر', noTrain: 'لم يبق قطار مباشر في هذا اليوم.', nextTrain: 'القطار التالي:', more: 'قطارات أخرى لاحقًا في اليوم نفسه', nextDay: 'اليوم التالي', departs: 'الانطلاق', arrives: 'الوصول', duration: 'المدة', train: 'القطار',
       prayers: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, iftar: 'الإفطار', official: 'مواقيت رسمية', calculated: 'مواقيت محسوبة، بفارق دقائق ممكن',
@@ -458,6 +465,8 @@ export const strings: Record<Lang, Strings> = {
       procedure: 'الوثيقة', papers: procedureNames('ar'), fee: 'المعلوم', time: 'الأجل', where: 'المكان', abroad: 'إن كنت تقيم بالخارج', online: 'عن بعد', unknown: 'لم نجد رقمًا رسميًا', lastRead: 'آخر اطلاع على الصفحات الرسمية:',
       fuel: 'المحروقات', litres: 'اللترات', perLitre: 'اللتر', gas: 'قارورة الغاز، 13 كغ', confirmed: 'آخر تأكيد رسمي:', fuels: { unleaded: 'بنزين خالٍ من الرصاص', diesel_sans_soufre: 'غازوال دون كبريت', diesel_ordinaire: 'غازوال عادي' },
       search: 'مدينة أو حي أو رمز', city: 'المدينة', code: 'الرمز', codes: 'الترقيم البريدي', areas: 'الأحياء والقرى', centre: 'المركز', others: 'أخرى',
+      governorate: 'الولاية', population: 'السكان', since2014: 'منذ 2014', area: 'المساحة', density: 'الكثافة', perKm2: 'ساكن في كم²', phone: 'يبدأ الهاتف القار بـ', neighbours: 'الولايات المجاورة', region: 'الإقليم', map: 'الخريطة', noCode: 'لا يوجد ترقيم بريدي في قائمتنا',
+      regions: { 'Greater Tunis': 'تونس الكبرى', 'North East': 'الشمال الشرقي', 'North West': 'الشمال الغربي', 'Centre East': 'الوسط الشرقي', 'Centre West': 'الوسط الغربي', 'South East': 'الجنوب الشرقي', 'South West': 'الجنوب الغربي' },
     },
     tools: {
       title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'تسع خدمات. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
@@ -498,14 +507,14 @@ export const strings: Record<Lang, Strings> = {
           inputs: [['procedure', '‏الوثيقة: passport أو passport_lost أو id_card_renewal أو police_record وغيرها'], ['language', '‏لغة الإجابة: en أو fr أو ar. الإنجليزية إن لم تُذكر']],
           asks: ['شنوة يلزمني باش نجدد الباسبور؟', 'ضاعت بطاقة تعريفي، ماذا أفعل؟'],
         },
-        postal: {
-          name: 'الترقيم البريدي', short: 'حسب الولاية أو المدينة أو الحي. أو لأي مكان يعود رمز ما.',
-          status: 'منشور', covers: '24 ولاية و261 مدينة',
-          about: 'يجد الرمز البريدي لولاية أو مدينة أو حي أو قرية في تونس. ويعمل أيضًا في الاتجاه الآخر: أعطه رمزًا فيذكر الأماكن التابعة له.',
-          source: 'TuniPost و map-tunisia', kind: 'قائمة مستقلة من سنة 2015، مع الأسماء الرسمية للمدن',
-          limits: ['ليست قائمة البريد التونسي. تنقصها بعض المكاتب والأحياء الجديدة، فتثبّت لدى البريد إن كان الأمر مهمًا.', 'للمدينة الواحدة غالبًا عدة رموز. الرمز الصحيح هو رمز الحي.', 'يمكن كتابة الولايات والمدن بالعربية أيضًا. أما الأحياء فبالحروف اللاتينية فقط.'],
-          inputs: [['search', 'ولاية أو مدينة أو حي أو رمز من 4 أرقام'], ['governorate', 'البحث في هذه الولاية فقط. كل تونس إن لم تُذكر']],
-          asks: ['شنوة الترقيم البريدي متاع الحمامات؟', 'وين جاي 2037؟'],
+        places: {
+          name: 'المدن والترقيم البريدي', short: 'السكان والمساحة والجيران والترقيم البريدي لكل مدينة.',
+          status: 'منشور', covers: '24 ولاية و278 مدينة',
+          about: 'يعطي معلومات عن ولاية أو مدينة: عدد السكان والمساحة والإقليم والولايات المجاورة وبداية أرقام الهاتف القار والموقع والترقيم البريدي. ويجد أيضًا الرمز البريدي لحي أو قرية، ويذكر لأي مكان يعود رمز ما.',
+          source: 'تعداد المعهد الوطني للإحصاء و OpenStreetMap و TuniPost', kind: 'تعداد 2024، ومساحات مقاسة على الخريطة، وقائمة مستقلة للترقيم البريدي من سنة 2015',
+          limits: ['قائمة الترقيم البريدي ليست قائمة البريد التونسي. تنقصها بعض المكاتب والأحياء الجديدة، فتثبّت لدى البريد إن كان الأمر مهمًا.', 'للمدينة الواحدة غالبًا عدة رموز بريدية. الرمز الصحيح هو رمز الحي.', 'المساحات مقاسة على الخريطة. قد تختلف قليلًا عن الأرقام الرسمية، وأكثر من ذلك في تونس بسبب بحيراتها.', 'يمكن كتابة الولايات والمدن بالعربية أيضًا. أما الأحياء فبالحروف اللاتينية فقط.', 'أُحدثت نحو 20 مدينة بعد سنة 2015، فبعض أحيائها ما زالت مدرجة تحت المدينة المجاورة.'],
+          inputs: [['search', 'ولاية أو مدينة أو حي أو رمز بريدي من 4 أرقام. كلمة Tunisie تقارن الولايات الأربع والعشرين'], ['governorate', 'البحث في هذه الولاية فقط. كل تونس إن لم تُذكر']],
+          asks: ['شنوة الترقيم البريدي متاع الحمامات؟', 'قداش من واحد يسكن في صفاقس؟'],
         },
         fuel: {
           name: 'أسعار المحروقات', short: 'البنزين والغازوال وقارورة الغاز، وكلفة ملء الخزان.',
@@ -571,9 +580,9 @@ export const strings: Record<Lang, Strings> = {
       check: 'تأكد من أنه يعمل', checkText: 'ابدأ محادثة جديدة واطرح هذا السؤال. يجب أن تذكر الإجابة البنك المركزي التونسي.',
       trouble: 'إن لم يعمل', troubleText: 'ابدأ محادثة جديدة أولًا، لأن معظم التطبيقات تحمّل الأدوات عندها. إن تعطل مصدر، فستقول الإجابة ذلك. إضافة الخادم مرة ثانية لن تفيد.',
       own: 'شغّله على حاسوبك', ownText: 'يمكنك أيضًا تشغيل الخادم كله بنفسك. الخطوات على GitHub.', learn: 'اعرف كيف يعمل', learnText: 'هل MCP جديد عليك؟ يتتبع الدليل، بالإنجليزية، سؤالًا واحدًا عبر الشيفرة مع تمارين.', repo: 'افتح المستودع', guide: 'اقرأ الدليل',
-      asks: 'يمكنك أن تسأل', inputs: 'المدخلات', input: 'المدخل', meaning: 'المعنى', needed: 'مطلوب؟', optional: 'اختياري', required: 'مطلوب', example: 'مثال', exampleText: 'استدعاء حقيقي وإجابته، حُفظا في ديسمبر 2026.', allCodes: 'كل الرموز البريدية', allCodesText: 'كل ولاية، ثم كل مدينة (معتمدية)، ثم رموزها والأماكن التابعة لها. افتح ولاية لترى مدنها. الرمز المكتوب بخط غليظ هو رمز مركز المدينة، إن كان واضحًا. أسماء الأحياء متوفرة بالحروف اللاتينية فقط.', source: 'المصدر', limits: 'الحدود', setup: 'التركيب',
+      asks: 'يمكنك أن تسأل', inputs: 'المدخلات', input: 'المدخل', meaning: 'المعنى', needed: 'مطلوب؟', optional: 'اختياري', required: 'مطلوب', example: 'مثال', exampleText: 'استدعاء حقيقي وإجابته، حُفظا في ديسمبر 2026.', compare: 'الولايات الأربع والعشرون', compareText: 'من الأكثر سكانًا إلى الأقل، حسب تعداد نوفمبر 2024.', people: 'ساكن', allCodes: 'كل المدن والرموز البريدية', allCodesText: 'كل ولاية، ثم كل مدينة (معتمدية)، ثم رموزها والأماكن التابعة لها. افتح ولاية لترى مدنها. الرمز المكتوب بخط غليظ هو رمز مركز المدينة، إن كان واضحًا. أسماء الأحياء متوفرة بالحروف اللاتينية فقط.', source: 'المصدر', limits: 'الحدود', setup: 'التركيب',
     },
-    footer: { independent: 'مشروع مستقل. تُرسل الأسئلة إلى مزوّدي البيانات، فلا تضع فيها معلومات خاصة.', project: 'المشروع', use: 'الاستعمال', data: 'البيانات', code: 'الشيفرة على GitHub', issues: 'المشاكل', questions: 'أسئلة الاختبار', guide: 'كيف يعمل', licence: 'رخصة MIT. بيانات القطارات وأسماء المدن برخصة ODbL.', made: 'صُنع من أجل تونس', unofficial: 'لا صلة له بالدولة التونسية.', home: 'الرئيسية' },
+    footer: { independent: 'مشروع مستقل. تُرسل الأسئلة إلى مزوّدي البيانات، فلا تضع فيها معلومات خاصة.', project: 'المشروع', use: 'الاستعمال', data: 'البيانات', code: 'الشيفرة على GitHub', issues: 'المشاكل', questions: 'أسئلة الاختبار', guide: 'كيف يعمل', licence: 'رخصة MIT. بيانات القطارات والمدن برخصة ODbL.', made: 'صُنع من أجل تونس', unofficial: 'لا صلة له بالدولة التونسية.', home: 'الرئيسية' },
     missing: { title: 'هذه الصفحة غير موجودة', text: 'ربما كُتب العنوان خطأ، أو نُقلت الصفحة.' },
     sky: {
       'clear sky': 'سماء صافية', 'mainly clear': 'صافٍ غالبًا', 'partly cloudy': 'غائم جزئيًا', overcast: 'غائم', fog: 'ضباب', 'freezing fog': 'ضباب متجمد',

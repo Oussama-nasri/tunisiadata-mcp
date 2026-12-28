@@ -353,7 +353,7 @@
       ]
     }
   },
-  "postal": {
+  "places": {
     "recorded": "2026-12-28",
     "input": {
       "search": "Hammamet"
@@ -368,6 +368,12 @@
           "governorate": "Nabeul",
           "governorate_ar": "نابل",
           "main_code": "8050",
+          "population_2024": 96181,
+          "population_2014": 97855,
+          "area_km2": 325.4,
+          "people_per_km2": 296,
+          "lat": 36.4007,
+          "lon": 10.6191,
           "codes": [
             {
               "code": "8032",
@@ -434,15 +440,41 @@
         }
       ],
       "more_codes": 0,
+      "governorates": [
+        {
+          "governorate": "Nabeul",
+          "governorate_ar": "نابل",
+          "region": "North East",
+          "main_code": "8000",
+          "phone_prefix": "72",
+          "neighbours": [
+            "Ben Arous",
+            "Zaghouan",
+            "Sousse"
+          ],
+          "neighbours_ar": [
+            "بن عروس",
+            "زغوان",
+            "سوسة"
+          ],
+          "population_2024": 863172,
+          "population_2014": 787920,
+          "area_km2": 2832.1,
+          "people_per_km2": 305,
+          "lat": 36.4513,
+          "lon": 10.7356
+        }
+      ],
       "source": {
-        "name": "TuniPost list, with city names from map-tunisia",
-        "url": "https://github.com/walidsa3d/tunipost",
-        "licence": "Codes: MIT. City names: ODbL, © OpenStreetMap contributors"
+        "name": "INS census and OpenStreetMap, through map-tunisia; postal codes from TuniPost",
+        "url": "https://github.com/Alaa-Taieb/map-tunisia",
+        "licence": "ODbL, © OpenStreetMap contributors. Postal codes: MIT, https://github.com/walidsa3d/tunipost"
       },
       "freshness": "published",
       "notes": [
-        "An independent list from 2015, not the Tunisian Post’s own. It misses some post offices and recent neighbourhoods. For something important, check with the post office.",
-        "More than one code fits. Give the one of the person’s neighbourhood, or ask which it is; the main code is that of the centre."
+        "Population: the statistics institute’s censuses of 2014 and 2024. Areas are measured on OpenStreetMap, so official ones can differ by a few percent, and more for Tunis with its lakes.",
+        "Postal codes: an independent list from 2015, not the Tunisian Post’s own. It misses some post offices and recent neighbourhoods. For something important, check with the post office.",
+        "More than one postal code fits. Give the one of the person’s neighbourhood, or ask which it is; the main code is that of the centre."
       ]
     }
   }

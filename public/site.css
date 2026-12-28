@@ -149,6 +149,7 @@ th { text-align: start; font-size: 12px; font-weight: 500; color: var(--faint); 
 .rides td:first-child { font: 500 13px var(--mono); } .answer td small { color: var(--accent-ink); }
 .papers { margin: 0 0 14px; padding-inline-start: 18px; font-size: 14px; } .papers li { margin-bottom: 6px; } .wide :is(th, td) { vertical-align: top; } .wide th { width: 38%; } .wide .pairs td { text-align: start; }
 .postal { margin-bottom: 14px; } .postal td { vertical-align: top; padding-block: 5px; } .postal td:first-child { width: 38%; } .postal:has(caption) td:first-child { width: 4.5rem; } .postal td:last-child { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; } .answer .postal td:last-child > bdi { white-space: normal; } .answer .postal bdi[dir] { white-space: nowrap; }
+.compare th { padding-inline-end: 12px; } .answer .wide small { color: var(--muted); } .wide .pairs { margin-bottom: 14px; } .postal.cities td:first-child { width: 36%; } .postal.cities td:nth-child(2) { white-space: nowrap; } .postal caption small { font-weight: 400; font-size: 13px; color: var(--muted); } .compare { margin-bottom: 14px; } .compare :is(th, td):not(:first-child) { text-align: end; } .compare :is(th, td):last-child { padding-inline-end: 0; }
 .postal caption { padding: 14px 0 4px; font-weight: 600; text-align: start; } .codes { border-bottom: 1px solid var(--line); } .codes summary { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; font-weight: 500; } .codes summary bdi { color: var(--muted); font-weight: 400; } .codes .down { margin-inline-start: auto; } .codes[open] .down { transform: rotate(180deg); }
 :is(.days, .pairs) th { padding: 6px 0; padding-inline-end: 12px; font-size: 13px; } .pairs td { text-align: end; padding-inline-end: 0; }
 .src { display: flex; flex-wrap: wrap; font-size: 12px; color: var(--faint); } .src > * + *::before { content: '·'; display: inline-block; padding-inline: 8px; }
@@ -160,7 +161,7 @@ th { text-align: start; font-size: 12px; font-weight: 500; color: var(--faint); 
 .rows a { justify-self: start; text-decoration: none; } .rows a::after { content: ''; position: absolute; inset: 0; } .rows li:has(a):hover { background: var(--soft); }
 :is(.rows, .inputs) code { padding: 2px 7px; font-size: 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); overflow-wrap: anywhere; }
 .rows span { color: var(--muted); } .rows small { font-size: 12px; color: var(--faint); } .rows small b { font-weight: 500; margin-inline-end: 6px; }
-:is([data-kind=trains], [data-kind=holidays], [data-kind=paperwork]) { color: var(--info); } :is([data-kind=weather], [data-kind=salary]) { color: var(--warn); } :is([data-kind=rates], [data-kind=prayer], [data-kind=fuel], [data-kind=postal]) { color: var(--ok); }
+:is([data-kind=trains], [data-kind=holidays], [data-kind=paperwork]) { color: var(--info); } :is([data-kind=weather], [data-kind=salary]) { color: var(--warn); } :is([data-kind=rates], [data-kind=prayer], [data-kind=fuel], [data-kind=places]) { color: var(--ok); }
 .forms li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); } .forms span { color: var(--ink); font-size: 16px; font-weight: 500; } [dir=ltr] .forms span { text-align: left; } [dir=rtl] .forms span { text-align: right; }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
 dt { font-weight: 600; margin-bottom: 8px; } [dir=ltr] dt { text-align: left; } [dir=rtl] dt { text-align: right; } dd { font-size: 15px; color: var(--muted); }
@@ -204,6 +205,6 @@ dt { font-weight: 600; margin-bottom: 8px; } [dir=ltr] dt { text-align: left; } 
 @media (max-width: 560px) {
   .wrap { padding-inline: 16px; } .js .menu { padding-inline: 16px; } .section { padding-top: 72px; }
   .chat { padding: 16px; } .tabs { margin-inline-end: 0; gap: 16px; } .tabs button { padding-block: 6px; } .run { position: static; align-self: stretch; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); order: 1; } .src, .note { order: 2; } .note { margin-top: -8px; }
-  .prompt > pre { height: 12rem; } .copier:not(.small) { min-height: 44px; } td { padding-inline-end: 6px; } .docs article { padding-inline: 16px; }
+  .prompt > pre { height: 12rem; } .copier:not(.small) { min-height: 44px; } td, .compare th { padding-inline-end: 6px; } .docs article { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

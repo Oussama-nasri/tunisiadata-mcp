@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, prayer times, net salary, weather, holidays, dinar rates, fuel prices, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
 [MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them nine. It is read-only, needs no API key, and every answer names its source.
 
@@ -16,7 +16,7 @@
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *b9addech litre lessence?* | `tunisia_fuel_prices` | [Ministry of Energy](https://www.energiemines.gov.tn/) bulletin |
 | *chnowa lazemni bech njadded el passeport?* | `tunisia_paperwork` | [Interior](https://services.interieur.gov.tn/) and [Transport](https://www.transport.tn/) ministries, fees from the [2026 stamp duty code](https://jibaya.tn/) |
-| *chnowa el code postal mta3 hammamet?* | `tunisia_postal_codes` | [TuniPost](https://github.com/walidsa3d/tunipost), city names from [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia) |
+| *9addech men wa7ed yoskon fi sfax? w el code postal?* | `tunisia_places` | [INS](https://www.ins.tn/) census and [OpenStreetMap](https://www.openstreetmap.org/copyright), through [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia); postal codes from [TuniPost](https://github.com/walidsa3d/tunipost) |
 
 The same server also has a website, in English, French and Arabic, where people can set up their app and try the lookups.
 
@@ -82,7 +82,8 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Holidays:** 2026 and 2027, for the public administration. Religious dates can move by a day.
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Paperwork:** 12 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates.
-- **Postal codes:** 24 governorates, 261 cities, 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only.
+- **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
+- **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.
 - **Weather:** a model forecast, not an official warning. Open-Meteo's free service is for non-commercial use, up to 10,000 calls a day.
 
 ## Develop
@@ -95,7 +96,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 | `npm run bench` | Shows what a benchmark run would send and cost, without sending it |
 | `npm run dev` | Runs the Cloudflare version locally |
 | `npm run data:trains -- <thniya clone>` | Rebuilds the train data |
-| `npm run data:postal -- <tunipost clone> <map-tunisia package>` | Rebuilds the postal codes |
+| `npm run data:places -- <tunipost clone> <map-tunisia package>` | Rebuilds the places and postal codes |
 
 New to MCP? [How it works](docs/HOW-IT-WORKS.md) walks through the code, with exercises.
 
@@ -109,7 +110,7 @@ Run `npm run dev` and open the address it prints.
 
 ## Credits and licences
 
-The code is [MIT](LICENSE). The train data and postal codes are [ODbL](src/data/LICENSE.md), a different licence. This project is independent of every organisation named here.
+The code is [MIT](LICENSE). The train and places data are [ODbL](src/data/LICENSE.md), a different licence. This project is independent of every organisation named here.
 
 - Website fonts: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [IBM Plex Sans Arabic](https://github.com/IBM/plex), under the SIL Open Font License. The licences are in `public/fonts/`.
 - App logos: [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They belong to their owners and only show which app the steps are for.

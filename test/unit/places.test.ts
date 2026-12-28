@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { governorates, search } from '../../src/tools/postal.ts';
+import { governorates, search } from '../../src/tools/places.ts';
 import { connect } from '../helpers.ts';
 
 const found = (text: string, governorate?: string) => search(text, governorate).cities.map(({ city, codes }) => `${city} ${codes.map(({ code }) => code).join(' ')}`);
@@ -7,8 +7,9 @@ const found = (text: string, governorate?: string) => search(text, governorate).
 test('the list is complete and well formed', () => {
   expect(governorates).toHaveLength(24);
   const cities = governorates.flatMap((governorate) => governorate.cities);
-  expect(cities).toHaveLength(261);
+  expect(cities).toHaveLength(278);
   expect(new Set(cities.flatMap((city) => Object.keys(city.codes))).size).toBe(971);
+  expect(cities.filter((city) => !Object.keys(city.codes).length).map((city) => city.fr)).toEqual(['Aïn Djeloula']);
   for (const governorate of governorates) {
     expect(governorate.cities.some((city) => city.codes[governorate.main]), governorate.fr).toBe(true);
     for (const city of governorate.cities) {
@@ -20,6 +21,29 @@ test('the list is complete and well formed', () => {
       }
     }
   }
+});
+
+test('census, areas and borders hold together', () => {
+  const total = (list: { population_2024: number }[]) => list.reduce((sum, item) => sum + item.population_2024, 0);
+  expect(total(governorates)).toBe(11_972_169); // the census total
+  // Figures printed in the statistics institute's own reports.
+  for (const [name, people] of Object.entries({ Tunis: 1_075_306, Sfax: 1_047_468, Nabeul: 863_172, Ariana: 668_552, Bizerte: 607_388, Béja: 311_417 })) expect(governorates.find(({ fr }) => fr === name)!.population_2024, name).toBe(people);
+  for (const governorate of governorates) {
+    expect(total(governorate.cities), governorate.fr).toBe(governorate.population_2024);
+    expect(Math.abs(governorate.cities.reduce((sum, city) => sum + city.area_km2, 0) - governorate.area_km2), governorate.fr).toBeLessThan(1);
+    expect(governorate.phone).toMatch(/^7[1-8]$/);
+    for (const name of governorate.neighbours) expect(governorates.find(({ fr }) => fr === name)!.neighbours, `${governorate.fr}, ${name}`).toContain(governorate.fr);
+    for (const { lat, lon, fr } of [governorate, ...governorate.cities]) expect(lat > 30 && lat < 37.6 && lon > 7.5 && lon < 11.7, fr).toBe(true);
+  }
+});
+
+test('gives the facts about a place, and compares the governorates', () => {
+  expect(search('gafsa').governorates).toMatchObject([{ region: 'South West', phone_prefix: '76', population_2024: 388_776, neighbours: ['Kasserine', 'Sidi Bouzid', 'Tozeur', 'Kébili', 'Gabès'] }]);
+  expect(search('hammamet').cities[0]).toMatchObject({ population_2024: 96_181, people_per_km2: 296 });
+  for (const name of ['Tunisia', 'tunisie', 'الجمهورية التونسية']) expect(search(name)).toMatchObject({ matched: 'country', cities: [] });
+  expect(search('tunisie').governorates).toHaveLength(24);
+  expect(search('tounes').matched).toBe('governorate'); // the capital, as in every other tool
+  expect(search('ain djeloula').cities[0]).toMatchObject({ codes: [], main_code: null });
 });
 
 test('has the codes that the Post prints on its own pages', () => {
@@ -53,5 +77,5 @@ test('says so instead of guessing', async () => {
   expect(() => search('ennasr', 'atlantis')).toThrow('The 24 are');
   expect(() => search('?!')).toThrow('Give a name');
   const { call } = await connect();
-  expect((await call('tunisia_postal_codes', { search: 'hammamet' })).data.notes.join()).toContain('2015');
+  expect((await call('tunisia_places', { search: 'hammamet' })).data.notes.join()).toContain('2015');
 });

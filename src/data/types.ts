@@ -44,8 +44,10 @@ export interface TrainData {
   ramadan: Span[];
 }
 
-/** `main` is the code of the centre of the chief town. */
-export interface Governorate { id: string; fr: string; ar: string; main: string; cities: City[] }
+/** Census of 2014 and 2024, area without the sea, and a point: the town itself when the map has it, else the middle of the area. */
+export interface Facts { population_2024: number; population_2014: number; area_km2: number; lat: number; lon: number }
+/** `main` is the code of the centre of the chief town, whose position is lat and lon. `phone` starts its landline numbers. */
+export interface Governorate extends Facts { id: string; fr: string; ar: string; region: string; phone: string; neighbours: string[]; main: string; cities: City[] }
 /** A délégation. `main` is the code of the place that gives it its name, null when none does.
  * Each code comes with the neighbourhoods and villages it serves, in Latin letters only. */
-export interface City { fr: string; ar: string; main: string | null; codes: Record<string, string[]> }
+export interface City extends Facts { fr: string; ar: string; main: string | null; codes: Record<string, string[]> }

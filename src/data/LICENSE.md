@@ -8,14 +8,21 @@
 
 The data is not official and may contain errors.
 
-# Postal codes
+# Places and postal codes
 
-`postal-codes.json` is made by `scripts/build-postal.ts` from two sources:
+`places.json` is made by `scripts/build-places.ts`. It is under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), from these sources:
 
-- **Codes and neighbourhoods:** [TuniPost](https://github.com/walidsa3d/tunipost) by Walid Saad, 2015, [MIT](https://github.com/walidsa3d/tunipost/blob/master/LICENSE). It does not say where it got them. Its spellings are kept, with tidier capitals.
-- **City names in French and Arabic:** [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia) 1.4.0, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0. So this file is ODbL too.
+- **Names, areas, positions and borders:** [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia) 1.4.0 by Alaa Taieb, ODbL 1.0. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- **Population:** the 2014 and 2024 censuses of the Institut National de la Statistique, through map-tunisia. The cities add up to the national total, 11,972,169.
+- **Phone area codes:** the regional directory of the [Ministry of the Interior](https://b3.interieur.gov.tn/fr/contact), read on 28 December 2026.
+- **Postal codes and neighbourhoods:** [TuniPost](https://github.com/walidsa3d/tunipost) by Walid Saad, 2015, [MIT](https://github.com/walidsa3d/tunipost/blob/master/LICENSE). It does not say where it got them. The Tunisian Post did not check them.
 
-We added three entries that TuniPost misses, listed in the script: La Marsa 2070, and El Aouina (also as Laouina) 2045. The Tunisian Post did not check this list.
+What we changed, all of it in the script:
+
+- Added three places that TuniPost misses: La Marsa 2070, and El Aouina (also as Laouina) 2045.
+- Read "Sfax Est" as today's Sfax Ouest: the neighbourhoods are the same.
+- Kept Douz as one city, with the figures of Douz Nord and Douz Sud added up.
+- Moved a village to the city created around it since 2015, when their names match.
 
 # Town coordinates
 

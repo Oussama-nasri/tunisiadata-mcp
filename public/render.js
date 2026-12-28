@@ -16,7 +16,7 @@ export const day = (lang, iso, options = { day: 'numeric', month: 'long', year: 
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(lang), { timeZone: 'UTC', ...options });
 
 /** @param {string} lang @param {number} value @param {number} digits */
-const number = (lang, value, digits) => value.toLocaleString(locale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+export const number = (lang, value, digits) => value.toLocaleString(locale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 /** Keeps figures and Latin names in order inside Arabic text. @param {string} html */
 const ltr = (html) => `<bdi dir="ltr">${html}</bdi>`;
 
@@ -117,19 +117,39 @@ function paperwork(answer, lang, t) {
   <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
 }
 
-/** Cities with their codes. A whole governorate shows the codes alone; anything smaller also shows the places.
- * @param {any} answer @param {string} lang @param {Strings} t */
-function postal(answer, lang, t) {
+/** Where a place is, on the open map. @param {{ lat: number, lon: number }} item @param {Strings} t */
+export const mapLink = (item, t) => `<a href="https://www.openstreetmap.org/?mlat=${esc(item.lat)}&amp;mlon=${esc(item.lon)}#map=11/${esc(item.lat)}/${esc(item.lon)}">${esc(t.demo.map)}</a>`;
+/** What to know about a governorate or a city. @param {any} item @param {string} lang @param {Strings} t */
+export function placeFacts(item, lang, t) {
+  const change = (item.population_2024 / item.population_2014 - 1) * 100;
+  /** @type {[string, string][]} */
+  const rows = [
+    [t.demo.population, `${ltr(esc(number(lang, item.population_2024, 0)))} <small>${ltr(`${change > 0 ? '+' : ''}${esc(number(lang, change, 1))}%`)} ${esc(t.demo.since2014)}</small>`],
+    [t.demo.area, `${ltr(`${esc(number(lang, Math.round(item.area_km2), 0))} km²`)} · ${mapLink(item, t)}`],
+    [t.demo.density, `${ltr(esc(number(lang, item.people_per_km2, 0)))} ${esc(t.demo.perKm2)}`],
+  ];
+  if (item.region)
+    rows.push([t.demo.region, esc(t.demo.regions[item.region] ?? item.region)], [t.demo.neighbours, esc((lang === 'ar' ? item.neighbours_ar : item.neighbours).join(lang === 'ar' ? '، ' : ', '))], [t.demo.phone, ltr(esc(item.phone_prefix))]);
+  return `<div class="wide">${facts(rows)}</div>`;
+}
+/** The governorates side by side, the most people first. @param {any[]} list @param {string} lang @param {Strings} t */
+export const compare = (list, lang, t) =>
+  table([t.demo.governorate, t.demo.population, t.demo.since2014, 'km²', t.demo.code], [...list].sort((a, b) => b.population_2024 - a.population_2024).map((item) => `<tr><td>${esc(lang === 'ar' ? item.governorate_ar : item.governorate)}</td><td>${ltr(esc(number(lang, item.population_2024, 0)))}</td><td>${ltr(`${item.population_2024 > item.population_2014 ? '+' : ''}${esc(number(lang, (item.population_2024 / item.population_2014 - 1) * 100, 1))}%`)}</td><td>${ltr(esc(number(lang, Math.round(item.area_km2), 0)))}</td><td>${ltr(esc(item.main_code))}</td></tr>`).join(''), 'compare');
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function places(answer, lang, t) {
+  if (answer.matched === 'country') return compare(answer.governorates, lang, t);
   /** @param {any} item @param {'city' | 'governorate'} what */
   const name = (item, what) => esc(lang === 'ar' ? item[`${what}_ar`] : item[what]);
   /** @param {any} city @param {string} code */
   const mark = (city, code) => ltr(code === city.main_code ? `<b>${esc(code)}</b>` : esc(code));
   const [first] = answer.cities;
-  const title = answer.main_code ? `<p class="figure">${ltr(esc(answer.main_code))} <small>${name(first, answer.matched === 'governorate' ? 'governorate' : 'city')} · ${esc(t.demo.centre)}</small></p>` : '';
-  if (answer.matched === 'governorate')
-    return `${title}${table([t.demo.city, t.demo.codes], answer.cities.map((/** @type {any} */ city) => `<tr><td>${name(city, 'city')}</td><td>${city.codes.map((/** @type {any} */ item) => mark(city, item.code)).join(' · ')}</td></tr>`).join(''), 'postal')}`;
+  const whole = answer.matched === 'governorate';
+  const title = answer.main_code ? `<p class="figure">${ltr(esc(answer.main_code))} <small>${name(first, whole ? 'governorate' : 'city')} · ${esc(t.demo.centre)}</small></p>` : '';
+  if (whole)
+    return `${title}${placeFacts(answer.governorates[0], lang, t)}${table([t.demo.city, t.demo.population, t.demo.codes], answer.cities.map((/** @type {any} */ city) => `<tr><td>${name(city, 'city')}</td><td>${ltr(esc(number(lang, city.population_2024, 0)))}</td><td>${city.codes.map((/** @type {any} */ item) => mark(city, item.code)).join(' · ')}</td></tr>`).join(''), 'postal cities')}`;
   return `${title}${answer.cities.map((/** @type {any} */ city) => `<p class="line"><b>${name(city, 'city')}</b> · ${name(city, 'governorate')}</p>
-  ${table([t.demo.code, t.demo.areas], city.codes.map((/** @type {any} */ item) => `<tr><td>${mark(city, item.code)}</td><td><bdi>${esc(item.places.join(', '))}</bdi>${item.more_places && answer.matched !== 'place' ? ` <small>+ ${esc(item.more_places)} ${esc(t.demo.others)}</small>` : ''}</td></tr>`).join(''), 'postal')}`).join('')}
+  ${answer.matched === 'city' ? placeFacts(city, lang, t) : ''}${city.codes.length ? table([t.demo.code, t.demo.areas], city.codes.map((/** @type {any} */ item) => `<tr><td>${mark(city, item.code)}</td><td><bdi>${esc(item.places.join(', '))}</bdi>${item.more_places && answer.matched !== 'place' ? ` <small>+ ${esc(item.more_places)} ${esc(t.demo.others)}</small>` : ''}</td></tr>`).join(''), 'postal') : `<p class="line">${esc(t.demo.noCode)}</p>`}`).join('')}
   ${answer.more_codes ? `<p class="line">+ ${esc(answer.more_codes)} ${esc(t.demo.others)}</p>` : ''}`;
 }
 
@@ -142,7 +162,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, postal };
+const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
