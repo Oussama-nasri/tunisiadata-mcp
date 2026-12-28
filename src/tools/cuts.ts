@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { addDays, daysBetween, getText, provenance, ToolError, tunisNow, type Deps } from '../core.ts';
-import { key } from '../text.ts';
+import { clean, key } from '../text.ts';
 import { governorates, point } from './places.ts';
 
 export const input = z.object({
@@ -41,15 +41,6 @@ const papers = [
   { paper: 'La Presse', url: 'https://www.lapresse.tn/news-sitemap.xml', link: 'https://www.lapresse.tn/' },
 ];
 const report = { water: 'SONEDE, free number 80 100 319', power: 'STEG, emergencies 80 100 444', map: 'https://winodhaw.com/coupures' };
-
-const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', hellip: '…', rsquo: '’', lsquo: '‘' };
-const decode = (text: string) =>
-  text.replace(/&(?:#(x?)([0-9a-f]{1,6})|(\w{2,8}));/gi, (all, hex, code, name) => {
-    if (name) return entities[name] ?? all;
-    const point = parseInt(code, hex ? 16 : 10);
-    return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : ' ';
-  });
-const clean = (text: string) => decode(decode(text.replace(/<!\[CDATA\[|\]\]>/g, ''))).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---- Is it about a cut? The paper also writes about budgets, bills and next summer.
 const cut = /coupures?|interruptions?|perturbations?|suspension|انقطاع|اضطراب|قطع|يقص|تقطع/i;

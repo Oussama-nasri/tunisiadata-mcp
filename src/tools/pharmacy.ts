@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { expectShape, getText, provenance, ToolError, tunisNow, type Deps } from '../core.ts';
+import { clean } from '../text.ts';
 import { holidayOn } from '../timetable.ts';
 import { governorates, kilometres, point, type Point } from './places.ts';
 
@@ -25,7 +26,7 @@ const output = z.object({
         name: z.string(),
         area: z.string(),
         address: z.string().nullable(),
-        phone: z.string().nullable().describe('Always give it. Null: no number on the site, so opening cannot be confirmed'),
+        phone: z.string().nullable().describe('Always give it. Null: no number on the site that works, so opening cannot be confirmed'),
         open_until: z.string().nullable(),
         km: z.number().nullable().describe('Straight line from the middle of the place asked, not from the user. The road is longer. Null: the site puts it in a wrong place'),
         map: z.string().describe('Directions, or a search by name when position is not "map"'),
@@ -44,7 +45,8 @@ const hours = z.object({ dayOfWeek: z.union([z.string(), z.array(z.string())]).o
 const listed = z.object({
   name: text.min(1),
   url: z.string(),
-  telephone: z.string().regex(/^\+?[\d ]{8,16}$/).optional().catch(undefined),
+  // Some are old numbers that start with 0, which nobody can call now.
+  telephone: z.string().regex(/^(?:\+216)? ?[2-9][\d ]{7,10}$/).optional().catch(undefined),
   address: z.object({ addressLocality: text.optional(), streetAddress: text.optional() }),
   geo: z.object({ latitude: z.number().min(30).max(38), longitude: z.number().min(7).max(12) }).optional(),
   openingHoursSpecification: z.union([hours, z.array(hours)]).optional(),
@@ -65,6 +67,36 @@ export function serviceAt(date: string, minutes: number): Service {
   return day === 0 || holidayOn(date) || (day === 6 && minutes >= saturday!) ? 'duty' : 'day';
 }
 
+/** By day, the machine-readable list still holds the night pharmacies. The ones open now are only in the page, under their own heading. */
+function openInPage(html: string): { service: Service; items: z.infer<typeof listed>[] } | undefined {
+  const [, body = ''] = html.split('<h2 id="ouvertes">');
+  const title = plain(clean(body.slice(0, body.indexOf('</h2>'))));
+  const service = title.startsWith('pharmacies de jour') ? 'day' : title.startsWith('pharmacies de garde') ? 'duty' : undefined;
+  if (!service) return;
+  const [, opens, half = '00', closes, past = '00'] = plain(clean(html.match(/<p class="pastille[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '')).match(/de (\d{1,2}) h(?: (\d\d))? a (\d{1,2}) h(?: (\d\d))?/) ?? [];
+  const openingHoursSpecification = opens && closes ? { opens: `${opens.padStart(2, '0')}:${half}`, closes: `${closes.padStart(2, '0')}:${past}` } : undefined;
+  let area: string | undefined;
+  const items = [];
+  for (const [part, heading, id, card] of body.matchAll(/<span class="nom-secteur">([\s\S]*?)<\/span>|<h3 class="lieu">[\s\S]*?<\/a>|<li class="ph" id="([a-z]+)-\d+"[^>]*>([\s\S]*?)<\/li>/g)) {
+    if (!card) area = clean(heading ?? part);
+    else if (id === 'ph') {
+      const [, lat, lon] = card.match(/destination=(-?[\d.]+)(?:%2C|,)(-?[\d.]+)/i) ?? [];
+      const geo = { latitude: Number(lat), longitude: Number(lon) };
+      items.push({
+        name: clean(card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] ?? ''),
+        url: '',
+        telephone: card.match(/href="tel:([^"]*)"/)?.[1],
+        address: { addressLocality: area, streetAddress: clean(card.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '').slice(0, 200) || undefined },
+        geo: listed.shape.geo.safeParse(geo).success ? geo : undefined,
+        openingHoursSpecification,
+      });
+    }
+  }
+  // The page says how many there are. Another number means that we read it wrongly.
+  if (String(items.length) !== title.match(/(\d+)$/)?.[1]) return;
+  return { service, items: expectShape(provider, z.array(listed), items) };
+}
+
 /** What a page of the site says: the kind of pharmacies it lists now, the list, and when it last looked. */
 export function readPage(html: string) {
   const lists = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([, json]) => {
@@ -75,11 +107,13 @@ export function readPage(html: string) {
       return [];
     }
   });
-  const pages = expectShape(provider, z.array(list).min(1), lists).map(({ name, itemListElement }) => {
+  const pages: { service: Service | undefined; items: z.infer<typeof listed>[] }[] = expectShape(provider, z.array(list).min(1), lists).map(({ name, itemListElement }) => {
     const title = plain(name);
     const service: Service | undefined = title.includes('de nuit') ? 'night' : title.includes('de garde') ? 'duty' : title.includes('de jour') ? 'day' : undefined;
     return { service, items: itemListElement.map(({ item }) => item) };
   });
+  const now = openInPage(html);
+  if (now) pages.push(now);
   const [, day, month, year, clock] = plain(html).match(/dernier releve national des pharmacies ouvertes le (\d{1,2})(?:er)? (\p{L}+) (\d{4}) a (\d{2}:\d{2})/u) ?? [];
   const at = months.indexOf(month ?? '');
   if (at < 0) throw new ToolError(`${provider} no longer says when it last checked. Do not name a pharmacy. Give the user this link: ${site}/`);
@@ -90,13 +124,15 @@ const cities = governorates.flatMap((governorate) => governorate.cities.map((cit
 /** Where a pharmacy is. A few points on the site are wrong, one by 180 km, so each is compared with the area that the site names. */
 function locate(item: z.infer<typeof listed>, governorate: string): { at: Point | null; position: 'map' | 'area' | 'unknown' } {
   const at = item.geo && { lat: item.geo.latitude, lon: item.geo.longitude };
-  let area: Point | undefined;
+  let area: ReturnType<typeof point> | undefined;
   try {
     if (item.address.addressLocality) area = point(item.address.addressLocality, governorate);
   } catch (error) {
     if (!(error instanceof ToolError)) throw error; // our map does not have this area
   }
-  const right = at && (area ? kilometres(area, at) <= 30 : cities.reduce((x, y) => (kilometres(y, at) < kilometres(x, at) ? y : x)).in === governorate);
+  // In the desert, the middle of a delegation can be 40 km from the main town, where its pharmacies are.
+  const seat = area?.end.position === 'middle of the area' && governorates.find(({ fr }) => fr === governorate);
+  const right = at && (area ? kilometres(area, at) <= 30 || (seat && kilometres(seat, at) <= 15) : cities.reduce((x, y) => (kilometres(y, at) < kilometres(x, at) ? y : x)).in === governorate);
   if (right) return { at, position: 'map' };
   return area ? { at: area, position: 'area' } : { at: null, position: 'unknown' };
 }

@@ -34,3 +34,13 @@ export function distance(a: string, b: string): number {
   }
   return row[b.length]!;
 }
+
+const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', hellip: '…', rsquo: '’', lsquo: '‘' };
+const decode = (text: string) =>
+  text.replace(/&(?:#(x?)([0-9a-f]{1,6})|(\w{2,8}));/gi, (all, hex, code, name) => {
+    if (name) return entities[name] ?? all;
+    const point = parseInt(code, hex ? 16 : 10);
+    return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : ' ';
+  });
+/** The words of a piece of HTML, without its tags. */
+export const clean = (text: string) => decode(decode(text.replace(/<!\[CDATA\[|\]\]>/g, ''))).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

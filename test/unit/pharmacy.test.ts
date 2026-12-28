@@ -68,3 +68,37 @@ test('does not trust a point far from the area that the site names', async () =>
   expect(data.pharmacies[0].map).toContain('query=Mal%20plac');
   expect(data.pharmacies[2].km).toBeNull();
 });
+
+/** By day, the site keeps the night list in its data and writes the open pharmacies only in the page. */
+const card = (id: string, name: string, lat = 34.74, phone = '+21670000002') =>
+  `<li class="ph" id="${id}" data-ph="1"><div><h3>${name}</h3><span class="delai-ph"></span><p>Rue de l&#x27;Essai</p></div><a class="btn" href="tel:${phone}">Appeler</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${lat}%2C10.760000">Google Maps</a></li>`;
+const dayPage = (kind: string, count: number, cards: string) =>
+  night.replace('</html>', `<p class="pastille pastille-jour">${count} ${kind} · de 8 h 30 à 19 h 30</p><h2 id="ouvertes">Pharmacies de ${kind} à Sfax <span class="nb">${count}</span></h2>${cards}<section class="groupe groupe-ferme"><h3 class="lieu"><a href="/x/">Thyna</a></h3>${card('nuit-9', 'De nuit')}</section></html>`).replace('à 02:00', 'à 08:31');
+
+test('reads the day list from the page, by area, without the night pharmacies', async () => {
+  const cards = `<details><span class="nom-secteur">Sfax Ville</span>${card('ph-1', 'L&#x27;Une')}</details><section><h3 class="lieu"><a href="/sfax/thyna/">Thyna</a><span>1 de jour</span></h3>${card('ph-2', 'Deux', 34.68, '+21604000000')}</section>`;
+  const { data } = await ask('2026-12-28T08:00:00Z', dayPage('jour', 2, cards));
+  expect(data).toMatchObject({ service: 'day', time: '09:00', more: 0 });
+  expect(data.pharmacies).toMatchObject([
+    { name: 'L\'Une', area: 'Sfax Ville', address: 'Rue de l\'Essai', phone: '+21670000002', open_until: '19:30', position: 'map' },
+    { name: 'Deux', area: 'Thyna', phone: null, open_until: '19:30' },
+  ]);
+  const sunday = dayPage('garde', 2, cards).replace('le 28 décembre', 'le 27 décembre');
+  expect((await ask('2026-12-27T09:00:00Z', sunday)).data).toMatchObject({ service: 'duty', pharmacies: [{ name: 'L\'Une' }, { name: 'Deux' }] });
+});
+
+test('refuses the day list when the count on the page is another one', async () => {
+  const { data, error } = await ask('2026-12-28T08:00:00Z', dayPage('jour', 3, card('ph-1', 'Une')));
+  expect(data).toBeUndefined();
+  expect(error).toContain('190');
+});
+
+test('keeps a point in the main town when the middle of a wide delegation is far away', async () => {
+  const south = sheet('Pharmacies de nuit à Tataouine', [32.93, 34.2].map((lat, i) => {
+    const one = shop(`N${i}`, lat, 10.45);
+    one.item.address.addressLocality = 'Tataouine Nord';
+    return one;
+  }));
+  const { data } = await ask('2026-12-28T04:00:00Z', south, 'Tataouine');
+  expect(data.pharmacies.map((one: any) => [one.name, one.position])).toEqual([['N0', 'map'], ['N1', 'area']]);
+});
