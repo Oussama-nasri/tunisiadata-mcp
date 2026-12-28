@@ -10,6 +10,7 @@ import { langs, strings, toolIds } from '../../src/site/strings.ts';
 import { places as towns } from '../../src/places.ts';
 import { timetable } from '../../src/timetable.ts';
 import { input as rates } from '../../src/tools/exchange-rate.ts';
+import { input as food } from '../../src/tools/food.ts';
 import { input as fuel } from '../../src/tools/fuel.ts';
 import { input as holidays } from '../../src/tools/holidays.ts';
 import { guide, input as paperwork, languages, procedures } from '../../src/tools/paperwork.ts';
@@ -30,7 +31,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(57);
+  expect(addresses).toHaveLength(60);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -59,7 +60,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+  const shapes = { day, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -141,6 +142,7 @@ test('draws hostile, empty and overnight answers safely', () => {
   expect(draw('holidays', { ...examples.holidays.answer, is_holiday: true, holidays: [feast], ramadan: null }, 'en', strings.en)).not.toContain('<img');
   expect(draw('bills', { ...examples.bills.answer, unit: evil, used: evil, lines: [{ item: evil, dinars: 1 }], cheaper: { use_at_most: evil, total: 1, saves: 1 } }, 'en', strings.en)).not.toContain('<img');
   expect(draw('car', { ...examples.car.answer, vignette: { total: 1, lines: [{ item: evil, dinars: 1 }], due: [{ plate: evil, date: '2027-03-05', days_left: evil }] }, insurance: [{ bonus_class: evil, total: 1 }], inspection: { price: evil, next: { date: '2027-03-05', days_left: 1 } }, transfer: { registration: evil, older_car_tax: 1, identification: 1 } }, 'en', strings.en)).not.toContain('<img');
+  expect(draw('food', { ...examples.food.answer, products: [{ ...examples.food.answer.products[0], id: 'new', name: evil, unit: evil }] }, 'en', strings.en)).not.toContain('<img');
   expect(draw('fuel', { ...examples.fuel.answer, fuels: [{ fuel: 'new', name: evil, dinars_per_litre: 1 }] }, 'en', strings.en)).not.toContain('<img');
   expect(draw('trains', { ...examples.trains.answer, trains: [], next_service: null }, 'en', strings.en)).not.toContain('<table');
 });

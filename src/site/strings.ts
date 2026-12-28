@@ -6,10 +6,11 @@ export type Lang = (typeof langs)[number];
 export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français', ar: 'العربية' };
 
 import { procedureNames, type Procedure } from '../tools/paperwork.ts';
+import { foodNames, type FoodId } from '../foods.ts';
 
-export const toolIds = ['day', 'trip', 'pharmacy', 'trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'bills', 'car', 'paperwork', 'places'] as const;
+export const toolIds = ['day', 'trip', 'pharmacy', 'trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'food', 'bills', 'car', 'paperwork', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { day: 'tunisia_my_day', trip: 'tunisia_trip', pharmacy: 'tunisia_pharmacies', rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
+export const toolNames: Record<ToolId, string> = { day: 'tunisia_my_day', trip: 'tunisia_trip', pharmacy: 'tunisia_pharmacies', food: 'tunisia_food_prices', rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
 
 interface Tool {
   name: string;
@@ -48,7 +49,7 @@ export interface Strings {
   demo: {
     title: string; intro: string; edit: string; amount: string; currency: string; toTnd: string; fromTnd: string; direction: string; place: string; from: string; to: string; date: string;
     /** The question in the speech bubble. {name} is the value of that field. */
-    asks: Record<ToolId | 'ratesBack' | 'salaryFamily' | 'placesTo' | 'louageFrom' | 'metroFrom' | 'metroLine', string>;
+    asks: Record<ToolId | 'foodPaid' | 'ratesBack' | 'salaryFamily' | 'placesTo' | 'louageFrom' | 'metroFrom' | 'metroLine', string>;
     check: string; checking: string; saved: string; live: string; failed: string; answered: string; notes: Record<ToolId, string>;
     rate: string; now: string; wind: string; rain: string; noTrain: string; nextTrain: string; more: string; nextDay: string; departs: string; arrives: string; duration: string; train: string;
     prayers: Record<'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', string>; iftar: string; official: string; calculated: string;
@@ -61,6 +62,7 @@ export interface Strings {
     estimated: string; fare2020: string; via: string; line: string; noLine: string; changeAt: string; noChange: string; moreLines: string; mainRoad: string; motorway: string; road: string;
     first: string; last: string; peak: string; every: string; noWay: string; stops: string; noCoach: string; ticket: string; optional: string; allStops: string;
     openNow: Record<'night' | 'duty' | 'day', string>; until: string; noPhone: string; siteChecked: string;
+    food: string; paidPrice: string; foods: Record<FoodId, string>; foodGroups: Record<'fixed' | 'wholesale', string>; youPaid: string; sameAsFixed: string; oldList: string; yearBefore: string;
     ways: Record<'train' | 'coach' | 'louage', string>; way: string; about: string; whenFull: string; cheapest: string; shortest: string; also: string; nightRides: string; noPrice: string; noWays: Record<'no stop' | 'no direct line' | 'no timetable', string>;
     dayOff: string; working: string; comingUp: string; noCar: string; late: string; noWeather: string; nextPrayer: string;
     cv: string; plate: string; payBy: string; plates: Record<'even' | 'odd', string>; carFuels: Record<'petrol' | 'diesel' | 'lpg' | 'electric', string>;
@@ -87,13 +89,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car costs, paperwork, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -112,7 +114,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { day: 'What do I need to know today in {place}?', trip: 'What’s the best way from {from} to {to} on {date}?', pharmacy: 'Which pharmacy is open now in {place}?', rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
+      asks: { day: 'What do I need to know today in {place}?', trip: 'What’s the best way from {from} to {to} on {date}?', food: 'How much does this cost: {product}?', foodPaid: 'I paid {paid} dinars for this: {product}. Is that normal?', pharmacy: 'Which pharmacy is open now in {place}?', rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         day: 'The weather is a forecast. Religious holidays can move by a day. We cannot see whether your vignette is paid.',
@@ -124,6 +126,7 @@ export const strings: Record<Lang, Strings> = {
         prayer: 'Official for 31 towns, calculated elsewhere. In Ramadan, wait for the call to prayer.',
         salary: 'An estimate for the private sector. Your payslip can differ. The amount is worked out on our server and goes to no other provider.',
         holidays: 'Days off of the public administration. Religious dates can move by a day.',
+        food: 'Fixed prices come from the ministry’s 2021 list. Vegetables, fruits and fish are monthly wholesale averages, not shop prices.',
         fuel: 'Set by the government, not live. Premium grades cost more.',
         bills: 'An estimate from published prices. The highest price you reach applies to everything you used. Your real bill can also include arrears or corrections.',
         car: 'Fiscal power (CV) is on your carte grise. It is not the engine power. Insurance here is only the compulsory part, for personal use.',
@@ -135,6 +138,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'estimated today', fare2020: 'Official, 2020', via: 'via', line: 'Line', noLine: 'No direct line on the official lists.', changeAt: 'With a change at', noChange: 'No trip with a single change either.', moreLines: 'more lines', mainRoad: 'main road', motorway: 'motorway', road: 'road',
       first: 'First', last: 'Last', peak: 'At peak times', every: 'every {n} min', noWay: 'No way found with our lists of stops. One may still exist.', stops: 'stops', noCoach: 'No direct coach left on this day.', ticket: 'Ticket, about', optional: 'optional', allStops: 'Stops',
+      food: 'Food', paidPrice: 'Price you paid (dinars)', foods: foodNames('en'), foodGroups: { fixed: 'Fixed by the state', wholesale: 'Wholesale, average of' }, youPaid: 'You paid', sameAsFixed: 'Difference', oldList: 'From the ministry’s 2021 list', yearBefore: 'A year before',
       openNow: { night: 'Night pharmacies', duty: 'Pharmacies on duty', day: 'Day pharmacies' }, until: 'until', noPhone: 'no phone listed', siteChecked: 'The site last checked on',
       ways: { train: 'Train', coach: 'Coach', louage: 'Louage' }, way: 'By', about: 'About', whenFull: 'leaves when full', cheapest: 'cheapest', shortest: 'Shortest ride:', also: 'also', nightRides: 'before 05:00', noPrice: 'price unknown', noWays: { 'no stop': 'no stop there', 'no direct line': 'no direct line', 'no timetable': 'no timetable for this day' },
       dayOff: 'Day off', working: 'Not a public holiday', comingUp: 'Coming up', noCar: 'no car', late: 'late', noWeather: 'The weather provider did not answer.', nextPrayer: 'next',
@@ -156,7 +160,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Greater Tunis', 'North East': 'North East', 'North West': 'North West', 'Centre East': 'Centre East', 'Centre West': 'Centre West', 'South East': 'South East', 'South West': 'South West' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Seventeen lookups. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Eighteen lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
         day: {
           name: 'My day', short: 'One question in the morning: weather, prayers, days off and what is coming up.',
@@ -257,6 +261,15 @@ export const strings: Record<Lang, Strings> = {
           inputs: [['search', 'A governorate, city, neighbourhood or 4-digit postal code. Tunisia compares all 24 governorates'], ['governorate', 'Search in this governorate only. All of Tunisia if left out'], ['to', 'A second place, to get the distance between the two. Add its governorate after a comma if the name is common']],
           asks: ['chnowa el code postal mta3 hammamet?', '9addech bin sousse w sfax?', 'Which governorate grew the most since 2014?'],
         },
+        food: {
+          name: 'Food prices', short: 'What bread, milk or tomatoes should cost, and whether you paid too much.',
+          status: 'published', covers: '15 fixed prices, and 49 vegetables, fruits and fish',
+          about: 'Gives the shop prices that the state sets for bread, milk, subsidised oil, sugar, semolina, flour, couscous and pasta. For vegetables, fruits and fish it gives the monthly average at the wholesale market of Bir El Kassaa, next to the same month a year before. Tell it what you paid and it works out the difference.',
+          source: 'Ministry of Trade, and ONAGRI', kind: 'The ministry’s list of 2021, and monthly market sheets for January to July 2026',
+          limits: ['Not today’s prices. The newest market sheet we found is for July 2026.', 'Wholesale is not the shop price. A shop adds transport, losses and its margin.', 'The ministry’s list is dated 2021. It denied any rise in September 2026, but it only confirmed the two breads by name.', 'Meat, chicken, eggs, rice, coffee and supermarket prices are not covered.'],
+          inputs: [['product', 'A food in any language, or vegetables, fruits, fish or basics. The fixed prices if left out'], ['paid', 'What you paid in dinars for a loaf, a litre or a kilo']],
+          asks: ['khlast 250 millimes fel bagit, normal?', 'How much were tomatoes last summer?'],
+        },
         fuel: {
           name: 'Fuel prices', short: 'Petrol, diesel and the gas bottle. Cost of a full tank.',
           status: 'published', covers: 'Prices since 24 November 2022',
@@ -348,13 +361,13 @@ export const strings: Record<Lang, Strings> = {
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, frais de voiture, papiers administratifs, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants, factures, frais de voiture, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -373,7 +386,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { day: 'Que dois-je savoir aujourd’hui à {place} ?', trip: 'Quel est le meilleur moyen d’aller de {from} à {to} le {date} ?', pharmacy: 'Quelle pharmacie est ouverte maintenant à {place} ?', rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
+      asks: { day: 'Que dois-je savoir aujourd’hui à {place} ?', trip: 'Quel est le meilleur moyen d’aller de {from} à {to} le {date} ?', food: 'Combien coûte ce produit : {product} ?', foodPaid: 'J’ai payé {paid} dinar pour ce produit : {product}. C’est normal ?', pharmacy: 'Quelle pharmacie est ouverte maintenant à {place} ?', rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         day: 'La météo est une prévision. Les fêtes religieuses peuvent bouger d’un jour. Nous ne voyons pas si votre vignette est payée.',
@@ -385,6 +398,7 @@ export const strings: Record<Lang, Strings> = {
         prayer: 'Officielles pour 31 villes, calculées ailleurs. Pendant le Ramadan, attendez l’appel à la prière.',
         salary: 'Estimation pour le secteur privé. Votre fiche de paie peut différer. Le calcul se fait sur notre serveur et le montant ne va chez aucun autre fournisseur.',
         holidays: 'Jours chômés de l’administration. Les dates religieuses peuvent changer d’un jour.',
+        food: 'Les prix fixés viennent de la liste 2021 du ministère. Légumes, fruits et poissons : moyennes de gros du mois, pas des prix de magasin.',
         fuel: 'Prix fixés par l’État, pas en temps réel. Les carburants premium coûtent plus cher.',
         bills: 'Estimation d’après les prix publiés. Le prix le plus haut atteint s’applique à toute votre consommation. La vraie facture peut aussi comprendre des arriérés ou des corrections.',
         car: 'La puissance fiscale (CV) est sur votre carte grise. Ce n’est pas la puissance du moteur. L’assurance est ici la seule partie obligatoire, pour un usage personnel.',
@@ -396,6 +410,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'estimé aujourd’hui', fare2020: 'Officiel, 2020', via: 'par', line: 'Ligne', noLine: 'Pas de ligne directe dans les listes officielles.', changeAt: 'Avec un changement à', noChange: 'Aucun trajet avec un seul changement non plus.', moreLines: 'autres lignes', mainRoad: 'route nationale', motorway: 'autoroute', road: 'route',
       first: 'Premier', last: 'Dernier', peak: 'Aux heures de pointe', every: 'toutes les {n} min', noWay: 'Aucun trajet trouvé avec nos listes d’arrêts. Il en existe peut-être un.', stops: 'arrêts', noCoach: 'Plus de car direct ce jour-là.', ticket: 'Billet, environ', optional: 'facultatif', allStops: 'Arrêts',
+      food: 'Produit', paidPrice: 'Prix payé (dinars)', foods: foodNames('fr'), foodGroups: { fixed: 'Prix fixé par l’État', wholesale: 'Prix de gros, moyenne de' }, youPaid: 'Vous avez payé', sameAsFixed: 'Écart', oldList: 'Liste 2021 du ministère', yearBefore: 'Un an avant',
       openNow: { night: 'Pharmacies de nuit', duty: 'Pharmacies de garde', day: 'Pharmacies de jour' }, until: 'jusqu’à', noPhone: 'pas de téléphone indiqué', siteChecked: 'Dernier relevé du site :',
       ways: { train: 'Train', coach: 'Car', louage: 'Louage' }, way: 'En', about: 'Environ', whenFull: 'part une fois plein', cheapest: 'le moins cher', shortest: 'Trajet le plus court :', also: 'aussi', nightRides: 'avant 05:00', noPrice: 'prix inconnu', noWays: { 'no stop': 'pas d’arrêt', 'no direct line': 'pas de ligne directe', 'no timetable': 'pas d’horaires pour ce jour' },
       dayOff: 'Jour férié', working: 'Pas un jour férié', comingUp: 'À venir', noCar: 'pas de voiture', late: 'en retard', noWeather: 'Le service météo n’a pas répondu.', nextPrayer: 'prochaine',
@@ -417,7 +432,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Grand Tunis', 'North East': 'Nord-Est', 'North West': 'Nord-Ouest', 'Centre East': 'Centre-Est', 'Centre West': 'Centre-Ouest', 'South East': 'Sud-Est', 'South West': 'Sud-Ouest' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Dix-sept recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Dix-huit recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
         day: {
           name: 'Ma journée', short: 'Une question le matin : météo, prières, jours fériés et dates à venir.',
@@ -518,6 +533,15 @@ export const strings: Record<Lang, Strings> = {
           inputs: [['search', 'Un gouvernorat, une ville, un quartier ou un code postal à 4 chiffres. Tunisie compare les 24 gouvernorats'], ['governorate', 'Chercher dans ce gouvernorat seulement. Toute la Tunisie par défaut'], ['to', 'Un deuxième lieu, pour avoir la distance entre les deux. Ajoutez son gouvernorat après une virgule si le nom est courant']],
           asks: ['chnowa el code postal mta3 hammamet?', '9addech bin sousse w sfax?', 'Quel gouvernorat a le plus grandi depuis 2014 ?'],
         },
+        food: {
+          name: 'Prix alimentaires', short: 'Ce que doivent coûter le pain, le lait ou les tomates, et si vous avez payé trop cher.',
+          status: 'publié', covers: '15 prix fixés, et 49 légumes, fruits et poissons',
+          about: 'Donne les prix en magasin fixés par l’État pour le pain, le lait, l’huile subventionnée, le sucre, la semoule, la farine, le couscous et les pâtes. Pour les légumes, les fruits et les poissons, il donne la moyenne du mois au marché de gros de Bir El Kassaa, à côté du même mois un an avant. Dites ce que vous avez payé et il calcule l’écart.',
+          source: 'Ministère du Commerce, et ONAGRI', kind: 'La liste 2021 du ministère, et les mercuriales de janvier à juillet 2026',
+          limits: ['Pas les prix du jour. La dernière mercuriale trouvée est celle de juillet 2026.', 'Le prix de gros n’est pas celui du magasin, qui ajoute le transport, les pertes et sa marge.', 'La liste du ministère date de 2021. Il a démenti toute hausse en septembre 2026, mais n’a confirmé nommément que les deux pains.', 'Viande, poulet, œufs, riz, café et prix des supermarchés ne sont pas couverts.'],
+          inputs: [['product', 'Un aliment dans n’importe quelle langue, ou légumes, fruits, poissons ou produits de base. Les prix fixés par défaut'], ['paid', 'Ce que vous avez payé en dinars pour un pain, un litre ou un kilo']],
+          asks: ['J’ai payé la baguette 250 millimes, c’est normal ?', '9addech kilo tmatem fel jomla?'],
+        },
         fuel: {
           name: 'Carburants', short: 'Essence, gasoil et bouteille de gaz. Le prix d’un plein.',
           status: 'publié', covers: 'Prix depuis le 24 novembre 2022',
@@ -615,13 +639,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومصاريف السيارة والوثائق الإدارية والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والفواتير ومصاريف السيارة والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -640,7 +664,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { day: 'ماذا يهمني اليوم في {place}؟', trip: 'ما أفضل طريقة للسفر من {from} إلى {to} يوم {date}؟', pharmacy: 'أي صيدلية مفتوحة الآن في {place}؟', rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
+      asks: { day: 'ماذا يهمني اليوم في {place}؟', trip: 'ما أفضل طريقة للسفر من {from} إلى {to} يوم {date}؟', food: 'كم سعر هذا المنتج: {product}؟', foodPaid: 'دفعت {paid} دينار مقابل: {product}. هل هذا عادي؟', pharmacy: 'أي صيدلية مفتوحة الآن في {place}؟', rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         day: 'الطقس توقعات. قد تتغير الأعياد الدينية بيوم. ولا نرى هل دفعت معلوم الجولان.',
@@ -652,6 +676,7 @@ export const strings: Record<Lang, Strings> = {
         prayer: 'رسمية لـ31 مدينة، ومحسوبة لغيرها. في رمضان، انتظر الأذان.',
         salary: 'تقدير للقطاع الخاص، وقد تختلف بطاقة الخلاص. يُحسب المبلغ على خادمنا ولا يُرسل إلى أي مزوّد آخر.',
         holidays: 'أيام عطل الإدارة العمومية. قد تتغير التواريخ الدينية بيوم.',
+        food: 'الأسعار المحددة من قائمة الوزارة لسنة 2021. الخضر والغلال والأسماك: معدلات شهرية بالجملة، لا أسعار المحلات.',
         fuel: 'أسعار تحددها الدولة، وليست مباشرة. الأصناف الممتازة أغلى.',
         bills: 'تقدير من الأسعار المنشورة. أعلى سعر تصل إليه يُطبق على كل استهلاكك. قد تشمل الفاتورة الحقيقية متأخرات أو تصحيحات.',
         car: 'القوة الجبائية (CV) مكتوبة على البطاقة الرمادية، وهي ليست قوة المحرك. التأمين هنا هو الجزء الإجباري فقط، للاستعمال الشخصي.',
@@ -663,6 +688,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'تقدير اليوم', fare2020: 'الرسمي، 2020', via: 'عبر', line: 'الخط', noLine: 'لا يوجد خط مباشر في القائمات الرسمية.', changeAt: 'مع تغيير في', noChange: 'ولا توجد رحلة بتغيير واحد.', moreLines: 'خطوط أخرى', mainRoad: 'الطريق الوطنية', motorway: 'الطريق السيارة', road: 'الطريق',
       first: 'أول رحلة', last: 'آخر رحلة', peak: 'في الذروة', every: 'كل {n} دقيقة', noWay: 'لم نجد طريقًا في قوائم المحطات التي لدينا. قد يوجد طريق آخر.', stops: 'محطات', noCoach: 'لا توجد حافلة مباشرة أخرى في هذا اليوم.', ticket: 'التذكرة تقريبًا', optional: 'اختياري', allStops: 'المحطات',
+      food: 'المنتج', paidPrice: 'السعر الذي دفعته (دينار)', foods: foodNames('ar'), foodGroups: { fixed: 'سعر تحدده الدولة', wholesale: 'سعر الجملة، معدل' }, youPaid: 'دفعت', sameAsFixed: 'الفرق', oldList: 'من قائمة الوزارة لسنة 2021', yearBefore: 'قبل سنة',
       openNow: { night: 'صيدليات الليل', duty: 'صيدليات الاستمرار', day: 'صيدليات النهار' }, until: 'إلى', noPhone: 'لا يوجد رقم هاتف', siteChecked: 'آخر تحقق للموقع:',
       ways: { train: 'القطار', coach: 'الحافلة', louage: 'اللواج' }, way: 'الوسيلة', about: 'تقريبًا', whenFull: 'ينطلق حين يمتلئ', cheapest: 'الأرخص', shortest: 'الأقصر مدة:', also: 'أيضًا', nightRides: 'قبل 05:00', noPrice: 'السعر غير معروف', noWays: { 'no stop': 'لا يتوقف هناك', 'no direct line': 'لا خط مباشر', 'no timetable': 'لا أوقات لهذا اليوم' },
       dayOff: 'يوم عطلة', working: 'ليس يوم عطلة رسمية', comingUp: 'قريبًا', noCar: 'بلا سيارة', late: 'متأخر', noWeather: 'لم تجب خدمة الطقس.', nextPrayer: 'القادمة',
@@ -684,7 +710,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'تونس الكبرى', 'North East': 'الشمال الشرقي', 'North West': 'الشمال الغربي', 'Centre East': 'الوسط الشرقي', 'Centre West': 'الوسط الغربي', 'South East': 'الجنوب الشرقي', 'South West': 'الجنوب الغربي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'سبع عشرة خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'ثماني عشرة خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
         day: {
           name: 'يومي', short: 'سؤال واحد في الصباح: الطقس والصلاة والعطل والمواعيد القادمة.',
@@ -784,6 +810,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['قائمة الترقيم البريدي ليست قائمة البريد التونسي. تنقصها بعض المكاتب والأحياء الجديدة، فتثبّت لدى البريد إن كان الأمر مهمًا.', 'للمدينة الواحدة غالبًا عدة رموز بريدية. الرمز الصحيح هو رمز الحي.', 'المساحات مقاسة على الخريطة. قد تختلف قليلًا عن الأرقام الرسمية، وأكثر من ذلك في تونس بسبب بحيراتها.', 'يمكن كتابة الولايات والمدن والعمادات (2083) بالعربية أيضًا. أما بقية الأحياء فبالحروف اللاتينية فقط.', 'المسافات في خط مستقيم، والطريق أطول. إن لم تحدد الخريطة موقع مدينة، نأخذ وسط منطقتها.', 'أُحدثت نحو 20 مدينة بعد سنة 2015، فبعض أحيائها ما زالت مدرجة تحت المدينة المجاورة.'],
           inputs: [['search', 'ولاية أو مدينة أو حي أو رمز بريدي من 4 أرقام. كلمة Tunisie تقارن الولايات الأربع والعشرين'], ['governorate', 'البحث في هذه الولاية فقط. كل تونس إن لم تُذكر'], ['to', 'مكان ثانٍ لمعرفة المسافة بينهما. أضف ولايته بعد فاصلة إن كان الاسم شائعًا']],
           asks: ['شنوة الترقيم البريدي متاع الحمامات؟', 'قداش بين سوسة وصفاقس؟', 'قداش من واحد يسكن في صفاقس؟'],
+        },
+        food: {
+          name: 'أسعار المواد الغذائية', short: 'كم يجب أن يكون ثمن الخبز أو الحليب أو الطماطم، وهل دفعت أكثر من اللازم.',
+          status: 'منشور', covers: '15 سعرًا محددًا، و49 نوعًا من الخضر والغلال والأسماك',
+          about: 'يعطي أسعار البيع التي تحددها الدولة للخبز والحليب والزيت المدعم والسكر والسميد والفارينة والكسكسي والعجين الغذائي. وللخضر والغلال والأسماك يعطي المعدل الشهري في سوق الجملة ببئر القصعة، مع الشهر نفسه قبل سنة. قل له كم دفعت فيحسب الفرق.',
+          source: 'وزارة التجارة، والمرصد الوطني للفلاحة', kind: 'قائمة الوزارة لسنة 2021، والنشرات الشهرية للسوق من جانفي إلى جويلية 2026',
+          limits: ['ليست أسعار اليوم. آخر نشرة وجدناها لشهر جويلية 2026.', 'سعر الجملة ليس سعر المحل، فالمحل يضيف النقل والخسائر وهامش ربحه.', 'قائمة الوزارة لسنة 2021. نفت الوزارة أي زيادة في سبتمبر 2026، لكنها لم تؤكد بالاسم إلا نوعي الخبز.', 'لا يشمل اللحم والدجاج والبيض والأرز والقهوة وأسعار المساحات الكبرى.'],
+          inputs: [['product', 'مادة غذائية بأي لغة، أو خضر أو غلال أو أسماك أو مواد أساسية. الأسعار المحددة إن تُرك'], ['paid', 'ما دفعته بالدينار مقابل خبزة أو لتر أو كيلو']],
+          asks: ['خلصت 250 مليم في الباقات، عادي؟', 'بقداش كيلو الطماطم بالجملة؟'],
         },
         fuel: {
           name: 'أسعار المحروقات', short: 'البنزين والغازوال وقارورة الغاز، وكلفة ملء الخزان.',

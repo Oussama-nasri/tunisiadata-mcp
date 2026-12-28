@@ -319,25 +319,49 @@ function pharmacy(answer, lang, t) {
   const call = (phone) => (phone ? `<a href="tel:${String(phone).replace(/[^+\d]/g, '')}">${ltr(esc(String(phone).replace(/^\+216(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3')))}</a>` : esc(t.demo.noPhone));
   const [first] = answer.pharmacies;
   /** @param {any} item @returns {[string, string]} */
-  const row = (item) => [item.name, `<b>${call(item.phone)}</b> <small><bdi>${esc(item.address ?? item.area)}</bdi>${item.km === null ? '' : ' · ' + ltr(`${esc(number(lang, item.km, 1))} km`)}</small>`];
+  const row = (item) => [item.name, `<b>${call(item.phone)}</b> <small><span dir="auto">${esc(item.address ?? item.area)}</span>${item.km === null ? '' : ' · ' + ltr(`${esc(number(lang, item.km, 1))} km`)}</small>`];
   return `<p class="line"><b>${esc(t.demo.openNow[/** @type {'night' | 'duty' | 'day'} */ (answer.service)])} · ${esc(answer.place)}</b>${first?.open_until ? ` · ${esc(t.demo.until)} ${ltr(esc(first.open_until))}` : ''}</p>
   <div class="wide next">${facts(answer.pharmacies.map(row))}</div>
   <p class="line">${answer.more ? `+ ${esc(answer.more)} ${esc(t.demo.others)} · ` : ''}${esc(t.demo.siteChecked)} ${ltr(esc(answer.site_checked))}</p>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function food(answer, lang, t) {
+  /** @param {string} month */
+  const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
+  /** @param {any} item */
+  const one = (item) => {
+    const name = t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (item.id)] ?? item.name;
+    const unit = item.unit === 'kg' ? ' / kg' : item.unit === 'litre' ? ' / L' : '';
+    const fixed = item.kind === 'fixed';
+    /** @type {[string, string][]} */
+    const rows = [];
+    if (item.paid) rows.push([t.demo.youPaid, dinars(lang, item.paid.dinars)]);
+    if (item.paid && fixed) rows.push([t.demo.sameAsFixed, `${ltr(`${item.paid.difference > 0 ? '+' : ''}${esc(number(lang, item.paid.difference, 3))} TND (${item.paid.percent > 0 ? '+' : ''}${esc(number(lang, item.paid.percent, 0))}%)`)}`]);
+    if (!fixed) rows.push([`${t.demo.yearBefore} · ${when(`${Number(item.month.slice(0, 4)) - 1}${item.month.slice(4)}`)}`, dinars(lang, item.year_before)]);
+    if (!fixed) for (const { month, dinars: price } of (item.history ?? []).slice(-7, -1).reverse()) if (month.slice(0, 4) === item.month.slice(0, 4)) rows.push([when(month), dinars(lang, price)]);
+    return `<p class="line"><b>${esc(name)}</b></p>
+    <p class="figure">${ltr(`${esc(number(lang, item.dinars, 3))} <small>TND${unit}</small>`)}</p>
+    <p class="line">${fixed ? `${esc(t.demo.foodGroups.fixed)} · ${item.confirmed ? `${esc(t.demo.confirmed)} ${esc(when(item.confirmed))}` : esc(t.demo.oldList)}` : `${esc(t.demo.foodGroups.wholesale)} ${esc(when(item.month))}`}</p>
+    ${rows.length ? facts(rows) : ''}`;
+  };
+  return answer.products.map(one).join('');
 }
 
 /** The question in the speech bubble, with the values of the form in it.
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
+  if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
   if (tool === 'car') input = { ...input, fuel: t.demo.carFuels[/** @type {keyof Strings['demo']['carFuels']} */ (input.fuel)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

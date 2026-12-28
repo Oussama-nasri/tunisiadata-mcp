@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them seventeen. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them eighteen. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -20,6 +20,7 @@
 | *وقتاش شقان الفطر في سوسة؟* | `tunisia_prayer_times` | [Institut National de la Météorologie](https://www.meteo.tn/fr/heures-prieres), or calculated with [adhan-js](https://github.com/batoulapps/adhan-js) |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
+| *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
 | *b9addech litre lessence?* | `tunisia_fuel_prices` | [Ministry of Energy](https://www.energiemines.gov.tn/) bulletin |
 | *9addech tji fatourt edhaw ki nesta3mel 420 kWh fi chahrin?* | `tunisia_bills` | [STEG](https://www.steg.com.tn/fr/page/les-tarifs-d%C3%A9lectricit%C3%A9) and [SONEDE](https://www.sonede.com.tn/tout-savoir-sur-leau/la-facture-deau-methodes-de-paiement/) prices, VAT from the 2025 finance law |
 | *9addech el vignette mta3 karhba 5 chevaux mazout?* | `tunisia_car_costs` | [Ministry of Finance](https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf) texts of 2026, [CGA](https://www.cga.gov.tn/index.php?id=117) insurance prices, inspection fees |
@@ -90,6 +91,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Prayer times:** official for the 31 towns the server knows. For other towns, or when INM does not answer, they are calculated: within 3 minutes of INM's in our checks, and leaning to the safe side for fasting.
 - **Net salary:** an estimate for private-sector employees in 2026 and 2027. No civil servants, untaxed allowances or company insurance.
 - **Holidays:** 2026 and 2027, for the public administration. Religious dates can move by a day.
+- **Food:** not today’s prices. The fixed prices are the Trade Ministry’s list of 2021; it denied any rise in September 2026 but only confirmed the two breads by name. Vegetables, fruits and fish are monthly wholesale averages up to July 2026, not shop prices. `npm run data:food` adds the new months.
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Home bills:** an estimate for households, without arrears or corrections. STEG's site refuses our connection, so its prices (May 2022) were read through a search engine and checked against the press. The water calculation matches the example in SONEDE's 2023 report, the last source found for its fixed charge. Two things have no source: the sanitation fee above 100 m³ a quarter, and the fixed charge of the gas meter. The answer says so. The prices are in `src/tools/bills.ts`.
 - **Car tax:** the price of a whole year, without late penalties. The amounts are those of the official 2026 texts. We found no change in the finance law for 2027, but no official 2027 price list either. The amounts and dates are in `src/tools/car.ts`.

@@ -1,4 +1,41 @@
 {
+  "food": {
+    "recorded": "2026-12-28",
+    "input": {
+      "product": "baguette",
+      "paid": 0.25
+    },
+    "answer": {
+      "products": [
+        {
+          "id": "baguette",
+          "name": "Baguette, 220 g",
+          "name_fr": "Baguette, 220 g",
+          "name_ar": "خبز صغير (باقات)، 220 غ",
+          "kind": "fixed",
+          "dinars": 0.19,
+          "unit": "one",
+          "confirmed": "2026-04",
+          "paid": {
+            "dinars": 0.25,
+            "difference": 0.06,
+            "percent": 32
+          }
+        }
+      ],
+      "source": {
+        "name": "Ministère du Commerce, list of fixed prices",
+        "url": "https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30",
+        "licence": "No reuse terms found; the ministry publishes the prices"
+      },
+      "freshness": "published",
+      "notes": [
+        "The ministry’s list is dated 2021. On 2026-09-24 it denied any rise in basic products, and it confirmed the two breads by name in April 2026. The other prices have no confirmation of their own, so say that they come from the 2021 list.",
+        "Only these exact products have a fixed price: other oils, flavoured or full-cream milk, and special breads are not on the list and can cost more. Ask which product it was before calling a price too high.",
+        "If the same product cost more than the fixed price, do not accuse the shop: suggest asking for the receipt and checking with the trade inspection (contrôle économique) of the ministry."
+      ]
+    }
+  },
   "pharmacy": {
     "recorded": "2026-12-28",
     "input": {

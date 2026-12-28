@@ -31,6 +31,7 @@ The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK c
 - The pharmacies (`src/tools/pharmacy.ts`) come from one web page a question, kept five minutes. The page has its list in a form made for machines (JSON-LD). Our own clock works out which service is on, and the answer is refused when the page shows another one.
 - The trip planner (`src/tools/trip.ts`) reads the same lists as the train, coach and louage tools and puts them side by side. A name that one of them does not know only takes that way of travelling out. Four train fares are written in the file; the others stay unknown.
 - Prayer times ask the weather institute first. If it does not answer, `src/tools/prayer.ts` calculates them and says so. That is a **fallback**.
+- Food prices (`src/tools/food.ts`) need no network either. `scripts/build-food.ts` reads ONAGRI’s monthly sheets into `src/data/food.json`, and stops if a sheet has a product without a name in `src/foods.ts` or a price that does not fit its own percentage.
 - Salaries, holidays, fuel prices, bills, car costs and paperwork need no network: the rules and prices are in the code, each with the document it was read in.
 - Trains, buses, louages and places need no network. `scripts/build-trains.ts`, `scripts/build-buses.ts`, `scripts/build-louage.ts` and `scripts/build-places.ts` made the files in `src/data/` beforehand.
 

@@ -5,6 +5,7 @@ import { registerCar } from './tools/car.ts';
 import { registerCoaches } from './tools/coaches.ts';
 import { registerDay } from './tools/day.ts';
 import { registerExchangeRate } from './tools/exchange-rate.ts';
+import { registerFood } from './tools/food.ts';
 import { registerFuel } from './tools/fuel.ts';
 import { registerHolidays } from './tools/holidays.ts';
 import { registerLouage } from './tools/louage.ts';
@@ -18,7 +19,7 @@ import { registerTrains } from './tools/trains.ts';
 import { registerTrip } from './tools/trip.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.14.0';
+export const version = '0.15.0';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */
@@ -27,7 +28,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
     { name: 'tunisiadata-mcp', version },
     {
       instructions:
-        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, louage fares, and governorates and cities with their population and postal codes. ' +
+        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, food prices, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, louage fares, and governorates and cities with their population and postal codes. ' +
         'Users may write in Tunisian Derja, in Arabic letters or in Arabizi (9 = ق, 7 = ح, 3 = ع, 5 = خ). Answer in the language and script they used. ' +
         'For a greeting in the morning or a question about the whole day, start with tunisia_my_day. For how to get from one town to another, start with tunisia_trip. For a pharmacy open now, call tunisia_pharmacies: never name one from memory. ' +
         'Name the source, and mention any note that affects the answer. "lyoum" is today, "ghodwa" is tomorrow, "taw" is now.',
@@ -36,6 +37,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerDay(server, deps);
   registerTrip(server, deps);
   registerPharmacy(server, deps);
+  registerFood(server);
   registerExchangeRate(server, deps);
   registerWeather(server, deps);
   registerTrains(server, deps);

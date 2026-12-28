@@ -49,6 +49,10 @@ What we changed, all of it in the script:
 - 791 lines are in more than one list. 756 of them have the same fare everywhere; for the other 35, the file keeps both.
 - Gafsa's list gives 0 for Douz. That fare is left out, and Kébili's is used.
 
+# Wholesale food prices
+
+`food.json` is made by `scripts/build-food.ts` from the monthly sheets of the wholesale market of Bir El Kassaa, published by the [Observatoire National de l'Agriculture](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62), read on 28 December 2026. We found no reuse terms, and reuse the prices as facts with their source and month. The English and French names are ours.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.

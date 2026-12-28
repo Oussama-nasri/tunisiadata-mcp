@@ -7,6 +7,8 @@ import { fuels as carFuels, input as carInput } from '../tools/car.ts';
 import { allCoaches, input as coachInput, towns as coachTowns } from '../tools/coaches.ts';
 import { input as dayInput } from '../tools/day.ts';
 import { input as rateInput } from '../tools/exchange-rate.ts';
+import { foodIds } from '../foods.ts';
+import { input as foodInput } from '../tools/food.ts';
 import { fuels, input as fuelInput } from '../tools/fuel.ts';
 import { input as holidayInput, span as holidaySpan } from '../tools/holidays.ts';
 import { byList, input as louageInput, towns as louageTowns } from '../tools/louage.ts';
@@ -25,7 +27,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { day: dayInput, trip: tripInput, pharmacy: pharmacyInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
+const inputs = { day: dayInput, trip: tripInput, pharmacy: pharmacyInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, food: foodInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const example = (id: ToolId, lang: Lang) => {
   if (id !== 'paperwork') return examples[id];
@@ -203,6 +205,9 @@ function demo({ lang, t }: View) {
       field('car-fuel', d.fuel, pickText('car-fuel', 'fuel', carFuels.map((id) => [id, d.carFuels[id]]), examples.car.input.fuel)) +
       field('car-plate', d.plate, pickText('car-plate', 'plate', (['even', 'odd'] as const).map((id) => [id, d.plates[id]]), examples.car.input.plate)) +
       field('car-first', d.firstRoad, `<input id="car-first" name="first_registered" type="date" data-optional min="1950-01-01" value="${examples.car.input.first_registered}">`),
+    food:
+      field('food-product', d.food, pickText('food-product', 'product', foodIds.map((id) => [id, d.foods[id]]), examples.food.input.product)) +
+      field('food-paid', d.paidPrice, `<input id="food-paid" name="paid" type="number" inputmode="decimal" min="0.001" max="1000" step="any" data-optional value="${examples.food.input.paid}">`),
     fuel:
       field('fuel', d.fuel, `<select id="fuel" name="fuel">${fuels.map((id) => `<option value="${id}"${id === examples.fuel.input.fuel ? ' selected' : ''}>${esc(d.fuels[id])}</option>`).join('')}</select>`) +
       field('litres', d.litres, `<input id="litres" name="litres" type="number" inputmode="decimal" min="0.01" max="100000" step="any" value="${examples.fuel.input.litres}" required>`),
@@ -217,7 +222,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'day' || id === 'trip' || id === 'pharmacy' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'day' || id === 'trip' || id === 'pharmacy' || id === 'food' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>
