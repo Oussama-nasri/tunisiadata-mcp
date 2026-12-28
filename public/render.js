@@ -326,6 +326,25 @@ function pharmacy(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function cuts(answer, lang, t) {
+  const d = t.demo;
+  const short = /** @type {const} */ ({ day: 'numeric', month: 'short' });
+  /** @param {string} url */
+  const safe = (url) => (/^https:\/\//.test(url) ? esc(url) : '#');
+  /** @param {any} item @returns {[string, string]} */
+  const row = (item) => [
+    `${d.supplies[/** @type {'water' | 'power' | 'both'} */ (item.kind)]} · ${day(lang, item.published, short)}`,
+    `<a href="${safe(item.link)}"><span dir="auto">${esc(item.title)}</span></a><br><small>${[...(item.places.length ? [`<span dir="auto">${esc(item.places.join(', '))}</span>`] : [esc(d.cutsElsewhere)]), ...(item.last_day_named ? [`${esc(d.cutLast)} ${esc(day(lang, item.last_day_named, short))}${item.day_passed ? ` <b>(${esc(d.cutPassed)})</b>` : ''}`] : []), esc(item.paper)].join(' · ')}</small>`,
+  ];
+  /** @param {string} number */
+  const call = (number) => `<a href="tel:${number}">${ltr(number.replace(/(\d{2})(\d{3})(\d{3})/, '$1 $2 $3'))}</a>`;
+  const rows = [...answer.notices.slice(0, 5), ...answer.elsewhere.slice(0, 2)];
+  return `${answer.found ? '' : `<p class="line"><b>${esc(d.noCuts)}</b></p>`}
+  ${rows.length ? `<div class="wide next">${facts(rows.map(row))}</div>` : ''}
+  <p class="line">${esc(d.cutNow)} ${ltr(`SONEDE ${call('80100319')}`)} · ${ltr(`STEG ${call('80100444')}`)} · <a href="https://winodhaw.com/coupures">${esc(d.cutMap)}</a></p>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function food(answer, lang, t) {
   /** @param {string} month */
   const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
@@ -352,7 +371,7 @@ function food(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
   if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
@@ -361,7 +380,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

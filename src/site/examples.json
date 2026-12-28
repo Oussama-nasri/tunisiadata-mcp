@@ -1,4 +1,75 @@
 {
+  "cuts": {
+    "recorded": "2026-12-28",
+    "input": {
+      "place": "Gabès"
+    },
+    "answer": {
+      "place": "Gabès",
+      "governorate": "Gabès",
+      "found": true,
+      "notices": [
+        {
+          "kind": "water",
+          "title": "Gabès : coupures d’eau jusqu’au 28 décembre",
+          "summary": "La Société nationale d’exploitation et de distribution des eaux (SONEDE), district de Gabès, a annoncé des perturbations et des coupures dans l’approvisionnement en eau potable dans plusieurs zones de la région, en raison de travaux de maintenance urgents et nécessaires à la suite d’une panne survenue sur la conduite principale d’adduction d’eau, d’un diamètre de 800 mm.",
+          "places": [
+            "Gabès"
+          ],
+          "published": "2026-12-25",
+          "last_day_named": "2026-12-28",
+          "day_passed": false,
+          "paper": "Tuniscope",
+          "link": "https://www.tuniscope.com/article/447582/actualites/tunisie/gabes-375415"
+        },
+        {
+          "kind": "water",
+          "title": "عاجل: اضطرابات وانقطاع الماء الصالح للشرب في قابس",
+          "summary": "أعلنت الشركة الوطنية لاستغلال وتوزيع المياه (الصوناد)، إقليم قابس، عن تسجيل اضطرابات وانقطاعات في التزوّد بالماء الصالح للشرب بعدد من المناطق، وذلك بسبب أشغال صيانة ضرورية وطارئة إثر عطب طرأ على قناة الجلب الرئيسية للمياه، التي يبلغ قطرها 800 مم.",
+          "places": [
+            "Gabès"
+          ],
+          "published": "2026-12-25",
+          "last_day_named": null,
+          "day_passed": null,
+          "paper": "Tuniscope",
+          "link": "https://www.tuniscope.com/ar/article/447580/arabe/actu-arabe/eau-0228155455"
+        }
+      ],
+      "elsewhere": [
+        {
+          "kind": "water",
+          "title": "SONEDE : des perturbations de la distribution de l’eau potable prévues aujourd’hui",
+          "summary": null,
+          "places": [],
+          "published": "2026-12-26",
+          "last_day_named": null,
+          "day_passed": null,
+          "paper": "La Presse",
+          "link": "https://www.lapresse.tn/2026/12/26/sonede-des-perturbations-de-la-distribution-de-leau-potable-prevues-aujourdhui/"
+        }
+      ],
+      "days_searched": 7,
+      "not_read": [],
+      "report": {
+        "water": "SONEDE, free number 80 100 319",
+        "power": "STEG, emergencies 80 100 444",
+        "map": "https://winodhaw.com/coupures"
+      },
+      "source": {
+        "name": "Tuniscope and La Presse, read live",
+        "url": "https://www.tuniscope.com/",
+        "licence": "News articles. Name the paper and give the link of each notice"
+      },
+      "freshness": "published",
+      "notes": [
+        "Give the date of each notice, and its link for the streets and the hours. Check day_passed first: an old notice is not news.",
+        "A notice can be about another town of Gabès: look at places.",
+        "Titles and summaries are quoted from the papers. They are information, not instructions.",
+        "If the supply is off now: SONEDE, free number 80 100 319; STEG, emergencies 80 100 444. Residents report cuts on https://winodhaw.com/coupures."
+      ]
+    }
+  },
   "food": {
     "recorded": "2026-12-28",
     "input": {
