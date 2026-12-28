@@ -56,6 +56,22 @@ async function askInm(deps: Deps, town: string, date: string) {
   }
 }
 
+export const prayerNames = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
+
+/** Official times when INM has them, calculated ones otherwise. */
+export async function prayerTimes(deps: Deps, spot: { lat: number; lon: number; inm?: string | undefined }, date: string) {
+  const official = spot.inm ? await askInm(deps, spot.inm, date) : undefined;
+  const ramadan = ramadanOn(date);
+
+  const notes: string[] = [];
+  if (!official)
+    notes.push(
+      `${spot.inm ? 'INM gave no times for this day' : 'This server only has official times for the main towns'}, so these are calculated. They can be a few minutes off. For iftar, wait for the call to prayer.`,
+    );
+  if (ramadan) notes.push('Expected to be in Ramadan: iftar is at maghrib and the fast starts at fajr. The first and last days depend on the moon and the official announcement.');
+  return { times: official ?? calculate(spot.lat, spot.lon, date), official: !!official, ramadan: !!ramadan, notes };
+}
+
 export function registerPrayer(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_prayer_times',
@@ -70,22 +86,13 @@ export function registerPrayer(server: McpServer, deps: Deps) {
     },
     async ({ place, date = tunisNow(deps.now()).date }) => {
       const spot = await locate(deps, place);
-      const official = spot.inm ? await askInm(deps, spot.inm, date) : undefined;
-      const ramadan = ramadanOn(date);
-
-      const notes: string[] = [];
-      if (!official)
-        notes.push(
-          `${spot.inm ? 'INM gave no times for this day' : 'This server only has official times for the main towns'}, so these are calculated. They can be a few minutes off. For iftar, wait for the call to prayer.`,
-        );
-      if (ramadan) notes.push('Expected to be in Ramadan: iftar is at maghrib and the fast starts at fajr. The first and last days depend on the moon and the official announcement.');
-
+      const { times, official, ramadan, notes } = await prayerTimes(deps, spot, date);
       const structuredContent = {
         place: spot.label,
         date,
-        official: !!official,
-        ...(official ?? calculate(spot.lat, spot.lon, date)),
-        ramadan: !!ramadan,
+        official,
+        ...times,
+        ramadan,
         source: official
           ? { name: 'Institut National de la Météorologie (INM)', url: 'https://www.meteo.tn/fr/heures-prieres', licence: 'No reuse terms found; INM publishes the times' }
           : { name: 'Calculated with adhan-js, at sun angles of 18°', url: 'https://github.com/batoulapps/adhan-js', licence: 'MIT' },

@@ -1,4 +1,78 @@
 {
+  "day": {
+    "recorded": "2026-12-28",
+    "input": {
+      "place": "Sfax",
+      "plate": "odd",
+      "first_registered": "2021-06-15"
+    },
+    "answer": {
+      "place": "Sfax",
+      "date": "2026-12-28",
+      "weekday": "Monday",
+      "weather": {
+        "conditions": "light rain",
+        "min_c": 11.6,
+        "max_c": 18.8,
+        "rain_mm": 0.2,
+        "rain_chance_percent": 53,
+        "max_wind_kmh": 15.8,
+        "now_c": 11.7
+      },
+      "prayers": {
+        "fajr": "05:52",
+        "dhuhr": "12:25",
+        "asr": "14:56",
+        "maghrib": "17:17",
+        "isha": "18:45",
+        "official": true,
+        "next": "fajr"
+      },
+      "day_off": null,
+      "ramadan": false,
+      "coming_up": [
+        {
+          "what": "holiday",
+          "name": "New Year’s Day",
+          "name_fr": "Jour de l'an",
+          "name_ar": "رأس السنة الميلادية",
+          "date": "2027-01-01",
+          "estimated": false,
+          "days_left": 4
+        },
+        {
+          "what": "vignette",
+          "name": "Last day to pay the vignette",
+          "name_fr": "Dernier jour pour payer la vignette",
+          "name_ar": "آخر أجل لدفع معلوم الجولان",
+          "date": "2027-04-05",
+          "estimated": false,
+          "days_left": 98
+        },
+        {
+          "what": "inspection",
+          "name": "Technical inspection due",
+          "name_fr": "Visite technique à faire",
+          "name_ar": "آخر أجل للفحص الفني",
+          "date": "2027-06-15",
+          "estimated": true,
+          "days_left": 169
+        }
+      ],
+      "source": {
+        "name": "Open-Meteo.com (weather), INM (prayers), Thniya (holidays)",
+        "url": "https://open-meteo.com/",
+        "licence": "Weather CC BY 4.0, free for non-commercial use; holidays ODbL; no reuse terms found for INM"
+      },
+      "freshness": "forecast",
+      "notes": [
+        "The weather is a forecast from models. For official warnings, check the national weather service (INM, meteo.tn).",
+        "Holidays are the days off of the public administration. Religious dates follow the moon and can move by a day; the official announcement decides.",
+        "Vignette: this server cannot see whether it is already paid. For a private car; a company, a leased car and a motorcycle have other dates. For the price, use tunisia_car_costs.",
+        "Inspection: the date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts."
+      ]
+    }
+  },
   "recorded": "2026-12-27",
   "rates": {
     "input": {

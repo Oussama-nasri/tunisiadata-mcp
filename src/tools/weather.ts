@@ -84,6 +84,43 @@ export async function locate(deps: Deps, name: string) {
   return { label: [found.name, found.admin1].filter(Boolean).join(', '), lat: found.latitude, lon: found.longitude };
 }
 
+/** The forecast from today on. */
+export async function forecast(deps: Deps, spot: { label: string; lat: number; lon: number }, days: number) {
+  const url = new URL('https://api.open-meteo.com/v1/forecast');
+  url.search = new URLSearchParams({
+    latitude: String(spot.lat),
+    longitude: String(spot.lon),
+    timezone: 'Africa/Tunis',
+    forecast_days: String(days),
+    current: 'temperature_2m,wind_speed_10m,weather_code',
+    daily: 'weather_code,temperature_2m_min,temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max',
+  }).toString();
+  const { status, body } = await getJson(deps, provider, url, 900);
+  if (status !== 200) throw new ToolError(`${provider} refused the request (HTTP ${status}). Say so; do not guess the weather.`);
+  const { current, daily } = expectShape(provider, forecastShape, body);
+
+  return {
+    place: spot.label,
+    latitude: spot.lat,
+    longitude: spot.lon,
+    current: {
+      time: current.time,
+      conditions: describe(current.weather_code),
+      temperature_c: current.temperature_2m,
+      wind_kmh: current.wind_speed_10m,
+    },
+    days: daily.time.map((date, i) => ({
+      date,
+      conditions: describe(daily.weather_code[i]!),
+      min_c: daily.temperature_2m_min[i]!,
+      max_c: daily.temperature_2m_max[i]!,
+      rain_mm: daily.precipitation_sum[i]!,
+      rain_chance_percent: daily.precipitation_probability_max[i]!,
+      max_wind_kmh: daily.wind_speed_10m_max[i]!,
+    })),
+  };
+}
+
 export function registerWeather(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_weather',
@@ -98,38 +135,8 @@ export function registerWeather(server: McpServer, deps: Deps) {
     },
     async ({ place, days }) => {
       const spot = await locate(deps, place);
-      const url = new URL('https://api.open-meteo.com/v1/forecast');
-      url.search = new URLSearchParams({
-        latitude: String(spot.lat),
-        longitude: String(spot.lon),
-        timezone: 'Africa/Tunis',
-        forecast_days: String(days),
-        current: 'temperature_2m,wind_speed_10m,weather_code',
-        daily: 'weather_code,temperature_2m_min,temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max',
-      }).toString();
-      const { status, body } = await getJson(deps, provider, url, 900);
-      if (status !== 200) throw new ToolError(`${provider} refused the request (HTTP ${status}). Say so; do not guess the weather.`);
-      const { current, daily } = expectShape(provider, forecastShape, body);
-
       const structuredContent = {
-        place: spot.label,
-        latitude: spot.lat,
-        longitude: spot.lon,
-        current: {
-          time: current.time,
-          conditions: describe(current.weather_code),
-          temperature_c: current.temperature_2m,
-          wind_kmh: current.wind_speed_10m,
-        },
-        days: daily.time.map((date, i) => ({
-          date,
-          conditions: describe(daily.weather_code[i]!),
-          min_c: daily.temperature_2m_min[i]!,
-          max_c: daily.temperature_2m_max[i]!,
-          rain_mm: daily.precipitation_sum[i]!,
-          rain_chance_percent: daily.precipitation_probability_max[i]!,
-          max_wind_kmh: daily.wind_speed_10m_max[i]!,
-        })),
+        ...(await forecast(deps, spot, days)),
         source: { name: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/', licence: 'CC BY 4.0; free for non-commercial use' },
         freshness: 'forecast' as const,
         notes: ['Computed by weather models, the current conditions included. For official warnings, check the national weather service (INM, meteo.tn).'],

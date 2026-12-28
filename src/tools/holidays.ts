@@ -44,7 +44,16 @@ const output = z.object({
   ...provenance,
 });
 
-const weekday = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long' });
+export const weekday = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long' });
+
+/** The holidays on that day and after it. */
+export const upcoming = (date: string, limit: number) =>
+  calendar
+    .filter(({ to }) => to >= date)
+    .slice(0, limit)
+    .map(({ name, from, to, estimated }) => ({
+      name: names[name]!.en, name_fr: name, name_ar: names[name]!.ar, from, to, weekday: weekday(from), days: daysBetween(from, to) + 1, estimated,
+    }));
 
 export function registerHolidays(server: McpServer, deps: Deps) {
   server.registerTool(
@@ -60,7 +69,7 @@ export function registerHolidays(server: McpServer, deps: Deps) {
     },
     async ({ date = tunisNow(deps.now()).date, limit }) => {
       if (date < span.from || date > span.to) throw new ToolError(`The calendar covers ${span.from} to ${span.to}. Say so; do not guess dates outside it.`);
-      const next = calendar.filter(({ to }) => to >= date).slice(0, limit);
+      const next = upcoming(date, limit);
       const ramadan = timetable.ramadan.find(({ to }) => to >= date);
 
       const notes = ['These are the days off of the public administration. In the private sector, which ones are off and paid depends on the labour code and the collective agreement.'];
@@ -71,9 +80,7 @@ export function registerHolidays(server: McpServer, deps: Deps) {
         date,
         weekday: weekday(date),
         is_holiday: next.some(({ from }) => from <= date),
-        holidays: next.map(({ name, from, to, estimated }) => ({
-          name: names[name]!.en, name_fr: name, name_ar: names[name]!.ar, from, to, weekday: weekday(from), days: daysBetween(from, to) + 1, estimated,
-        })),
+        holidays: next,
         ramadan: ramadan ? { from: ramadan.from, to: ramadan.to } : null,
         source: {
           name: 'Presidential decree 2021-223; dates from the Thniya calendar',

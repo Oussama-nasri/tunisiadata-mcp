@@ -27,6 +27,7 @@ The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK c
 ## 4. It gets the facts
 
 - Rates and weather call an outside API, through `getJson` in `src/core.ts`. It has a time limit and a cache, and `expectShape` checks the answer.
+- My day (`src/tools/day.ts`) calls no source of its own. It asks for the weather and the prayers at the same time, then adds the calendar and the car dates. If the weather fails, the rest is still sent.
 - Prayer times ask the weather institute first. If it does not answer, `src/tools/prayer.ts` calculates them and says so. That is a **fallback**.
 - Salaries, holidays, fuel prices, bills, car costs and paperwork need no network: the rules and prices are in the code, each with the document it was read in.
 - Trains, buses, louages and places need no network. `scripts/build-trains.ts`, `scripts/build-buses.ts`, `scripts/build-louage.ts` and `scripts/build-places.ts` made the files in `src/data/` beforehand.

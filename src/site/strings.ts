@@ -7,9 +7,9 @@ export const langNames: Record<Lang, string> = { en: 'English', fr: 'Français',
 
 import { procedureNames, type Procedure } from '../tools/paperwork.ts';
 
-export const toolIds = ['trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'bills', 'car', 'paperwork', 'places'] as const;
+export const toolIds = ['day', 'trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'bills', 'car', 'paperwork', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
+export const toolNames: Record<ToolId, string> = { day: 'tunisia_my_day', rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
 
 interface Tool {
   name: string;
@@ -60,6 +60,7 @@ export interface Strings {
     governorate: string; population: string; since2014: string; area: string; density: string; perKm2: string; phone: string; neighbours: string; region: string; map: string; noCode: string; distanceTo: string; straight: string; nearest: string; imadas: string; winds: Record<string, string>;
     estimated: string; fare2020: string; via: string; line: string; noLine: string; changeAt: string; noChange: string; moreLines: string; mainRoad: string; motorway: string; road: string;
     first: string; last: string; peak: string; every: string; noWay: string; stops: string; noCoach: string; ticket: string; optional: string; allStops: string;
+    dayOff: string; working: string; comingUp: string; noCar: string; late: string; noWeather: string; nextPrayer: string;
     cv: string; plate: string; payBy: string; plates: Record<'even' | 'odd', string>; carFuels: Record<'petrol' | 'diesel' | 'lpg' | 'electric', string>;
     carLines: Record<'circulation' | 'diesel' | 'lpg', string>;
     vignette: string; firstRoad: string; inspection: string; byBooking: string; nextOne: string; transfer: string; toAttt: string; olderCar: string; identified: string;
@@ -109,9 +110,10 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
+      asks: { day: 'What do I need to know today in {place}?', rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
+        day: 'The weather is a forecast. Religious holidays can move by a day. We cannot see whether your vignette is paid.',
         rates: 'Reference rate between banks. A bank or exchange office gives you its own rate.',
         weather: 'A forecast from weather models, not an official warning.',
         trains: 'Printed winter timetable, without delays. Check with the station before an important trip.',
@@ -129,6 +131,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'estimated today', fare2020: 'Official, 2020', via: 'via', line: 'Line', noLine: 'No direct line on the official lists.', changeAt: 'With a change at', noChange: 'No trip with a single change either.', moreLines: 'more lines', mainRoad: 'main road', motorway: 'motorway', road: 'road',
       first: 'First', last: 'Last', peak: 'At peak times', every: 'every {n} min', noWay: 'No way found with our lists of stops. One may still exist.', stops: 'stops', noCoach: 'No direct coach left on this day.', ticket: 'Ticket, about', optional: 'optional', allStops: 'Stops',
+      dayOff: 'Day off', working: 'Not a public holiday', comingUp: 'Coming up', noCar: 'no car', late: 'late', noWeather: 'The weather provider did not answer.', nextPrayer: 'next',
       cv: 'Fiscal power (CV)', plate: 'Plate number', payBy: 'Pay by', plates: { even: 'even', odd: 'odd' }, carFuels: { petrol: 'petrol', diesel: 'diesel', lpg: 'LPG', electric: 'electric' },
       carLines: { circulation: 'Car tax', diesel: 'Diesel supplement', lpg: 'LPG supplement' },
       vignette: 'vignette', firstRoad: 'First registered', inspection: 'Technical inspection', byBooking: 'By appointment', nextOne: 'Next one by', transfer: 'If you buy it used', toAttt: 'New carte grise', olderCar: 'Tax on older cars', identified: 'Identification certificate',
@@ -147,8 +150,17 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Greater Tunis', 'North East': 'North East', 'North West': 'North West', 'Centre East': 'Centre East', 'Centre West': 'Centre West', 'South East': 'South East', 'South West': 'South West' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Fourteen lookups. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Fifteen lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
+        day: {
+          name: 'My day', short: 'One question in the morning: weather, prayers, days off and what is coming up.',
+          status: 'forecast', covers: 'Any town, today and 6 days ahead',
+          about: 'Gives your day in one answer: the weather, the prayer times with the next one, whether it is a day off, and the holidays of the next 30 days. If you have a car, it also counts the days to the vignette and the technical inspection.',
+          source: 'Open-Meteo, INM and Thniya', kind: 'Weather forecast, official prayer times for 31 towns, calendar for 2026 and 2027',
+          limits: ['It cannot see whether your vignette is paid, or when your bills are due. Nothing about you is stored.', 'The vignette date is for a private car. A company, a leased car and a motorcycle have other dates.', 'If the weather provider does not answer, the rest still comes and the answer says so.', 'Religious dates follow the moon, so they can move by a day.'],
+          inputs: [['place', 'The town where you are, in Latin letters, Arabic or Arabizi'], ['date', 'Today if left out, up to 6 days ahead'], ['plate', 'even or odd: the number after تونس. Adds the last day for the vignette'], ['first_registered', 'Date on the carte grise. Adds the next technical inspection'], ['last_inspection', 'Date of your last inspection, for a more exact date']],
+          asks: ['sbe7 el khir, chnowa fama lyoum fi Sfax?', 'Give me my day in Tunis. My plate is odd.'],
+        },
         prayer: {
           name: 'Prayer times', short: 'The five prayers, and so iftar, for any town and day.',
           status: 'published', covers: '31 towns official, others calculated',
@@ -337,9 +349,10 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
+      asks: { day: 'Que dois-je savoir aujourd’hui à {place} ?', rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
+        day: 'La météo est une prévision. Les fêtes religieuses peuvent bouger d’un jour. Nous ne voyons pas si votre vignette est payée.',
         rates: 'Cours de référence entre banques. Une banque ou un bureau de change applique son propre cours.',
         weather: 'Prévision issue de modèles météo, pas une alerte officielle.',
         trains: 'Horaires d’hiver imprimés, sans les retards. Vérifiez à la gare avant un trajet important.',
@@ -357,6 +370,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'estimé aujourd’hui', fare2020: 'Officiel, 2020', via: 'par', line: 'Ligne', noLine: 'Pas de ligne directe dans les listes officielles.', changeAt: 'Avec un changement à', noChange: 'Aucun trajet avec un seul changement non plus.', moreLines: 'autres lignes', mainRoad: 'route nationale', motorway: 'autoroute', road: 'route',
       first: 'Premier', last: 'Dernier', peak: 'Aux heures de pointe', every: 'toutes les {n} min', noWay: 'Aucun trajet trouvé avec nos listes d’arrêts. Il en existe peut-être un.', stops: 'arrêts', noCoach: 'Plus de car direct ce jour-là.', ticket: 'Billet, environ', optional: 'facultatif', allStops: 'Arrêts',
+      dayOff: 'Jour férié', working: 'Pas un jour férié', comingUp: 'À venir', noCar: 'pas de voiture', late: 'en retard', noWeather: 'Le service météo n’a pas répondu.', nextPrayer: 'prochaine',
       cv: 'Puissance fiscale (CV)', plate: 'Numéro de plaque', payBy: 'À payer avant le', plates: { even: 'pair', odd: 'impair' }, carFuels: { petrol: 'essence', diesel: 'diesel', lpg: 'GPL', electric: 'électrique' },
       carLines: { circulation: 'Taxe de circulation', diesel: 'Supplément diesel', lpg: 'Supplément GPL' },
       vignette: 'de vignette', firstRoad: '1re mise en circulation', inspection: 'Visite technique', byBooking: 'Sur rendez-vous', nextOne: 'Prochaine avant le', transfer: 'Si vous l’achetez d’occasion', toAttt: 'Nouvelle carte grise', olderCar: 'Taxe sur les voitures âgées', identified: 'Certificat d’identification',
@@ -375,8 +389,17 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Grand Tunis', 'North East': 'Nord-Est', 'North West': 'Nord-Ouest', 'Centre East': 'Centre-Est', 'Centre West': 'Centre-Ouest', 'South East': 'Sud-Est', 'South West': 'Sud-Ouest' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Quatorze recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Quinze recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
+        day: {
+          name: 'Ma journée', short: 'Une question le matin : météo, prières, jours fériés et dates à venir.',
+          status: 'prévision', covers: 'Toute ville, aujourd’hui et 6 jours après',
+          about: 'Donne votre journée en une réponse : la météo, les heures de prière avec la prochaine, si c’est un jour férié, et les fêtes des 30 prochains jours. Si vous avez une voiture, il compte aussi les jours avant la vignette et la visite technique.',
+          source: 'Open-Meteo, INM et Thniya', kind: 'Prévision météo, heures de prière officielles pour 31 villes, calendrier 2026 et 2027',
+          limits: ['Il ne voit pas si votre vignette est payée, ni quand vos factures sont dues. Rien sur vous n’est enregistré.', 'La date de la vignette vaut pour une voiture particulière. Une société, une voiture en leasing et une moto ont d’autres dates.', 'Si le service météo ne répond pas, le reste arrive quand même et la réponse le dit.', 'Les dates religieuses suivent la lune et peuvent bouger d’un jour.'],
+          inputs: [['place', 'La ville où vous êtes, en lettres latines, arabes ou en arabizi'], ['date', 'Aujourd’hui par défaut, jusqu’à 6 jours après'], ['plate', 'even (pair) ou odd (impair) : le numéro après تونس. Ajoute le dernier jour de la vignette'], ['first_registered', 'Date sur la carte grise. Ajoute la prochaine visite technique'], ['last_inspection', 'Date de la dernière visite technique, pour une date plus exacte']],
+          asks: ['Résume-moi ma journée à Tunis.', 'sbe7 el khir, chnowa fama lyoum fi Sfax?'],
+        },
         prayer: {
           name: 'Heures de prière', short: 'Les cinq prières, donc l’iftar, pour toute ville et tout jour.',
           status: 'publié', covers: '31 villes officielles, calcul ailleurs',
@@ -571,9 +594,10 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
+      asks: { day: 'ماذا يهمني اليوم في {place}؟', rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
+        day: 'الطقس توقعات. قد تتغير الأعياد الدينية بيوم. ولا نرى هل دفعت معلوم الجولان.',
         rates: 'سعر مرجعي بين البنوك. لكل بنك أو مكتب صرف سعره الخاص.',
         weather: 'توقعات من نماذج جوية، وليست تحذيرًا رسميًا.',
         trains: 'جدول الشتاء المطبوع، دون التأخيرات. تأكد من المحطة قبل رحلة مهمة.',
@@ -591,6 +615,7 @@ export const strings: Record<Lang, Strings> = {
       },
       estimated: 'تقدير اليوم', fare2020: 'الرسمي، 2020', via: 'عبر', line: 'الخط', noLine: 'لا يوجد خط مباشر في القائمات الرسمية.', changeAt: 'مع تغيير في', noChange: 'ولا توجد رحلة بتغيير واحد.', moreLines: 'خطوط أخرى', mainRoad: 'الطريق الوطنية', motorway: 'الطريق السيارة', road: 'الطريق',
       first: 'أول رحلة', last: 'آخر رحلة', peak: 'في الذروة', every: 'كل {n} دقيقة', noWay: 'لم نجد طريقًا في قوائم المحطات التي لدينا. قد يوجد طريق آخر.', stops: 'محطات', noCoach: 'لا توجد حافلة مباشرة أخرى في هذا اليوم.', ticket: 'التذكرة تقريبًا', optional: 'اختياري', allStops: 'المحطات',
+      dayOff: 'يوم عطلة', working: 'ليس يوم عطلة رسمية', comingUp: 'قريبًا', noCar: 'بلا سيارة', late: 'متأخر', noWeather: 'لم تجب خدمة الطقس.', nextPrayer: 'القادمة',
       cv: 'القوة الجبائية (CV)', plate: 'رقم اللوحة', payBy: 'آخر أجل للدفع', plates: { even: 'زوجي', odd: 'فردي' }, carFuels: { petrol: 'بنزين', diesel: 'ديزل', lpg: 'غاز GPL', electric: 'كهربائية' },
       carLines: { circulation: 'معلوم الجولان', diesel: 'معلوم إضافي للديزل', lpg: 'معلوم إضافي للغاز' },
       vignette: 'معلوم الجولان', firstRoad: 'أول جولان', inspection: 'الفحص الفني', byBooking: 'بموعد', nextOne: 'الموعد القادم قبل', transfer: 'إن اشتريتها مستعملة', toAttt: 'البطاقة الرمادية الجديدة', olderCar: 'معلوم السيارات القديمة', identified: 'شهادة المعاينة',
@@ -609,8 +634,17 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'تونس الكبرى', 'North East': 'الشمال الشرقي', 'North West': 'الشمال الغربي', 'Centre East': 'الوسط الشرقي', 'Centre West': 'الوسط الغربي', 'South East': 'الجنوب الشرقي', 'South West': 'الجنوب الغربي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'أربع عشرة خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'خمس عشرة خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
+        day: {
+          name: 'يومي', short: 'سؤال واحد في الصباح: الطقس والصلاة والعطل والمواعيد القادمة.',
+          status: 'توقعات', covers: 'أي مدينة، اليوم و6 أيام بعده',
+          about: 'يعطيك يومك في إجابة واحدة: الطقس، ومواقيت الصلاة مع الصلاة القادمة، وهل اليوم عطلة، وعطل الثلاثين يومًا القادمة. وإن كانت لك سيارة، يحسب أيضًا الأيام الباقية لمعلوم الجولان وللفحص الفني.',
+          source: 'Open-Meteo وINM وThniya', kind: 'توقعات الطقس، ومواقيت صلاة رسمية لـ31 مدينة، وتقويم 2026 و2027',
+          limits: ['لا يرى هل دفعت معلوم الجولان، ولا متى تحل فواتيرك. ولا نحفظ أي شيء عنك.', 'تاريخ معلوم الجولان لسيارة خاصة. للشركات والسيارات بالإيجار المالي والدراجات النارية تواريخ أخرى.', 'إن لم تجب خدمة الطقس، يصلك الباقي وتقول الإجابة ذلك.', 'التواريخ الدينية تتبع القمر وقد تتغير بيوم.'],
+          inputs: [['place', 'المدينة التي أنت فيها، بالحروف العربية أو اللاتينية أو بالأرابيزي'], ['date', 'اليوم إن تُرك، وإلى 6 أيام بعده'], ['plate', '‏even (زوجي) أو odd (فردي): الرقم بعد كلمة تونس. يضيف آخر أجل لمعلوم الجولان'], ['first_registered', 'التاريخ على البطاقة الرمادية. يضيف موعد الفحص الفني القادم'], ['last_inspection', 'تاريخ آخر فحص فني، لموعد أدق']],
+          asks: ['صباح الخير، شنوة فمة اليوم في صفاقس؟', 'أعطيني برنامج نهاري في تونس'],
+        },
         prayer: {
           name: 'مواقيت الصلاة', short: 'الصلوات الخمس، ومنها موعد الإفطار، لأي مدينة وأي يوم.',
           status: 'منشور', covers: '31 مدينة رسميًا، وغيرها بالحساب',

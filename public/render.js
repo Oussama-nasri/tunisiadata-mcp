@@ -31,6 +31,22 @@ function rates(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function myDay(answer, lang, t) {
+  /** @param {number} value */
+  const degrees = (value) => ltr(`${esc(number(lang, Math.round(value), 0))}°`);
+  /** @param {any} item */
+  const name = (item) => (lang === 'en' ? item.name : item[`name_${lang}`]);
+  const count = new Intl.RelativeTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { numeric: 'auto' });
+  const { weather: sky, prayers, day_off: off } = answer;
+  const names = /** @type {const} */ (['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+  return `<p class="figure">${sky ? degrees(sky.now_c ?? sky.max_c) : ''} <small>${esc(answer.place)}</small></p>
+  <p class="line">${sky ? [esc(t.sky[sky.conditions] ?? sky.conditions), `${degrees(sky.min_c)} – ${degrees(sky.max_c)}`, ...(sky.rain_mm ? [`${esc(t.demo.rain)} ${ltr(`${esc(number(lang, sky.rain_mm, 1))} mm`)}`] : [])].join(' · ') : esc(t.demo.noWeather)}</p>
+  <p class="line">${esc(day(lang, answer.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${off ? `<b>${esc(t.demo.dayOff)}: ${esc(name(off))}</b>` : esc(t.demo.working)}</p>
+  ${facts(names.map((one) => [`${answer.ramadan && one === 'maghrib' ? t.demo.iftar : t.demo.prayers[one]}${one === prayers.next ? ` · ${t.demo.nextPrayer}` : ''}`, one === prayers.next ? `<b>${ltr(esc(prayers[one]))}</b>` : ltr(esc(prayers[one]))]))}
+  ${answer.coming_up.length ? `<p class="line"><b>${esc(t.demo.comingUp)}</b></p><div class="wide next">${facts(answer.coming_up.map((/** @type {any} */ item) => [name(item), `${esc(day(lang, item.date))} <small>${esc(item.days_left < 0 ? t.demo.late : count.format(Number(item.days_left), 'day'))}${item.estimated ? ` · ${esc(t.demo.expected)}` : ''}</small>`]))}</div>` : ''}`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function weather(answer, lang, t) {
   /** @param {string} sky */
   const say = (sky) => esc(t.sky[sky] ?? sky);
@@ -279,7 +295,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, rates, weather, trains, prayer, salary, holidays, fuel, paperwork, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

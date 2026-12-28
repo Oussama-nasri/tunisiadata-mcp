@@ -95,6 +95,18 @@ export function nextInspection(first: string, today: string, last?: string) {
   return { date, days_left: daysBetween(today, date), every_years: step(date) };
 }
 
+/** The next last day to pay the car tax, counted from today. */
+export const vignetteDue = (rule: keyof typeof deadlines, today: string) => {
+  const year = Number(today.slice(0, 4));
+  return [year, year + 1].map((one) => `${one}-${deadlines[rule]}`).find((one) => one >= today)!;
+};
+
+export function checkCarDates(today: string, first?: string, last?: string) {
+  if (last && !first) throw new ToolError('Give first_registered too: how often a vehicle is inspected depends on its age. Ask the user for the "première mise en circulation" on the carte grise.');
+  if (first && first > today) throw new ToolError('first_registered is in the future.');
+  if (last && (last > today || last < first!)) throw new ToolError('last_inspection must be between first_registered and today.');
+}
+
 export function transferCost(cv: number, first: string, today: string) {
   const registration = 145 + 15 * Math.max(0, cv - 5);
   const age = today > addYears(first, 10) ? 100 : today > addYears(first, 4) ? 50 : 0;
@@ -139,12 +151,9 @@ export function registerCar(server: McpServer, deps: Deps) {
     async (asked) => {
       const { plate, motorcycle, company, leasing, first_registered, last_inspection } = asked;
       const today = tunisNow(deps.now()).date;
-      if (last_inspection && !first_registered) throw new ToolError('Give first_registered too: how often a vehicle is inspected depends on its age. Ask the user for the "première mise en circulation" on the carte grise.');
-      if (first_registered && first_registered > today) throw new ToolError('first_registered is in the future.');
-      if (last_inspection && (last_inspection > today || last_inspection < first_registered!)) throw new ToolError('last_inspection must be between first_registered and today.');
+      checkCarDates(today, first_registered, last_inspection);
       const next = (rule: keyof typeof deadlines, of: 'even' | 'odd' | null) => {
-        const year = Number(today.slice(0, 4));
-        const date = [year, year + 1].map((one) => `${one}-${deadlines[rule]}`).find((one) => one >= today)!;
+        const date = vignetteDue(rule, today);
         return { plate: of, date, days_left: daysBetween(today, date) };
       };
       const due = leasing ? [next('leasing', null)] : company ? [next('company', null)] : motorcycle ? [next('odd', null)] : (plate ? [plate] : (['even', 'odd'] as const)).map((one) => next(one, one));

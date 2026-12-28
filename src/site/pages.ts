@@ -5,6 +5,7 @@ import { timetable } from '../timetable.ts';
 import { input as billInput, kinds as billKinds } from '../tools/bills.ts';
 import { fuels as carFuels, input as carInput } from '../tools/car.ts';
 import { allCoaches, input as coachInput, towns as coachTowns } from '../tools/coaches.ts';
+import { input as dayInput } from '../tools/day.ts';
 import { input as rateInput } from '../tools/exchange-rate.ts';
 import { fuels, input as fuelInput } from '../tools/fuel.ts';
 import { input as holidayInput, span as holidaySpan } from '../tools/holidays.ts';
@@ -22,7 +23,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
+const inputs = { day: dayInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, paperwork: paperInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const example = (id: ToolId, lang: Lang) => {
   if (id !== 'paperwork') return examples[id];
@@ -153,6 +154,10 @@ function demo({ lang, t }: View) {
   const pick = (id: string, name: string, values: [number | boolean, string][], chosen: number | boolean) =>
     `<select id="${id}" name="${name}" data-json>${values.map(([value, label]) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
   const forms: Record<ToolId, string> = {
+    day:
+      field('day-place', d.place, text('place', 'towns', examples.day.input.place, 'day-place')) +
+      field('day-plate', d.plate, `<select id="day-plate" name="plate" data-optional><option value="">${esc(d.noCar)}</option>${(['even', 'odd'] as const).map((id) => `<option value="${id}"${id === examples.day.input.plate ? ' selected' : ''}>${esc(d.plates[id])}</option>`).join('')}</select>`) +
+      field('day-first', d.firstRoad, `<input id="day-first" name="first_registered" type="date" data-optional min="1950-01-01" value="${examples.day.input.first_registered}">`),
     rates:
       field('amount', d.amount, `<input id="amount" name="amount" type="number" inputmode="decimal" min="0.001" max="1000000000" step="any" value="${examples.rates.input.amount}" required>`) +
       field('currency', d.currency, `<select id="currency" name="currency">${currencies.map((code) => `<option value="${code}">${code} · ${esc(names.of(code) ?? code)}</option>`).join('')}</select>`) +
@@ -205,7 +210,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'day' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>

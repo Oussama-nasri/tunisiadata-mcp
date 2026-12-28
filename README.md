@@ -4,10 +4,11 @@
 
 **Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car costs, paperwork, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them fourteen. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them fifteen. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
+| *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, holidays and car dates in one answer, from the sources below |
 | *9addech el euro lyoum?* | `tunisia_exchange_rate` | Banque Centrale de Tunisie, through [Frankfurter](https://frankfurter.dev/providers/bct/) |
 | *شنوة الطقس غدوة في صفاقس؟* | `tunisia_weather` | [Open-Meteo](https://open-meteo.com/) |
 | *Prochain train Tunis – Sousse ?* | `tunisia_trains` | SNCFT timetables, transcribed by [Thniya](https://github.com/mohamedelhafi/thniya) |
@@ -90,6 +91,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Fuel:** not live. The prices are in `src/tools/fuel.ts`, last confirmed by the ministry's bulletin for the end of July 2026. Someone has to update them when the government changes them.
 - **Home bills:** an estimate for households, without arrears or corrections. STEG's site refuses our connection, so its prices (May 2022) were read through a search engine and checked against the press. The water calculation matches the example in SONEDE's 2023 report, the last source found for its fixed charge. Two things have no source: the sanitation fee above 100 m³ a quarter, and the fixed charge of the gas meter. The answer says so. The prices are in `src/tools/bills.ts`.
 - **Car tax:** the price of a whole year, without late penalties. The amounts are those of the official 2026 texts. We found no change in the finance law for 2027, but no official 2027 price list either. The amounts and dates are in `src/tools/car.ts`.
+- **My day:** it reaches 6 days ahead. It cannot see whether a vignette is paid or when a bill is due, and it stores nothing.
 - **Technical inspection:** private cars and motorcycles only. The next date supposes that earlier inspections were done on time. The agency's site refuses our connection, so its price was read through a search engine; the fees in the official texts add up to the same amount.
 - **Car insurance:** only the compulsory part, for personal use. The state sets that price, and the table of 2017 is the latest we found. We read it from the signed Arabic circular, because the French version on the same site has typing errors. Theft, fire or full cover have no official price, so the answer says to ask for quotes.
 - **Paperwork:** 13 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates. For a used car, no official rule or price was found for certifying the signatures on the sale contract.
