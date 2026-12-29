@@ -1,4 +1,120 @@
 {
+  "customs": {
+    "recorded": "2026-12-29",
+    "input": {
+      "topic": "car",
+      "years_abroad": 8,
+      "days_in_tunisia": 45,
+      "age": 38,
+      "last_entry": "2026-12-20",
+      "first_registration": "2023-04-12",
+      "engine": "diesel",
+      "cc": 1968
+    },
+    "answer": {
+      "topic": "car",
+      "result": "rules_met",
+      "checks": [
+        {
+          "rule": "tunisian",
+          "needs": "Tunisian nationality.",
+          "met": null
+        },
+        {
+          "rule": "age",
+          "needs": "18 or older at the last return to Tunisia.",
+          "met": true
+        },
+        {
+          "rule": "years_abroad",
+          "needs": "Lived abroad for at least two years just before the last entry.",
+          "met": true
+        },
+        {
+          "rule": "days_in_tunisia",
+          "needs": "Not more than 183 days in Tunisia in each period of 365 days.",
+          "met": true
+        },
+        {
+          "rule": "last_entry",
+          "needs": "Brought in, or bought in Tunisia, within two years of the last entry.",
+          "met": true
+        },
+        {
+          "rule": "own_property",
+          "needs": "It belongs to the person who asks.",
+          "met": null
+        },
+        {
+          "rule": "vehicle_age",
+          "needs": "Five years old at most when it enters Tunisia, counted from its first registration.",
+          "met": true
+        },
+        {
+          "rule": "weight",
+          "needs": "3.5 tonnes at most, fully loaded.",
+          "met": null
+        },
+        {
+          "rule": "not_used_before",
+          "needs": "Not used for a vehicle in the last ten years.",
+          "met": null
+        }
+      ],
+      "tax_free_up_to": null,
+      "above_it": null,
+      "choices": [
+        {
+          "choice": "total",
+          "pay_percent": 0,
+          "plate": "RS",
+          "can_sell": false
+        },
+        {
+          "choice": "partial",
+          "pay_percent": 25,
+          "plate": "Tunisie (normal series)",
+          "can_sell": true
+        }
+      ],
+      "dates": [
+        {
+          "what": "finish_by",
+          "date": "2028-12-20"
+        },
+        {
+          "what": "vehicle_too_old_after",
+          "date": "2028-04-12"
+        }
+      ],
+      "cash": null,
+      "allowed": null,
+      "papers": [
+        "Copy of the national identity card",
+        "Birth certificate less than three months old",
+        "Copy of the vehicle’s registration, with a sale contract legalised at the consulate if it is still in the seller’s name",
+        "Purchase invoice if the vehicle is new (six months or less)",
+        "Identification certificate of the vehicle from the ATTT (annexe V), less than one month old",
+        "Copy of the driving permit given at the border (diptyque)",
+        "Tax office certificate that the right was not used for a locally made vehicle",
+        "Partial choice: proof that the duties are paid with foreign currency changed in Tunisia or from a convertible account"
+      ],
+      "read": "2026-12-29",
+      "source": {
+        "name": "Tunisian Customs (Douane Tunisienne)",
+        "url": "https://www.douane.gov.tn/retour-definitif/",
+        "licence": "Public information of the administration; reused as facts with its source"
+      },
+      "freshness": "published",
+      "notes": [
+        "Partial choice: 25 % of the normal duties and taxes. We do not know that amount in dinars: customs have an estimator on their home page. Never guess it.",
+        "An RS vehicle cannot be sold without customs. It may be driven by its owner, the husband or wife, or anyone while one of the two is on board. Parents, children, brothers and sisters need a permit from customs.",
+        "Giving the right up after more than a year does not give it back: the ten years still count.",
+        "A rule with \"met\": null was not checked: ask the user about it.",
+        "These are the published rules. Customs decide on each case."
+      ]
+    }
+  },
   "plans": {
     "recorded": "2026-12-29",
     "input": {

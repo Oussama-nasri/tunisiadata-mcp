@@ -453,6 +453,31 @@ function plans(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function customs(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  /** @param {number} value */
+  const dinars = (value) => ltr(`${esc(number(lang, value, 0))} TND`);
+  /** @type {[string, string][]} */
+  const rows = [];
+  if (answer.tax_free_up_to !== null) rows.push([d.cusFree, dinars(answer.tax_free_up_to)]);
+  if (answer.above_it) rows.push([d.cusOver, dinars(answer.above_it)]);
+  for (const item of answer.choices)
+    rows.push([item.choice === 'total' ? d.cusTotal : d.cusPartial, `<b>${ltr(item.pay_percent === null ? '25–30%' : `${esc(item.pay_percent)}%`)}</b> ${esc(d.cusOfDuties)}<br><small>${esc(item.can_sell ? d.cusSale : d.cusNoSale)}</small>`]);
+  for (const item of answer.dates) rows.push([words.cusDates[item.what], esc(day(lang, item.date))]);
+  if (answer.cash) {
+    const { cash } = answer;
+    rows.push([d.cusDeclare, `${dinars(cash.declare_from)}${cash.must_declare === null ? '' : `<br><small>${esc(cash.must_declare ? d.cusMust : d.cusNeedNot)}</small>`}`], [d.cusBack, dinars(cash.declare_to_take_back_over)], [d.cusMost, dinars(cash.take_back_most)]);
+  }
+  for (const [id, amount] of Object.entries(answer.allowed ?? {})) rows.push([words.cusAllowed[id], `${esc(amount)}${id.endsWith('grams') ? ` ${esc(d.cusGram)}` : id.endsWith('litres') ? ` ${esc(d.cusLitre)}` : ''}`]);
+  /** @param {string} rule */
+  const wording = (rule) => words.cusRules[`${rule}${answer.topic === 'household' ? '_home' : answer.topic === 'car' ? '_car' : ''}`] ?? words.cusRules[rule];
+  const checks = answer.checks.map((/** @type {any} */ check) => [wording(check.rule), check.met === null ? `<small>${esc(d.cusAsk)}</small>` : `<b>${esc(check.met ? d.cusMet : d.cusNotMet)}</b>`]);
+  return `${words.cusResults[answer.result] ? `<p class="line"><b>${esc(words.cusResults[answer.result])}</b></p>` : ''}${checks.length ? `<div class="wide">${facts(checks)}</div>` : ''}<div class="wide">${facts(rows)}</div>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function food(answer, lang, t) {
   /** @param {string} month */
   const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
@@ -481,6 +506,7 @@ export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
   const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'plans' && input.kind === 'home' ? asks.homePlans : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
+  if (tool === 'customs') input = { ...input, topic: t.demo.cusTopics[/** @type {keyof Strings['demo']['cusTopics']} */ (input.topic)] };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
   if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
   if (tool === 'car') input = { ...input, fuel: t.demo.carFuels[/** @type {keyof Strings['demo']['carFuels']} */ (input.fuel)] };
@@ -491,7 +517,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

@@ -123,19 +123,21 @@ if (words) {
     const { tool, name } = form.dataset;
     const button = form.querySelector('.run');
     const [problem, answer, src] = ['.problem', '.answer', '.src'].map((query) => form.querySelector(query));
+    /** Whether a field goes with the chosen kind or topic. @param {any} field */
+    const belongs = (field) => field.dataset.for.split(' ').includes((form.elements.kind ?? form.elements.topic).value);
     const input = () => {
       /** @type {Record<string, unknown>} */
       const values = Object.fromEntries(new FormData(form));
       for (const field of all('[type=number]', form)) values[field.name] = Number(field.value);
       for (const field of all('[data-json]', form)) values[field.name] = JSON.parse(field.value);
       for (const field of all('[data-optional]', form)) if (!field.value.trim()) delete values[field.name];
-      for (const field of all('[data-for]', form)) if (field.dataset.for !== values.kind) delete values[field.name];
+      for (const field of all('[data-for]', form)) if (!belongs(field)) delete values[field.name];
       return values;
     };
     const sourceName = src.querySelector('a').textContent;
     /** Shows only the fields that belong to the chosen kind. */
     const showFields = () => {
-      for (const field of all('[data-for]', form)) field.parentElement.hidden = field.dataset.for !== form.elements.kind.value;
+      for (const field of all('[data-for]', form)) field.parentElement.hidden = !belongs(field);
     };
     showFields();
     const showQuestion = () => {
