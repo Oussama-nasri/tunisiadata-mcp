@@ -9,9 +9,9 @@ import { procedureNames, type Procedure } from '../tools/paperwork.ts';
 import { foodNames, type FoodId } from '../foods.ts';
 import type { Bac } from '../tools/university.ts';
 
-export const toolIds = ['day', 'trip', 'pharmacy', 'cuts', 'trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'food', 'bills', 'car', 'paperwork', 'university', 'places'] as const;
+export const toolIds = ['day', 'trip', 'pharmacy', 'cuts', 'trains', 'metro', 'coaches', 'louage', 'prayer', 'salary', 'weather', 'holidays', 'rates', 'fuel', 'food', 'bills', 'car', 'paperwork', 'university', 'school', 'places'] as const;
 export type ToolId = (typeof toolIds)[number];
-export const toolNames: Record<ToolId, string> = { day: 'tunisia_my_day', trip: 'tunisia_trip', pharmacy: 'tunisia_pharmacies', cuts: 'tunisia_water_power_cuts', food: 'tunisia_food_prices', rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', university: 'tunisia_university_scores', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
+export const toolNames: Record<ToolId, string> = { day: 'tunisia_my_day', trip: 'tunisia_trip', pharmacy: 'tunisia_pharmacies', cuts: 'tunisia_water_power_cuts', food: 'tunisia_food_prices', rates: 'tunisia_exchange_rate', weather: 'tunisia_weather', trains: 'tunisia_trains', prayer: 'tunisia_prayer_times', salary: 'tunisia_net_salary', holidays: 'tunisia_holidays', fuel: 'tunisia_fuel_prices', paperwork: 'tunisia_paperwork', university: 'tunisia_university_scores', school: 'tunisia_school_calendar', places: 'tunisia_places', louage: 'tunisia_louage', metro: 'tunisia_metro_bus', coaches: 'tunisia_intercity_bus', bills: 'tunisia_bills', car: 'tunisia_car_costs' };
 
 interface Tool {
   name: string;
@@ -50,7 +50,7 @@ export interface Strings {
   demo: {
     title: string; intro: string; edit: string; amount: string; currency: string; toTnd: string; fromTnd: string; direction: string; place: string; from: string; to: string; date: string;
     /** The question in the speech bubble. {name} is the value of that field. */
-    asks: Record<ToolId | 'foodPaid' | 'cutsAll' | 'universityIn' | 'universityAll' | 'universityAllIn' | 'ratesBack' | 'salaryFamily' | 'placesTo' | 'louageFrom' | 'metroFrom' | 'metroLine', string>;
+    asks: Record<ToolId | 'foodPaid' | 'cutsAll' | 'universityIn' | 'universityAll' | 'universityAllIn' | 'schoolStudents' | 'schoolBac' | 'ratesBack' | 'salaryFamily' | 'placesTo' | 'louageFrom' | 'metroFrom' | 'metroLine', string>;
     check: string; checking: string; saved: string; live: string; failed: string; answered: string; notes: Record<ToolId, string>;
     rate: string; now: string; wind: string; rain: string; noTrain: string; nextTrain: string; more: string; nextDay: string; departs: string; arrives: string; duration: string; train: string;
     prayers: Record<'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha', string>; iftar: string; official: string; calculated: string;
@@ -64,6 +64,7 @@ export interface Strings {
     first: string; last: string; peak: string; every: string; noWay: string; stops: string; noCoach: string; ticket: string; optional: string; allStops: string;
     supply: string; cutsPlanned: string; noCutsPlanned: string; cutsUnread: string; supplies: Record<'water' | 'power' | 'both', string>; cutPassed: string; cutLast: string; noCuts: string; cutsElsewhere: string; cutNow: string; cutMap: string;
     bac: string; bacs: Record<Bac, string>; study: string; studyWhere: string; institute: string; placesLeft: string; yourScore: string; moreChoices: string; womenOnly: string; menOnly: string;
+    whose: string; pupils: string; students: string; bacPapers: string; noTimetable: string; schoolDays: Record<'holiday' | 'public_holiday' | 'sunday' | 'term' | 'summer' | 'not_started' | 'not_published', string>; backOn: string; toConfirm: string;
     openNow: Record<'night' | 'duty' | 'day', string>; until: string; noPhone: string; siteChecked: string;
     food: string; paidPrice: string; foods: Record<FoodId, string>; foodGroups: Record<'fixed' | 'wholesale', string>; youPaid: string; sameAsFixed: string; oldList: string; yearBefore: string;
     ways: Record<'train' | 'coach' | 'louage', string>; way: string; about: string; whenFull: string; cheapest: string; shortest: string; also: string; nightRides: string; noPrice: string; noWays: Record<'no stop' | 'no direct line' | 'no timetable', string>;
@@ -92,13 +93,13 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     title: 'TunisiaData: everyday Tunisia for your AI',
-    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
+    description: 'Trains, metro and buses, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, cities and postal codes for any AI assistant that speaks MCP. Ask in Derja, Arabic, French or English. Free, with no account.',
     skip: 'Skip to content',
     menu: 'Menu',
     theme: 'Switch between light and dark',
     nav: { setup: 'Install', demo: 'Demo', tools: 'Lookups', docs: 'Docs' },
     h1: ['Everyday Tunisia for your AI.', 'Ask in Derja.'],
-    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
+    intro: 'Trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, cities and postal codes, in Derja, Arabic, French or English. Every answer names its source and its limits.',
     facts: ['Read-only', 'No account or key', 'Free', 'MIT, open source'],
     metrics: { lookups: 'lookups ready to use', stations: 'train stations', currencies: 'currencies' },
     setup: {
@@ -117,7 +118,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Tunisian questions, answered', intro: 'Start with a recorded example, or check the source now. You can change the question and spell towns your way: Sfax, صفاقس or sfa9es.', edit: 'Change the question',
       amount: 'Amount', currency: 'Currency', direction: 'Convert', toTnd: 'into dinars', fromTnd: 'from dinars', place: 'Town', from: 'From', to: 'To', date: 'Date',
-      asks: { day: 'What do I need to know today in {place}?', trip: 'What’s the best way from {from} to {to} on {date}?', cuts: 'Is a water or power cut announced in {place}?', university: 'What was the last score for {programme}? Bac: {bac}.', universityIn: 'What was the last score for {programme} in {where}? Bac: {bac}.', universityAll: 'What can I study after this bac: {bac}?', universityAllIn: 'What can I study in {where} after this bac: {bac}?', cutsAll: 'Which water and power cuts are announced?', food: 'How much does this cost: {product}?', foodPaid: 'I paid {paid} dinars for this: {product}. Is that normal?', pharmacy: 'Which pharmacy is open now in {place}?', rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
+      asks: { day: 'What do I need to know today in {place}?', trip: 'What’s the best way from {from} to {to} on {date}?', cuts: 'Is a water or power cut announced in {place}?', school: 'When are the next school holidays and exams?', schoolStudents: 'When are the next university holidays?', schoolBac: 'What is the timetable of the 2027 bac? Section: {bac}.', university: 'What was the last score for {programme}? Bac: {bac}.', universityIn: 'What was the last score for {programme} in {where}? Bac: {bac}.', universityAll: 'What can I study after this bac: {bac}?', universityAllIn: 'What can I study in {where} after this bac: {bac}?', cutsAll: 'Which water and power cuts are announced?', food: 'How much does this cost: {product}?', foodPaid: 'I paid {paid} dinars for this: {product}. Is that normal?', pharmacy: 'Which pharmacy is open now in {place}?', rates: 'How much is {amount} {currency} in dinars?', ratesBack: 'How much is {amount} dinars in {currency}?', weather: 'What’s the weather in {place}?', trains: 'Which trains go from {from} to {to} on {date}?', prayer: 'When are the prayers in {place} on {date}?', salary: 'I earn {gross_monthly} dinars gross. What’s my net in {year}?', salaryFamily: 'I earn {gross_monthly} dinars gross, head of the family, children: {children}. What’s my net in {year}?', holidays: 'Which public holidays come after {date}?', fuel: 'How much do {litres} litres cost?', paperwork: 'What do I need for this? {procedure}', places: 'Tell me about {search}', placesTo: 'How far is {to} from {search}?', louage: 'How much is the louage from {from} to {to}?', louageFrom: 'Where do louages go from {from}?', metro: 'How do I get from {from} to {to} by metro, TGM or bus?', metroFrom: 'Which lines stop at {from}?', metroLine: 'When does line {line} run?', car: 'What do I have to pay for a {cv} CV car ({fuel}): vignette, insurance, inspection?', bills: 'How much is a bill for {used} {unit} of {kind} over {months} months?', coaches: 'Which coaches go from {from} to {to} on {date}?' },
       check: 'Check now', checking: 'Checking…', saved: 'Recorded example', live: 'Checked just now', failed: 'Could not check right now.', answered: 'The server answered:',
       notes: {
         day: 'The weather is a forecast. Religious holidays can move by a day. We cannot see whether your vignette is paid.',
@@ -135,6 +136,7 @@ export const strings: Record<Lang, Strings> = {
         bills: 'An estimate from published prices. The highest price you reach applies to everything you used. Your real bill can also include arrears or corrections.',
         car: 'Fiscal power (CV) is on your carte grise. It is not the engine power. Insurance here is only the compulsory part, for personal use.',
         university: 'The scores of last year are a guide, never a promise. In your AI app, give your marks too: it works out your own score.',
+        school: 'The ministry can still move a date. The subjects and hours of the bac are not from an official document: check your convocation.',
         paperwork: 'These are the ministries’ own lists, but some are old. Check with the office before you go. ID cards and passports will change when the biometric ones start.',
         places: 'Population from the 2024 census. Postal codes are an independent list from 2015, not the Post’s own, so check anything important.',
         louage: 'The fare for today is our estimate. The official list is from 2020, and fares have risen since. The fare posted at the station is the right one.',
@@ -146,6 +148,7 @@ export const strings: Record<Lang, Strings> = {
       food: 'Food', paidPrice: 'Price you paid (dinars)', foods: foodNames('en'), foodGroups: { fixed: 'Fixed by the state', wholesale: 'Wholesale, average of' }, youPaid: 'You paid', sameAsFixed: 'Difference', oldList: 'From the ministry’s 2021 list', yearBefore: 'A year before',
       supply: 'Water or power', cutsPlanned: 'Announced cuts', noCutsPlanned: 'No announcement of a water or power cut found. There can still be one.', cutsUnread: 'Announced cuts could not be checked.', supplies: { water: 'Water', power: 'Power', both: 'Water and power' }, cutPassed: 'day passed', cutLast: 'last day named', noCuts: 'No announcement found in the last 7 days. There can still be a cut.', cutsElsewhere: 'The article says where', cutNow: 'Cut off now?', cutMap: 'Map of cuts reported by residents',
       bac: 'Bac', bacs: { arts: 'Arts', mathematics: 'Mathematics', sciences: 'Experimental sciences', economics: 'Economics and management', technical: 'Technical', computing: 'Computing', sport: 'Sport' }, study: 'What to study', studyWhere: 'Town or institute', institute: 'Institute', placesLeft: 'places left', yourScore: 'Yours', moreChoices: 'more choices', womenOnly: 'women', menOnly: 'men',
+      whose: 'For', pupils: 'Schools', students: 'Universities', bacPapers: 'Bac timetable', noTimetable: 'No', schoolDays: { holiday: 'Today is a school holiday.', public_holiday: 'Today is a public holiday.', sunday: 'Today is Sunday.', term: 'Today is in term time.', summer: 'Summer holidays.', not_started: 'The year has not started.', not_published: 'No official date for this period.' }, backOn: 'Back on', toConfirm: 'to be confirmed',
       openNow: { night: 'Night pharmacies', duty: 'Pharmacies on duty', day: 'Day pharmacies' }, until: 'until', noPhone: 'no phone listed', siteChecked: 'The site last checked on',
       ways: { train: 'Train', coach: 'Coach', louage: 'Louage' }, way: 'By', about: 'About', whenFull: 'leaves when full', cheapest: 'cheapest', shortest: 'Shortest ride:', also: 'also', nightRides: 'before 05:00', noPrice: 'price unknown', noWays: { 'no stop': 'no stop there', 'no direct line': 'no direct line', 'no timetable': 'no timetable for this day' },
       dayOff: 'Day off', working: 'Not a public holiday', comingUp: 'Coming up', noCar: 'no car', late: 'late', noWeather: 'The weather provider did not answer.', nextPrayer: 'next',
@@ -167,7 +170,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Greater Tunis', 'North East': 'North East', 'North West': 'North West', 'Centre East': 'Centre East', 'Centre West': 'Centre West', 'South East': 'South East', 'South West': 'South West' },
     },
     tools: {
-      title: 'What your AI can look up', intro: 'Twenty lookups. Each one says where its facts come from and what it can’t tell you.',
+      title: 'What your AI can look up', intro: 'Twenty-one lookups. Each one says where its facts come from and what it can’t tell you.',
       list: {
         day: {
           name: 'My day', short: 'One question in the morning: weather, prayers, announced cuts, days off and what is coming up.',
@@ -231,6 +234,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['Last year’s score is a guide, never a promise. Between 2025 and 2026, half of the scores moved by about 7 points or more.', 'Public universities and the main round only.', 'We work out the bonus from the guide’s rules. Only the ministry decides, and it is unclear for ten programmes.', 'Some programmes also have a test, an interview or a medical visit.', 'Only the code and the Arabic name are official. The French and English names are our translations.'],
           inputs: [['bac', 'Your section of the bac'], ['programme', 'What you want to study, in any language, or a code from the guide'], ['where', 'A governorate, a town or an institute'], ['home', 'The governorate of your school, for the bonus'], ['marks', 'Your marks out of 20, for your own score'], ['fg', 'Your general score, if you already know it']],
           asks: ['9addech score médecine fi Sfax, bac sciences?', 'I have a maths bac with 14. Is INSAT within reach?'],
+        },
+        school: {
+          name: 'School and exam dates', short: 'School holidays, tests, the bac, the 9th and 6th-year exams, and the days of their results.',
+          status: 'yearly', covers: 'The year 2026–2027, schools and universities',
+          about: 'Gives the next school or university holidays, the term tests, the national exams and the days of their results. It says whether a day is a school day, and gives the bac timetable for your section.',
+          source: 'Ministry of Education', kind: 'The ministry’s circular of August 2026 and exam calendar of October 2026',
+          limits: ['Dates are set in advance. The ministry can still move one, and this does not see such news.', 'The days off for each Eid are announced only shortly before.', 'The bac subjects and hours come from one website, not from a ministry document. Check your convocation.', 'Test periods are general: your school gives your exact days.', 'Each university sets its own exams, so they are not here.'],
+          inputs: [['who', 'Schools or universities. Schools if left out'], ['date', 'The day to check, or to start from. Today if left out'], ['bac', 'Your section of the bac, for the timetable of the written papers']],
+          asks: ['wa9tech el 3otla ejjeya?', 'When do the bac results come out?'],
         },
         paperwork: {
           name: 'Paperwork', short: 'What to bring, the fee and where to go, for 13 common papers.',
@@ -386,13 +398,13 @@ export const strings: Record<Lang, Strings> = {
 
   fr: {
     title: 'TunisiaData : la Tunisie au quotidien pour votre IA',
-    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, scores d’orientation, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
+    description: 'Trains, métro et bus, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, scores d’orientation, dates scolaires et d’examens, villes et codes postaux pour tout assistant IA compatible MCP. Demandez en derja, en arabe, en français ou en anglais. Gratuit et sans compte.',
     skip: 'Aller au contenu',
     menu: 'Menu',
     theme: 'Passer du clair au sombre',
     nav: { setup: 'Installer', demo: 'Démo', tools: 'Recherches', docs: 'Docs' },
     h1: ['La Tunisie au quotidien pour votre IA.', 'Demandez en derja.'],
-    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, scores d’orientation, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
+    intro: 'Trains, métro et bus, prix des louages, heures de prière, salaire net, météo, jours fériés, cours du dinar, prix des carburants et de l’alimentation, factures, frais de voiture, papiers administratifs, scores d’orientation, dates scolaires et d’examens, villes et codes postaux, en derja, en arabe, en français ou en anglais. Chaque réponse cite sa source et ses limites.',
     facts: ['Lecture seule', 'Sans compte ni clé', 'Gratuit', 'MIT, code ouvert'],
     metrics: { lookups: 'recherches disponibles', stations: 'gares', currencies: 'devises' },
     setup: {
@@ -411,7 +423,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'Des questions tunisiennes, des réponses', intro: 'Partez d’un exemple enregistré, ou vérifiez la source maintenant. Vous pouvez changer la question et écrire les villes à votre façon : Sfax, صفاقس ou sfa9es.', edit: 'Changer la question',
       amount: 'Montant', currency: 'Devise', direction: 'Convertir', toTnd: 'en dinars', fromTnd: 'depuis des dinars', place: 'Ville', from: 'De', to: 'À', date: 'Date',
-      asks: { day: 'Que dois-je savoir aujourd’hui à {place} ?', trip: 'Quel est le meilleur moyen d’aller de {from} à {to} le {date} ?', cuts: 'Une coupure d’eau ou d’électricité est-elle annoncée à {place} ?', university: 'Quel était le dernier score pour {programme} ? Bac : {bac}.', universityIn: 'Quel était le dernier score pour {programme} à {where} ? Bac : {bac}.', universityAll: 'Que puis-je étudier après ce bac : {bac} ?', universityAllIn: 'Que puis-je étudier à {where} après ce bac : {bac} ?', cutsAll: 'Quelles coupures d’eau et d’électricité sont annoncées ?', food: 'Combien coûte ce produit : {product} ?', foodPaid: 'J’ai payé {paid} dinar pour ce produit : {product}. C’est normal ?', pharmacy: 'Quelle pharmacie est ouverte maintenant à {place} ?', rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
+      asks: { day: 'Que dois-je savoir aujourd’hui à {place} ?', trip: 'Quel est le meilleur moyen d’aller de {from} à {to} le {date} ?', cuts: 'Une coupure d’eau ou d’électricité est-elle annoncée à {place} ?', school: 'Quand sont les prochaines vacances scolaires et les examens ?', schoolStudents: 'Quand sont les prochaines vacances universitaires ?', schoolBac: 'Quel est le calendrier du bac 2027 ? Section : {bac}.', university: 'Quel était le dernier score pour {programme} ? Bac : {bac}.', universityIn: 'Quel était le dernier score pour {programme} à {where} ? Bac : {bac}.', universityAll: 'Que puis-je étudier après ce bac : {bac} ?', universityAllIn: 'Que puis-je étudier à {where} après ce bac : {bac} ?', cutsAll: 'Quelles coupures d’eau et d’électricité sont annoncées ?', food: 'Combien coûte ce produit : {product} ?', foodPaid: 'J’ai payé {paid} dinar pour ce produit : {product}. C’est normal ?', pharmacy: 'Quelle pharmacie est ouverte maintenant à {place} ?', rates: '{amount} {currency}, ça fait combien en dinars ?', ratesBack: '{amount} dinars, ça fait combien en {currency} ?', weather: 'Quel temps fait-il à {place} ?', trains: 'Quels trains vont de {from} à {to} le {date} ?', prayer: 'À quelle heure sont les prières à {place} le {date} ?', salary: 'Je gagne {gross_monthly} dinars brut. Combien en net en {year} ?', salaryFamily: 'Je gagne {gross_monthly} dinars brut, chef de famille, enfants : {children}. Combien en net en {year} ?', holidays: 'Quels jours fériés viennent après le {date} ?', fuel: 'Combien coûtent {litres} litres ?', paperwork: 'Que faut-il pour ce papier ? {procedure}', places: 'Parle-moi de : {search}', placesTo: 'Quelle distance entre {search} et {to} ?', louage: 'Combien coûte le louage de {from} à {to} ?', louageFrom: 'Où vont les louages depuis {from} ?', metro: 'Comment aller de {from} à {to} en métro, TGM ou bus ?', metroFrom: 'Quelles lignes passent à {from} ?', metroLine: 'Quels sont les horaires de la ligne {line} ?', car: 'Que dois-je payer pour une {cv} CV ({fuel}) : vignette, assurance, visite technique ?', bills: 'Combien coûte une facture de {used} {unit} ({kind}) sur {months} mois ?', coaches: 'Quels cars vont de {from} à {to} le {date} ?' },
       check: 'Vérifier', checking: 'Vérification…', saved: 'Exemple enregistré', live: 'Vérifié à l’instant', failed: 'Vérification impossible pour le moment.', answered: 'Le serveur a répondu :',
       notes: {
         day: 'La météo est une prévision. Les fêtes religieuses peuvent bouger d’un jour. Nous ne voyons pas si votre vignette est payée.',
@@ -429,6 +441,7 @@ export const strings: Record<Lang, Strings> = {
         bills: 'Estimation d’après les prix publiés. Le prix le plus haut atteint s’applique à toute votre consommation. La vraie facture peut aussi comprendre des arriérés ou des corrections.',
         car: 'La puissance fiscale (CV) est sur votre carte grise. Ce n’est pas la puissance du moteur. L’assurance est ici la seule partie obligatoire, pour un usage personnel.',
         university: 'Les scores de l’an dernier sont un repère, jamais une promesse. Dans votre appli d’IA, donnez aussi vos notes : elle calcule votre score.',
+        school: 'Le ministère peut encore déplacer une date. Les matières et horaires du bac ne viennent pas d’un document officiel : vérifiez votre convocation.',
         paperwork: 'Ces listes sont celles des ministères, mais certaines sont anciennes. Vérifiez auprès du bureau avant d’y aller. La carte d’identité et le passeport changeront avec les versions biométriques.',
         places: 'Population du recensement de 2024. Les codes postaux viennent d’une liste indépendante de 2015, pas de la Poste : vérifiez si c’est important.',
         louage: 'Le prix d’aujourd’hui est notre estimation. La liste officielle date de 2020 et les prix ont augmenté depuis. Le bon prix est celui affiché à la station.',
@@ -440,6 +453,7 @@ export const strings: Record<Lang, Strings> = {
       food: 'Produit', paidPrice: 'Prix payé (dinars)', foods: foodNames('fr'), foodGroups: { fixed: 'Prix fixé par l’État', wholesale: 'Prix de gros, moyenne de' }, youPaid: 'Vous avez payé', sameAsFixed: 'Écart', oldList: 'Liste 2021 du ministère', yearBefore: 'Un an avant',
       supply: 'Eau ou électricité', cutsPlanned: 'Coupures annoncées', noCutsPlanned: 'Aucune annonce de coupure d’eau ou d’électricité trouvée. Une coupure reste possible.', cutsUnread: 'Les coupures annoncées n’ont pas pu être vérifiées.', supplies: { water: 'Eau', power: 'Électricité', both: 'Eau et électricité' }, cutPassed: 'jour passé', cutLast: 'dernier jour cité', noCuts: 'Aucune annonce trouvée ces 7 derniers jours. Une coupure reste possible.', cutsElsewhere: 'Lieu précisé dans l’article', cutNow: 'Coupure en ce moment ?', cutMap: 'Carte des coupures signalées par les habitants',
       bac: 'Bac', bacs: { arts: 'Lettres', mathematics: 'Mathématiques', sciences: 'Sciences expérimentales', economics: 'Économie et gestion', technical: 'Technique', computing: 'Informatique', sport: 'Sport' }, study: 'Études', studyWhere: 'Ville ou institut', institute: 'Établissement', placesLeft: 'places libres', yourScore: 'Le vôtre', moreChoices: 'autres choix', womenOnly: 'femmes', menOnly: 'hommes',
+      whose: 'Pour', pupils: 'Écoles et lycées', students: 'Universités', bacPapers: 'Calendrier du bac', noTimetable: 'Non', schoolDays: { holiday: 'Aujourd’hui, c’est les vacances.', public_holiday: 'Aujourd’hui est férié.', sunday: 'Aujourd’hui, c’est dimanche.', term: 'Aujourd’hui est en période de cours.', summer: 'Vacances d’été.', not_started: 'L’année n’a pas commencé.', not_published: 'Pas de date officielle pour cette période.' }, backOn: 'Reprise le', toConfirm: 'à confirmer',
       openNow: { night: 'Pharmacies de nuit', duty: 'Pharmacies de garde', day: 'Pharmacies de jour' }, until: 'jusqu’à', noPhone: 'pas de téléphone indiqué', siteChecked: 'Dernier relevé du site :',
       ways: { train: 'Train', coach: 'Car', louage: 'Louage' }, way: 'En', about: 'Environ', whenFull: 'part une fois plein', cheapest: 'le moins cher', shortest: 'Trajet le plus court :', also: 'aussi', nightRides: 'avant 05:00', noPrice: 'prix inconnu', noWays: { 'no stop': 'pas d’arrêt', 'no direct line': 'pas de ligne directe', 'no timetable': 'pas d’horaires pour ce jour' },
       dayOff: 'Jour férié', working: 'Pas un jour férié', comingUp: 'À venir', noCar: 'pas de voiture', late: 'en retard', noWeather: 'Le service météo n’a pas répondu.', nextPrayer: 'prochaine',
@@ -461,7 +475,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'Grand Tunis', 'North East': 'Nord-Est', 'North West': 'Nord-Ouest', 'Centre East': 'Centre-Est', 'Centre West': 'Centre-Ouest', 'South East': 'Sud-Est', 'South West': 'Sud-Ouest' },
     },
     tools: {
-      title: 'Ce que votre IA peut chercher', intro: 'Vingt recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
+      title: 'Ce que votre IA peut chercher', intro: 'Vingt et une recherches. Chacune dit d’où viennent ses informations et ce qu’elle ne sait pas.',
       list: {
         day: {
           name: 'Ma journée', short: 'Une question le matin : météo, prières, coupures annoncées, jours fériés et dates à venir.',
@@ -525,6 +539,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['Le score de l’an dernier est un repère, jamais une promesse. Entre 2025 et 2026, la moitié des scores ont bougé d’environ 7 points ou plus.', 'Universités publiques et tour principal seulement.', 'Nous calculons le bonus d’après les règles du guide. Seul le ministère décide, et le guide n’est pas clair pour dix filières.', 'Certaines filières ont aussi un test, un entretien ou une visite médicale.', 'Seuls le code et le nom arabe sont officiels. Les noms français et anglais sont nos traductions.'],
           inputs: [['bac', 'Votre section du bac'], ['programme', 'Ce que vous voulez étudier, dans toute langue, ou un code du guide'], ['where', 'Un gouvernorat, une ville ou un établissement'], ['home', 'Le gouvernorat de votre lycée, pour le bonus'], ['marks', 'Vos notes sur 20, pour votre propre score'], ['fg', 'Votre score général (FG), si vous le connaissez déjà']],
           asks: ['Mon score suffit-il pour l’INSAT ? Bac maths, 14 de moyenne.', 'chnowa najjem na9ra b bac lettres fi Kairouan?'],
+        },
+        school: {
+          name: 'Vacances et examens', short: 'Vacances scolaires, devoirs, bac, neuvième et sixième, avec les jours des résultats.',
+          status: 'annuel', covers: 'L’année 2026-2027, écoles et universités',
+          about: 'Donne les prochaines vacances scolaires ou universitaires, les devoirs de synthèse, les examens nationaux et les jours des résultats. Dit s’il y a école un jour donné, et donne le calendrier du bac pour votre section.',
+          source: 'Ministère de l’Éducation', kind: 'La circulaire du ministère d’août 2026 et son calendrier des examens d’octobre 2026',
+          limits: ['Ces dates sont fixées à l’avance. Le ministère peut encore en déplacer une, et cet outil ne voit pas ces annonces.', 'Les jours de congé de chaque Aïd sont annoncés peu avant.', 'Les matières et horaires du bac viennent d’un seul site, pas d’un document du ministère. Vérifiez votre convocation.', 'Les périodes de devoirs sont générales : votre école donne vos jours exacts.', 'Chaque université fixe ses propres examens : ils ne sont pas ici.'],
+          inputs: [['who', 'Écoles ou universités. Écoles par défaut'], ['date', 'Le jour à vérifier, ou à partir duquel chercher. Aujourd’hui par défaut'], ['bac', 'Votre section du bac, pour le calendrier des écrits']],
+          asks: ['C’est quand les vacances de printemps ?', 'wa9tech tatla3 natijet el bac?'],
         },
         paperwork: {
           name: 'Papiers', short: 'Les pièces à fournir, le prix et le lieu, pour 13 papiers courants.',
@@ -686,13 +709,13 @@ export const strings: Record<Lang, Strings> = {
 
   ar: {
     title: 'TunisiaData: الحياة اليومية في تونس لمساعدك الذكي',
-    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية ومجاميع التوجيه الجامعي والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
+    description: 'القطارات والمترو والحافلات ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية ومجاميع التوجيه الجامعي ومواعيد العطل المدرسية والامتحانات والمدن والترقيم البريدي لكل مساعد ذكي يدعم MCP. اسأل بالدارجة أو العربية أو الفرنسية أو الإنجليزية. مجاني ودون حساب.',
     skip: 'انتقل إلى المحتوى',
     menu: 'القائمة',
     theme: 'التبديل بين الفاتح والداكن',
     nav: { setup: 'التركيب', demo: 'تجربة', tools: 'الخدمات', docs: 'الدليل' },
     h1: ['الحياة اليومية في تونس لمساعدك الذكي.', 'اسأله بالدارجة.'],
-    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية ومجاميع التوجيه الجامعي والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
+    intro: 'القطارات والمترو والحافلات وأسعار اللواج ومواقيت الصلاة والأجر الصافي والطقس والعطل الرسمية وأسعار الدينار والمحروقات والمواد الغذائية والفواتير ومصاريف السيارة والوثائق الإدارية ومجاميع التوجيه الجامعي ومواعيد العطل المدرسية والامتحانات والمدن والترقيم البريدي، بالدارجة أو العربية أو الفرنسية أو الإنجليزية. كل إجابة تذكر مصدرها وحدودها.',
     facts: ['للقراءة فقط', 'دون حساب أو مفتاح', 'مجاني', 'MIT، مفتوح المصدر'],
     metrics: { lookups: 'خدمات جاهزة', stations: 'محطة قطار', currencies: 'عملة' },
     setup: {
@@ -711,7 +734,7 @@ export const strings: Record<Lang, Strings> = {
     demo: {
       title: 'أسئلة تونسية وإجاباتها', intro: 'ابدأ بمثال محفوظ، أو تحقق من المصدر الآن. يمكنك تغيير السؤال وكتابة المدن كما تشاء: صفاقس أو Sfax أو sfa9es.', edit: 'غيّر السؤال',
       amount: 'المبلغ', currency: 'العملة', direction: 'التحويل', toTnd: 'إلى الدينار', fromTnd: 'من الدينار', place: 'المدينة', from: 'من', to: 'إلى', date: 'التاريخ',
-      asks: { day: 'ماذا يهمني اليوم في {place}؟', trip: 'ما أفضل طريقة للسفر من {from} إلى {to} يوم {date}؟', cuts: 'هل أُعلن عن قطع الماء أو الكهرباء في {place}؟', university: 'ما مجموع آخر موجّه إلى {programme}؟ الباكالوريا: {bac}.', universityIn: 'ما مجموع آخر موجّه إلى {programme} في {where}؟ الباكالوريا: {bac}.', universityAll: 'ماذا يمكنني أن أدرس بعد باكالوريا {bac}؟', universityAllIn: 'ماذا يمكنني أن أدرس في {where} بعد باكالوريا {bac}؟', cutsAll: 'ما انقطاعات الماء والكهرباء المعلنة؟', food: 'كم سعر هذا المنتج: {product}؟', foodPaid: 'دفعت {paid} دينار مقابل: {product}. هل هذا عادي؟', pharmacy: 'أي صيدلية مفتوحة الآن في {place}؟', rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
+      asks: { day: 'ماذا يهمني اليوم في {place}؟', trip: 'ما أفضل طريقة للسفر من {from} إلى {to} يوم {date}؟', cuts: 'هل أُعلن عن قطع الماء أو الكهرباء في {place}؟', school: 'متى العطل المدرسية والامتحانات القادمة؟', schoolStudents: 'متى العطل الجامعية القادمة؟', schoolBac: 'ما جدول اختبارات باكالوريا 2027؟ الشعبة: {bac}.', university: 'ما مجموع آخر موجّه إلى {programme}؟ الباكالوريا: {bac}.', universityIn: 'ما مجموع آخر موجّه إلى {programme} في {where}؟ الباكالوريا: {bac}.', universityAll: 'ماذا يمكنني أن أدرس بعد باكالوريا {bac}؟', universityAllIn: 'ماذا يمكنني أن أدرس في {where} بعد باكالوريا {bac}؟', cutsAll: 'ما انقطاعات الماء والكهرباء المعلنة؟', food: 'كم سعر هذا المنتج: {product}؟', foodPaid: 'دفعت {paid} دينار مقابل: {product}. هل هذا عادي؟', pharmacy: 'أي صيدلية مفتوحة الآن في {place}؟', rates: 'كم يساوي {amount} {currency} بالدينار؟', ratesBack: 'كم يساوي {amount} دينار بعملة {currency}؟', weather: 'كيف الطقس في {place}؟', trains: 'ما القطارات من {from} إلى {to} يوم {date}؟', prayer: 'ما مواقيت الصلاة في {place} يوم {date}؟', salary: 'أجري الخام {gross_monthly} دينار. كم الصافي سنة {year}؟', salaryFamily: 'أجري الخام {gross_monthly} دينار، رئيس عائلة، عدد الأبناء: {children}. كم الصافي سنة {year}؟', holidays: 'ما العطل الرسمية بعد {date}؟', fuel: 'كم سعر {litres} لترًا؟', paperwork: 'ما المطلوب لهذه الوثيقة؟ {procedure}', places: 'معلومات عن: {search}', placesTo: 'كم المسافة بين {search} و {to}؟', louage: 'بكم اللواج من {from} إلى {to}؟', louageFrom: 'إلى أين يذهب اللواج من {from}؟', metro: 'كيف أذهب من {from} إلى {to} بالمترو أو TGM أو الحافلة؟', metroFrom: 'ما الخطوط التي تمر من {from}؟', metroLine: 'ما أوقات الخط {line}؟', car: 'كم أدفع لسيارة {cv} CV ({fuel}): معلوم الجولان والتأمين والفحص الفني؟', bills: 'كم تبلغ فاتورة {used} {unit} ({kind})؟ عدد الأشهر: {months}', coaches: 'ما الحافلات من {from} إلى {to} يوم {date}؟' },
       check: 'تحقق الآن', checking: 'جارٍ التحقق…', saved: 'مثال محفوظ', live: 'تم التحقق الآن', failed: 'تعذر التحقق حاليًا.', answered: 'أجاب الخادم:',
       notes: {
         day: 'الطقس توقعات. قد تتغير الأعياد الدينية بيوم. ولا نرى هل دفعت معلوم الجولان.',
@@ -729,6 +752,7 @@ export const strings: Record<Lang, Strings> = {
         bills: 'تقدير من الأسعار المنشورة. أعلى سعر تصل إليه يُطبق على كل استهلاكك. قد تشمل الفاتورة الحقيقية متأخرات أو تصحيحات.',
         car: 'القوة الجبائية (CV) مكتوبة على البطاقة الرمادية، وهي ليست قوة المحرك. التأمين هنا هو الجزء الإجباري فقط، للاستعمال الشخصي.',
         university: 'مجاميع السنة الماضية مؤشر فقط وليست وعدًا. في تطبيق الذكاء الاصطناعي، أعطِ أعدادك أيضًا ليحسب مجموعك.',
+        school: 'قد تغيّر الوزارة موعدًا. مواد الباكالوريا وتوقيتها ليست من وثيقة رسمية: تثبّت من استدعائك.',
         paperwork: 'هذه قائمات الوزارات نفسها، لكن بعضها قديم. تثبّت لدى المركز قبل الذهاب. ستتغير بطاقة التعريف وجواز السفر عند بدء العمل بالنسخ البيومترية.',
         places: 'السكان حسب تعداد 2024. الترقيم البريدي من قائمة مستقلة من سنة 2015 وليست قائمة البريد التونسي، فتثبّت إن كان الأمر مهمًا.',
         louage: 'سعر اليوم تقدير منّا. القائمة الرسمية من سنة 2020، وارتفعت الأسعار بعدها. السعر الصحيح هو المعلّق في المحطة.',
@@ -740,6 +764,7 @@ export const strings: Record<Lang, Strings> = {
       food: 'المنتج', paidPrice: 'السعر الذي دفعته (دينار)', foods: foodNames('ar'), foodGroups: { fixed: 'سعر تحدده الدولة', wholesale: 'سعر الجملة، معدل' }, youPaid: 'دفعت', sameAsFixed: 'الفرق', oldList: 'من قائمة الوزارة لسنة 2021', yearBefore: 'قبل سنة',
       supply: 'الماء أو الكهرباء', cutsPlanned: 'انقطاعات معلنة', noCutsPlanned: 'لا يوجد إعلان عن انقطاع الماء أو الكهرباء. قد يحدث انقطاع رغم ذلك.', cutsUnread: 'تعذر التحقق من الانقطاعات المعلنة.', supplies: { water: 'الماء', power: 'الكهرباء', both: 'الماء والكهرباء' }, cutPassed: 'انقضى اليوم', cutLast: 'آخر يوم مذكور', noCuts: 'لا يوجد إعلان في آخر 7 أيام. قد يكون هناك انقطاع رغم ذلك.', cutsElsewhere: 'المكان مذكور في المقال', cutNow: 'هل انقطع الآن؟', cutMap: 'خريطة الانقطاعات التي يبلّغ عنها السكان',
       bac: 'الباكالوريا', bacs: { arts: 'آداب', mathematics: 'رياضيات', sciences: 'علوم تجريبية', economics: 'اقتصاد وتصرف', technical: 'العلوم التقنية', computing: 'علوم الإعلامية', sport: 'رياضة' }, study: 'الشعبة', studyWhere: 'المدينة أو المؤسسة', institute: 'المؤسسة', placesLeft: 'بقيت أماكن', yourScore: 'مجموعك', moreChoices: 'اختيارات أخرى', womenOnly: 'إناث', menOnly: 'ذكور',
+      whose: 'لمن', pupils: 'المدارس والمعاهد', students: 'الجامعات', bacPapers: 'جدول الباكالوريا', noTimetable: 'لا', schoolDays: { holiday: 'اليوم عطلة مدرسية.', public_holiday: 'اليوم عطلة رسمية.', sunday: 'اليوم هو الأحد.', term: 'اليوم ضمن فترة الدراسة.', summer: 'عطلة الصيف.', not_started: 'لم تبدأ السنة بعد.', not_published: 'لا يوجد موعد رسمي لهذه الفترة.' }, backOn: 'العودة يوم', toConfirm: 'يحتاج إلى تأكيد',
       openNow: { night: 'صيدليات الليل', duty: 'صيدليات الاستمرار', day: 'صيدليات النهار' }, until: 'إلى', noPhone: 'لا يوجد رقم هاتف', siteChecked: 'آخر تحقق للموقع:',
       ways: { train: 'القطار', coach: 'الحافلة', louage: 'اللواج' }, way: 'الوسيلة', about: 'تقريبًا', whenFull: 'ينطلق حين يمتلئ', cheapest: 'الأرخص', shortest: 'الأقصر مدة:', also: 'أيضًا', nightRides: 'قبل 05:00', noPrice: 'السعر غير معروف', noWays: { 'no stop': 'لا يتوقف هناك', 'no direct line': 'لا خط مباشر', 'no timetable': 'لا أوقات لهذا اليوم' },
       dayOff: 'يوم عطلة', working: 'ليس يوم عطلة رسمية', comingUp: 'قريبًا', noCar: 'بلا سيارة', late: 'متأخر', noWeather: 'لم تجب خدمة الطقس.', nextPrayer: 'القادمة',
@@ -761,7 +786,7 @@ export const strings: Record<Lang, Strings> = {
       regions: { 'Greater Tunis': 'تونس الكبرى', 'North East': 'الشمال الشرقي', 'North West': 'الشمال الغربي', 'Centre East': 'الوسط الشرقي', 'Centre West': 'الوسط الغربي', 'South East': 'الجنوب الشرقي', 'South West': 'الجنوب الغربي' },
     },
     tools: {
-      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'عشرون خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
+      title: 'ما يمكن لمساعدك أن يبحث عنه', intro: 'إحدى وعشرون خدمة. تذكر كل واحدة مصدر معلوماتها وما لا تعرفه.',
       list: {
         day: {
           name: 'يومي', short: 'سؤال واحد في الصباح: الطقس والصلاة والانقطاعات المعلنة والعطل والمواعيد القادمة.',
@@ -825,6 +850,15 @@ export const strings: Record<Lang, Strings> = {
           limits: ['مجموع السنة الماضية مؤشر فقط وليس وعدًا. بين 2025 و2026 تغيّر نصف المجاميع بنحو 7 نقاط أو أكثر.', 'الجامعات العمومية والدورة الرئيسية فقط.', 'نحسب التنفيل حسب قواعد الدليل. القرار للوزارة وحدها، والدليل غير واضح في عشر شعب.', 'لبعض الشعب أيضًا اختبار أو مقابلة أو فحص طبي.', 'الرمز والاسم العربي وحدهما رسميان. الأسماء الفرنسية والإنجليزية من ترجمتنا.'],
           inputs: [['bac', 'نوع الباكالوريا'], ['programme', 'ما تريد دراسته، بأي لغة، أو رمز من الدليل'], ['where', 'ولاية أو مدينة أو مؤسسة'], ['home', 'ولاية معهدك، من أجل التنفيل الجغرافي'], ['marks', 'أعدادك من 20، لحساب مجموعك'], ['fg', 'مجموعك العام (الصيغة الإجمالية) إن كنت تعرفه']],
           asks: ['قداش سكور الطب في سوسة، باك علوم؟', 'شنوة نجم نقرا بمعدل 13 باك اقتصاد؟'],
+        },
+        school: {
+          name: 'العطل والامتحانات', short: 'العطل المدرسية والفروض والباكالوريا والنوفيام والسيزيام، وأيام النتائج.',
+          status: 'سنوي', covers: 'السنة الدراسية 2026-2027، المدارس والجامعات',
+          about: 'يعطي العطل المدرسية أو الجامعية القادمة، والفروض التأليفية، والامتحانات الوطنية وأيام نتائجها. ويقول إن كان يوم ما يوم دراسة، ويعطي جدول الباكالوريا حسب شعبتك.',
+          source: 'وزارة التربية', kind: 'منشور الوزارة لشهر أوت 2026 وروزنامة الامتحانات لشهر أكتوبر 2026',
+          limits: ['المواعيد محددة مسبقًا. قد تغيّر الوزارة أحدها، وهذه الخدمة لا ترى مثل هذه الأخبار.', 'أيام عطلة كل عيد تُعلن قبله بقليل.', 'مواد الباكالوريا وتوقيتها من موقع واحد وليست من وثيقة للوزارة. تثبّت من استدعائك.', 'فترات الفروض عامة: مدرستك تعطيك أيامك بالضبط.', 'كل مؤسسة جامعية تحدد امتحاناتها، لذلك ليست هنا.'],
+          inputs: [['who', 'المدارس أو الجامعات. المدارس إن تُرك'], ['date', 'اليوم المطلوب أو بداية البحث. اليوم إن تُرك'], ['bac', 'شعبة الباكالوريا، لجدول الاختبارات الكتابية']],
+          asks: ['وقتاش عطلة الربيع؟', 'غدوة فمة قراية؟'],
         },
         paperwork: {
           name: 'الوثائق الإدارية', short: 'الوثائق المطلوبة والمعلوم والمكان، لـ13 وثيقة شائعة.',

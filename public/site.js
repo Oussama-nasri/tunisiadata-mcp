@@ -172,7 +172,7 @@ if (words) {
           const { source, official } = result.structuredContent;
           const link = src.querySelector('a');
           link.href = source.url;
-          link.textContent = official === false || tool === 'paperwork' ? source.name : sourceName;
+          link.textContent = official === false || tool === 'paperwork' || sent.who === 'university' ? source.name : sourceName;
           showAnswer(true);
         }
       } catch {

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-one. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -27,6 +27,7 @@
 | *9addech el vignette mta3 karhba 5 chevaux mazout?* | `tunisia_car_costs` | [Ministry of Finance](https://jibaya.tn/wp-content/uploads/2026/06/RECUEIL-DES-TEXTES-RELATIFS-AUX-DROITS-ET-TAXES-NON-INCORPORES-DANS-LES-CODES-FISCAUX-2026.pdf) texts of 2026, [CGA](https://www.cga.gov.tn/index.php?id=117) insurance prices, inspection fees |
 | *chnowa lazemni bech njadded el passeport?* | `tunisia_paperwork` | [Interior](https://services.interieur.gov.tn/) and [Transport](https://www.transport.tn/) ministries, fees from the [2026 stamp duty code](https://jibaya.tn/) |
 | *9addech score médecine fi Sfax, bac sciences?* | `tunisia_university_scores` | Scores and guides of 2026 from the [Ministry of Higher Education](https://www.orientation.tn/), read in the copies on [tawjih.tn](https://tawjih.tn/) |
+| *wa9tech el 3otla ejjeya?* | `tunisia_school_calendar` | Circular and exam calendar of the [Education Ministry](https://www.education.gov.tn/), in the copies on [orientini.com](https://orientini.com/) |
 | *9addech men wa7ed yoskon fi sfax? w el code postal?* | `tunisia_places` | [INS](https://www.ins.tn/) census and [OpenStreetMap](https://www.openstreetmap.org/copyright), through [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia); postal codes from [TuniPost](https://github.com/walidsa3d/tunipost) |
 
 The same server also has a website, in English, French and Arabic, where people can set up their app and try the lookups.
@@ -105,6 +106,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Car insurance:** only the compulsory part, for personal use. The state sets that price, and the table of 2017 is the latest we found. We read it from the signed Arabic circular, because the French version on the same site has typing errors. Theft, fire or full cover have no official price, so the answer says to ask for quotes.
 - **Paperwork:** 13 papers. The Interior Ministry's lists date from 2016, so an office can ask for more; the fees are from the 2026 code, last checked on 27 December 2026. The lists will need an update when biometric ID cards and passports start. No official fee was found for driving licences or birth certificates. For a used car, no official rule or price was found for certifying the signatures on the sale contract.
 - **University scores:** 723 choices in 188 public institutes, with the last scores of 2026 and 2025, main round only. A past score is no promise: half of them moved by about 7 points or more in a year. The bonus of 7% is worked out from the guide's rules, and stays open where the guide does not settle it (ten programmes; physiotherapy is on both of its lists). The sport mark in the formula of sport studies has no definition in the guide, so that score is not worked out. The official site refused our connection, so we read the official PDFs in the copies on tawjih.tn. The next scores are due in August 2027.
+- **School and exam dates:** the year 2026-2027. The holidays and national exams come from the Education Ministry's circular of 31 August and exam calendar of 1 October 2026, read as images on orientini.com because its own site refused our connection. The university holidays come from two newspapers that report the ministry's circular. Two things are marked as unconfirmed, because each comes from one website: the test periods, and the subjects and hours of the bac. Someone has to add the next year in autumn 2027.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
 - **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.
 - **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only, except the 2,083 official areas (imadas), which also work in Arabic. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.

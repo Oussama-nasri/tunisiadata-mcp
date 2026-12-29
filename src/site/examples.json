@@ -1,4 +1,285 @@
 {
+  "school": {
+    "recorded": "2026-12-29",
+    "input": {
+      "who": "school"
+    },
+    "answer": {
+      "who": "school",
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "that_day": "term",
+      "that_day_name": null,
+      "back_on": null,
+      "coming": [
+        {
+          "kind": "public_holiday",
+          "name": "New Year’s Day",
+          "name_fr": "Jour de l'an",
+          "name_ar": "رأس السنة الميلادية",
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "confirmed": true,
+          "weekday": "Friday",
+          "in_days": 3
+        },
+        {
+          "kind": "holiday",
+          "name": "Second half-term holiday",
+          "name_fr": "Vacances de mi-trimestre (2e)",
+          "name_ar": "عطلة نصف الثلاثي الثاني",
+          "from": "2027-02-01",
+          "to": "2027-02-07",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 34
+        },
+        {
+          "kind": "tests",
+          "name": "Second-term tests (by level)",
+          "name_fr": "Devoirs de synthèse du 2e trimestre (selon le niveau)",
+          "name_ar": "الفروض التأليفية للثلاثي الثاني (حسب المستوى)",
+          "from": "2027-02-22",
+          "to": "2027-03-13",
+          "confirmed": false,
+          "weekday": "Monday",
+          "in_days": 55
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Eid al-Fitr",
+          "name_fr": "Aïd el-Fitr",
+          "name_ar": "عيد الفطر",
+          "from": "2027-03-10",
+          "to": "2027-03-12",
+          "confirmed": false,
+          "weekday": "Wednesday",
+          "in_days": 71
+        },
+        {
+          "kind": "holiday",
+          "name": "Spring holiday",
+          "name_fr": "Vacances de printemps",
+          "name_ar": "عطلة الربيع",
+          "from": "2027-03-15",
+          "to": "2027-03-28",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 76
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Independence Day",
+          "name_fr": "Fête de l'indépendance",
+          "name_ar": "عيد الاستقلال",
+          "from": "2027-03-20",
+          "to": "2027-03-20",
+          "confirmed": true,
+          "weekday": "Saturday",
+          "in_days": 81
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Martyrs’ Day",
+          "name_fr": "Journée des martyrs",
+          "name_ar": "عيد الشهداء",
+          "from": "2027-04-09",
+          "to": "2027-04-09",
+          "confirmed": true,
+          "weekday": "Friday",
+          "in_days": 101
+        },
+        {
+          "kind": "exam",
+          "name": "Bac: physical education test",
+          "name_fr": "Bac : épreuve d’éducation physique",
+          "name_ar": "الباكالوريا: اختبار التربية البدنية",
+          "from": "2027-04-19",
+          "to": "2027-04-30",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 111
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Labour Day",
+          "name_fr": "Fête du travail",
+          "name_ar": "عيد الشغل",
+          "from": "2027-05-01",
+          "to": "2027-05-01",
+          "confirmed": true,
+          "weekday": "Saturday",
+          "in_days": 123
+        },
+        {
+          "kind": "tests",
+          "name": "Third-term tests, bac classes",
+          "name_fr": "Devoirs de synthèse du 3e trimestre, classes de bac",
+          "name_ar": "الفروض التأليفية للثلاثي الثالث، السنة الرابعة ثانوي",
+          "from": "2027-05-05",
+          "to": "2027-05-12",
+          "confirmed": false,
+          "weekday": "Wednesday",
+          "in_days": 127
+        },
+        {
+          "kind": "tests",
+          "name": "Third-term tests, other classes",
+          "name_fr": "Devoirs de synthèse du 3e trimestre, autres classes",
+          "name_ar": "الفروض التأليفية للثلاثي الثالث، بقية الأقسام",
+          "from": "2027-05-10",
+          "to": "2027-05-22",
+          "confirmed": false,
+          "weekday": "Monday",
+          "in_days": 132
+        },
+        {
+          "kind": "exam",
+          "name": "Bac: practical and oral tests",
+          "name_fr": "Bac : épreuves pratiques et orales",
+          "name_ar": "الباكالوريا: الاختبارات التطبيقية والشفاهية",
+          "from": "2027-05-13",
+          "to": "2027-05-26",
+          "confirmed": true,
+          "weekday": "Thursday",
+          "in_days": 135
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Eid al-Adha",
+          "name_fr": "Aïd el-Adha",
+          "name_ar": "عيد الأضحى",
+          "from": "2027-05-16",
+          "to": "2027-05-17",
+          "confirmed": false,
+          "weekday": "Sunday",
+          "in_days": 138
+        },
+        {
+          "kind": "exam",
+          "name": "Bac: written exams, main session (2, 3, 4, 7, 8 and 9 June)",
+          "name_fr": "Bac : écrits, session principale (2, 3, 4, 7, 8 et 9 juin)",
+          "name_ar": "الباكالوريا: الاختبارات الكتابية، الدورة الرئيسية (2 و3 و4 و7 و8 و9 جوان)",
+          "from": "2027-06-02",
+          "to": "2027-06-09",
+          "confirmed": true,
+          "weekday": "Wednesday",
+          "in_days": 155
+        },
+        {
+          "kind": "public_holiday",
+          "name": "Islamic New Year",
+          "name_fr": "Ras el Am el Hijri",
+          "name_ar": "رأس السنة الهجرية",
+          "from": "2027-06-06",
+          "to": "2027-06-06",
+          "confirmed": false,
+          "weekday": "Sunday",
+          "in_days": 159
+        },
+        {
+          "kind": "exam",
+          "name": "9th-year exam (neuvième, general and technical)",
+          "name_fr": "Examen de la 9e année (« neuvième », général et technique)",
+          "name_ar": "مناظرة النوفيام: شهادة ختم التعليم الأساسي العام والتقني",
+          "from": "2027-06-17",
+          "to": "2027-06-19",
+          "confirmed": true,
+          "weekday": "Thursday",
+          "in_days": 170
+        },
+        {
+          "kind": "exam",
+          "name": "6th-year contest (sixième, pilot schools)",
+          "name_fr": "Concours de la 6e année (« sixième », collèges pilotes)",
+          "name_ar": "مناظرة السيزيام: الدخول إلى المدارس الإعدادية النموذجية",
+          "from": "2027-06-21",
+          "to": "2027-06-23",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 174
+        },
+        {
+          "kind": "results",
+          "name": "Bac results, main session",
+          "name_fr": "Résultats du bac, session principale",
+          "name_ar": "نتائج الباكالوريا، الدورة الرئيسية",
+          "from": "2027-06-22",
+          "to": "2027-06-22",
+          "confirmed": true,
+          "weekday": "Tuesday",
+          "in_days": 175
+        },
+        {
+          "kind": "exam",
+          "name": "Bac: control session",
+          "name_fr": "Bac : session de contrôle",
+          "name_ar": "الباكالوريا: دورة المراقبة",
+          "from": "2027-06-28",
+          "to": "2027-07-01",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 181
+        },
+        {
+          "kind": "end",
+          "name": "Last day of the school year",
+          "name_fr": "Fin de l’année scolaire",
+          "name_ar": "اختتام السنة الدراسية",
+          "from": "2027-06-30",
+          "to": "2027-06-30",
+          "confirmed": true,
+          "weekday": "Wednesday",
+          "in_days": 183
+        },
+        {
+          "kind": "results",
+          "name": "9th-year exam results",
+          "name_fr": "Résultats de la 9e année",
+          "name_ar": "نتائج النوفيام",
+          "from": "2027-07-05",
+          "to": "2027-07-05",
+          "confirmed": true,
+          "weekday": "Monday",
+          "in_days": 188
+        },
+        {
+          "kind": "results",
+          "name": "6th-year contest results",
+          "name_fr": "Résultats de la 6e année",
+          "name_ar": "نتائج السيزيام",
+          "from": "2027-07-09",
+          "to": "2027-07-09",
+          "confirmed": true,
+          "weekday": "Friday",
+          "in_days": 192
+        },
+        {
+          "kind": "results",
+          "name": "Bac results, control session",
+          "name_fr": "Résultats du bac, session de contrôle",
+          "name_ar": "نتائج الباكالوريا، دورة المراقبة",
+          "from": "2027-07-11",
+          "to": "2027-07-11",
+          "confirmed": true,
+          "weekday": "Sunday",
+          "in_days": 194
+        }
+      ],
+      "bac_timetable": null,
+      "source": {
+        "name": "Ministère de l’Éducation: circular of 31 August 2026 and exam calendar of 1 October 2026, read in the copies on orientini.com",
+        "url": "https://orientini.com/AR/Annonces_Orientation_Formation_Emploi/18010/",
+        "licence": "No reuse terms found; official dates reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "Published in advance: the ministry can still change a date, for example after bad weather or a strike. This does not see such announcements.",
+        "Religious dates follow the moon and can move by a day. How many days schools and universities close for each Eid is announced only shortly before.",
+        "The test periods come from one website that quotes the ministry’s circular (examens.tn). Each level has its own days inside them: the school gives the exact ones."
+      ]
+    }
+  },
   "university": {
     "recorded": "2026-12-29",
     "input": {
