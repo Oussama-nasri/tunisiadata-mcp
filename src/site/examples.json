@@ -1,4 +1,324 @@
 {
+  "tv": {
+    "recorded": "2026-12-29",
+    "input": {
+      "topic": "ramadan"
+    },
+    "answer": {
+      "topic": "ramadan",
+      "asked_at": "2026-12-29 15:55",
+      "channels": [],
+      "not_read": [],
+      "season": {
+        "year": 2027,
+        "from": "2027-02-08",
+        "to": "2027-03-09",
+        "checked": "2026-12-29"
+      },
+      "series": [
+        {
+          "title": "El Matbaa 2",
+          "title_ar": "المطبعة 2",
+          "kind": "drama",
+          "channel": "Watania 1",
+          "new_season": true,
+          "director": {
+            "name": "Mehdi Hmili",
+            "name_ar": "مهدي هميلي"
+          },
+          "cast": [
+            {
+              "name": "Younes Ferhi",
+              "name_ar": "يونس الفارحي"
+            },
+            {
+              "name": "Malika Aouij",
+              "name_ar": "ملكة عويج"
+            },
+            {
+              "name": "Slim Baccar",
+              "name_ar": "سليم بكار"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "Weld Trab",
+          "title_ar": "ولد تراب",
+          "kind": "drama",
+          "channel": "Watania 1",
+          "new_season": false,
+          "director": {
+            "name": "Rawia Marmouch",
+            "name_ar": "راوية مرموش"
+          },
+          "cast": [],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "El Aqrab",
+          "title_ar": "العقرب",
+          "kind": "drama",
+          "channel": "El Hiwar Ettounsi",
+          "new_season": false,
+          "director": {
+            "name": "Sawssen Jemni",
+            "name_ar": "سوسن الجمني"
+          },
+          "cast": [
+            {
+              "name": "Mohamed Mrad",
+              "name_ar": "محمد مراد"
+            },
+            {
+              "name": "Azza Slimane",
+              "name_ar": "عزة سليمان"
+            },
+            {
+              "name": "Fares Abdedaiem",
+              "name_ar": "فارس عبد الدايم"
+            },
+            {
+              "name": "Nordo",
+              "name_ar": "نوردو"
+            },
+            {
+              "name": "Lobna Noomane",
+              "name_ar": "لبنى نعمان"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "Accident 2",
+          "title_ar": "أكسيدون 2",
+          "kind": "drama",
+          "channel": "Nessma El Jadida",
+          "new_season": true,
+          "director": {
+            "name": "Motia Dridi",
+            "name_ar": "مطيع الدريدي"
+          },
+          "cast": [
+            {
+              "name": "Lassaad Ben Abdallah",
+              "name_ar": "الأسعد بن عبد الله"
+            },
+            {
+              "name": "Bahri Rahali",
+              "name_ar": "البحري الرحالي"
+            },
+            {
+              "name": "Helmi Dridi",
+              "name_ar": "حلمي الدريدي"
+            },
+            {
+              "name": "Neji Nejah",
+              "name_ar": "ناجي ناجح"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "Sahbek Rajel",
+          "title_ar": "صاحبك راجل",
+          "kind": "comedy",
+          "channel": "Nessma El Jadida",
+          "new_season": true,
+          "director": {
+            "name": "Kais Chekir",
+            "name_ar": "قيس شقير"
+          },
+          "cast": [
+            {
+              "name": "Karim Gharbi",
+              "name_ar": "كريم الغربي"
+            },
+            {
+              "name": "Sofiene Dahech",
+              "name_ar": "سفيان الداهش"
+            },
+            {
+              "name": "Yassine Ben Gamra",
+              "name_ar": "ياسين بن قمرة"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "Arrière El Goddem",
+          "title_ar": "أريار القدام",
+          "kind": "comedy",
+          "channel": null,
+          "new_season": true,
+          "director": {
+            "name": "Bassem Hamraoui",
+            "name_ar": "بسام الحمراوي"
+          },
+          "cast": [
+            {
+              "name": "Wajiha Jendoubi",
+              "name_ar": "وجيهة الجندوبي"
+            },
+            {
+              "name": "Rim Riahi",
+              "name_ar": "ريم الرياحي"
+            },
+            {
+              "name": "Lobna Sdiri",
+              "name_ar": "لبنى السديري"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "El Khoffech",
+          "title_ar": "الخفاش",
+          "kind": "other",
+          "channel": null,
+          "new_season": false,
+          "director": null,
+          "cast": [
+            {
+              "name": "Haythem Ferhani",
+              "name_ar": "هيثم الفرحاني"
+            }
+          ],
+          "status": "reported",
+          "time": null
+        },
+        {
+          "title": "El Haq Haq",
+          "title_ar": "الحق حق",
+          "kind": "drama",
+          "channel": "Watania 1",
+          "new_season": false,
+          "director": {
+            "name": "Emna Najjar",
+            "name_ar": "آمنة النجار"
+          },
+          "cast": [
+            {
+              "name": "Wahida Dridi",
+              "name_ar": "وحيدة الدريدي"
+            }
+          ],
+          "status": "not_settled",
+          "time": null
+        },
+        {
+          "title": "Arken Harb",
+          "title_ar": "أركان حرب",
+          "kind": "drama",
+          "channel": null,
+          "new_season": false,
+          "director": null,
+          "cast": [],
+          "status": "not_settled",
+          "time": null
+        }
+      ],
+      "radio": [
+        {
+          "title": "Ahmed Ibn al-Jazzar, Tabib El Foqara",
+          "title_ar": "أحمد بن الجزار طبيب الفقراء",
+          "about": "The physician of Kairouan, called the doctor of the poor",
+          "station": "made with Radio Zitouna"
+        },
+        {
+          "title": "Moslih Dhalamahou Ettarikh",
+          "title_ar": "مصلح ظلمه التاريخ",
+          "about": "A reformer wronged by history: the life of Abdelaziz Thâalbi",
+          "station": null
+        },
+        {
+          "title": "El Arin",
+          "title_ar": "العرين",
+          "about": "Fighters against colonial rule, such as Béchir Ben Sedira and Mohamed Daghbaji",
+          "station": null
+        },
+        {
+          "title": "Tarek Ibn Ziyad",
+          "title_ar": "طارق بن زياد",
+          "about": "The commander of the crossing to Spain",
+          "station": null
+        },
+        {
+          "title": "Nas trif, hrayer w rjel",
+          "title_ar": "ناس طريف حراير ورجال",
+          "about": "Written by Sami Tlili",
+          "station": null
+        },
+        {
+          "title": "Rihana El Kairouania",
+          "title_ar": "ريحانة القيروانية",
+          "about": "Heritage story with comedy",
+          "station": "Radio Monastir"
+        }
+      ],
+      "last_year": [
+        {
+          "title": "Sahbek Rajel 2",
+          "title_ar": "صاحبك راجل 2",
+          "channel": "Nessma El Jadida",
+          "time": "18:15",
+          "days": null
+        },
+        {
+          "title": "Accident",
+          "title_ar": "أكسيدون",
+          "channel": "Nessma El Jadida",
+          "time": "19:00",
+          "days": null
+        },
+        {
+          "title": "El Kalb Ekhtar",
+          "title_ar": "القلب أختار",
+          "channel": "Nessma El Jadida",
+          "time": "20:00",
+          "days": null
+        },
+        {
+          "title": "Nsibti Laaziza",
+          "title_ar": "نسيبتي العزيزة",
+          "channel": "Nessma El Jadida",
+          "time": "20:45",
+          "days": "tue-sun"
+        },
+        {
+          "title": "El Matbaa",
+          "title_ar": "المطبعة",
+          "channel": "Watania 1",
+          "time": "20:45",
+          "days": null
+        }
+      ],
+      "watch": {
+        "live": "https://www.tunisiatv.tn/ar/live",
+        "replay": "https://www.youtube.com/channel/UCdvWVsmQBROkgcGzVep73oA"
+      },
+      "source": {
+        "name": "Assabah, 27 October 2026 (series) and 12 December 2026 (radio)",
+        "url": "https://www.assabahnews.tn/ar/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD/156692-%D8%AF%D8%B1%D8%A7%D9%85%D8%A7-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-%D8%AA%D8%A8%D9%88%D8%AD-%D8%A8%D8%A7%D9%84%D9%83%D8%AB%D9%8A%D8%B1-%D9%85%D9%86-%D8%A3%D8%B3%D8%B1%D8%A7%D8%B1%D9%87%D8%A7/",
+        "licence": "Reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "The list was last checked on 2026-12-29. It is what a newspaper reported, not a programme that the channels have confirmed: say \"expected\". Titles, casts and channels can still change, and more series will come.",
+        "No channel had published its times for Ramadan 2027 when we checked. In 2026 they came out in the last days before Ramadan.",
+        "last_year holds the times of Ramadan 2026, from Tuniscope: Nessma (https://www.tuniscope.com/article/425574/harrer-el-wakt/talvza/nessma-124015) and the last episode of El Matbaa (https://www.tuniscope.com/article/426978/culture/tv/matbaa-watania1-565914). In 2027 iftar is about ten minutes earlier, so they can move.",
+        "In 2026 the pattern on most channels was: hidden camera and comedy just after iftar, drama later in the evening. On Watania 1 the main news stood between the two, at 20:00.",
+        "El Haq Haq is finished but had no date. Arken Harb was still being negotiated.",
+        "Radio dramas: https://www.assabahnews.tn/ar/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD/1128176-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D9%85%D8%A7-%D8%A7%D9%84%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%D8%A9-%D9%84%D8%B1%D9%85%D8%B6%D8%A7%D9%86-2027-6-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%D8%A7%D8%AA-%D8%AA%D8%B1%D8%A7/"
+      ]
+    }
+  },
   "ramadan": {
     "recorded": "2026-12-29",
     "input": {

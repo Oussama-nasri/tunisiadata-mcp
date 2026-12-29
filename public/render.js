@@ -478,6 +478,39 @@ function customs(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function tv(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const ar = lang === 'ar';
+  /** @param {string} name */
+  const channel = (name) => esc(ar ? ({ 'Watania 1': 'الوطنية 1', 'Watania 2': 'الوطنية 2', 'El Hiwar Ettounsi': 'الحوار التونسي', 'Nessma El Jadida': 'نسمة الجديدة' })[name] ?? name : name);
+  /** @param {any} one */
+  const title = (one) => (ar ? one.title_ar : one.title);
+  /** @param {string} text @param {[string, string][]} rows */
+  const part = (text, rows) => `<p class="line"><b>${esc(text)}</b></p><div class="wide">${facts(rows)}</div>`;
+  if (answer.topic === 'today') {
+    const time = answer.asked_at.slice(11);
+    return answer.channels
+      .map((/** @type {any} */ one) => {
+        const on = one.now.length ? one.now.map((/** @type {any} */ p) => `<bdi lang="ar">${esc(p.title)}</bdi>`).join(' / ') : `<small>${esc(d.tvNoNow)}</small>`;
+        const later = one.programmes.filter((/** @type {any} */ p) => p.after_midnight || time < '06:00' || p.from > time);
+        return `<p class="line"><b>${esc(ar ? one.name_ar : one.name)}</b> · ${esc(d.tvNow)}: <b>${on}</b></p>${part(d.tvLater, later.map((/** @type {any} */ p) => [p.from, `<bdi lang="ar">${esc(p.title)}</bdi>`]))}`;
+      })
+      .join('') + answer.not_read.map((/** @type {string} */ name) => `<p class="line">${channel(name)}: ${esc(d.tvNotRead)}</p>`).join('') +
+      `<p class="line"><a href="${esc(answer.watch.live)}" rel="noopener">${esc(d.tvWatch)}</a></p>`;
+  }
+  const expected = answer.series.map((/** @type {any} */ one) => {
+    const about = [words.tvKinds[one.kind], one.new_season ? d.tvNew : '', one.status === 'not_settled' ? d.tvUnsettled : '', one.time ?? ''].filter(Boolean).map(esc).join(' · ');
+    const people = [one.director, ...one.cast].filter(Boolean).map((who) => esc(ar ? who.name_ar : who.name)).join(ar ? '، ' : ', ');
+    return [title(one), `<b>${one.channel ? channel(one.channel) : esc(d.tvNoChannel)}</b> · ${about}${people ? `<br><small>${people}</small>` : ''}`];
+  });
+  const last = answer.last_year.map((/** @type {any} */ one) => [title(one), `<b>${ltr(esc(one.time))}</b> · ${channel(one.channel)}${one.days ? `<br><small>${esc(words.tvDays[one.days] ?? one.days)}</small>` : ''}`]);
+  const heard = answer.radio.map((/** @type {any} */ one) => `<li>${esc(title(one))}</li>`).join('');
+  return `<p class="line">${esc(d.tvNoTimes)}</p>${part(d.tvSeries, expected)}${part(d.tvLast, last)}<p class="line"><b>${esc(d.tvRadio)}</b></p><ul class="papers">${heard}</ul>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function ramadan(answer, lang, t) {
   const d = t.demo;
   /** @type {any} */
@@ -557,7 +590,7 @@ function food(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'ramadan' && input.topic !== 'day' ? t.demo.rmAsks[/** @type {keyof Strings['demo']['rmAsks']} */ (input.topic)] : tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'plans' && input.kind === 'home' ? asks.homePlans : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'tv' && input.topic !== 'ramadan' ? t.demo.tvAsk : tool === 'ramadan' && input.topic !== 'day' ? t.demo.rmAsks[/** @type {keyof Strings['demo']['rmAsks']} */ (input.topic)] : tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'plans' && input.kind === 'home' ? asks.homePlans : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'customs') input = { ...input, topic: t.demo.cusTopics[/** @type {keyof Strings['demo']['cusTopics']} */ (input.topic)] };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
@@ -570,7 +603,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

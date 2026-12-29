@@ -16,6 +16,13 @@ test('forecast for a searched town', async () => {
   expect(data.days).toHaveLength(2);
 });
 
+test('today on national television', async () => {
+  const { data, error } = await (await live()).call('tunisia_tv', {});
+  expect(error).toBeUndefined();
+  expect(data.not_read).toEqual([]);
+  for (const { programmes } of data.channels) expect(programmes.length).toBeGreaterThan(10);
+});
+
 test('official prayer times', async () => {
   const { data } = await (await live()).call('tunisia_prayer_times', { place: 'Djerba' });
   expect(data.official).toBe(true);
