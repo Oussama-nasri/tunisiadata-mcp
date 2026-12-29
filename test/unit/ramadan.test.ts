@@ -101,6 +101,40 @@ test('does the sums of zakat with the published amounts', async () => {
   expect((await (await at('2027-07-01T08:00:00Z'))({ topic: 'zakat' })).notes.join()).toContain('which is over');
 });
 
+test('compares a trip with iftar in the town of arrival', async () => {
+  const asked: string[] = [];
+  const ask = await at('2026-12-28T08:00:00Z', (url: string) => (asked.push(url), inm('05:40', '17:50')(url)));
+  const { travel, notes } = await ask({ topic: 'travel', from: 'tounes', to: 'سوسة', date: '2027-02-10', leave: '14:00' });
+  expect(asked).toHaveLength(1); // one town only: where the trip ends
+  expect(travel).toMatchObject({ from: 'Tunis', to: 'Sousse', iftar: '17:50', official: true, leave: '14:00' });
+  expect(travel.by.map(({ mode }: any) => mode)).toEqual(['train', 'coach']);
+  for (const { next, last_in_time } of travel.by) {
+    expect(minutes(next.departs)).toBeGreaterThanOrEqual(840);
+    expect(minutes(last_in_time.arrives)).toBeLessThanOrEqual(1070);
+    expect(last_in_time.minutes_before_iftar).toBe(1070 - minutes(last_in_time.arrives));
+  }
+  const { road } = travel;
+  expect(minutes(road.leave_before) + road.minutes).toBeLessThanOrEqual(1055);
+  expect(minutes(road.leave_before) + road.minutes).toBeGreaterThan(1050);
+  expect(road.in_time).toBe(true);
+  expect(notes.join()).toContain('NORMAL timetables');
+  expect(notes.join()).toContain('Never suggest driving faster');
+  const late = (await ask({ topic: 'travel', from: 'Tunis', to: 'Sousse', date: '2027-02-10', leave: '17:30' })).travel;
+  expect(late.road.in_time).toBe(false);
+  for (const { next } of late.by) expect(next === null || next.minutes_before_iftar < 0).toBe(true);
+});
+
+test('starts a trip from now on the day itself, and refuses what it cannot answer', async () => {
+  const ask = await at('2027-02-10T13:30:00Z');
+  expect((await ask({ topic: 'travel', from: 'Tunis', to: 'Sfax' })).travel).toMatchObject({ date: '2027-02-10', leave: '14:30' });
+  expect((await ask({ topic: 'travel', from: 'Tunis', to: 'Sfax', date: '2027-02-11' })).travel).toMatchObject({ leave: null, by: [{ next: null }, { next: null }] });
+  await expect(ask({ topic: 'travel', from: 'Tunis' })).rejects.toThrow(/where it ends/);
+  await expect(ask({ topic: 'travel', from: 'Tunis', to: 'tounes' })).rejects.toThrow(/same town/);
+  await expect(ask({ topic: 'travel', from: 'Tunis', to: 'Sfax', date: '2027-02-09' })).rejects.toThrow(/in the past/);
+  await expect(ask({ topic: 'travel', from: 'Le Kef', to: 'Tozeur' })).rejects.toThrow(/do not guess/);
+  await expect(ask({ topic: 'day', place: 'Tunis', leave: '14:00' })).rejects.toThrow(/does not belong/);
+});
+
 test('refuses instead of guessing', async () => {
   const ask = await at('2026-12-28T08:00:00Z');
   await expect(ask({})).rejects.toThrow(/Ask the user where/);
@@ -115,7 +149,7 @@ test('draws every topic in every language, and nothing from outside as HTML', as
   const ask = await at('2027-02-10T12:00:00Z');
   const evil = '<img src=x>';
   for (const topic of topics) {
-    const answer = await ask({ topic, ...(topic === 'day' || topic === 'month' ? { place: 'Tunis' } : topic === 'zakat' ? { people: 2, savings: 1 } : {}) });
+    const answer = await ask({ topic, ...(topic === 'day' || topic === 'month' ? { place: 'Tunis' } : topic === 'travel' ? { from: 'Tunis', to: 'Sousse', leave: '14:00' } : topic === 'zakat' ? { people: 2, savings: 1 } : {}) });
     const bad = JSON.parse(JSON.stringify(answer), (key, value) => (['place', 'month_place', 'fast_begins', 'iftar', 'banks', 'opens', 'line', 'end', 'end_ar', 'to_centre', 'percent', 'fitr_year', 'number'].includes(key) ? evil : value));
     for (const lang of ['en', 'fr', 'ar'] as const) {
       expect(draw('ramadan', answer, lang, strings[lang])).not.toMatch(/undefined|null|NaN|\{\w+\}/);

@@ -177,7 +177,10 @@ function demo({ lang, t }: View) {
     ramadan:
       field('ramadan-topic', d.cusTopic, pickText('ramadan-topic', 'topic', ramadanTopics.map((id) => [id, d.rmTopics[id]]), examples.ramadan.input.topic)) +
       field('ramadan-place', d.place, text('place', 'towns', examples.ramadan.input.place, 'ramadan-place').replace('<input ', '<input data-for="day month" ')) +
-      field('ramadan-date', d.date, `<input id="ramadan-date" name="date" type="date" data-optional data-for="day" min="${examples.ramadan.answer.ramadan.from}" max="${examples.ramadan.answer.ramadan.to}" value="${examples.ramadan.input.date}">`) +
+      field('ramadan-from', d.from, text('from', 'towns', 'Tunis', 'ramadan-from').replace('<input ', '<input data-for="travel" ')) +
+      field('ramadan-to', d.to, text('to', 'towns', 'Sousse', 'ramadan-to').replace('<input ', '<input data-for="travel" ')) +
+      field('ramadan-leave', d.rmLeave, '<input id="ramadan-leave" name="leave" type="time" data-optional data-for="travel" value="14:00">') +
+      field('ramadan-date', d.date, `<input id="ramadan-date" name="date" type="date" data-optional data-for="day travel" min="${examples.ramadan.answer.ramadan.from}" max="${examples.ramadan.answer.ramadan.to}" value="${examples.ramadan.input.date}">`) +
       field('ramadan-people', d.rmPeople, '<input id="ramadan-people" name="people" type="number" inputmode="numeric" data-optional data-for="zakat" min="1" max="50" value="5">') +
       field('ramadan-savings', d.rmSavings, '<input id="ramadan-savings" name="savings" type="number" inputmode="decimal" data-optional data-for="zakat" min="0" max="1000000000" step="any">'),
     tv:

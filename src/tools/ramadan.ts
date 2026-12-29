@@ -3,9 +3,13 @@ import * as z from 'zod';
 import { addDays, daysBetween, isoDate, provenance, ToolError, tunisNow, type Deps } from '../core.ts';
 import data from '../data/food.json' with { type: 'json' };
 import { foods, type FoodId } from '../foods.ts';
-import { timetable } from '../timetable.ts';
+import { findPlace } from '../places.ts';
+import { loose } from '../text.ts';
+import { findStations, holidayOn, lineById, ridesOn, stationById, timetable } from '../timetable.ts';
+import { between, coachesOn } from './coaches.ts';
 import { weekday } from './holidays.ts';
 import { calculate, prayerTimes } from './prayer.ts';
+import { attempt, twoPlaces } from './trip.ts';
 import { locate } from './weather.ts';
 
 // Hours and transport below are those of Ramadan 2026 (19 February to 19 March), as announced that month.
@@ -20,7 +24,7 @@ const pages = {
   zakat: `${press}2026/06/18/zakat-al-mal-le-mufti-de-la-republique-fixe-le-nouveau-nisab-en-tunisie/`,
 } as const;
 
-export const topics = ['day', 'month', 'hours', 'transport', 'food', 'zakat'] as const;
+export const topics = ['day', 'travel', 'month', 'hours', 'transport', 'food', 'zakat'] as const;
 export const places = ['offices', 'post', 'schools', 'bank'] as const;
 type Hours = [where: (typeof places)[number], bank: string | null, days: 'mon-thu' | 'fri' | 'sat' | 'mon-fri' | 'school_days', opens: string, closes: string];
 const hours: Hours[] = [
@@ -61,11 +65,15 @@ const hijri = { from: '2026-06-16', to: '2027-06-05' };
 
 export const input = z.strictObject({
   topic: z.enum(topics).default('day').describe(
-    'day: iftar and start of the fast for one day, which day of Ramadan it is, how long is left. month: the timetable of the whole month. hours: opening hours of offices, post, banks and schools. ' +
+    'travel: will a trip end before iftar in the town of arrival? Trains, coaches and the road, and when to leave at the latest. ' +
+          'day: iftar and start of the fast for one day, which day of Ramadan it is, how long is left. month: the timetable of the whole month. hours: opening hours of offices, post, banks and schools. ' +
       'transport: metro and TGM around iftar. food: what happened to food prices in the last two Ramadans. zakat: zakat al-fitr and zakat on savings, in dinars',
   ),
   place: z.string().trim().min(2).max(80).optional().describe('day, month: the town, in Latin, Arabic or Arabizi letters: Sfax, صفاقس, sfa9es. Needed there: ask if unknown'),
-  date: isoDate.optional().describe('day: YYYY-MM-DD. Leave out for today, or for the first day when Ramadan has not begun'),
+  from: z.string().trim().min(2).max(80).optional().describe('travel: town where the trip starts, in any spelling'),
+  to: z.string().trim().min(2).max(80).optional().describe('travel: town where it ends. Iftar is taken there'),
+  leave: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM').optional().describe('travel: earliest time the user can leave. Left out: now if the day is today'),
+  date: isoDate.optional().describe('day, travel: YYYY-MM-DD. Leave out for today, or for the first day when Ramadan has not begun'),
   people: z.number().int().min(1).max(50).optional().describe('zakat: how many people it is paid for, children included'),
   savings: z.number().min(0).max(1_000_000_000).optional().describe('zakat: money saved for a whole lunar year, in dinars'),
 });
@@ -73,6 +81,7 @@ export const input = z.strictObject({
 const clock = z.string().regex(/^\d{2}:\d{2}$/);
 const pair = z.object({ to_suburbs: clock, to_centre: clock }).nullable();
 const change = z.object({ before: z.string(), during: z.string(), dinars_before: z.number(), dinars_during: z.number(), percent: z.number() });
+const ride = z.object({ from: z.string(), to: z.string(), line: z.string(), departs: clock, arrives: clock, minutes_before_iftar: z.number().describe('Negative: arrives that many minutes after iftar') });
 const output = z.object({
   topic: z.enum(topics),
   ramadan: z
@@ -90,6 +99,21 @@ const output = z.object({
       fast_begins: clock.describe('Fajr. Eating stops here'), iftar: clock.describe('Maghrib'), fast_minutes: z.number(),
       official: z.boolean().describe('false: calculated, can be a few minutes off'),
       next: z.object({ what: z.enum(['fast_begins', 'iftar']), at: clock, in_minutes: z.number() }).nullable().describe('Only for today'),
+    })
+    .nullable(),
+  travel: z
+    .object({
+      from: z.string(), to: z.string(), date: z.string(), iftar: clock.describe('In the town of arrival'), official: z.boolean(),
+      leave: clock.nullable().describe('Earliest departure that was looked at. Null: the whole day'),
+      by: z.array(z.object({
+        mode: z.enum(['train', 'coach']),
+        next: ride.nullable().describe('First one from `leave`. Null: none is left, or no time was given'),
+        last_in_time: ride.nullable().describe('Last one of the day that arrives before iftar. It may have left already'),
+      })).describe('Only the direct ones'),
+      road: z
+        .object({ minutes: z.number(), leave_before: clock, in_time: z.boolean().nullable() })
+        .nullable()
+        .describe('Louage or car. An estimate: the fastest SNTRI coach on this road, and 15 minutes to spare. Null: no coach to measure by, so do not guess'),
     })
     .nullable(),
   month: z.array(z.object({ number: z.number(), date: z.string(), weekday: z.string(), fast_begins: clock, iftar: clock })),
@@ -111,6 +135,9 @@ const output = z.object({
 export type RamadanAnswer = z.infer<typeof output>;
 
 const minutesOf = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+const clockOf = (all: number) => `${String(Math.floor(all / 60) % 24).padStart(2, '0')}:${String(all % 60).padStart(2, '0')}`;
+/** Minutes kept free on the road, for traffic and for getting home. */
+const margin = 15;
 const both = (times: Pair) => (times ? { to_suburbs: times[0], to_centre: times[1] } : null);
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
@@ -126,25 +153,25 @@ export function registerRamadan(server: McpServer, deps: Deps) {
     {
       title: 'Ramadan in Tunisia',
       description:
-        'Ramadan in Tunisia: when it starts, iftar and the start of the fast for a town, minutes left until iftar, the timetable of the month, opening hours of offices, post, banks and schools, the last metro before iftar and the first after it, food prices in the last two Ramadans, and zakat al-fitr. ' +
-        'For questions like "9addech ba9i lel iftar fi Sfax?", "وقتاش رمضان؟", "e5er metro 9bal chan el ftour?" or "Quels sont les horaires de la poste pendant le ramadan ?". ' +
+        'Ramadan in Tunisia: when it starts, iftar and the start of the fast for a town, minutes left until iftar, the timetable of the month, whether a trip between two towns ends before iftar, opening hours of offices, post, banks and schools, the last metro before iftar and the first after it, food prices in the last two Ramadans, and zakat al-fitr. ' +
+        'For questions like "9addech ba9i lel iftar fi Sfax?", "وقتاش رمضان؟", "e5er metro 9bal chan el ftour?" "nel7a9 nafter fi Sousse ken nemchi 15:00 men Tounes?" or "Quels sont les horaires de la poste pendant le ramadan ?". ' +
         'It gives no religious rulings: for who may break the fast and the like, send the user to the Diwan al-Ifta.',
       inputSchema: input,
       outputSchema: output,
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
-    async ({ topic, place, date: asked, people, savings }) => {
-      for (const [name, value, fits] of [['place', place, topic === 'day' || topic === 'month'], ['date', asked, topic === 'day'], ['people', people, topic === 'zakat'], ['savings', savings, topic === 'zakat']] as const)
+    async ({ topic, place, from, to, leave, date: asked, people, savings }) => {
+      for (const [name, value, fits] of [['place', place, topic === 'day' || topic === 'month'], ['from', from, topic === 'travel'], ['to', to, topic === 'travel'], ['leave', leave, topic === 'travel'], ['date', asked, topic === 'day' || topic === 'travel'], ['people', people, topic === 'zakat'], ['savings', savings, topic === 'zakat']] as const)
         if (value !== undefined && !fits) throw new ToolError(`"${name}" does not belong to the topic "${topic}". Leave it out, or ask about another topic.`);
       const now = tunisNow(deps.now());
       const season = seasonOf(asked ?? now.date);
-      if ((topic === 'day' || topic === 'month') && !season) throw new ToolError(`Our calendar has no Ramadan after ${timetable.ramadan.at(-1)!.to}. Say so; do not guess the dates.`);
+      if ((topic === 'day' || topic === 'month' || topic === 'travel') && !season) throw new ToolError(`Our calendar has no Ramadan after ${timetable.ramadan.at(-1)!.to}. Say so; do not guess the dates.`);
       if ((topic === 'day' || topic === 'month') && !place) throw new ToolError('Times depend on the town. Ask the user where they are, then give `place`.');
 
       const answer: RamadanAnswer = {
         topic,
         ramadan: season ? { ...season, starts_in_days: Math.max(0, daysBetween(now.date, season.from)) } : null,
-        day: null, month: [], month_place: null, hours: [], transport: [], food: [], zakat: null, hours_year: null,
+        day: null, travel: null, month: [], month_place: null, hours: [], transport: [], food: [], zakat: null, hours_year: null,
         source: { name: 'Cité des Sciences de Tunis, through La Presse (dates)', url: pages.dates, licence: 'Reused as facts with their source' },
         freshness: 'published',
         notes: [],
@@ -175,6 +202,50 @@ export function registerRamadan(server: McpServer, deps: Deps) {
           : { name: 'Calculated with adhan-js, at sun angles of 18°', url: 'https://github.com/batoulapps/adhan-js', licence: 'MIT' };
         answer.freshness = official ? 'published' : 'calculated';
         notes.push(...more.filter((note) => !note.startsWith('Expected to be in Ramadan')), 'Some calendars print an "imsak" some minutes before fajr, as a precaution. INM does not.');
+      }
+
+      if (topic === 'travel') {
+        if (!from || !to) throw new ToolError('Ask the user where the trip starts and where it ends, then give `from` and `to`.');
+        const date = asked ?? (now.date < season!.from ? season!.from : now.date);
+        if (date < season!.from) throw new ToolError(`${date} is not in Ramadan: the next one is expected from ${season!.from} to ${season!.to}. For a trip on that day use tunisia_trip.`);
+        if (date < now.date) throw new ToolError(`${date} is in the past. Today is ${now.date} in Tunisia.`);
+        const [start, end] = [findPlace(from), findPlace(to)];
+        if (loose(from) === loose(to) || (start && start === end)) throw new ToolError('Departure and arrival are the same town.');
+        if ([from, to].some((name) => loose(name) === twoPlaces)) throw new ToolError('Two places are called Khanguet: one near Grombalia, one near Nefza. Ask which one, then use tunisia_trains or tunisia_intercity_bus.');
+
+        const stations = attempt(() => [findStations(from), findStations(to)] as const);
+        const trains = stations ? ridesOn(...stations, date).map((one) => ({ at: one.departs, end: one.arrives, from: stationById(one.from).fr, to: stationById(one.to).fr, line: `${one.trip.train} (${lineById(one.trip.line).name})` })) : [];
+        const stopsOf = attempt(() => between(from, to));
+        const coaches = stopsOf ? coachesOn(...stopsOf, date).map((one) => ({ at: one.at, end: one.at + one.duration_min, from: one.from, to: one.to, line: one.line })) : [];
+        if (!trains.length && !coaches.length) throw new ToolError(`No direct train or SNTRI coach goes from "${from}" to "${to}" on ${date}, so we cannot say how long the trip takes. Say so; do not guess. For iftar in the town of arrival, use the topic "day".`);
+
+        const spot = await locate(deps, to);
+        const { times, official, notes: more } = await prayerTimes(deps, spot, date);
+        const iftar = minutesOf(times.maghrib);
+        const earliest = leave ? minutesOf(leave) : date === now.date ? now.minutes : undefined;
+        const show = (one: (typeof trains)[number] | undefined) => (one ? { from: one.from, to: one.to, line: one.line, departs: clockOf(one.at), arrives: clockOf(one.end), minutes_before_iftar: iftar - one.end } : null);
+        const minutes = coaches.length ? Math.min(...coaches.map((one) => one.end - one.at)) : null;
+        const latest = minutes === null ? null : Math.floor((iftar - minutes - margin) / 5) * 5;
+        answer.travel = {
+          from: start?.name ?? from, to: end?.name ?? spot.label, date, iftar: times.maghrib, official, leave: earliest === undefined ? null : clockOf(earliest),
+          by: ([['train', trains], ['coach', coaches]] as const).filter(([, list]) => list.length).map(([mode, list]) => ({
+            mode,
+            next: earliest === undefined ? null : show(list.find(({ at }) => at >= earliest)),
+            last_in_time: show(list.filter((one) => one.end <= iftar).sort((x, y) => x.at - y.at).at(-1)),
+          })),
+          road: minutes === null || latest === null || latest < 0 ? null : { minutes, leave_before: clockOf(latest), in_time: earliest === undefined ? null : earliest <= latest },
+        };
+        answer.source = { name: `SNCFT (trains, through Thniya), SNTRI (coaches), ${official ? 'INM (iftar)' : 'iftar calculated with adhan-js'}`, url: 'https://sntri.com.tn', licence: 'Train times ODbL 1.0; no reuse terms found for the others' };
+        answer.freshness = 'calculated';
+        const holiday = holidayOn(date);
+        notes.push(
+          'These are the NORMAL timetables. SNCFT and SNTRI change their times in Ramadan, and we do not have the new ones: always say so, and tell the user to check at the station before counting on one.',
+          'Iftar is that of the town of arrival. It can differ by several minutes from the town of departure.',
+          ...(answer.travel.road ? [`The road time is that of the fastest coach, with ${margin} minutes to spare. It is an estimate: we have no live traffic. A louage leaves only when it is full, and few leave just before iftar.`] : []),
+          'Arriving at the station is not being at home. If it is tight, suggest an earlier trip, or dates and water for iftar on the way. Never suggest driving faster.',
+          ...(holiday ? [`${date} is a public holiday (${holiday.name}): trains follow the Sunday timetable, and coaches may differ.`] : []),
+          ...more.filter((note) => !note.startsWith('Expected to be in Ramadan')),
+        );
       }
 
       if (topic === 'month') {

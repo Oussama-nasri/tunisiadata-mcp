@@ -538,6 +538,22 @@ function ramadan(answer, lang, t) {
     if (one.next) rows.unshift([`${one.next.what === 'iftar' ? d.iftar : d.rmFast} · ${d.rmNext}`, `<b>${long(one.next.in_minutes)}</b>`]);
     return `<p class="figure">${at(one.iftar)} <small>${esc(d.iftar)} · ${esc(one.place)}</small></p><p class="line">${esc(day(lang, one.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${fill(d.rmDay, { n: esc(one.number) })}</p>${facts(rows)}<p class="line">${season}</p><p class="line"><small>${esc(one.official ? d.official : d.calculated)}</small></p>`;
   }
+  if (answer.topic === 'travel') {
+    const { travel } = answer;
+    /** @param {any} one @param {string} none */
+    const trip = (one, none) => {
+      if (!one) return esc(none);
+      const early = one.minutes_before_iftar;
+      return `<b>${ltr(`${esc(one.departs)} → ${esc(one.arrives)}`)}</b><br><small>${Math.abs(early) >= 60 ? `${long(Math.abs(early))} ${esc(early < 0 ? d.rmPast : d.rmEarly)}` : `${esc(Math.abs(early))} ${esc(early < 0 ? d.rmLate : d.rmTight)}`}</small>`;
+    };
+    /** @type {[string, string][]} */
+    const rows = travel.by.flatMap((/** @type {any} */ one) => [
+      ...(travel.leave ? [[`${words.ways[one.mode]} · ${d.rmNextOne}`, trip(one.next, d.rmNoneLeft)]] : []),
+      [`${words.ways[one.mode]} · ${d.rmLastOne}`, trip(one.last_in_time, d.rmNoneInTime)],
+    ]);
+    if (travel.road) rows.push([d.rmRoad, `${esc(d.rmLeaveBefore)} <b>${at(travel.road.leave_before)}</b>`]);
+    return `<p class="figure">${at(travel.iftar)} <small>${esc(d.iftar)} · ${esc(travel.to)}</small></p><p class="line">${esc(day(lang, travel.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</p><div class="wide">${facts(rows)}</div><p class="line"><small>${esc(d.rmNormal)}</small></p>`;
+  }
   if (answer.topic === 'hours')
     return `<p class="line"><b>${fill(d.rmFrom, { year })}</b></p><div class="wide">${facts(answer.hours.map((/** @type {any} */ one) => [`${words.rmWhere[one.where]}${one.banks ? `: ${one.banks}` : ''}`, `<b>${at(`${one.opens} – ${one.closes}`)}</b><br><small>${esc(words.rmDays[one.days])}</small>`]))}</div>`;
   if (answer.topic === 'transport') {

@@ -62,14 +62,14 @@ const faresUrl = 'https://www.sncft.com.tn/voyageurs/tarifs/';
 const fareOf = (from: string, to: string) => trainFares.find(([a, b]) => (a === from && b === to) || (a === to && b === from));
 
 /** The one name in both timetables that means two places: its station and its coach stop are 127 km apart. A test looks for others. */
-const twoPlaces = loose('Khanguet');
+export const twoPlaces = loose('Khanguet');
 
 const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 const trainFrom = timetable.lines.map((line) => line.valid_from).sort().at(-1)!;
 const trainTo = timetable.lines.map((line) => line.valid_to).sort()[0]!;
 
 /** The lookups refuse a name with a ToolError. Here it only means that this way of travelling is out. */
-function attempt<T>(work: () => T): T | undefined {
+export function attempt<T>(work: () => T): T | undefined {
   try {
     return work();
   } catch (error) {
