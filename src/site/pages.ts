@@ -20,6 +20,7 @@ import { input as salaryInput, salaryYears } from '../tools/salary.ts';
 import { input as trainInput } from '../tools/trains.ts';
 import { bacs, input as universityInput } from '../tools/university.ts';
 import { input as schoolInput } from '../tools/school.ts';
+import { input as ramadanInput, topics as ramadanTopics } from '../tools/ramadan.ts';
 import { engines, input as customsInput, topics as customsTopics } from '../tools/customs.ts';
 import { input as planInput, kinds as planKinds, operators as planOperators } from '../tools/plans.ts';
 import { input as bankInput, services as bankServices } from '../tools/banks.ts';
@@ -35,7 +36,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { day: dayInput, trip: tripInput, pharmacy: pharmacyInput, cuts: cutsInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, food: foodInput, paperwork: paperInput, university: universityInput, school: schoolInput, student: studentInput, banks: bankInput, plans: planInput, customs: customsInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
+const inputs = { day: dayInput, ramadan: ramadanInput, trip: tripInput, pharmacy: pharmacyInput, cuts: cutsInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, holidays: holidayInput, fuel: fuelInput, food: foodInput, paperwork: paperInput, university: universityInput, school: schoolInput, student: studentInput, banks: bankInput, plans: planInput, customs: customsInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const medicine: Record<Lang, string> = { en: 'Medicine', fr: 'Médecine', ar: 'الطب' };
 const example = (id: ToolId, lang: Lang) => {
@@ -172,6 +173,12 @@ function demo({ lang, t }: View) {
       field('day-place', d.place, text('place', 'towns', examples.day.input.place, 'day-place')) +
       field('day-plate', d.plate, `<select id="day-plate" name="plate" data-optional><option value="">${esc(d.noCar)}</option>${(['even', 'odd'] as const).map((id) => `<option value="${id}"${id === examples.day.input.plate ? ' selected' : ''}>${esc(d.plates[id])}</option>`).join('')}</select>`) +
       field('day-first', d.firstRoad, `<input id="day-first" name="first_registered" type="date" data-optional min="1950-01-01" value="${examples.day.input.first_registered}">`),
+    ramadan:
+      field('ramadan-topic', d.cusTopic, pickText('ramadan-topic', 'topic', ramadanTopics.map((id) => [id, d.rmTopics[id]]), examples.ramadan.input.topic)) +
+      field('ramadan-place', d.place, text('place', 'towns', examples.ramadan.input.place, 'ramadan-place').replace('<input ', '<input data-for="day month" ')) +
+      field('ramadan-date', d.date, `<input id="ramadan-date" name="date" type="date" data-optional data-for="day" min="${examples.ramadan.answer.ramadan.from}" max="${examples.ramadan.answer.ramadan.to}" value="${examples.ramadan.input.date}">`) +
+      field('ramadan-people', d.rmPeople, '<input id="ramadan-people" name="people" type="number" inputmode="numeric" data-optional data-for="zakat" min="1" max="50" value="5">') +
+      field('ramadan-savings', d.rmSavings, '<input id="ramadan-savings" name="savings" type="number" inputmode="decimal" data-optional data-for="zakat" min="0" max="1000000000" step="any">'),
     rates:
       field('amount', d.amount, `<input id="amount" name="amount" type="number" inputmode="decimal" min="0.001" max="1000000000" step="any" value="${examples.rates.input.amount}" required>`) +
       field('currency', d.currency, `<select id="currency" name="currency">${currencies.map((code) => `<option value="${code}">${code} · ${esc(names.of(code) ?? code)}</option>`).join('')}</select>`) +
@@ -273,7 +280,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'day' || id === 'trip' || id === 'pharmacy' || id === 'cuts' || id === 'food' || id === 'university' || id === 'school' || id === 'student' || id === 'banks' || id === 'plans' || id === 'customs' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'day' || id === 'ramadan' || id === 'trip' || id === 'pharmacy' || id === 'cuts' || id === 'food' || id === 'university' || id === 'school' || id === 'student' || id === 'banks' || id === 'plans' || id === 'customs' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>

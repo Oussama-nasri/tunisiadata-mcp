@@ -35,10 +35,10 @@ test('calculated times stay close to the official ones, on the safe side for fas
     const gap = (name: keyof typeof ours) => minutes(ours[name]) - minutes(times[name]!);
     const what = `${times.place} ${times.date}`;
     for (const name of ['dhuhr', 'asr', 'isha'] as const) expect(Math.abs(gap(name)), `${what} ${name}`).toBeLessThanOrEqual(2);
-    expect(gap('fajr'), what).toBeGreaterThanOrEqual(-3);
+    expect(gap('fajr'), what).toBeGreaterThanOrEqual(-5);
     expect(gap('fajr'), what).toBeLessThanOrEqual(0);
     expect(gap('maghrib'), what).toBeGreaterThanOrEqual(0);
-    expect(gap('maghrib'), what).toBeLessThanOrEqual(3);
+    expect(gap('maghrib'), what).toBeLessThanOrEqual(4);
   }
 });
 

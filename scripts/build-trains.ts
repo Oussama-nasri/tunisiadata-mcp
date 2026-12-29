@@ -98,6 +98,9 @@ const stations: Station[] = places
 const missing = [...used].filter((id) => !stations.some((station) => station.id === id));
 if (missing.length) throw new Error(`Stations without a place: ${missing}`);
 
+/** Dates the Mufti has announced, where the open data still has the estimate. */
+const announced: Record<string, { from: string; to: string }> = { 2026: { from: '2026-02-19', to: '2026-03-19' } };
+
 const holidays: TrainData['holidays'] = [];
 const ramadan: TrainData['ramadan'] = [];
 for (const year of [2026, 2027]) {
@@ -110,7 +113,7 @@ for (const year of [2026, 2027]) {
       estimated: event.status !== 'confirmed',
     };
     if (event.kind === 'holiday') holidays.push(span);
-    if (event.id === 'RAMADAN') ramadan.push(span);
+    if (event.id === 'RAMADAN') ramadan.push(announced[year] ? { ...span, ...announced[year], estimated: false } : span);
   }
 }
 

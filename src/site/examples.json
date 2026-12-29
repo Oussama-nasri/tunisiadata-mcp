@@ -1,4 +1,51 @@
 {
+  "ramadan": {
+    "recorded": "2026-12-29",
+    "input": {
+      "topic": "day",
+      "place": "Tunis",
+      "date": "2027-02-08"
+    },
+    "answer": {
+      "topic": "day",
+      "ramadan": {
+        "from": "2027-02-08",
+        "to": "2027-03-09",
+        "eid": "2027-03-10",
+        "announced": false,
+        "starts_in_days": 41
+      },
+      "day": {
+        "place": "Tunis",
+        "date": "2027-02-08",
+        "weekday": "Monday",
+        "number": 1,
+        "days_after": 29,
+        "fast_begins": "05:47",
+        "iftar": "17:54",
+        "fast_minutes": 727,
+        "official": true,
+        "next": null
+      },
+      "month": [],
+      "month_place": null,
+      "hours": [],
+      "transport": [],
+      "food": [],
+      "zakat": null,
+      "hours_year": null,
+      "source": {
+        "name": "Institut National de la Météorologie (INM)",
+        "url": "https://www.meteo.tn/fr/heures-prieres",
+        "licence": "INM asks for its written agreement before its services are passed on: https://www.meteo.tn/fr/droits-de-reproduction"
+      },
+      "freshness": "published",
+      "notes": [
+        "Expected dates. The Mufti announces the first day on the evening before, after looking for the crescent. If he names another day, every day number here moves with it.",
+        "Some calendars print an \"imsak\" some minutes before fajr, as a precaution. INM does not."
+      ]
+    }
+  },
   "customs": {
     "recorded": "2026-12-29",
     "input": {

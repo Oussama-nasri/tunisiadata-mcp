@@ -20,6 +20,7 @@ import { input as coaches } from '../../src/tools/coaches.ts';
 import { input as bills } from '../../src/tools/bills.ts';
 import { input as day } from '../../src/tools/day.ts';
 import { input as school } from '../../src/tools/school.ts';
+import { input as ramadan } from '../../src/tools/ramadan.ts';
 import { input as customs } from '../../src/tools/customs.ts';
 import { input as plans } from '../../src/tools/plans.ts';
 import { input as banks } from '../../src/tools/banks.ts';
@@ -38,7 +39,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(81);
+  expect(addresses).toHaveLength(84);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -67,7 +68,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());

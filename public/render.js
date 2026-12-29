@@ -478,6 +478,59 @@ function customs(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function ramadan(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const count = new Intl.RelativeTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { numeric: 'auto' });
+  /** @param {string} iso */
+  const short = (iso) => esc(day(lang, iso, { day: 'numeric', month: 'long' }));
+  /** @param {string} text @param {Record<string, string>} values Already escaped. */
+  const fill = (text, values) => esc(text).replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+  /** @param {number} minutes */
+  const long = (minutes) => ltr(`${esc(Math.floor(minutes / 60))} h ${esc(String(minutes % 60).padStart(2, '0'))}`);
+  /** @param {string} time */
+  const at = (time) => ltr(esc(time));
+  const { ramadan: when } = answer;
+  const year = esc(answer.hours_year);
+  if (answer.topic === 'day' || answer.topic === 'month') {
+    const season = when.starts_in_days
+      ? `${fill(d.rmBegins, { date: short(when.from) })} <small>${esc(count.format(Number(when.starts_in_days), 'day'))}</small>`
+      : fill(d.rmStarted, { from: short(when.from), to: short(when.to) });
+    if (answer.topic === 'month')
+      return `<p class="line"><b>${esc(answer.month_place)}</b> · ${season}</p><p class="line"><small>${esc(d.calculated)}</small></p>${table(['', d.date, d.rmFast, d.iftar], answer.month.map((/** @type {any} */ one) => `<tr><td>${esc(one.number)}</td><td>${esc(day(lang, one.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</td><td>${at(one.fast_begins)}</td><td><b>${at(one.iftar)}</b></td></tr>`).join(''), 'compare')}`;
+    const one = answer.day;
+    /** @type {[string, string][]} */
+    const rows = [[d.rmFast, at(one.fast_begins)], [d.iftar, `<b>${at(one.iftar)}</b>`], [d.rmLasts, long(one.fast_minutes)], [d.rmLeft, esc(one.days_after)]];
+    if (one.next) rows.unshift([`${one.next.what === 'iftar' ? d.iftar : d.rmFast} · ${d.rmNext}`, `<b>${long(one.next.in_minutes)}</b>`]);
+    return `<p class="figure">${at(one.iftar)} <small>${esc(d.iftar)} · ${esc(one.place)}</small></p><p class="line">${esc(day(lang, one.date, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${fill(d.rmDay, { n: esc(one.number) })}</p>${facts(rows)}<p class="line">${season}</p><p class="line"><small>${esc(one.official ? d.official : d.calculated)}</small></p>`;
+  }
+  if (answer.topic === 'hours')
+    return `<p class="line"><b>${fill(d.rmFrom, { year })}</b></p><div class="wide">${facts(answer.hours.map((/** @type {any} */ one) => [`${words.rmWhere[one.where]}${one.banks ? `: ${one.banks}` : ''}`, `<b>${at(`${one.opens} – ${one.closes}`)}</b><br><small>${esc(words.rmDays[one.days])}</small>`]))}</div>`;
+  if (answer.topic === 'transport') {
+    /** @param {any} pair @param {string} way */
+    const cell = (pair, way) => `<td>${pair ? at(pair[way]) : '–'}</td>`;
+    /** @param {any} one @param {string} way @param {string} end */
+    const row = (one, way, end) => `<tr><td>${ltr(esc(one.line))} <small>${esc(end)}</small></td>${cell(one.last_before_iftar, way)}${cell(one.first_after_iftar, way)}${cell(one.last, way)}</tr>`;
+    return `<p class="line"><b>${fill(d.rmFrom, { year })}</b></p><div class="wide">${table([d.rmLine, d.rmBefore, d.rmAfter, d.rmLast], answer.transport.map((/** @type {any} */ one) => row(one, 'to_suburbs', lang === 'ar' ? one.end_ar : one.end) + row(one, 'to_centre', d.rmCentre)).join(''), 'compare')}</div>`;
+  }
+  if (answer.topic === 'food') {
+    /** @param {any} one */
+    const cell = (one) => `<td><b>${ltr(`${one.percent > 0 ? '+' : ''}${esc(one.percent)}%`)}</b><br><small>${ltr(`${esc(number(lang, one.dinars_before, 2))} → ${esc(number(lang, one.dinars_during, 2))}`)}</small></td>`;
+    return `<div class="wide">${table([d.rmProduct, ...['2025', '2026'].map((of) => d.rmChange.replace('{year}', of))], answer.food.map((/** @type {any} */ one) => `<tr><td>${esc(words.foods[one.id] ?? one.name)}</td>${cell(one.ramadan_2025)}${cell(one.ramadan_2026)}</tr>`).join(''), 'compare')}</div>`;
+  }
+  const { zakat } = answer;
+  /** @param {number} value @param {number} [digits] */
+  const money = (value, digits = 0) => ltr(`${esc(number(lang, value, digits))} TND`);
+  /** @type {[string, string][]} */
+  const sums = [[`${d.rmFitr} (${zakat.fitr_year})`, money(zakat.fitr_each)]];
+  if (zakat.fitr_total !== null) sums.push([d.rmFitrAll, `<b>${money(zakat.fitr_total)}</b>`]);
+  sums.push([d.rmNisab, money(zakat.nisab, 3)]);
+  if (zakat.savings_due !== null) sums.push([d.rmDue, zakat.savings_due ? `<b>${money(zakat.savings_due, 3)}</b>` : esc(d.rmNone)]);
+  return `<div class="wide">${facts(sums)}</div>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function food(answer, lang, t) {
   /** @param {string} month */
   const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
@@ -504,7 +557,7 @@ function food(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'plans' && input.kind === 'home' ? asks.homePlans : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'ramadan' && input.topic !== 'day' ? t.demo.rmAsks[/** @type {keyof Strings['demo']['rmAsks']} */ (input.topic)] : tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'plans' && input.kind === 'home' ? asks.homePlans : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'customs') input = { ...input, topic: t.demo.cusTopics[/** @type {keyof Strings['demo']['cusTopics']} */ (input.topic)] };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
@@ -517,7 +570,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

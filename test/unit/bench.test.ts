@@ -79,7 +79,7 @@ describe('a run', () => {
     expect(new Set(list.map((request) => request.custom_id)).size).toBe(list.length);
     for (const { custom_id } of list) expect(custom_id).toMatch(/^[\w-]{1,64}$/);
     expect(list[0]!.params.system).toContain('Monday 28 December 2026');
-    expect(list[0]!.params.tools).toHaveLength(25);
+    expect(list[0]!.params.tools).toHaveLength(26);
   });
 
   test('collects batch answers in order and keeps failures out of the score', async () => {

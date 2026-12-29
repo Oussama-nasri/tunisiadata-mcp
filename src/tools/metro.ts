@@ -185,7 +185,7 @@ export function registerMetro(server: McpServer, deps: Deps) {
       if (used.some(({ kind }) => kind === 'bus')) notes.push('The lists of bus stops come from TRANSTU’s open data, mostly recorded before September 2023. A route may have changed: tell the user to check with the driver.');
       if (used.some(({ from_centre: a, to_centre: b, peak_minutes: peak }) => !a.first && !a.last && !b.first && !b.last && !peak)) notes.push('Some of these lines have no time at all on the poster. They may not run now.');
       if (asked.from && asked.to && !found.direct.length) notes.push(found.with_change.length ? 'No direct line found. The ways with a change are worked out here from the lists of stops, not published by TRANSTU.' : `No way found with our lists of stops. ${count.lines - count.listed} lines have no list, so one of them may still go there. Say that you cannot tell.`);
-      if (ramadanOn(now.date)) notes.push('It is Ramadan (estimated dates). TRANSTU then uses other times: in 2026 the metro stopped around iftar and ended earlier. These winter times do not apply.');
+      if (ramadanOn(now.date)) notes.push('It is Ramadan (estimated dates). TRANSTU then uses other times: in 2026 the metro stopped around iftar and ended earlier. These winter times do not apply. Use tunisia_ramadan with the topic "transport".');
       else if (now.date > '2027-05-31') notes.push('These are the winter times. TRANSTU normally replaces them for the summer, so they may be out of date.');
       const structuredContent = {
         asked_at: `${now.date} ${String(Math.floor(now.minutes / 60)).padStart(2, '0')}:${String(now.minutes % 60).padStart(2, '0')}`,
