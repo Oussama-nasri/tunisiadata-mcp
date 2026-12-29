@@ -16,6 +16,12 @@ test('forecast for a searched town', async () => {
   expect(data.days).toHaveLength(2);
 });
 
+test('headlines on cheaper food', async () => {
+  const { data, error } = await (await live()).call('tunisia_cheaper_food', { place: 'Bizerte' });
+  expect(error).toBeUndefined();
+  expect(data.news).not.toBeNull();
+});
+
 test('today on national television', async () => {
   const { data, error } = await (await live()).call('tunisia_tv', {});
   expect(error).toBeUndefined();

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-seven. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-eight. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -21,6 +21,7 @@
 | *وقتاش شقان الفطر في سوسة؟* | `tunisia_prayer_times` | [Institut National de la Météorologie](https://www.meteo.tn/fr/heures-prieres), or calculated with [adhan-js](https://github.com/batoulapps/adhan-js) |
 | *e5er metro 9bal chan el ftour?* | `tunisia_ramadan` | [INM](https://www.meteo.tn/), [TRANSTU](https://www.transtu.tn/fr/0137-marche-horaire-ramadan-2026.html), the Mufti through La Presse, [ONAGRI](https://www.onagri.nat.tn/) |
 | *شنوة مسلسلات رمضان 2027؟* | `tunisia_tv` | [Télévision Tunisienne](https://www.tunisiatv.tn/ar/programme), live, and [Assabah](https://www.assabahnews.tn/) |
+| *win nal9a l7am arkhes?* | `tunisia_cheaper_food` | [Ministry of Agriculture](https://www.onagri.nat.tn/post/tn/114700) and press announcements, [webdo.tn](https://www.webdo.tn/fr/) headlines, live |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
@@ -116,6 +117,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Student life:** an estimate for 2026-2027. The sites of the three student services offices refused our connection, so the rules come from the guidance site tawjih.tn and from what the northern office said on the national radio. The dates are those of the north. Private residences are left out. The higher income limit announced by a student union in December 2026 is mentioned, not applied.
 - **Bank fees:** what 19 banks and La Poste declared to the central bank’s observatory, before VAT. Nine fees are one price for everybody and can be compared; they match the 2025 price book of the one bank we could check. For the other eight, only the dearest product is declared, so they are not ranked. Zitouna’s account fees look quarterly and are left out of the ranking. No money orders: the site of La Poste refused our connection.
 - **Phone and internet plans:** read on 29 December 2026, and each answer says so. Orange and Topnet were read on their own pages. Tunisie Telecom and Ooredoo refused our connection, so their prices are quoted from their pages by a search engine, and marked. Promotions end on their own last day. No roaming, no coverage by address.
+- **Cheaper food:** nobody publishes a full list of the producer-to-consumer points, so some are missing. The list was gathered by hand from announcements; new headlines of webdo.tn are read live. Each point says how sure we are that it is open.
 - **Television:** today’s schedule covers Watania 1 and 2 only, read live. The page carries no date. The Ramadan 2027 series are those the newspaper Assabah reported, not confirmed by the channels, and no times are out yet.
 - **Ramadan:** expected dates until the Mufti speaks. "Home before iftar?" uses the normal train and coach timetables, because the Ramadan ones are not out, and an estimate for the road. Iftar for a day comes from INM; the month timetable is calculated, up to 5 minutes on the safe side. Opening hours and metro times are those of Ramadan 2026 until the new ones are announced. No religious rulings.
 - **Customs:** the rules on the customs site, read on 29 December 2026, after decree 2024-370. The tool compares them with what the user says. Customs decide. It does not work out the duties on a car in dinars.
