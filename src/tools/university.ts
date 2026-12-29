@@ -59,7 +59,9 @@ export function generalScore(bac: Bac, marks: Marks): number | null {
 const extra = ({ parts, divide, above }: Formula, marks: Marks) =>
   parts.reduce((sum, [weight, subject], at) => sum + (above ? Math.max(marks[subject]! - above[at]!, 0) : weight * marks[subject]!), 0) / divide;
 
-const kilometres = (a: number, b: number) => (a === b ? 0 : data.distances[Math.max(a, b)]![Math.min(a, b)]!);
+export const regions = data.regions as string[];
+/** Road distance between two governorates, from the table of the university guide. */
+export const kilometres = (a: number, b: number) => (a === b ? 0 : data.distances[Math.max(a, b)]![Math.min(a, b)]!);
 type Row = [bac: number, formula: number, latest: number, before: number, biology?: number];
 const all = (data.programmes as unknown as [code: string, institute: number, rows: Row[]][]).map(([code, institute, rows]) => ({ code, national: code.slice(2), institute, rows }));
 const placeOf = (institute: number) => data.institutes[institute]![2] as number;

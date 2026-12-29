@@ -1,4 +1,75 @@
 {
+  "student": {
+    "recorded": "2026-12-29",
+    "input": {
+      "year_of_study": "licence",
+      "income": 6800,
+      "students": 2,
+      "siblings": 1,
+      "home": "Gafsa",
+      "study": "Tunis"
+    },
+    "answer": {
+      "scholarships": [
+        {
+          "year_of_study": "licence",
+          "per_month": 120,
+          "per_year": 1320,
+          "per_year_if_repeating": 960,
+          "loan_per_year": 600
+        }
+      ],
+      "welcome_grant": 500,
+      "income_check": {
+        "income": 6800,
+        "deductions": 587,
+        "counted": 6213,
+        "kilometres": 337,
+        "limit": 6656,
+        "limit_in_notice": 6339.84,
+        "result": "under"
+      },
+      "apply": {
+        "online_until": "2026-12-31",
+        "post_until": "2027-01-15",
+        "days_left": 2
+      },
+      "housing": {
+        "per_month": 10,
+        "max_age": 26,
+        "min_kilometres": 30,
+        "years": {
+          "men": 1,
+          "women": 2
+        },
+        "age_ok": null,
+        "far_enough": true
+      },
+      "meals": {
+        "meal": 0.2,
+        "snack": 0.5
+      },
+      "office": {
+        "id": "north",
+        "name": "Office des œuvres universitaires pour le Nord",
+        "name_ar": "ديوان الخدمات الجامعية للشمال",
+        "website": "https://www.ooun.rnu.tn",
+        "phone": "71 782 489"
+      },
+      "source": {
+        "name": "tawjih.tn, and the northern student services office (OOUN) on the Radio Nationale",
+        "url": "https://tawjih.tn/ori_univ/serv_univ/bourses/",
+        "licence": "No reuse terms found; official amounts and dates reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "An estimate: only the office decides, on the full file. The student must be enrolled in a public institution and have no paid work and no other grant.",
+        "Safety: apply only on the office’s own site, whose address ends in .rnu.tn. No office asks for the PIN of a card or for a code received by SMS: a page that does is a scam.",
+        "Children of staff of the education ministries have scholarships and loans of their own. Master’s students over the limit can ask for the loan. Others can ask their parents’ social security fund (CNSS or CNRPS) for a loan.",
+        "Housing: the normal requests for this year closed in autumn. After the normal years, a bed is given only if some are left. Students with a severe disability or in state care keep it for all their studies."
+      ]
+    }
+  },
   "school": {
     "recorded": "2026-12-29",
     "input": {

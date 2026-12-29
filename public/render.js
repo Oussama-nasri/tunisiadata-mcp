@@ -390,6 +390,25 @@ function school(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function student(answer, lang, t) {
+  const d = t.demo;
+  /** @param {number} value @param {number} [digits] */
+  const dinars = (value, digits = 0) => ltr(`${esc(number(lang, value, digits))} TND`);
+  const { income_check: check, apply, housing, meals, office } = answer;
+  /** @type {[string, string][]} */
+  const rows = [];
+  for (const item of answer.scholarships) {
+    rows.push([answer.scholarships.length > 1 ? d.studyYears[/** @type {keyof typeof d.studyYears} */ (item.year_of_study)] : d.grant, `<b>${dinars(item.per_year)}</b> ${esc(d.yearly)} <small>${dinars(item.per_month)} ${esc(d.aMonth)}</small>`]);
+    if (item.loan_per_year !== null) rows.push([d.loan, `${dinars(item.loan_per_year)} ${esc(d.yearly)}`]);
+  }
+  if (check) rows.push([d.countedIncome, `${dinars(check.counted)} <small>/ ${dinars(check.limit)}</small>`]);
+  if (apply) rows.push([d.applyBy, esc(day(lang, apply.online_until))], [d.fileBy, esc(day(lang, apply.post_until))]);
+  rows.push([d.aBed, `${dinars(housing.per_month)} ${esc(d.aMonth)}`], [d.restaurant, `${dinars(meals.meal, 3)} ${esc(d.aMeal)}`]);
+  if (office) rows.push([d.office, `${esc(lang === 'ar' ? office.name_ar : office.name)} <small>${ltr(esc(office.phone))}</small>`]);
+  return `${check ? `<p class="line"><b>${esc(d.incomeResults[/** @type {keyof typeof d.incomeResults} */ (check.result)])}</b></p>` : ''}<div class="wide">${facts(rows)}</div>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function food(answer, lang, t) {
   /** @param {string} month */
   const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
@@ -416,17 +435,18 @@ function food(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
   if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
   if (tool === 'car') input = { ...input, fuel: t.demo.carFuels[/** @type {keyof Strings['demo']['carFuels']} */ (input.fuel)] };
+  if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
