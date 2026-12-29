@@ -1,4 +1,178 @@
 {
+  "plans": {
+    "recorded": "2026-12-29",
+    "input": {
+      "kind": "mobile",
+      "gigabytes": 25
+    },
+    "answer": {
+      "plans": [
+        {
+          "operator": "Orange",
+          "operator_ar": "أورنج",
+          "checked": "page",
+          "name": "500 GB, 365 days",
+          "type": "bundle",
+          "per_month": 20.548,
+          "gigabytes_per_month": 41.1,
+          "mbps": null,
+          "pay_at_once": 250,
+          "gigabytes": 500,
+          "days": 365,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Ooredoo",
+          "operator_ar": "أوريدو",
+          "checked": "search",
+          "name": "100 GB, 90 days",
+          "type": "bundle",
+          "per_month": 24,
+          "gigabytes_per_month": 33.3,
+          "mbps": null,
+          "pay_at_once": 72,
+          "gigabytes": 100,
+          "days": 90,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Tunisie Telecom",
+          "operator_ar": "اتصالات تونس",
+          "checked": "search",
+          "name": "200 GB, 120 days",
+          "type": "bundle",
+          "per_month": 25,
+          "gigabytes_per_month": 50,
+          "mbps": null,
+          "pay_at_once": 100,
+          "gigabytes": 200,
+          "days": 120,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Ooredoo",
+          "operator_ar": "أوريدو",
+          "checked": "search",
+          "name": "200 GB, 120 days",
+          "type": "bundle",
+          "per_month": 25,
+          "gigabytes_per_month": 50,
+          "mbps": null,
+          "pay_at_once": 100,
+          "gigabytes": 200,
+          "days": 120,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Orange",
+          "operator_ar": "أورنج",
+          "checked": "page",
+          "name": "Giga Klem 29 GB",
+          "type": "contract",
+          "per_month": 29.93,
+          "gigabytes_per_month": 29,
+          "mbps": null,
+          "pay_at_once": null,
+          "gigabytes": 29,
+          "days": null,
+          "commitment_months": 12,
+          "connection_fee": null
+        },
+        {
+          "operator": "Ooredoo",
+          "operator_ar": "أوريدو",
+          "checked": "search",
+          "name": "55 GB, 55 days",
+          "type": "bundle",
+          "per_month": 30,
+          "gigabytes_per_month": 30,
+          "mbps": null,
+          "pay_at_once": 55,
+          "gigabytes": 55,
+          "days": 55,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Orange",
+          "operator_ar": "أورنج",
+          "checked": "page",
+          "name": "60 GB, 60 days",
+          "type": "bundle",
+          "per_month": 30,
+          "gigabytes_per_month": 30,
+          "mbps": null,
+          "pay_at_once": 60,
+          "gigabytes": 60,
+          "days": 60,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Tunisie Telecom",
+          "operator_ar": "اتصالات تونس",
+          "checked": "search",
+          "name": "25 GB, 30 days",
+          "type": "bundle",
+          "per_month": 30,
+          "gigabytes_per_month": 25,
+          "mbps": null,
+          "pay_at_once": 30,
+          "gigabytes": 25,
+          "days": 30,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Ooredoo",
+          "operator_ar": "أوريدو",
+          "checked": "search",
+          "name": "25 GB, 30 days",
+          "type": "bundle",
+          "per_month": 30,
+          "gigabytes_per_month": 25,
+          "mbps": null,
+          "pay_at_once": 30,
+          "gigabytes": 25,
+          "days": 30,
+          "commitment_months": null,
+          "connection_fee": null
+        },
+        {
+          "operator": "Orange",
+          "operator_ar": "أورنج",
+          "checked": "page",
+          "name": "25 GB, 30 days",
+          "type": "bundle",
+          "per_month": 30,
+          "gigabytes_per_month": 25,
+          "mbps": null,
+          "pay_at_once": 30,
+          "gigabytes": 25,
+          "days": 30,
+          "commitment_months": null,
+          "connection_fee": null
+        }
+      ],
+      "more": 17,
+      "read": "2026-12-29",
+      "source": {
+        "name": "The operators’ own price pages",
+        "url": "https://www.orange.tn/",
+        "licence": "Prices shown to the public; reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "Tunisie Telecom and Ooredoo refused our connection. Their prices are quoted from their pages by a search engine, and some of their pages disagree: check before buying.",
+        "A long bundle costs less a month, but it is paid at once, and what is left after its days is lost. Prices and codes: *140# (Tunisie Telecom), *124# (Ooredoo), *147# (Orange). Tunisie Telecom takes 10 % off in its MY TT app with a bank card.",
+        "Only Orange’s contracts are on record. The two others have contracts too, and all three may offer a customer a bundle of their own that is not listed."
+      ]
+    }
+  },
   "banks": {
     "recorded": "2026-12-29",
     "input": {

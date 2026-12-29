@@ -17,6 +17,7 @@ import { registerPlaces } from './tools/places.ts';
 import { registerPrayer } from './tools/prayer.ts';
 import { registerSalary } from './tools/salary.ts';
 import { registerSchool } from './tools/school.ts';
+import { registerPlans } from './tools/plans.ts';
 import { registerBanks } from './tools/banks.ts';
 import { registerStudent } from './tools/student.ts';
 import { registerTrains } from './tools/trains.ts';
@@ -24,7 +25,7 @@ import { registerTrip } from './tools/trip.ts';
 import { registerUniversity } from './tools/university.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.22.0';
+export const version = '0.23.0';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */
@@ -33,9 +34,9 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
     { name: 'tunisiadata-mcp', version },
     {
       instructions:
-        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, food prices, announced water and power cuts, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, university admission scores, school holidays and exam dates, student scholarships, housing and meals, bank fees, louage fares, and governorates and cities with their population and postal codes. ' +
+        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, food prices, announced water and power cuts, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, university admission scores, school holidays and exam dates, student scholarships, housing and meals, bank fees, phone and internet plans, louage fares, and governorates and cities with their population and postal codes. ' +
         'Users may write in Tunisian Derja, in Arabic letters or in Arabizi (9 = ق, 7 = ح, 3 = ع, 5 = خ). Answer in the language and script they used. ' +
-        'For a greeting in the morning or a question about the whole day, start with tunisia_my_day. For how to get from one town to another, start with tunisia_trip. For a pharmacy open now, call tunisia_pharmacies: never name one from memory. For a water or power cut, call tunisia_water_power_cuts, and never say that there is no cut. For a university score or what a student can study, call tunisia_university_scores. For school holidays, the bac or other exam dates, call tunisia_school_calendar. For a student scholarship, loan, foyer or restaurant, call tunisia_student_life. For what a bank charges, call tunisia_bank_fees. ' +
+        'For a greeting in the morning or a question about the whole day, start with tunisia_my_day. For how to get from one town to another, start with tunisia_trip. For a pharmacy open now, call tunisia_pharmacies: never name one from memory. For a water or power cut, call tunisia_water_power_cuts, and never say that there is no cut. For a university score or what a student can study, call tunisia_university_scores. For school holidays, the bac or other exam dates, call tunisia_school_calendar. For a student scholarship, loan, foyer or restaurant, call tunisia_student_life. For what a bank charges, call tunisia_bank_fees. For a phone or internet plan, call tunisia_phone_plans. ' +
         'Name the source, and mention any note that affects the answer. "lyoum" is today, "ghodwa" is tomorrow, "taw" is now.',
     },
   );
@@ -58,6 +59,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerSchool(server, deps);
   registerStudent(server, deps);
   registerBanks(server);
+  registerPlans(server, deps);
   registerPlaces(server);
   registerLouage(server);
   registerMetro(server, deps);

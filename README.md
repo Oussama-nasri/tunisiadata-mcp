@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-three. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-four. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -30,6 +30,7 @@
 | *wa9tech el 3otla ejjeya?* | `tunisia_school_calendar` | Circular and exam calendar of the [Education Ministry](https://www.education.gov.tn/), in the copies on [orientini.com](https://orientini.com/) |
 | *9adeh el bourse f licence?* | `tunisia_student_life` | [tawjih.tn](https://tawjih.tn/) and the northern student services office on the [Radio Nationale](https://www.radionationale.tn/) |
 | *9adeh tenue de compte fel BIAT?* | `tunisia_bank_fees` | [Observatory of financial inclusion](https://oif.tn/tarification-bancaire-et-de-la-poste/), Central Bank of Tunisia |
+| *a7sen forfait internet b 30 dinars?* | `tunisia_phone_plans` | The price pages of Tunisie Telecom, Ooredoo, [Orange](https://www.orange.tn/) and [Topnet](https://www.topnet.tn/) |
 | *9addech men wa7ed yoskon fi sfax? w el code postal?* | `tunisia_places` | [INS](https://www.ins.tn/) census and [OpenStreetMap](https://www.openstreetmap.org/copyright), through [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia); postal codes from [TuniPost](https://github.com/walidsa3d/tunipost) |
 
 The same server also has a website, in English, French and Arabic, where people can set up their app and try the lookups.
@@ -111,6 +112,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **School and exam dates:** the year 2026-2027. The holidays and national exams come from the Education Ministry's circular of 31 August and exam calendar of 1 October 2026, read as images on orientini.com because its own site refused our connection. The university holidays come from two newspapers that report the ministry's circular. Two things are marked as unconfirmed, because each comes from one website: the test periods, and the subjects and hours of the bac. Someone has to add the next year in autumn 2027.
 - **Student life:** an estimate for 2026-2027. The sites of the three student services offices refused our connection, so the rules come from the guidance site tawjih.tn and from what the northern office said on the national radio. The dates are those of the north. Private residences are left out. The higher income limit announced by a student union in December 2026 is mentioned, not applied.
 - **Bank fees:** what 19 banks and La Poste declared to the central bank’s observatory, before VAT. Nine fees are one price for everybody and can be compared; they match the 2025 price book of the one bank we could check. For the other eight, only the dearest product is declared, so they are not ranked. Zitouna’s account fees look quarterly and are left out of the ranking. No money orders: the site of La Poste refused our connection.
+- **Phone and internet plans:** read on 29 December 2026, and each answer says so. Orange and Topnet were read on their own pages. Tunisie Telecom and Ooredoo refused our connection, so their prices are quoted from their pages by a search engine, and marked. Promotions end on their own last day. No roaming, no coverage by address.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
 - **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.
 - **Postal codes:** 971 codes and about 4,850 neighbourhoods and villages. The list is an independent one from 2015, not the Tunisian Post's own, and misses some offices. Neighbourhood names are in Latin letters only, except the 2,083 official areas (imadas), which also work in Arabic. About 20 cities are newer than the list, so some of their neighbourhoods are under the city next door, and Aïn Djeloula has no code.

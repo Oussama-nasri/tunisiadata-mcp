@@ -35,7 +35,7 @@ The model turns the question into `{"from": "Tunis", "to": "Sousse"}`. The SDK c
 - Prayer times ask the weather institute first. If it does not answer, `src/tools/prayer.ts` calculates them and says so. That is a **fallback**.
 - Food prices (`src/tools/food.ts`) need no network either. `scripts/build-food.ts` reads ONAGRI’s monthly sheets into `src/data/food.json`, and stops if a sheet has a product without a name in `src/foods.ts` or a price that does not fit its own percentage.
 - The university scores (`src/tools/university.ts`) are a file made from two official PDFs. Each programme has a formula, such as FG+(M+SP)/2, which the code reads as it stands in the guide. The marks give FG, the formula adds to it, and the bonus multiplies the sum by 1.07. A missing mark gives no score, never a guess. The tests hold the two students that the guide works out itself.
-- Salaries, holidays, school dates, student aid, bank fees, fuel prices, bills, car costs and paperwork need no network: the rules and prices are in the code, each with the document it was read in.
+- Salaries, holidays, school dates, student aid, bank fees, phone plans, fuel prices, bills, car costs and paperwork need no network: the rules and prices are in the code, each with the document it was read in.
 - Trains, buses, louages and places need no network. `scripts/build-trains.ts`, `scripts/build-buses.ts`, `scripts/build-louage.ts` and `scripts/build-places.ts` made the files in `src/data/` beforehand.
 
 `src/timetable.ts` holds the hard part. A holiday runs the Sunday service. A train at 26:15 leaves at 02:15 the next day. Some trains skip the eve of a holiday, and two call twice at the same station.

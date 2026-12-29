@@ -4,7 +4,7 @@ import { connect, fakeFetch, fixture } from '../helpers.ts';
 test('lists the read-only tools, each with an output schema', async () => {
   const { client } = await connect();
   const { tools } = await client.listTools();
-  expect(tools.map((tool) => tool.name)).toEqual(['tunisia_my_day', 'tunisia_trip', 'tunisia_pharmacies', 'tunisia_water_power_cuts', 'tunisia_food_prices', 'tunisia_exchange_rate', 'tunisia_weather', 'tunisia_trains', 'tunisia_prayer_times', 'tunisia_net_salary', 'tunisia_holidays', 'tunisia_fuel_prices', 'tunisia_bills', 'tunisia_car_costs', 'tunisia_paperwork', 'tunisia_university_scores', 'tunisia_school_calendar', 'tunisia_student_life', 'tunisia_bank_fees', 'tunisia_places', 'tunisia_louage', 'tunisia_metro_bus', 'tunisia_intercity_bus']);
+  expect(tools.map((tool) => tool.name)).toEqual(['tunisia_my_day', 'tunisia_trip', 'tunisia_pharmacies', 'tunisia_water_power_cuts', 'tunisia_food_prices', 'tunisia_exchange_rate', 'tunisia_weather', 'tunisia_trains', 'tunisia_prayer_times', 'tunisia_net_salary', 'tunisia_holidays', 'tunisia_fuel_prices', 'tunisia_bills', 'tunisia_car_costs', 'tunisia_paperwork', 'tunisia_university_scores', 'tunisia_school_calendar', 'tunisia_student_life', 'tunisia_bank_fees', 'tunisia_phone_plans', 'tunisia_places', 'tunisia_louage', 'tunisia_metro_bus', 'tunisia_intercity_bus']);
   for (const tool of tools) {
     expect(tool.annotations?.readOnlyHint).toBe(true);
     expect(tool.outputSchema).toBeDefined();

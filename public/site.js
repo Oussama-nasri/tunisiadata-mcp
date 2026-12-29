@@ -129,10 +129,17 @@ if (words) {
       for (const field of all('[type=number]', form)) values[field.name] = Number(field.value);
       for (const field of all('[data-json]', form)) values[field.name] = JSON.parse(field.value);
       for (const field of all('[data-optional]', form)) if (!field.value.trim()) delete values[field.name];
+      for (const field of all('[data-for]', form)) if (field.dataset.for !== values.kind) delete values[field.name];
       return values;
     };
     const sourceName = src.querySelector('a').textContent;
+    /** Shows only the fields that belong to the chosen kind. */
+    const showFields = () => {
+      for (const field of all('[data-for]', form)) field.parentElement.hidden = field.dataset.for !== form.elements.kind.value;
+    };
+    showFields();
     const showQuestion = () => {
+      showFields();
       form.querySelector('.q').innerHTML = ask(tool, input(), lang, t);
       form.querySelector('.call pre').innerHTML = callText(input());
     };
