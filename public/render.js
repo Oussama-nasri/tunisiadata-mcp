@@ -409,6 +409,27 @@ function student(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function banks(answer, lang, t) {
+  const d = t.demo;
+  return answer.fees.map((/** @type {any} */ item) => {
+    /** @param {number} value */
+    const price = (value) => ltr(`${esc(number(lang, value, Number.isInteger(value) ? 0 : 3))} ${item.unit === 'percent' ? '%' : 'TND'}`);
+    const after = item.unit === 'dinars_a_year' ? ` <small>${esc(d.perYear)}</small>` : '';
+    const before = item.kind === 'maximum' ? `<small>${esc(d.upTo)}</small> ` : '';
+    /** @param {any} bank */
+    const cell = (bank) => {
+      if (bank.fee !== null) return `${before}<b>${price(bank.fee)}</b>${after}`;
+      const declared = String(bank.text).split(' ')[0] ?? '';
+      return declared.endsWith('%') ? `<b>${ltr(esc(declared))}</b> <small>${esc(d.ofAmount)}</small>` : `${ltr(`${esc(declared)} TND`)} <small>${esc(d.notRanked)}</small>`;
+    };
+    const rows = item.banks.map((/** @type {any} */ bank) => [lang === 'ar' ? bank.name_ar : bank.name, cell(bank)]);
+    if (item.rank) rows.push([d.lowerElsewhere, esc(item.rank.cheaper)], [d.atNoBank, `${price(item.rank.lowest)} – ${price(item.rank.highest)}`]);
+    const none = item.not_declared.length ? `<p class="line"><small>${esc(d.notDeclared)}: ${esc(item.not_declared.join(', '))}</small></p>` : '';
+    return `<p class="line"><b>${esc(d.bankServices[/** @type {keyof typeof d.bankServices} */ (item.service)])}</b> <small>${esc(item.kind === 'maximum' ? d.dearestOnly : '')} ${esc(d.beforeTax)}</small></p><div class="wide">${facts(rows)}</div>${none}`;
+  }).join('');
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function food(answer, lang, t) {
   /** @param {string} month */
   const when = (month) => day(lang, `${month}-01`, { month: 'long', year: 'numeric' });
@@ -435,18 +456,19 @@ function food(answer, lang, t) {
  * @param {ToolId} tool @param {any} input @param {string} lang @param {Strings} t */
 export function ask(tool, input, lang, t) {
   const { asks } = t.demo;
-  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
+  const text = tool === 'rates' && input.direction === 'from_tnd' ? asks.ratesBack : tool === 'salary' && input.head_of_family ? asks.salaryFamily : tool === 'food' && input.paid ? asks.foodPaid : tool === 'cuts' && !input.place ? asks.cutsAll : tool === 'banks' && input.bank ? asks.bankOne : tool === 'student' && input.income !== undefined ? asks.studentIncome : tool === 'school' && input.bac ? asks.schoolBac : tool === 'school' && input.who === 'university' ? asks.schoolStudents : tool === 'university' && !input.programme ? (input.where ? asks.universityAllIn : asks.universityAll) : tool === 'university' && input.where ? asks.universityIn : tool === 'places' && input.to ? asks.placesTo : tool === 'louage' && !input.to ? asks.louageFrom : tool === 'metro' && input.line ? asks.metroLine : tool === 'metro' && !(input.from && input.to) ? asks.metroFrom : asks[tool];
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
   if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
   if (tool === 'car') input = { ...input, fuel: t.demo.carFuels[/** @type {keyof Strings['demo']['carFuels']} */ (input.fuel)] };
+  if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

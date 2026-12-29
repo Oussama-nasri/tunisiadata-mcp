@@ -20,6 +20,7 @@ import { input as coaches } from '../../src/tools/coaches.ts';
 import { input as bills } from '../../src/tools/bills.ts';
 import { input as day } from '../../src/tools/day.ts';
 import { input as school } from '../../src/tools/school.ts';
+import { input as banks } from '../../src/tools/banks.ts';
 import { input as student } from '../../src/tools/student.ts';
 import { input as university } from '../../src/tools/university.ts';
 import { input as cuts } from '../../src/tools/cuts.ts';
@@ -35,7 +36,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(72);
+  expect(addresses).toHaveLength(75);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -64,7 +65,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, places, louage, metro, coaches, bills, car };
+  const shapes = { day, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -116,6 +117,8 @@ test('draws hostile, empty and overnight answers safely', () => {
   const date = { ...examples.school.answer.coming[0], name: evil, name_fr: evil, name_ar: evil, confirmed: false };
   const paper = { date: '2027-06-02', weekday: 'Wednesday', starts: evil, ends: evil, subject: evil, subject_fr: evil, subject_ar: evil };
   for (const more of [{ coming: [date], back_on: '2027-02-08' }, { bac_timetable: [paper, paper] }]) for (const lang of languages) expect(draw('school', { ...examples.school.answer, ...more }, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
+  const charged = { fees: [{ ...examples.banks.answer.fees[0], not_declared: [evil], rank: { cheaper: evil, same: 0, dearer: 1, lowest: 1, highest: 2 }, banks: [{ id: 'x', name: evil, name_ar: evil, fee: null, text: evil }, { id: 'y', name: evil, name_ar: evil, fee: 1.5 }] }] };
+  for (const lang of languages) expect(draw('banks', charged, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const helped = { ...examples.student.answer, office: { ...examples.student.answer.office, name: evil, name_ar: evil, phone: evil } };
   for (const lang of languages) expect(draw('student', helped, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const [chosen] = examples.trip.answer.options;

@@ -1,4 +1,153 @@
 {
+  "banks": {
+    "recorded": "2026-12-29",
+    "input": {
+      "service": "account_cheque"
+    },
+    "answer": {
+      "fees": [
+        {
+          "service": "account_cheque",
+          "kind": "comparable",
+          "unit": "dinars_a_year",
+          "banks": [
+            {
+              "id": "bh",
+              "name": "BH Bank",
+              "name_ar": "بنك الإسكان",
+              "fee": 60
+            },
+            {
+              "id": "stb",
+              "name": "STB",
+              "name_ar": "الشركة التونسية للبنك",
+              "fee": 60
+            },
+            {
+              "id": "biat",
+              "name": "BIAT",
+              "name_ar": "بنك تونس العربي الدولي",
+              "fee": 64
+            },
+            {
+              "id": "tsb",
+              "name": "TSB",
+              "name_ar": "البنك التونسي السعودي",
+              "fee": 64
+            },
+            {
+              "id": "amen",
+              "name": "Amen Bank",
+              "name_ar": "بنك الأمان",
+              "fee": 68
+            },
+            {
+              "id": "attijari",
+              "name": "Attijari Bank",
+              "name_ar": "التجاري بنك",
+              "fee": 68
+            },
+            {
+              "id": "qnb",
+              "name": "QNB",
+              "name_ar": "بنك قطر الوطني",
+              "fee": 68
+            },
+            {
+              "id": "uib",
+              "name": "UIB",
+              "name_ar": "الاتحاد الدولي للبنوك",
+              "fee": 68
+            },
+            {
+              "id": "bte",
+              "name": "BTE",
+              "name_ar": "بنك تونس والإمارات",
+              "fee": 70
+            },
+            {
+              "id": "albaraka",
+              "name": "Al Baraka Bank",
+              "name_ar": "بنك البركة",
+              "fee": 72
+            },
+            {
+              "id": "bt",
+              "name": "Banque de Tunisie",
+              "name_ar": "بنك تونس",
+              "fee": 72
+            },
+            {
+              "id": "bna",
+              "name": "BNA",
+              "name_ar": "البنك الوطني الفلاحي",
+              "fee": 72
+            },
+            {
+              "id": "btl",
+              "name": "BTL",
+              "name_ar": "البنك التونسي الليبي",
+              "fee": 72
+            },
+            {
+              "id": "ubci",
+              "name": "UBCI",
+              "name_ar": "الاتحاد البنكي للتجارة والصناعة",
+              "fee": 72
+            },
+            {
+              "id": "atb",
+              "name": "ATB",
+              "name_ar": "البنك العربي لتونس",
+              "fee": 73.2
+            },
+            {
+              "id": "wifak",
+              "name": "Wifak Bank",
+              "name_ar": "بنك الوفاق",
+              "fee": 80
+            },
+            {
+              "id": "abc",
+              "name": "Bank ABC",
+              "name_ar": "بنك ABC",
+              "fee": 92
+            },
+            {
+              "id": "btk",
+              "name": "BTK",
+              "name_ar": "البنك التونسي الكويتي",
+              "fee": 120
+            },
+            {
+              "id": "zitouna",
+              "name": "Banque Zitouna",
+              "name_ar": "مصرف الزيتونة",
+              "fee": null,
+              "text": "20 dinars a year declared, but it looks like a price for three months"
+            }
+          ],
+          "not_declared": [
+            "La Poste"
+          ]
+        }
+      ],
+      "page_updated": "2026-10-14",
+      "source": {
+        "name": "Observatory of financial inclusion, Central Bank of Tunisia",
+        "url": "https://oif.tn/tarification-bancaire-et-de-la-poste/",
+        "licence": "No reuse terms found; declared prices reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "Before VAT, which comes on top, normally 19 %. The figures are what the banks declared. The page does not date each one: the bank’s own price list decides, and every bank must show it on its site and in its branches.",
+        "Zitouna: the figure declared is far below the others. An older price sheet of the bank itself has 17 dinars (cheque account) and 30 dinars (current account) every three months. It is left out of any ranking.",
+        "La Poste: the 120 dinars for a current account are for companies. Its own price page has 40 dinars a year for a person’s postal account (CCP); it was seen only in search results, so say that it has to be checked.",
+        "Rules of the central bank (circular 2024-2): by 31 January, a bank must send each customer the total of the fees taken in the past year, tax included. It must announce a higher fee in writing at least 10 days before. It may charge less than its list, so a customer can ask.",
+        "The cap of 3 dinars a month and the free national card for incomes up to 1,500 dinars (circular 2024-3) were set for 12 months from 12 February 2024. They were not renewed, says a consumer observatory: do not present them as current."
+      ]
+    }
+  },
   "student": {
     "recorded": "2026-12-29",
     "input": {
