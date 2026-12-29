@@ -98,6 +98,18 @@ const nearest = (from: City) =>
   cities.filter(({ city }) => city !== from).map(({ governorate, city }) => ({ city: city.fr, city_ar: city.ar, governorate: governorate.fr, governorate_ar: governorate.ar, exact: kilometres(from, city) }))
     .sort((a, b) => a.exact - b.exact).slice(0, 5).map(({ exact, ...item }) => ({ ...item, km: round(exact) }));
 
+const greater = ['Tunis', 'Ariana', 'Ben Arous', 'Manouba'];
+/** The governorate of a place, with Greater Tunis as one. `only`: the name must be that of a governorate. Undefined when it is unknown or in several. */
+export function regionOf(text: string, only = false): string | undefined {
+  if (/^(?:grand|greater) tunis$|^تونس الكبر/.test(key(text))) return 'Tunis';
+  const whole = governorates.find((item) => same(item, wanted(text)));
+  if (whole || only) return whole && (greater.includes(whole.fr) ? 'Tunis' : whole.fr);
+  let found: Omit<Found, 'governorates' | 'nearest' | 'distance'>;
+  try { found = lookup(text); } catch { return undefined; }
+  const names = new Set(found.cities.map(({ governorate }) => (greater.includes(governorate) ? 'Tunis' : governorate)));
+  return names.size === 1 ? [...names][0] : undefined;
+}
+
 /** The one point a name stands for. A name found in several cities is refused, not guessed. */
 export function point(full: string, scope?: string): Point & { end: z.infer<typeof end> } {
   const [text = '', within = scope] = full.split(/[,،]/).map((part) => part.trim());

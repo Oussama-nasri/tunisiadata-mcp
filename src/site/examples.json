@@ -1,4 +1,94 @@
 {
+  "university": {
+    "recorded": "2026-12-29",
+    "input": {
+      "bac": "sciences",
+      "programme": "Médecine"
+    },
+    "answer": {
+      "bac": "Sciences expérimentales",
+      "year": 2026,
+      "general_score": null,
+      "missing_marks": [],
+      "results": [
+        {
+          "code": "30700",
+          "programme": "Medicine",
+          "programme_fr": "Médecine",
+          "programme_ar": "الطب",
+          "institute": "Faculté de médecine de Sousse",
+          "institute_ar": "كلية الطب بسوسة",
+          "region": "Sousse",
+          "last_score": 186.15,
+          "last_score_before": 190.98,
+          "formula": "FG + biology",
+          "your_score": null,
+          "bonus": "no",
+          "difference": null,
+          "chance": null
+        },
+        {
+          "code": "34700",
+          "programme": "Medicine",
+          "programme_fr": "Médecine",
+          "programme_ar": "الطب",
+          "institute": "Faculté de médecine de Monastir",
+          "institute_ar": "كلية الطب بالمنستير",
+          "region": "Monastir",
+          "last_score": 183.1,
+          "last_score_before": 188.27,
+          "formula": "FG + biology",
+          "your_score": null,
+          "bonus": "no",
+          "difference": null,
+          "chance": null
+        },
+        {
+          "code": "10700",
+          "programme": "Medicine",
+          "programme_fr": "Médecine",
+          "programme_ar": "الطب",
+          "institute": "Faculté de médecine de Tunis",
+          "institute_ar": "كلية الطب بتونس",
+          "region": "Tunis",
+          "last_score": 180.65,
+          "last_score_before": 184.8,
+          "formula": "FG + biology",
+          "your_score": null,
+          "bonus": "no",
+          "difference": null,
+          "chance": null
+        },
+        {
+          "code": "40700",
+          "programme": "Medicine",
+          "programme_fr": "Médecine",
+          "programme_ar": "الطب",
+          "institute": "Faculté de médecine de Sfax",
+          "institute_ar": "كلية الطب بصفاقس",
+          "region": "Sfax",
+          "last_score": 178.17,
+          "last_score_before": 182.43,
+          "formula": "FG + biology",
+          "your_score": null,
+          "bonus": "no",
+          "difference": null,
+          "chance": null
+        }
+      ],
+      "more": 0,
+      "source": {
+        "name": "Ministère de l’Enseignement Supérieur: scores of the last admitted students, capacity guide and orientation guide 2026 (read in the copies on tawjih.tn)",
+        "url": "https://www.orientation.tn/",
+        "licence": "No reuse terms found; official figures reused as facts with their source and year"
+      },
+      "freshness": "published",
+      "notes": [
+        "These are the scores of 2026. The guide itself calls them only an approximate indicator: they are known after the choices, and between 2025 and 2026 half of them moved by about 7 points or more. Never say that a student will be admitted or refused.",
+        "Public universities and the main round only. Programme names in French and English are our translations: the code and the Arabic name count. The guide advises at least 6 choices."
+      ]
+    }
+  },
   "day": {
     "recorded": "2026-12-28",
     "input": {

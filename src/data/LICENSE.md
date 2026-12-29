@@ -53,6 +53,14 @@ What we changed, all of it in the script:
 
 `food.json` is made by `scripts/build-food.ts` from the monthly sheets of the wholesale market of Bir El Kassaa, published by the [Observatoire National de l'Agriculture](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62), read on 28 December 2026. We found no reuse terms, and reuse the prices as facts with their source and month. The English and French names are ours.
 
+# University scores
+
+`university.json` is made by `scripts/orientation/build.py` from three PDFs of the Tunisian Ministry of Higher Education, read on 29 December 2026 in the copies on [tawjih.tn](https://tawjih.tn/): the scores of the last admitted students of 2026, the guide of places left for the final round (formulas, and scores of 2025), and the table of distances between governorates. The formulas of the general score and the lists of the bonus come from the orientation guide of 2026. We found no reuse terms, and reuse the figures as facts with their source and year.
+
+- 2,116 scores of 2026. Every programme without one still had places after the main round.
+- 2,068 of them are also in the tables of tawjih.tn, all with the same figure.
+- The names of the institutes in French and of the programmes in French and English are ours.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.
