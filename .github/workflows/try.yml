@@ -1,0 +1,15 @@
+name: Try papers
+on:
+  push:
+    branches: [try-papers]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          for u in https://businessnews.com.tn/tag/sonede/feed/ https://businessnews.com.tn/tag/steg/feed/ https://kapitalis.com/tunisie/tag/sonede/feed/ https://kapitalis.com/tunisie/tag/steg/feed/; do
+            curl -sL -m 20 -A node -o x -w "RESULT %{http_code} %{size_download} $u" "$u"; echo " items $(grep -c '<item>' x)"; sleep 2
+          done
