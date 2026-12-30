@@ -77,6 +77,15 @@ What we changed, all of it in the script:
 - Left out: Afrobarometer's 2020 answers on media freedom, whose published table seems to be in reverse order.
 - Left out: the World Bank's national unemployment figure, because its value for 2021 (6.5%) breaks the series.
 
+# Pay of public jobs
+
+`jobs.json` is made by `scripts/build-jobs.py` from [OpenFisca Tunisia](https://github.com/openfisca/openfisca-tunisia) (0.201.60, commit 418947b, read on 30 December 2026), which copies the base pay and the monthly allowance of each rank from the Official Journal. That project is under AGPL-3.0. Only the figures and the official names of the ranks are reused, as facts from public decrees, not its code or its notes.
+
+- The base pay of every rank was checked against the official grid (decree 97-1832 as changed by decree 2007-268).
+- The special monthly allowance of secondary teachers is ours: 90 dinars (decree 2013-3759) and 150 (decree 2015-1162, whose amount we only read in other decrees).
+- The raises of 2026 to 2028 come from decree 63 of 30 April 2026, the averages from [INS](https://www.ins.tn/) (public service, 2018 to 2025).
+- The names of the jobs in English, French and Arabic are ours, and most of the short French names of the ranks.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.

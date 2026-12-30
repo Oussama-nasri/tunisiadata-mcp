@@ -3826,7 +3826,153 @@
       },
       "freshness": "calculated",
       "notes": [
-        "An estimate for a private-sector employee under CNSS. It leaves out untaxed allowances, company insurance, loans and other personal deductions, so a payslip can differ. Civil servants (CNRPS) pay other rates."
+        "An estimate for a private-sector employee under CNSS. It leaves out untaxed allowances, company insurance, loans and other personal deductions, so a payslip can differ. Civil servants (CNRPS) pay other rates: for a public job, use tunisia_job_salary."
+      ]
+    }
+  },
+  "jobs": {
+    "recorded": "2026-12-30",
+    "input": {
+      "job": "secondary_teacher",
+      "year": 2027
+    },
+    "answer": {
+      "year": 2027,
+      "job": {
+        "id": "secondary_teacher",
+        "name": "Secondary school teacher",
+        "name_fr": "Professeur de collège et de lycée",
+        "name_ar": "أستاذ تعليم ثانوي"
+      },
+      "hours": {
+        "weekly": 18,
+        "kind": "teaching",
+        "after_20_years": 16,
+        "after_25_years": 15
+      },
+      "ranks": [
+        {
+          "rank": "Professeur de l’enseignement secondaire",
+          "rank_ar": "أستاذ",
+          "category": "A2",
+          "gross": {
+            "first_step": 2284.25,
+            "last_step": 2500.25
+          },
+          "net": {
+            "first_step": 1652.838,
+            "last_step": 1782.586
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur hors classe",
+          "rank_ar": "أستاذ تعليم فوق الرتبة",
+          "category": "A2",
+          "gross": {
+            "first_step": 2334.25,
+            "last_step": 2550.25
+          },
+          "net": {
+            "first_step": 1682.878,
+            "last_step": 1812.626
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur émérite",
+          "rank_ar": "أستاذ تعليم ثانوي مميز",
+          "category": "A2",
+          "gross": {
+            "first_step": 2404.25,
+            "last_step": 2620.25
+          },
+          "net": {
+            "first_step": 1724.929,
+            "last_step": 1854.651
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur principal",
+          "rank_ar": "أستاذ أول",
+          "category": "A1",
+          "gross": {
+            "first_step": 2473,
+            "last_step": 2749
+          },
+          "net": {
+            "first_step": 1766.227,
+            "last_step": 1931.982
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur principal hors classe",
+          "rank_ar": "أستاذ تعليم أول فوق الرتبة",
+          "category": "A1",
+          "gross": {
+            "first_step": 2548,
+            "last_step": 2824
+          },
+          "net": {
+            "first_step": 1811.261,
+            "last_step": 1977.042
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur principal émérite",
+          "rank_ar": "أستاذ أول مميز",
+          "category": "A1",
+          "gross": {
+            "first_step": 2638,
+            "last_step": 2914
+          },
+          "net": {
+            "first_step": 1865.323,
+            "last_step": 2031.104
+          },
+          "raise": 120
+        },
+        {
+          "rank": "Professeur principal émérite, classe exceptionnelle",
+          "rank_ar": "أستاذ أول مميز صنف استثنائي",
+          "category": "A1",
+          "gross": {
+            "first_step": 2758,
+            "last_step": 3034
+          },
+          "net": {
+            "first_step": 1937.388,
+            "last_step": 2103.169
+          },
+          "raise": 120
+        }
+      ],
+      "averages_2025": [
+        {
+          "category": "A2",
+          "gross": 2387.5
+        },
+        {
+          "category": "A1",
+          "gross": 3106.7
+        }
+      ],
+      "jobs": [],
+      "source": {
+        "name": "Decrees on public pay, collected by OpenFisca Tunisia; decree 63 of 30 April 2026; INS averages for 2025",
+        "url": "https://github.com/openfisca/openfisca-tunisia",
+        "licence": "Public legal texts. Only the figures are reused"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "The gross is the base pay of the rank plus its main monthly allowance. Transport, bonuses, night and duty shifts, extra hours, a post as head and family benefits are left out, so a real payslip is often higher. Say \"at least\" or \"about\".",
+        "Calculated from the decrees as collected by OpenFisca Tunisia. Its authors mark the way several raises add up as probable, not certain, and this project could not open the original gazettes.",
+        "The net is an estimate for a single person, after 12.95 % of contributions (CNRPS), income tax and the solidarity contribution.",
+        "150 dinars of the monthly allowance (decree 2015-1162) were read in other decrees that quote it, not in its own text. Checked against the 1,724 net a month that the press gave for a secondary teacher in April 2026: it is inside this range for 2025.",
+        "The hours are hours in class, from an unofficial copy of the decrees (73-126 and later ones)."
       ]
     }
   },

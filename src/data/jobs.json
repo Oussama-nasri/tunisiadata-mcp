@@ -1,0 +1,1500 @@
+{
+ "allowances_from": "2025-01-01",
+ "jobs": {
+  "primary_teacher": {
+   "extra": 90,
+   "ranks": [
+    {
+     "fr": "Professeur des écoles primaires",
+     "ar": "أستاذ المدارس الابتدائية",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1433.0
+    },
+    {
+     "fr": "Professeur hors classe",
+     "ar": "أستاذ فوق الرتبة للمدارس الابتدائية",
+     "category": "A2",
+     "base": [
+      566.25,
+      737.25
+     ],
+     "allowance": 1433.0
+    },
+    {
+     "fr": "Professeur principal",
+     "ar": "أستاذ أول للمدارس الابتدائية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1532.0
+    },
+    {
+     "fr": "Professeur principal hors classe",
+     "ar": "أستاذ أول فوق الرتبة للمدارس الابتدائية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1607.0
+    },
+    {
+     "fr": "Professeur émérite",
+     "ar": "أستاذ مميز للمدارس الابتدائية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1682.0
+    }
+   ]
+  },
+  "instructor": {
+   "extra": 90,
+   "ranks": [
+    {
+     "fr": "Maître principal",
+     "ar": "معلم أول",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1219.5
+    },
+    {
+     "fr": "Maître d’application",
+     "ar": "معلم تطبيق",
+     "category": "A3",
+     "base": [
+      451.25,
+      641.0
+     ],
+     "allowance": 1231.5
+    },
+    {
+     "fr": "Maître d’application principal",
+     "ar": "معلم تطبيق أول",
+     "category": "A2",
+     "base": [
+      548.25,
+      737.25
+     ],
+     "allowance": 1401.5
+    },
+    {
+     "fr": "Maître d’application principal hors classe",
+     "ar": "معلم تطبيق أول فوق الرتبة",
+     "category": "A2",
+     "base": [
+      566.25,
+      737.25
+     ],
+     "allowance": 1418.0
+    }
+   ]
+  },
+  "secondary_teacher": {
+   "extra": 240,
+   "ranks": [
+    {
+     "fr": "Professeur de l’enseignement secondaire",
+     "ar": "أستاذ",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1283.0
+    },
+    {
+     "fr": "Professeur hors classe",
+     "ar": "أستاذ تعليم فوق الرتبة",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1333.0
+    },
+    {
+     "fr": "Professeur émérite",
+     "ar": "أستاذ تعليم ثانوي مميز",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1403.0
+    },
+    {
+     "fr": "Professeur principal",
+     "ar": "أستاذ أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1382.0
+    },
+    {
+     "fr": "Professeur principal hors classe",
+     "ar": "أستاذ تعليم أول فوق الرتبة",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1457.0
+    },
+    {
+     "fr": "Professeur principal émérite",
+     "ar": "أستاذ أول مميز",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1547.0
+    },
+    {
+     "fr": "Professeur principal émérite, classe exceptionnelle",
+     "ar": "أستاذ أول مميز صنف استثنائي",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1667.0
+    }
+   ]
+  },
+  "supervisor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Surveillant",
+     "ar": "قيم",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1219.5
+    },
+    {
+     "fr": "Surveillant principal",
+     "ar": "قيم أول",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1433.0
+    },
+    {
+     "fr": "Surveillant principal hors classe",
+     "ar": "قيم أول فوق الرتبة",
+     "category": "A2",
+     "base": [
+      566.25,
+      737.25
+     ],
+     "allowance": 1483.0
+    },
+    {
+     "fr": "Surveillant conseiller",
+     "ar": "قيم مستشار",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 1532.0
+    },
+    {
+     "fr": "Surveillant conseiller principal",
+     "ar": "قيم مستشار أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1607.0
+    }
+   ]
+  },
+  "head_supervisor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Surveillant général",
+     "ar": "قيم عام",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1483.0
+    },
+    {
+     "fr": "Surveillant général principal",
+     "ar": "قيم عام أول",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1533.0
+    },
+    {
+     "fr": "Surveillant général en chef",
+     "ar": "قيم عام رئيس",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1532.0
+    },
+    {
+     "fr": "Surveillant général en chef principal",
+     "ar": "قيم عام رئيس أول",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1697.0
+    }
+   ]
+  },
+  "school_inspector": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Inspecteur des écoles primaires",
+     "ar": "متفقد المدارس الابتدائية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1719.0
+    },
+    {
+     "fr": "Inspecteur des collèges et lycées",
+     "ar": "متفقد المدارس الإعدادية والمعاهد الثانوية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1719.0
+    },
+    {
+     "fr": "Inspecteur principal des écoles primaires",
+     "ar": "متفقد أول للمدارس الابتدائية",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 1884.0
+    },
+    {
+     "fr": "Inspecteur principal des collèges et lycées",
+     "ar": "متفقد أول للمدارس الإعدادية والمعاهد الثانوية",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 1884.0
+    },
+    {
+     "fr": "Inspecteur général de l’éducation",
+     "ar": "متفقد عام للتربية",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 2138.0
+    }
+   ]
+  },
+  "guidance_counsellor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Conseiller en orientation",
+     "ar": "مستشار في الإعلام والتوجيه المدرسي والجامعي",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1559.0
+    },
+    {
+     "fr": "Conseiller principal en orientation",
+     "ar": "مستشار أول في الإعلام والتوجيه المدرسي والجامعي",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 1724.0
+    },
+    {
+     "fr": "Conseiller général en orientation",
+     "ar": "مستشار عام في الإعلام والتوجيه المدرسي والجامعي",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1978.0
+    }
+   ]
+  },
+  "university_teacher": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Assistant",
+     "ar": "مساعد",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2085.5
+    },
+    {
+     "fr": "Maître assistant",
+     "ar": "أستاذ مساعد",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2529.5
+    },
+    {
+     "fr": "Maître de conférences",
+     "ar": "أستاذ محاضر",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2983.5
+    },
+    {
+     "fr": "Professeur de l’enseignement supérieur",
+     "ar": "أستاذ تعليم عال",
+     "category": "A1",
+     "base": [
+      634.0,
+      887.0
+     ],
+     "allowance": 3577.5
+    }
+   ]
+  },
+  "technologist": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Technologue",
+     "ar": "تكنولوجي",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2115.0
+    },
+    {
+     "fr": "Maître technologue",
+     "ar": "أستاذ تكنولوجي مساعد",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2354.0
+    },
+    {
+     "fr": "Professeur technologue",
+     "ar": "أستاذ تكنولوجي",
+     "category": "A1",
+     "base": [
+      634.0,
+      887.0
+     ],
+     "allowance": 2686.0
+    }
+   ]
+  },
+  "doctor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Médecin de la santé publique",
+     "ar": "طبيب الصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2827.0
+    },
+    {
+     "fr": "Médecin principal",
+     "ar": "طبيب أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      657.0,
+      887.0
+     ],
+     "allowance": 3278.0
+    },
+    {
+     "fr": "Médecin major",
+     "ar": "طبيب رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      680.0,
+      887.0
+     ],
+     "allowance": 4398.0
+    }
+   ]
+  },
+  "specialist_doctor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Médecin spécialiste",
+     "ar": "طبيب مختص للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 3398.0
+    },
+    {
+     "fr": "Médecin spécialiste principal",
+     "ar": "طبيب مختص أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      657.0,
+      887.0
+     ],
+     "allowance": 3993.0
+    },
+    {
+     "fr": "Médecin spécialiste major",
+     "ar": "طبيب مختص رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      680.0,
+      887.0
+     ],
+     "allowance": 5033.0
+    }
+   ]
+  },
+  "university_doctor": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Assistant hospitalo-universitaire",
+     "ar": "مساعد استشفائي جامعي في الطب",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 3095.25
+    },
+    {
+     "fr": "Maître de conférences agrégé",
+     "ar": "أستاذ محاضر مبرز استشفائي جامعي في الطب",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 4035.0
+    },
+    {
+     "fr": "Professeur en médecine",
+     "ar": "أستاذ استشفائي جامعي في الطب",
+     "category": "A1",
+     "base": [
+      680.0,
+      887.0
+     ],
+     "allowance": 4532.0
+    }
+   ]
+  },
+  "dentist": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Médecin dentiste",
+     "ar": "طبيب أسنان للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2839.0
+    },
+    {
+     "fr": "Médecin dentiste principal",
+     "ar": "طبيب أسنان أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 3269.0
+    },
+    {
+     "fr": "Médecin dentiste major",
+     "ar": "طبيب أسنان رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 4059.0
+    }
+   ]
+  },
+  "pharmacist": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Pharmacien",
+     "ar": "صيدلي للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1949.0
+    },
+    {
+     "fr": "Pharmacien principal",
+     "ar": "صيدلي أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 2257.0
+    },
+    {
+     "fr": "Pharmacien major",
+     "ar": "صيدلي رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 2690.0
+    },
+    {
+     "fr": "Pharmacien biologiste",
+     "ar": "صيدلي بيولوجي للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 2257.0
+    },
+    {
+     "fr": "Pharmacien biologiste principal",
+     "ar": "صيدلي بيولوجي أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      645.5,
+      887.0
+     ],
+     "allowance": 2640.0
+    },
+    {
+     "fr": "Pharmacien biologiste major",
+     "ar": "صيدلي بيولوجي رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      680.0,
+      887.0
+     ],
+     "allowance": 3168.0
+    }
+   ]
+  },
+  "nurse": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Infirmier",
+     "ar": "ممرض صحة عمومية",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1030.0
+    },
+    {
+     "fr": "Infirmier major",
+     "ar": "ممرض رئيس للصحة العمومية",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1241.5
+    },
+    {
+     "fr": "Infirmier major principal",
+     "ar": "ممرض رئيس أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1701.5
+    },
+    {
+     "fr": "Infirmier général",
+     "ar": "ممرض عام للصحة العمومية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1721.5
+    }
+   ]
+  },
+  "health_assistant": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Auxiliaire de la santé publique",
+     "ar": "مساعد صحة عمومية",
+     "category": "C",
+     "base": [
+      300.75,
+      396.75
+     ],
+     "allowance": 927.75
+    }
+   ]
+  },
+  "health_technician": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Technicien supérieur",
+     "ar": "تقني سام للصحة العمومية",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1114.5
+    },
+    {
+     "fr": "Technicien supérieur principal",
+     "ar": "تقني سام أول للصحة العمومية",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1241.5
+    },
+    {
+     "fr": "Technicien supérieur major",
+     "ar": "تقني سام رئيس للصحة العمومية",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1343.5
+    },
+    {
+     "fr": "Technicien supérieur major principal",
+     "ar": "تقني سام رئيس أول للصحة العمومية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1721.5
+    },
+    {
+     "fr": "Technicien supérieur général",
+     "ar": "تقني سام عام للصحة العمومية",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1751.5
+    }
+   ]
+  },
+  "psychologist": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Psychologue",
+     "ar": "أخصائي نفساني",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1307.0
+    },
+    {
+     "fr": "Psychologue principal",
+     "ar": "أخصائي نفساني أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1396.0
+    },
+    {
+     "fr": "Psychologue en chef",
+     "ar": "أخصائي نفساني رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1468.0
+    },
+    {
+     "fr": "Psychologue général",
+     "ar": "أخصائي نفساني عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1514.0
+    }
+   ]
+  },
+  "social_worker": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Travailleur social adjoint",
+     "ar": "أخصائي اجتماعي مساعد",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1307.0
+    },
+    {
+     "fr": "Travailleur social",
+     "ar": "أخصائي اجتماعي",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1409.5
+    },
+    {
+     "fr": "Travailleur social principal",
+     "ar": "أخصائي اجتماعي أول",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1556.5
+    },
+    {
+     "fr": "Travailleur social conseiller",
+     "ar": "أخصائي اجتماعي مستشار",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1666.0
+    },
+    {
+     "fr": "Travailleur social en chef",
+     "ar": "أخصائي اجتماعي رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1706.0
+    },
+    {
+     "fr": "Travailleur social général",
+     "ar": "أخصائي اجتماعي عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1747.0
+    }
+   ]
+  },
+  "child_protection": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Délégué adjoint",
+     "ar": "مندوب مساعد لحماية الطفولة",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1241.5
+    },
+    {
+     "fr": "Délégué, 1er grade",
+     "ar": "مندوب حماية الطفولة من الرتبة الأولى",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1308.0
+    },
+    {
+     "fr": "Délégué, 2e grade",
+     "ar": "مندوب حماية الطفولة من الرتبة الثانية",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1350.0
+    },
+    {
+     "fr": "Délégué, 3e grade",
+     "ar": "مندوب حماية الطفولة من الرتبة الثالثة",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1380.0
+    }
+   ]
+  },
+  "engineer": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Ingénieur des travaux",
+     "ar": "مهندس أشغال",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1620.0
+    },
+    {
+     "fr": "Ingénieur principal",
+     "ar": "مهندس أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1968.0
+    },
+    {
+     "fr": "Ingénieur en chef",
+     "ar": "مهندس رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 2225.0
+    },
+    {
+     "fr": "Ingénieur général",
+     "ar": "مهندس عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 2583.0
+    }
+   ]
+  },
+  "architect": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Architecte",
+     "ar": "مهندس معماري",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1268.0
+    },
+    {
+     "fr": "Architecte principal",
+     "ar": "مهندس معماري أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1365.0
+    },
+    {
+     "fr": "Architecte en chef",
+     "ar": "مهندس معماري رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1491.0
+    },
+    {
+     "fr": "Architecte général",
+     "ar": "مهندس معماري عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1617.0
+    }
+   ]
+  },
+  "technician": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Agent technique",
+     "ar": "عون تقني",
+     "category": "C",
+     "base": [
+      300.75,
+      396.75
+     ],
+     "allowance": 914.5
+    },
+    {
+     "fr": "Adjoint technique",
+     "ar": "مساعد تقني",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1007.0
+    },
+    {
+     "fr": "Technicien",
+     "ar": "تقني",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1108.0
+    },
+    {
+     "fr": "Technicien principal",
+     "ar": "تقني أول",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1262.5
+    },
+    {
+     "fr": "Technicien en chef",
+     "ar": "تقني رئيس",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1321.0
+    },
+    {
+     "fr": "Technicien en chef principal",
+     "ar": "تقني رئيس أول",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1369.5
+    },
+    {
+     "fr": "Technicien général",
+     "ar": "تقني عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1428.0
+    }
+   ]
+  },
+  "it": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Technicien de laboratoire informatique",
+     "ar": "تقني مخابر الإعلامية",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1017.0
+    },
+    {
+     "fr": "Programmeur",
+     "ar": "مبرمج",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1123.0
+    },
+    {
+     "fr": "Analyste",
+     "ar": "محلل",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1324.0
+    },
+    {
+     "fr": "Analyste central",
+     "ar": "محلل مركزي",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1429.0
+    },
+    {
+     "fr": "Analyste en chef",
+     "ar": "محلل رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1564.0
+    },
+    {
+     "fr": "Analyste général",
+     "ar": "محلل عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1699.0
+    }
+   ]
+  },
+  "court_clerk": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Huissier de tribunal",
+     "ar": "عدل منفذ بالمحاكم",
+     "category": "D",
+     "base": [
+      270.75,
+      342.75
+     ],
+     "allowance": 916.75
+    },
+    {
+     "fr": "Greffier adjoint",
+     "ar": "كاتب محكمة مساعد",
+     "category": "C",
+     "base": [
+      300.75,
+      396.75
+     ],
+     "allowance": 934.5
+    },
+    {
+     "fr": "Greffier",
+     "ar": "كاتب محكمة",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1065.0
+    },
+    {
+     "fr": "Greffier principal",
+     "ar": "كاتب محكمة أول",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1163.5
+    },
+    {
+     "fr": "Administrateur du greffe",
+     "ar": "متصرف لكتابة المحاكم",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1304.5
+    },
+    {
+     "fr": "Administrateur conseiller du greffe",
+     "ar": "متصرف مستشار لكتابة المحاكم",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1405.5
+    },
+    {
+     "fr": "Administrateur en chef du greffe",
+     "ar": "متصرف رئيس لكتابة المحاكم",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1454.5
+    },
+    {
+     "fr": "Administrateur général du greffe",
+     "ar": "متصرف عام لكتابة المحاكم",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1503.5
+    }
+   ]
+  },
+  "labour_inspector": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Inspecteur du travail",
+     "ar": "متفقد الشغل والمصالحة",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1437.0
+    },
+    {
+     "fr": "Inspecteur central du travail",
+     "ar": "متفقد مركزي للشغل والمصالحة",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1572.0
+    },
+    {
+     "fr": "Inspecteur en chef du travail",
+     "ar": "متفقد رئيس للشغل والمصالحة",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1622.0
+    },
+    {
+     "fr": "Inspecteur général du travail",
+     "ar": "متفقد عام للشغل والمصالحة",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1673.0
+    }
+   ]
+  },
+  "treasury_bailiff": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Huissier du trésor",
+     "ar": "عدل خزينة",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1144.5
+    },
+    {
+     "fr": "Huissier principal du trésor",
+     "ar": "عدل خزينة أول",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1291.5
+    },
+    {
+     "fr": "Huissier central du trésor",
+     "ar": "عدل خزينة مركزي",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1430.0
+    },
+    {
+     "fr": "Huissier en chef du trésor",
+     "ar": "عدل خزينة رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1509.0
+    },
+    {
+     "fr": "Huissier général du trésor",
+     "ar": "عدل خزينة عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1589.5
+    }
+   ]
+  },
+  "librarian": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Agent d’accueil",
+     "ar": "عون استقبال بالمكتبات",
+     "category": "D",
+     "base": [
+      270.75,
+      342.75
+     ],
+     "allowance": 1031.25
+    },
+    {
+     "fr": "Commis de bibliothèque",
+     "ar": "عون مكتبات",
+     "category": "C",
+     "base": [
+      300.75,
+      396.75
+     ],
+     "allowance": 1052.0
+    },
+    {
+     "fr": "Aide-bibliothécaire",
+     "ar": "مساعد مكتبي مساعد موثق",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1157.5
+    },
+    {
+     "fr": "Bibliothécaire adjoint",
+     "ar": "مكتبي مساعد موثق مساعد",
+     "category": "A3",
+     "base": [
+      443.0,
+      641.0
+     ],
+     "allowance": 1260.0
+    },
+    {
+     "fr": "Bibliothécaire",
+     "ar": "مكتبي موثق",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1407.0
+    },
+    {
+     "fr": "Conservateur",
+     "ar": "محافظ مكتبات",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1545.5
+    },
+    {
+     "fr": "Conservateur en chef",
+     "ar": "محافظ مكتبات رئيس",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1624.5
+    },
+    {
+     "fr": "Conservateur général",
+     "ar": "محافظ مكتبات عام",
+     "category": "A1",
+     "base": [
+      714.5,
+      887.0
+     ],
+     "allowance": 1705.0
+    }
+   ]
+  },
+  "preacher": {
+   "extra": 0,
+   "ranks": [
+    {
+     "fr": "Initiateur",
+     "ar": "مرشد",
+     "category": "B",
+     "base": [
+      360.25,
+      492.25
+     ],
+     "allowance": 1142.0
+    },
+    {
+     "fr": "Initiateur d’application",
+     "ar": "مرشد تطبيق",
+     "category": "A3",
+     "base": [
+      451.25,
+      641.0
+     ],
+     "allowance": 1231.5
+    },
+    {
+     "fr": "Initiateur d’application principal",
+     "ar": "مرشد تطبيق أول",
+     "category": "A2",
+     "base": [
+      548.25,
+      737.25
+     ],
+     "allowance": 1401.5
+    },
+    {
+     "fr": "Prédicateur",
+     "ar": "واعظ",
+     "category": "A2",
+     "base": [
+      521.25,
+      737.25
+     ],
+     "allowance": 1433.0
+    },
+    {
+     "fr": "Prédicateur principal",
+     "ar": "واعظ أول",
+     "category": "A1",
+     "base": [
+      611.0,
+      887.0
+     ],
+     "allowance": 1532.0
+    },
+    {
+     "fr": "Prédicateur principal hors classe",
+     "ar": "واعظ أول فوق الرتبة",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1607.0
+    },
+    {
+     "fr": "Prédicateur principal émérite",
+     "ar": "واعظ أول مميز",
+     "category": "A1",
+     "base": [
+      668.5,
+      887.0
+     ],
+     "allowance": 1697.0
+    }
+   ]
+  }
+ }
+}

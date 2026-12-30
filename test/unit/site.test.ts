@@ -40,13 +40,14 @@ import { input as car } from '../../src/tools/car.ts';
 import { input as places } from '../../src/tools/places.ts';
 import { input as prayer } from '../../src/tools/prayer.ts';
 import { input as salary } from '../../src/tools/salary.ts';
+import { input as jobs } from '../../src/tools/jobs.ts';
 import { input as trains } from '../../src/tools/trains.ts';
 import { input as weather } from '../../src/tools/weather.ts';
 
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(108);
+  expect(addresses).toHaveLength(111);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -75,7 +76,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -138,6 +139,9 @@ test('draws hostile, empty and overnight answers safely', () => {
   for (const lang of languages) expect(draw('customs', border, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const charged = { fees: [{ ...examples.banks.answer.fees[0], not_declared: [evil], rank: { cheaper: evil, same: 0, dearer: 1, lowest: 1, highest: 2 }, banks: [{ id: 'x', name: evil, name_ar: evil, fee: null, text: evil }, { id: 'y', name: evil, name_ar: evil, fee: 1.5 }] }] };
   for (const lang of languages) expect(draw('banks', charged, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
+  const rank = { ...examples.jobs.answer.ranks[0], rank: evil, rank_ar: evil };
+  const listed = { ...examples.jobs.answer, job: null, hours: null, ranks: [], averages_2025: [], jobs: [{ id: 'x', name: evil, name_ar: evil, gross: null, net: null }, { id: 'nurse', name: evil, name_ar: evil, gross: { start: 1, top: 2 }, net: { start: 1, top: 2 } }] };
+  for (const answer of [{ ...examples.jobs.answer, ranks: [rank], averages_2025: [{ category: evil, gross: 1 }] }, { ...examples.jobs.answer, ranks: [], hours: null }, listed]) for (const lang of languages) expect(draw('jobs', answer, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const helped = { ...examples.student.answer, office: { ...examples.student.answer.office, name: evil, name_ar: evil, phone: evil } };
   for (const lang of languages) expect(draw('student', helped, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const [chosen] = examples.trip.answer.options;

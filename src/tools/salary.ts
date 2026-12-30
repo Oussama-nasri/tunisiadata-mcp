@@ -42,11 +42,11 @@ const output = z.object({
   ...provenance,
 });
 
-const round = (value: number) => Math.round(value * 1000) / 1000; // a dinar has 1000 millimes
+export const round = (value: number) => Math.round(value * 1000) / 1000; // a dinar has 1000 millimes
 
-export function payslip(gross: number, payments: number, family: number, solidarityRate: number) {
+export function payslip(gross: number, payments: number, family: number, solidarityRate: number, socialRate = socialSecurity) {
   const yearlyGross = gross * payments;
-  const social = yearlyGross * socialSecurity;
+  const social = yearlyGross * socialRate;
   const expenses = Math.min((yearlyGross - social) * 0.1, 2_000);
   // The code counts part of a dinar as a whole one. Rounding first keeps 5000.0000001 from becoming 5001.
   const taxable = Math.ceil(round(Math.max(0, yearlyGross - social - expenses - family)));
@@ -81,7 +81,7 @@ export function registerSalary(server: McpServer, deps: Deps) {
       const slip = payslip(gross, payments_per_year, head_of_family ? familyDeduction(kids) : 0, rules.solidarity);
       const month = (value: number) => round(value / payments_per_year);
 
-      const notes = ['An estimate for a private-sector employee under CNSS. It leaves out untaxed allowances, company insurance, loans and other personal deductions, so a payslip can differ. Civil servants (CNRPS) pay other rates.'];
+      const notes = ['An estimate for a private-sector employee under CNSS. It leaves out untaxed allowances, company insurance, loans and other personal deductions, so a payslip can differ. Civil servants (CNRPS) pay other rates: for a public job, use tunisia_job_salary.'];
       if (!head_of_family && kids.children + kids.students + kids.disabled_children > 0) notes.push('The children were not counted: only the head of the family gets that deduction. Ask whether that is this person.');
       if (kids.children + kids.students > 4) notes.push('Only four children count, apart from disabled children.');
       if (year === 2026) notes.push('From 1 January 2027 the solidarity contribution goes from 0.5 % to 1 %, so the same gross gives slightly less.');
