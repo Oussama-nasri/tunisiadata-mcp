@@ -122,10 +122,13 @@ function jobs(answer, lang, t) {
     const named = (/** @type {any} */ job) => esc(d.jbJobs[/** @type {keyof typeof d.jbJobs} */ (job.id)] ?? job.name);
     const known = answer.jobs.filter((/** @type {any} */ job) => job.gross);
     const floors = answer.jobs.filter((/** @type {any} */ job) => job.private_minimum).sort((/** @type {any} */ a, /** @type {any} */ b) => b.private_minimum.gross.start - a.private_minimum.gross.start);
-    const rest = answer.jobs.filter((/** @type {any} */ job) => !job.gross && !job.private_minimum);
+    const rest = answer.jobs.filter((/** @type {any} */ job) => !job.gross && !job.private_minimum && !job.market);
+    const priced = answer.jobs.filter((/** @type {any} */ job) => job.market && (job.market.highest || job.sector === 'private')).sort((/** @type {any} */ a, /** @type {any} */ b) => (b.market.highest ?? 0) - (a.market.highest ?? 0));
     return `<p class="line"><b>${esc(d.jbPublic)}</b></p><p class="line"><small>${esc(d.jbLeft)}</small></p><div class="wide">${table([d.jbJob, d.jbFrom, d.jbTo], known.map((/** @type {any} */ job) => `<tr><td>${named(job)}</td>${cell(job.gross.start, job.net.start)}${cell(job.gross.top, job.net.top)}</tr>`).join(''), 'compare')}</div>
   <p class="line"><b>${esc(d.jbPrivate)}</b></p><p class="line"><small>${esc(d.jbPrivateLeft)}</small></p>
   <div class="wide">${table([d.jbJob, d.jbFrom, d.jbTo], floors.map((/** @type {any} */ job) => `<tr><td>${named(job)}</td>${cell(job.private_minimum.gross.start, job.private_minimum.net.start)}${cell(job.private_minimum.gross.top, job.private_minimum.net.top)}</tr>`).join(''), 'compare')}</div>
+  <p class="line"><b>${esc(d.jbMarket)}</b></p><p class="line"><small>${esc(d.jbMarketLeft)}</small></p>
+  <div class="wide">${table([d.jbJob, d.jbLowest, d.jbExperienced, d.jbHighest], priced.map((/** @type {any} */ job) => `<tr><td>${named(job)}<br><small>${job.market.highest ? esc(d.jbPay[/** @type {keyof typeof d.jbPay} */ (job.market.pay)]) : `${esc(d.jbMedianAsked)} ${money(job.market.median_asked)}`}</small></td><td><b>${job.market.lowest === null ? '–' : money(job.market.lowest)}</b></td><td>${job.market.experienced ? `<b>${money(job.market.experienced.low)}</b><br><small>${ltr(`– ${esc(number(lang, job.market.experienced.high, 0))}`)}</small>` : '–'}</td><td><b>${job.market.highest === null ? '–' : money(job.market.highest)}</b></td></tr>`).join(''), 'compare')}</div>
   <p class="line"><small>${esc(d.jbUnpaid)}: ${rest.map(named).join(' · ')}</small></p>`;
   }
   const { hours } = answer;
@@ -134,13 +137,32 @@ function jobs(answer, lang, t) {
   if (hours?.after_20_years) about.push([d.jbAfter, ltr(`${esc(hours.after_20_years)} · ${esc(hours.after_25_years)}`)]);
   for (const one of answer.averages_2025) about.push([`${d.jbAverage} ${one.category}`, dinars(lang, one.gross)]);
   const local = lang === 'en' ? '' : `_${lang}`;
-  const only = !answer.ranks.length && (answer.private.length || answer.survey_2022.length);
+  const only = !answer.ranks.length && (answer.private.length || answer.survey_2022.length || (answer.market && !answer.averages_2025.length && !hours));
   const firms = answer.private.map((/** @type {any} */ one) => {
     const plus = [...new Set(one.levels.map((/** @type {any} */ level) => level.allowances).filter(Boolean))];
     return `<p class="line"><b>${esc(one[`sector${local}`])}</b><br><small>${esc(d.jbTable)} ${esc(day(lang, one.table_since))}${one.weekly_hours ? ` · ${ltr(esc(one.weekly_hours))} ${esc(d.jbHours)}` : ''}${plus.length ? ` · + ${plus.map((/** @type {any} */ value) => money(value)).join(' / ')} ${esc(d.jbPlus)}` : ''}</small></p>
   <div class="wide">${table([d.jbLevel, d.jbFirst, d.jbLast], one.levels.map((/** @type {any} */ level) => `<tr><td><span dir="auto">${esc(lang === 'ar' ? level.level_ar : level.level)}</span>${level.minimum_wage_applies ? `<br><small>${esc(d.jbSmig)}</small>` : ''}</td>${cell(level.base.first_step, level.net.first_step)}${cell(level.base.last_step, level.net.last_step)}</tr>`).join(''), 'compare')}</div>`;
   });
-  const inFirms = `${firms.length ? `<p class="line"><b>${esc(d.jbPrivate)}</b></p><p class="line"><small>${esc(d.jbPrivateLeft)}</small></p>${firms.join('')}` : ''}
+  /** @param {any} one */
+  const between = (one) => (one ? ltr(`${esc(number(lang, one.low, 0))}${one.high === null ? '' : ` – ${esc(number(lang, one.high, 0))}`}`) + (one.high === null ? ` ${esc(d.jbMore)}` : '') : '–');
+  /** @param {number} value */
+  const roughly = (value) => ltr(`${esc(number(lang, value, 0))} TND`);
+  /** @param {any} market */
+  const onMarket = (market) => {
+    const { asked } = market;
+    const pay = d.jbPay[/** @type {keyof typeof d.jbPay} */ (market.pay)];
+    /** @type {[string, string][]} */
+    const lines = [];
+    if (market.lowest !== null) lines.push([`${d.jbLowest} (${pay})`, roughly(market.lowest)]);
+    if (market.experienced) lines.push([`${d.jbExperienced} (${pay})`, between(market.experienced)]);
+    if (market.highest !== null) lines.push([`${d.jbHighest} (${pay})`, roughly(market.highest)]);
+    if (asked) lines.push([`${d.jbMedianAsked}: ${asked[`who${local}`]}`, roughly(asked.median)]);
+    if (asked) lines.push([d.jbHalf, between({ low: asked.quarter, high: asked.three_quarters })]);
+    if (asked?.by_experience) lines.push([d.jbYears, ltr([asked.by_experience.under_1_year, asked.by_experience.from_1_to_5, asked.by_experience.over_5].map((value) => esc(number(lang, value, 0))).join(' · '))]);
+    return `<p class="line"><b>${esc(d.jbMarket)}</b></p><p class="line"><small>${esc(d.jbMarketLeft)}</small></p>${facts(lines)}
+  ${market.ranges.map((/** @type {any} */ one) => `<p class="line"><b>${esc(one[`role${local}`])}</b> <small>${esc(pay)}</small></p>${facts([[d.jbStarting, between(one.starting)], [d.jbExperienced, between(one.experienced)], [d.jbSenior, between(one.senior)]])}`).join('')}`;
+  };
+  const inFirms = `${answer.market ? onMarket(answer.market) : ''}${firms.length ? `<p class="line"><b>${esc(d.jbPrivate)}</b></p><p class="line"><small>${esc(d.jbPrivateLeft)}</small></p>${firms.join('')}` : ''}
   ${only && !firms.length ? `<p class="line"><b>${esc(d.jbNoTable)}</b></p>${facts([[d.jbFloor, dinars(lang, answer.minimum_wage.hours_48)]])}` : ''}
   ${answer.survey_2022.length ? `<p class="line"><b>${esc(d.jbSurvey)}</b></p><p class="line"><small>${esc(d.jbSurveyLeft)}</small></p><div class="wide">${table(['', d.jbAverageOne, d.jbMedian], answer.survey_2022.map((/** @type {any} */ one) => `<tr><td>${esc(one[`group${local}`])}</td><td><b>${money(one.average)}</b></td><td><b>${money(one.median)}</b></td></tr>`).join(''), 'compare')}</div>` : ''}`;
   if (only) return inFirms;

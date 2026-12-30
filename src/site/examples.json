@@ -4024,15 +4024,16 @@
           "median": 1159
         }
       ],
+      "market": null,
       "minimum_wage": {
         "hours_48": 582.4,
         "hours_40": 493.304
       },
       "jobs": [],
       "source": {
-        "name": "Decrees on public pay, collected by OpenFisca Tunisia; decree 63 of 30 April 2026; INS averages for 2025; for private firms, collective agreements in the official gazette (JORT)",
+        "name": "Decrees on public pay, collected by OpenFisca Tunisia; decree 63 of 30 April 2026; INS averages for 2025; for private firms, collective agreements in the official gazette (JORT) and market examples of Tanitjobs.com",
         "url": "https://github.com/openfisca/openfisca-tunisia",
-        "licence": "Public legal texts. Only the figures are reused"
+        "licence": "Public legal texts, INS and Tanitjobs.com. Only the figures are reused"
       },
       "freshness": "calculated",
       "notes": [

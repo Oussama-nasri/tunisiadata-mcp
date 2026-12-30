@@ -1,0 +1,243 @@
+{
+  "sources": {
+    "612": {"url": "https://www.tanitjobs.com/blog/612/salaire-responsable-ressources-humaines-tunisie-2026/", "updated": "2026-12-15", "pay": "net"},
+    "646": {"url": "https://www.tanitjobs.com/blog/646/salaires-banque-finance-tunis-grille-complete/", "updated": "2026-12-01", "pay": "net"},
+    "647": {"url": "https://www.tanitjobs.com/blog/647/salaires-sante-tunisie-medecin-infirmier-pharmacien/", "updated": "2026-11-18", "pay": "unknown"},
+    "651": {"url": "https://www.tanitjobs.com/blog/651/architecte-tunisie-carriere-salaires-debouches/", "updated": "2026-12-28", "pay": "net"},
+    "652": {"url": "https://www.tanitjobs.com/blog/652/emploi-marketing-digital-tunisie-metiers-salaires/", "updated": "2026-11-27", "pay": "net"},
+    "664": {"url": "https://www.tanitjobs.com/blog/664/emploi-informatique-developpeur-tunisie-metiers-salaires-recrutement/", "updated": "2026-11-25", "pay": "gross"},
+    "675": {"url": "https://www.tanitjobs.com/blog/675/salaires-tunisie-2026-guide-complet-secteur-metier/", "updated": "2026-10-29", "pay": "unknown"},
+    "995": {"url": "https://www.tanitjobs.com/blog/995/salaires-tunisie-2026-guide-complet-secteur-metier/", "updated": "2026-12-24", "pay": "unknown"},
+    "1002": {"url": "https://www.tanitjobs.com/blog/1002/emploi-technicien-ouvrier-qualifie-production-tunisie-2026/", "updated": "2026-12-24", "pay": "net"},
+    "1005": {"url": "https://www.tanitjobs.com/blog/1005/emploi-assistant-secretaire-office-manager-tunisie-2026/", "updated": "2026-12-24", "pay": "net"},
+    "1013": {"url": "https://www.tanitjobs.com/blog/1013/emploi-ingenieur-petrole-geologie-etap-tunisie-2026/", "updated": "2026-12-24", "pay": "net"},
+    "1016": {"url": "https://www.tanitjobs.com/blog/1016/emploi-ingenieur-textile-confection-mode-tunisie-2026/", "updated": "2026-12-24", "pay": "net"},
+    "1021": {"url": "https://www.tanitjobs.com/blog/1021/emploi-ingenieur-mecatronique-robotique-iot-tunisie-2026/", "updated": "2026-12-29", "pay": "net"},
+    "1035": {"url": "https://www.tanitjobs.com/blog/1035/guide-salaires-ingenieurs-tunisie-2026-secteur-region/", "updated": "2026-12-24", "pay": "net"},
+    "1044": {"url": "https://www.tanitjobs.com/blog/1044/emploi-comptable-daf-controleur-gestion-finance-tunisie-2026/", "updated": "2026-12-29", "pay": "net"},
+    "1047": {"url": "https://www.tanitjobs.com/blog/1047/emploi-juriste-avocat-droit-entreprise-compliance-tunisie-2026/", "updated": "2026-12-27", "pay": "net"},
+    "1080": {"url": "https://www.tanitjobs.com/blog/1080/demand-planning-wms-logistique-ecommerce-supply-chain-tunisie-2026/", "updated": "2026-12-24", "pay": "net"},
+    "1093": {"url": "https://www.tanitjobs.com/blog/1093/designer-ux-ui-figma-design-system-ux-research-portfolio-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1097": {"url": "https://www.tanitjobs.com/blog/1097/emploi-ingenieur-environnement-eau-assainissement-dechets-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1112": {"url": "https://www.tanitjobs.com/blog/1112/chauffeur-poids-lourd-livreur-permis-transport-international-independant-tunisie-2026/", "updated": "2026-12-30", "pay": "net"},
+    "1123": {"url": "https://www.tanitjobs.com/blog/1123/emploi-magasinier-cariste-preparateur-commandes-entrepot-logistique-tunisie-2026/", "updated": "2026-12-30", "pay": "net"},
+    "1131": {"url": "https://www.tanitjobs.com/blog/1131/emploi-ingenieur-mines-carrieres-ciment-materiaux-construction-geologue-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1136": {"url": "https://www.tanitjobs.com/blog/1136/agriculture-moderne-agritech-irrigation-serres-elevage-agronome-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1141": {"url": "https://www.tanitjobs.com/blog/1141/emploi-soudeur-chaudronnier-usineur-cnc-mecanique-precision-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1154": {"url": "https://www.tanitjobs.com/blog/1154/emploi-chimie-operateur-technicien-ingenieur-procedes-recyclage-tunisie-2026/", "updated": "2026-12-23", "pay": "net"},
+    "1173": {"url": "https://www.tanitjobs.com/blog/1173/laboratoire-analyses-medicales-ville-preleveur-technicien-biologiste-carriere-tunisie/", "updated": "2026-12-23", "pay": "net"},
+    "1215": {"url": "https://www.tanitjobs.com/blog/1215/metiers-reseaux-electriques-monteur-lignes-technicien-poste-ingenieur-reseau/", "updated": "2026-12-24", "pay": "net"}
+  },
+  "asked": {
+    "developer": {"en": "developers", "fr": "développeur", "ar": "المطورون", "quarter": 800, "median": 1000, "three_quarters": 1500, "by_experience": [1000, 1500, 2300], "source": "675"},
+    "engineer": {"en": "engineers of all kinds", "fr": "ingénieur toutes spécialités", "ar": "المهندسون من كل الاختصاصات", "quarter": 1000, "median": 1300, "three_quarters": 1700, "by_experience": [1200, 1500, 2000], "source": "675"},
+    "data": {"en": "data analysts and data scientists", "fr": "data analyst, data scientist", "ar": "محللو وعلماء البيانات", "quarter": 1000, "median": 1200, "three_quarters": 1600, "by_experience": [1200, 1600, 2000], "source": "675"},
+    "project": {"en": "project managers", "fr": "chef de projet", "ar": "رؤساء المشاريع", "quarter": 1700, "median": 2500, "three_quarters": 3500, "by_experience": null, "source": "675"},
+    "architect": {"en": "architects", "fr": "architecte", "ar": "المهندسون المعماريون", "quarter": 800, "median": 1000, "three_quarters": 1400, "by_experience": null, "source": "675"},
+    "legal": {"en": "legal officers", "fr": "juriste", "ar": "المستشارون القانونيون", "quarter": 800, "median": 1000, "three_quarters": 1200, "by_experience": null, "source": "675"},
+    "hr": {"en": "human resources and recruitment", "fr": "ressources humaines, recrutement", "ar": "الموارد البشرية والانتداب", "quarter": 900, "median": 1200, "three_quarters": 1800, "by_experience": [800, 1200, 2000], "source": "675"},
+    "finance": {"en": "audit, finance and management control", "fr": "audit, finance, contrôle de gestion", "ar": "التدقيق والمالية ومراقبة التصرف", "quarter": 800, "median": 1000, "three_quarters": 1400, "by_experience": [800, 1000, 2000], "source": "675"},
+    "marketing": {"en": "marketing and community management", "fr": "marketing, community management", "ar": "التسويق وإدارة الصفحات", "quarter": 800, "median": 1000, "three_quarters": 1300, "by_experience": [800, 1000, 1800], "source": "675"},
+    "designer": {"en": "designers and graphic designers", "fr": "designer, graphiste", "ar": "المصممون", "quarter": 700, "median": 900, "three_quarters": 1200, "by_experience": null, "source": "675"},
+    "logistics": {"en": "logistics and supply chain", "fr": "logistique, supply chain", "ar": "اللوجستيك وسلسلة التزويد", "quarter": 800, "median": 1100, "three_quarters": 1700, "by_experience": [800, 1100, 2000], "source": "675"},
+    "technician": {"en": "technicians of all kinds", "fr": "technicien toutes spécialités", "ar": "التقنيون من كل الاختصاصات", "quarter": 750, "median": 900, "three_quarters": 1000, "by_experience": [800, 1000, 1300], "source": "675"},
+    "driver": {"en": "drivers", "fr": "chauffeur", "ar": "السائقون", "quarter": 800, "median": 900, "three_quarters": 1000, "by_experience": [800, 850, 900], "source": "675"},
+    "restaurant": {"en": "waiters and cooks", "fr": "serveur, cuisinier", "ar": "الندل والطباخون", "quarter": 800, "median": 900, "three_quarters": 1100, "by_experience": null, "source": "675"},
+    "accountant": {"en": "accountants", "fr": "comptable", "ar": "المحاسبون", "quarter": 700, "median": 800, "three_quarters": 1100, "by_experience": [700, 1000, 1500], "source": "675"},
+    "call": {"en": "call centre agents", "fr": "téléconseiller, téléopérateur", "ar": "أعوان مراكز النداء", "quarter": 700, "median": 800, "three_quarters": 1000, "by_experience": [800, 1000, 1000], "source": "675"},
+    "nurse": {"en": "nurses", "fr": "infirmier, infirmière", "ar": "الممرضون", "quarter": 600, "median": 800, "three_quarters": 1000, "by_experience": null, "source": "675"},
+    "worker": {"en": "factory workers and operators", "fr": "ouvrier, opérateur de production", "ar": "العمال وأعوان الإنتاج", "quarter": 700, "median": 800, "three_quarters": 1000, "by_experience": null, "source": "675"},
+    "secretary": {"en": "assistants and secretaries", "fr": "assistant, secrétaire", "ar": "المساعدون والسكرتارية", "quarter": 600, "median": 800, "three_quarters": 900, "by_experience": [700, 800, 1000], "source": "675"},
+    "cashier": {"en": "cashiers", "fr": "caissier, caissière", "ar": "القابضون", "quarter": 600, "median": 700, "three_quarters": 850, "by_experience": null, "source": "675"},
+    "it": {"en": "the whole IT sector", "fr": "tout le secteur informatique", "ar": "كامل قطاع الإعلامية", "quarter": 800, "median": 1200, "three_quarters": 1500, "by_experience": null, "source": "675"},
+    "bank": {"en": "the whole banking sector", "fr": "tout le secteur bancaire", "ar": "كامل القطاع البنكي", "quarter": 750, "median": 900, "three_quarters": 1200, "by_experience": null, "source": "675"},
+    "insurance": {"en": "the whole insurance sector", "fr": "tout le secteur des assurances", "ar": "كامل قطاع التأمين", "quarter": 800, "median": 1000, "three_quarters": 1200, "by_experience": null, "source": "675"},
+    "care": {"en": "care assistants", "fr": "aides-soignants", "ar": "مساعدو الممرضين", "quarter": 600, "median": 700, "three_quarters": 800, "by_experience": null, "source": "647"}
+  },
+  "jobs": {
+    "developer": { "asked": "developer", "ranges": [
+      {"en": "Web developer", "fr": "Développeur web (front-end / back-end)", "ar": "مطور ويب", "levels": [[1200, 1800], [1800, 3200], [3200, 5500]], "source": "664"},
+      {"en": "Full stack developer", "fr": "Développeur full stack", "ar": "مطور شامل", "levels": [[1400, 2200], [2200, 4000], [4000, 7000]], "source": "664"},
+      {"en": "Mobile app developer", "fr": "Développeur mobile (Flutter / React Native)", "ar": "مطور تطبيقات الهاتف", "levels": [[1500, 2300], [2300, 4200], [4200, 7500]], "source": "664"}
+    ] },
+    "ai_engineer": { "asked": "data", "ranges": [
+      {"en": "AI or machine learning engineer", "fr": "Ingénieur IA / machine learning", "ar": "مهندس ذكاء اصطناعي", "levels": [[1800, 3000], [3000, 6000], [6000, 12000]], "source": "664"}
+    ] },
+    "data_scientist": { "asked": "data", "ranges": [
+      {"en": "Data engineer or data scientist", "fr": "Data engineer / data scientist", "ar": "مهندس أو عالم بيانات", "levels": [[1500, 2500], [2500, 5000], [5000, 9000]], "source": "664"},
+      {"en": "Data analyst", "fr": "Data analyst / BI", "ar": "محلل بيانات", "levels": [[1300, 2000], [2000, 3800], [3800, 6500]], "source": "664"}
+    ] },
+    "devops_engineer": { "asked": "it", "ranges": [
+      {"en": "DevOps or cloud engineer", "fr": "Ingénieur DevOps / cloud", "ar": "مهندس ديف أوبس أو سحابة", "levels": [[1800, 2800], [2800, 5500], [5500, 10000]], "source": "664"}
+    ] },
+    "cybersecurity_engineer": { "asked": "it", "ranges": [
+      {"en": "Cybersecurity engineer", "fr": "Ingénieur cybersécurité", "ar": "مهندس أمن سيبراني", "levels": [[1600, 2500], [2500, 5000], [5000, 9000]], "source": "664"}
+    ] },
+    "software_architect": { "asked": "it", "ranges": [
+      {"en": "Software or cloud architect", "fr": "Architecte logiciel / cloud", "ar": "معماري برمجيات", "levels": [null, [4000, 7000], [7000, 14000]], "source": "664"}
+    ] },
+    "software_tester": { "asked": "it", "ranges": [
+      {"en": "Software tester", "fr": "Ingénieur QA / testeur", "ar": "مختبر برمجيات", "levels": [[1200, 1800], [1800, 3200], [3200, 5000]], "source": "664"}
+    ] },
+    "it_support": { "asked": "it", "ranges": [
+      {"en": "IT support technician", "fr": "Technicien support / helpdesk", "ar": "تقني دعم إعلامي", "levels": [[900, 1300], [1300, 2000], [2000, 3200]], "source": "664"}
+    ] },
+    "it_project_manager": { "asked": "project", "ranges": [
+      {"en": "IT project manager or Scrum Master", "fr": "Chef de projet IT / Scrum Master", "ar": "رئيس مشروع إعلامي", "levels": [[1500, 2200], [2200, 4500], [4500, 8000]], "source": "664"}
+    ] },
+    "engineer": { "asked": "engineer", "ranges": [] },
+    "chemical_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Process or production engineer in chemistry", "fr": "Ingénieur procédés / production", "ar": "مهندس عمليات أو إنتاج كيميائي", "levels": [[1500, 2200], [2200, 4000], [4000, 7500]], "source": "1154"}
+    ] },
+    "civil_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Structural engineer", "fr": "Ingénieur structures", "ar": "مهندس هياكل", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "1035"},
+      {"en": "Roads and networks engineer", "fr": "Ingénieur VRD (voirie et réseaux divers)", "ar": "مهندس طرقات وشبكات", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "1035"},
+      {"en": "Site manager", "fr": "Conducteur de travaux (bâtiment, travaux publics)", "ar": "مسير أشغال", "levels": [[800, 1500], [1500, 4000], [4000, 9500]], "source": "1035"},
+      {"en": "Building project manager", "fr": "Chef de projet BTP", "ar": "رئيس مشروع بناء", "levels": [[1000, 1900], [1900, 5000], [5000, 12000]], "source": "1035"}
+    ] },
+    "mechanical_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Design engineer", "fr": "Ingénieur conception / CAO", "ar": "مهندس تصميم", "levels": [[900, 1700], [1700, 4200], [4200, 10000]], "source": "1035"},
+      {"en": "Maintenance engineer", "fr": "Ingénieur maintenance / méthodes", "ar": "مهندس صيانة", "levels": [[1000, 1800], [1800, 4200], [4200, 9000]], "source": "1035"},
+      {"en": "Mechatronics engineer", "fr": "Ingénieur mécatronique", "ar": "مهندس ميكاترونيك", "levels": [[1000, 1900], [1900, 4800], [4800, 11000]], "source": "1035"}
+    ] },
+    "electrical_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Industrial electricity engineer", "fr": "Ingénieur électricité industrielle (BT / HT)", "ar": "مهندس كهرباء صناعية", "levels": [[900, 1700], [1700, 4200], [4200, 9500]], "source": "1035"},
+      {"en": "Automation engineer", "fr": "Ingénieur automatisme", "ar": "مهندس آلية", "levels": [[1000, 1800], [1800, 4500], [4500, 10000]], "source": "1035"},
+      {"en": "Power grid engineer", "fr": "Ingénieur réseau / études", "ar": "مهندس شبكات كهربائية", "levels": [[1200, 2000], [2000, 4000], [4000, 7000]], "source": "1215"}
+    ] },
+    "electronics_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Embedded software engineer", "fr": "Ingénieur logiciel embarqué / firmware", "ar": "مهندس برمجيات مدمجة", "levels": [[1000, 1800], [1800, 4800], [4800, 10500]], "source": "1021"},
+      {"en": "Connected devices engineer", "fr": "Ingénieur IoT / edge", "ar": "مهندس أجهزة متصلة", "levels": [[1000, 1800], [1800, 4800], [4800, 10500]], "source": "1021"},
+      {"en": "Robotics engineer", "fr": "Ingénieur robotique", "ar": "مهندس روبوتيك", "levels": [[1100, 2000], [2000, 5000], [5000, 12000]], "source": "1021"}
+    ] },
+    "industrial_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Methods engineer", "fr": "Ingénieur méthodes / industrialisation", "ar": "مهندس طرق", "levels": [[900, 1700], [1700, 4000], [4000, 9000]], "source": "1035"},
+      {"en": "Production engineer", "fr": "Ingénieur production / process", "ar": "مهندس إنتاج", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "1035"}
+    ] },
+    "quality_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Quality engineer", "fr": "Ingénieur qualité produit / process", "ar": "مهندس جودة", "levels": [[900, 1600], [1600, 4000], [4000, 9500]], "source": "1035"},
+      {"en": "Health and safety engineer", "fr": "Ingénieur HSE industriel", "ar": "مهندس صحة وسلامة", "levels": [[900, 1700], [1700, 4200], [4200, 9500]], "source": "1035"},
+      {"en": "Quality and safety manager", "fr": "Responsable QHSE (système intégré)", "ar": "مسؤول جودة وسلامة", "levels": [[1100, 2000], [2000, 5000], [5000, 12000]], "source": "1035"}
+    ] },
+    "energy_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Solar engineer", "fr": "Ingénieur études solaire photovoltaïque", "ar": "مهندس طاقة شمسية", "levels": [[1000, 1900], [1900, 4800], [4800, 11000]], "source": "1035"},
+      {"en": "Wind power engineer", "fr": "Ingénieur éolien", "ar": "مهندس طاقة الرياح", "levels": [[1000, 1900], [1900, 5000], [5000, 12000]], "source": "1035"},
+      {"en": "Energy saving engineer", "fr": "Ingénieur efficacité et audit énergétique", "ar": "مهندس نجاعة طاقية", "levels": [[900, 1700], [1700, 4200], [4200, 9500]], "source": "1035"}
+    ] },
+    "aeronautical_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Aircraft structure engineer", "fr": "Ingénieur structure et calcul aéronautique", "ar": "مهندس هياكل طائرات", "levels": [[1000, 1900], [1900, 4800], [4800, 11000]], "source": "1035"},
+      {"en": "Aircraft methods engineer", "fr": "Ingénieur méthodes aéronautique", "ar": "مهندس طرق طيران", "levels": [[1000, 1800], [1800, 4500], [4500, 10500]], "source": "1035"},
+      {"en": "Aircraft quality engineer", "fr": "Ingénieur qualité aéronautique", "ar": "مهندس جودة طيران", "levels": [[1000, 1800], [1800, 4500], [4500, 10000]], "source": "1035"}
+    ] },
+    "petroleum_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Drilling engineer", "fr": "Ingénieur forage", "ar": "مهندس حفر", "levels": [[1200, 2500], [2500, 6000], [6000, 14000]], "source": "1013"},
+      {"en": "Reservoir engineer", "fr": "Ingénieur réservoir", "ar": "مهندس مكامن", "levels": [[1200, 2500], [2500, 6000], [6000, 14000]], "source": "1013"},
+      {"en": "Production engineer", "fr": "Ingénieur production", "ar": "مهندس إنتاج", "levels": [[1000, 2000], [2000, 5000], [5000, 12000]], "source": "1013"}
+    ] },
+    "geologist": { "asked": null, "ranges": [
+      {"en": "Oil geologist or geophysicist", "fr": "Géologue / géophysicien", "ar": "جيولوجي نفط", "levels": [[1200, 2500], [2500, 6000], [6000, 14000]], "source": "1013"},
+      {"en": "Mining geologist", "fr": "Géologue minier", "ar": "جيولوجي مناجم", "levels": [[1000, 1800], [1800, 4200], [4200, 9000]], "source": "1131"}
+    ] },
+    "mining_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Mining or cement engineer", "fr": "Ingénieur mines / procédés / cimenterie", "ar": "مهندس مناجم أو إسمنت", "levels": [[1000, 1800], [1800, 4500], [4500, 10000]], "source": "1131"}
+    ] },
+    "food_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Food production engineer", "fr": "Ingénieur production agroalimentaire", "ar": "مهندس إنتاج غذائي", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "1035"}
+    ] },
+    "agronomist": { "asked": "engineer", "ranges": [
+      {"en": "Agronomist", "fr": "Ingénieur agronome", "ar": "مهندس فلاحي", "levels": [[900, 1500], [1500, 3500], [3500, 7500]], "source": "1136"}
+    ] },
+    "environmental_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Environmental engineer", "fr": "Ingénieur environnement", "ar": "مهندس بيئة", "levels": [[900, 1600], [1600, 3800], [3800, 8500]], "source": "1097"},
+      {"en": "Water engineer", "fr": "Ingénieur hydraulique / assainissement", "ar": "مهندس مياه", "levels": [[900, 1600], [1600, 3800], [3800, 8500]], "source": "1097"}
+    ] },
+    "textile_engineer": { "asked": "engineer", "ranges": [
+      {"en": "Textile engineer", "fr": "Ingénieur textile (méthodes, industrialisation, laboratoire)", "ar": "مهندس نسيج", "levels": [[800, 1500], [1500, 3800], [3800, 8500]], "source": "1016"}
+    ] },
+    "architect": { "asked": "architect", "ranges": [
+      {"en": "Employed architect", "fr": "Architecte collaborateur (salarié)", "ar": "مهندس معماري أجير", "levels": [[900, 1500], [1500, 3500], [3500, 8000]], "source": "651"},
+      {"en": "Architect, project manager", "fr": "Architecte chef de projet", "ar": "مهندس معماري رئيس مشروع", "levels": [[1000, 1800], [1800, 4500], [4500, 12000]], "source": "651"},
+      {"en": "Employed interior architect", "fr": "Architecte d’intérieur (salarié)", "ar": "مهندس ديكور أجير", "levels": [[900, 1500], [1500, 3200], [3200, 6500]], "source": "651"}
+    ] },
+    "technician": { "asked": "technician", "ranges": [
+      {"en": "Maintenance technician", "fr": "Technicien de maintenance / électromécanicien", "ar": "تقني صيانة", "levels": [[800, 1400], [1400, 2800], [2800, 5000]], "source": "1002"},
+      {"en": "Quality technician", "fr": "Technicien qualité production", "ar": "تقني جودة", "levels": [[650, 1100], [1100, 2600], [2600, 5500]], "source": "1002"},
+      {"en": "Industrial electricity technician", "fr": "Technicien électricité industrielle", "ar": "تقني كهرباء صناعية", "levels": [[700, 1200], [1200, 3000], [3000, 6500]], "source": "1002"}
+    ] },
+    "lawyer": { "asked": "legal", "ranges": [
+      {"en": "Business lawyer in a law firm", "fr": "Avocat d’affaires (en cabinet)", "ar": "محام في مكتب أعمال", "levels": [[900, 1600], [1600, 4500], [4500, 14000]], "source": "1047"},
+      {"en": "Company legal officer", "fr": "Juriste d’entreprise", "ar": "مستشار قانوني في مؤسسة", "levels": [[800, 1400], [1400, 3500], [3500, 8000]], "source": "1047"}
+    ] },
+    "financial_analyst": { "asked": "finance", "ranges": [
+      {"en": "Financial analyst", "fr": "Analyste financier", "ar": "محلل مالي", "levels": [[1000, 1900], [1900, 5000], [5000, 12000]], "source": "1044"},
+      {"en": "Management controller", "fr": "Contrôleur de gestion", "ar": "مراقب تصرف", "levels": [[900, 1700], [1700, 4200], [4200, 9500]], "source": "1044"},
+      {"en": "Auditor", "fr": "Auditeur (interne ou en cabinet)", "ar": "مدقق", "levels": [[1000, 1800], [1800, 4500], [4500, 10000]], "source": "1044"}
+    ] },
+    "accountant": { "asked": "accountant", "ranges": [
+      {"en": "Accountant", "fr": "Comptable", "ar": "محاسب", "levels": [[650, 1100], [1100, 2800], [2800, 6000]], "source": "1044"},
+      {"en": "Chief accountant", "fr": "Chef comptable / RAF de PME", "ar": "رئيس محاسبة", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "1044"}
+    ] },
+    "hr_officer": { "asked": "hr", "ranges": [
+      {"en": "HR assistant", "fr": "Assistant RH / administration du personnel", "ar": "مساعد موارد بشرية", "levels": [[600, 1000], [1000, 2500], [2500, 5500]], "source": "612"},
+      {"en": "Recruiter", "fr": "Chargé de recrutement", "ar": "مكلف بالانتداب", "levels": [[700, 1200], [1200, 3000], [3000, 6500]], "source": "612"},
+      {"en": "Payroll officer", "fr": "Gestionnaire de paie", "ar": "مكلف بالأجور", "levels": [[700, 1300], [1300, 3200], [3200, 7000]], "source": "612"},
+      {"en": "HR manager", "fr": "Responsable RH généraliste", "ar": "مسؤول موارد بشرية", "levels": [[900, 1600], [1600, 4000], [4000, 9000]], "source": "612"}
+    ] },
+    "logistics_officer": { "asked": "logistics", "ranges": [
+      {"en": "Logistics manager", "fr": "Responsable logistique", "ar": "مسؤول لوجستيك", "levels": [[800, 1500], [1500, 4000], [4000, 9000]], "source": "1080"},
+      {"en": "Shipping or customs agent", "fr": "Agent maritime / transitaire", "ar": "وكيل بحري أو عبور", "levels": [[800, 1400], [1400, 3200], [3200, 7000]], "source": "1080"},
+      {"en": "Buyer", "fr": "Acheteur (industriel ou indirect)", "ar": "مكلف بالشراءات", "levels": [[800, 1400], [1400, 3500], [3500, 8500]], "source": "1080"}
+    ] },
+    "project_manager": { "asked": "project", "ranges": [
+      {"en": "Building project manager", "fr": "Chef de projet BTP", "ar": "رئيس مشروع بناء", "levels": [[1000, 1900], [1900, 5000], [5000, 12000]], "source": "1035"}
+    ] },
+    "marketing_officer": { "asked": "marketing", "ranges": [
+      {"en": "Community manager", "fr": "Community manager", "ar": "مدير صفحات", "levels": [[700, 1100], [1100, 2000], [2000, 3500]], "source": "652"},
+      {"en": "Digital marketing officer", "fr": "Chargé de marketing digital (webmarketeur)", "ar": "مكلف بالتسويق الرقمي", "levels": [[900, 1400], [1400, 2500], [2500, 4000]], "source": "652"},
+      {"en": "Digital marketing manager", "fr": "Responsable marketing digital (digital marketing manager)", "ar": "مسؤول تسويق رقمي", "levels": [[1800, 2500], [2500, 4500], [4500, 7500]], "source": "652"}
+    ] },
+    "graphic_designer": { "asked": "designer", "ranges": [
+      {"en": "Graphic or web designer", "fr": "Graphiste / webdesigner", "ar": "مصمم غرافيك أو ويب", "levels": [[600, 1100], [1100, 2500], [2500, 5000]], "source": "1093"},
+      {"en": "UI designer", "fr": "UI designer", "ar": "مصمم واجهات", "levels": [[800, 2500], [2000, 3500], [3500, 7500]], "source": "1093"},
+      {"en": "UX designer", "fr": "UX designer / UX researcher", "ar": "مصمم تجربة المستخدم", "levels": [[800, 2500], [2000, 3800], [3800, 8500]], "source": "1093"}
+    ] },
+    "warehouse_worker": { "asked": null, "ranges": [
+      {"en": "Storekeeper", "fr": "Magasinier", "ar": "أمين مخزن", "levels": [[600, 900], [900, 1500], [1500, 2400]], "source": "1123"},
+      {"en": "Forklift driver", "fr": "Cariste", "ar": "سائق رافعة", "levels": [[650, 1000], [1000, 1600], [1600, 2500]], "source": "1123"},
+      {"en": "Order picker", "fr": "Préparateur de commandes", "ar": "محضر طلبيات", "levels": [[600, 900], [900, 1400], [1400, 2200]], "source": "1123"}
+    ] },
+    "factory_worker": { "asked": "worker", "ranges": [
+      {"en": "Operator in a chemical factory", "fr": "Opérateur de production chimique", "ar": "عون إنتاج كيميائي", "levels": [[650, 1000], [1000, 1700], [1700, 2600]], "source": "1154"}
+    ] },
+    "metal_worker": { "asked": null, "ranges": [
+      {"en": "Welder", "fr": "Soudeur / chaudronnier", "ar": "لحام", "levels": [[700, 1100], [1100, 1900], [1900, 3500]], "source": "1141"},
+      {"en": "Machine tool operator", "fr": "Usineur / opérateur CNC", "ar": "مشغل آلات", "levels": [[750, 1200], [1200, 2200], [2200, 4000]], "source": "1141"}
+    ] },
+    "lorry_driver": { "asked": "driver", "ranges": [
+      {"en": "Heavy lorry driver", "fr": "Chauffeur poids lourd", "ar": "سائق شاحنة ثقيلة", "levels": [[800, 1300], [1300, 2200], [2200, 3500]], "source": "1112"},
+      {"en": "Delivery van driver", "fr": "Livreur en utilitaire léger (salarié)", "ar": "سائق توصيل", "levels": [[650, 1000], [1000, 1500], [1500, 2200]], "source": "1112"}
+    ] },
+    "secretary": { "asked": "secretary", "ranges": [
+      {"en": "Office secretary", "fr": "Secrétaire administrative (PME)", "ar": "سكرتيرة إدارية", "levels": [[600, 1000], [1000, 2200], [2200, 4500]], "source": "1005"},
+      {"en": "Executive assistant", "fr": "Assistante de direction (PDG — DG)", "ar": "مساعدة إدارة عليا", "levels": [[800, 1400], [1400, 3500], [3500, 7500]], "source": "1005"}
+    ] },
+    "bank_clerk": { "asked": "bank", "ranges": [
+      {"en": "Customer adviser in a branch", "fr": "Chargé de clientèle (agence)", "ar": "مكلف بالحرفاء في فرع", "levels": [[700, 1200], [1200, 3000], [3000, 6000]], "source": "646"},
+      {"en": "Business customers adviser", "fr": "Chargé d’affaires (PME, entreprises)", "ar": "مكلف بحرفاء المؤسسات", "levels": [[1000, 1800], [1800, 4500], [4500, 10000]], "source": "646"},
+      {"en": "Credit or risk analyst", "fr": "Analyste crédit / risques", "ar": "محلل قروض أو مخاطر", "levels": [[800, 1400], [1400, 3500], [3500, 7500]], "source": "646"}
+    ] },
+    "insurance_clerk": { "asked": "insurance", "ranges": [
+      {"en": "Claims handler", "fr": "Gestionnaire de sinistres", "ar": "مكلف بالحوادث", "levels": [[700, 1200], [1200, 2200], [2200, 3800]], "source": "646"},
+      {"en": "Actuary", "fr": "Actuaire", "ar": "خبير اكتواري", "levels": [[1300, 2200], [2200, 4500], [4500, 9500]], "source": "646"}
+    ] },
+    "health_technician": { "asked": null, "ranges": [
+      {"en": "Medical laboratory technician", "fr": "Technicien de laboratoire", "ar": "تقني مخبر طبي", "levels": [[800, 1300], [1300, 2100], [2100, 3200]], "source": "1173"}
+    ] },
+    "call_centre": { "asked": "call", "ranges": [] },
+    "nurse": { "asked": "nurse", "ranges": [] },
+    "health_assistant": { "asked": "care", "ranges": [] },
+    "waiter": { "asked": "restaurant", "ranges": [] },
+    "cook": { "asked": "restaurant", "ranges": [] },
+    "seller": { "asked": "cashier", "ranges": [] }
+  }
+}

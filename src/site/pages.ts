@@ -258,7 +258,7 @@ function demo({ lang, t }: View) {
       field('family', d.family, pick('family', 'head_of_family', [[false, d.no], [true, d.yes]], examples.salary.input.head_of_family)) +
       field('children', d.children, `<input id="children" name="children" type="number" inputmode="numeric" min="0" max="20" step="1" value="${examples.salary.input.children}" required>`),
     jobs:
-      field('job', d.jbJob, `<select id="job" name="job" data-optional><option value="">${esc(d.jbAll)}</option><optgroup label="${esc(d.jbPublic)}">${jobOptions('public')}</optgroup><optgroup label="${esc(d.jbPrivate)}">${jobOptions('private')}</optgroup><optgroup label="${esc(d.jbUnpaid)}">${jobOptions('none')}</optgroup></select>`) +
+      field('job', d.jbJob, `<select id="job" name="job" data-optional><option value="">${esc(d.jbAll)}</option><optgroup label="${esc(d.jbPublic)}">${jobOptions('public')}</optgroup><optgroup label="${esc(d.jbPrivateJobs)}">${jobOptions('private')}</optgroup><optgroup label="${esc(d.jbUnpaid)}">${jobOptions('none')}</optgroup></select>`) +
       field('job-year', d.year, pick('job-year', 'year', jobYears.map((year) => [year, String(year)]), examples.jobs.input.year)),
     holidays: field('holiday-date', d.date, `<input id="holiday-date" name="date" type="date" min="${holidaySpan.from}" max="${holidaySpan.to}" value="${examples.holidays.input.date}" required>`),
     bills:

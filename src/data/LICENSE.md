@@ -86,6 +86,14 @@ What we changed, all of it in the script:
 - The raises of 2026 to 2028 come from decree 63 of 30 April 2026, the averages from [INS](https://www.ins.tn/) (public service, 2018 to 2025).
 - The names of the jobs in English, French and Arabic are ours, and most of the short French names of the ranks.
 
+# Market pay
+
+`market-pay.json` holds figures from salary articles of [Tanitjobs.com](https://www.tanitjobs.com/), read on 31 December 2026. A script copied them from the tables, so none was typed. Only figures and short job titles are reused, as facts, each with a link to its article. The articles belong to Tanitjobs.com, whose terms allow personal, non-commercial use; ask them before any commercial use.
+
+- `asked`: what candidates ask for in CVs active between January 2024 and October 2026 (about 150,000 CVs; care assistants: about 650). First quarter, median, third quarter; `by_experience`: medians under 1 year, 1 to 5 years, over 5 years. The site does not know if they mean gross or net.
+- `ranges`: guide ranges for a beginner, an experienced and a senior person. `pay` of the source says gross or net. The site calls them indicative and gives no method.
+- The English and Arabic names are our translation.
+
 # Pay of private jobs
 
 `private-pay.json` was typed from the pay tables of the collective agreements printed in the Official Journal. Each sector has its gazette number and the address of the copy we read, on [paie-tunisie.com](https://paie-tunisie.com/) or [chaexpert.com](https://chaexpert.com/), on 30 December 2026. Only figures and official level names are reused, as facts from public legal texts.

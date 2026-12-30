@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import data from '../../src/data/jobs.json' with { type: 'json' };
+import marketPay from '../../src/data/market-pay.json' with { type: 'json' };
 import privatePay from '../../src/data/private-pay.json' with { type: 'json' };
 import { strings } from '../../src/site/strings.ts';
 import { findJob, jobIds, jobNames } from '../../src/tools/jobs.ts';
@@ -21,6 +22,8 @@ test.each([
   ['policier', 'police'], ['maître assistant', 'university_teacher'], ['university professor', 'university_teacher'], ['infirmie', 'nurse'],
   ['caissière', 'seller'], ['supermarket cashier', 'seller'], ['plombier', 'builder'], ['عساس', 'guard'], ['gardien d’école', 'state_worker'], ['bank teller', 'bank_clerk'], ['ingénieur informatique', 'developer'], ['waiter in a hotel', 'waiter'],
   ['comptable', 'accountant'], ['call center', 'call_centre'], ['pharmacien', 'pharmacist'], ['préparateur en pharmacie', 'pharmacy_assistant'], ['femme de ménage', 'cleaner'],
+  ['software engineer', 'developer'], ['مهندس إعلامية', 'developer'], ['AI engineer', 'ai_engineer'], ['ingénieur IA', 'ai_engineer'], ['data scientist', 'data_scientist'], ['software architect', 'software_architect'], ['architecte', 'architect'], ['chemical engineers', 'chemical_engineer'], ['ingénieur chimiste', 'chemical_engineer'], ['مهندس مدني', 'civil_engineer'],
+  ['ingénieur électricien', 'electrical_engineer'], ['électricien', 'builder'], ['mécanicien', 'mechanic'], ['mechanical engineer', 'mechanical_engineer'], ['محامي', 'lawyer'], ['magasinier', 'warehouse_worker'], ['agent de sécurité', 'guard'], ['chef de projet', 'project_manager'],
 ])('jobs: "%s" is %s', (asked, id) => expect(findJob(asked)).toBe(id));
 
 test('jobs: a vague or an unknown job is never guessed', async () => {
@@ -80,8 +83,8 @@ test('jobs: the whole list, best start first, as many as the site says', async (
   for (const lang of ['en', 'fr', 'ar'] as const) expect(strings[lang].tools.list.jobs.covers).toContain(String(known.length));
   const inFirms = jobs.filter((one: any) => one.sector === 'private');
   for (const lang of ['en', 'fr', 'ar'] as const) expect(strings[lang].tools.list.jobs.covers).toContain(String(inFirms.length));
-  // The README says 16 sectors, 18 private jobs with a table and 6 without.
-  expect([Object.keys(privatePay.sectors).length, inFirms.filter((one: any) => one.private_minimum).length, inFirms.filter((one: any) => !one.private_minimum).length]).toEqual([16, 18, 6]);
+  // The README says 16 sectors, 18 private jobs with a table, 50 with market figures and 2 with neither.
+  expect([Object.keys(privatePay.sectors).length, inFirms.filter((one: any) => one.private_minimum).length, jobs.filter((one: any) => one.market).length, inFirms.filter((one: any) => !one.private_minimum && !one.market).map((one: any) => one.id).toSorted()]).toEqual([16, 18, 50, ['cleaner', 'hairdresser']]);
 });
 
 test('private pay: every table is complete and climbs', () => {
@@ -135,5 +138,35 @@ test('private pay: public and private side by side, or only a survey', async () 
   expect([developer.ranks, developer.private, developer.averages_2025, developer.survey_2022.length]).toEqual([[], [], [], 2]);
   expect(developer.notes.join()).toContain('do not turn them into the pay of this job');
   expect(developer.source.url).toContain('ins.tn');
+  expect(developer.market).toMatchObject({ lowest: 1200, median_asked: 1000, highest: 7500, pay: 'gross' });
   expect((await pay({ job: 'cashier' })).source.url).toContain('paie-tunisie.com');
+});
+
+test('market pay: every range climbs, and every source and job exists', () => {
+  for (const [id, { asked, ranges }] of Object.entries(marketPay.jobs)) {
+    expect(jobIds).toContain(id);
+    expect(asked !== null || ranges.length > 0).toBe(true);
+    if (asked) expect(Object.keys(marketPay.asked)).toContain(asked);
+    const pays = new Set(ranges.map(({ source }) => marketPay.sources[source as keyof typeof marketPay.sources].pay));
+    expect([id, pays.size <= 1, pays.has('unknown')]).toEqual([id, true, false]);
+    for (const { ar, levels } of ranges) {
+      expect(ar).toMatch(/^[\u0600-\u06ff\s]+$/);
+      const [starting, experienced, senior] = levels as [number[] | null, number[], (number | null)[]];
+      if (starting) expect(starting[1]! > starting[0]!).toBe(true);
+      expect([id, experienced[1]! > experienced[0]!, senior[0]! >= experienced[1]!, (senior[1] ?? Infinity) > senior[0]!]).toEqual([id, true, true, true]);
+    }
+  }
+  for (const one of Object.values(marketPay.asked)) expect(one.quarter < one.median && one.median < one.three_quarters).toBe(true);
+  for (const { url, updated } of Object.values(marketPay.sources)) expect([new URL(url).hostname, updated.slice(0, 5)]).toEqual(['www.tanitjobs.com', '2026-']);
+});
+
+test('market pay: lowest, median and highest, with who is counted', async () => {
+  const chemist = await pay({ job: 'chemical engineer' });
+  expect(chemist.market).toMatchObject({ lowest: 1500, experienced: { low: 2200, high: 4000 }, median_asked: 1300, highest: 7500, pay: 'net', asked: { who: 'engineers of all kinds', by_experience: { under_1_year: 1200, over_5: 2000 } } });
+  expect(chemist.source.url).toContain('tanitjobs.com');
+  expect(chemist.notes.join()).toMatch(/not official.*what candidates ask for, not what they are paid.*engineers of all kinds, not for this job alone/);
+  expect((await pay({ job: 'AI engineer' })).market).toMatchObject({ lowest: 1800, experienced: { low: 3000, high: 6000 }, highest: 12000, pay: 'gross' });
+  expect((await pay({ job: 'nurse' })).market).toMatchObject({ lowest: null, median_asked: 800, highest: null, pay: 'unknown', ranges: [] });
+  expect((await pay({ job: 'cleaner' })).market).toBeNull();
+  expect((await pay({ job: 'developer' })).market.experienced).toEqual({ low: 1800, high: 4200 });
 });
