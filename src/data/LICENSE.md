@@ -61,6 +61,18 @@ What we changed, all of it in the script:
 - 2,068 of them are also in the tables of tawjih.tn, all with the same figure.
 - The names of the institutes in French and of the programmes in French and English are ours.
 
+# What changed since 1987
+
+`history.json` holds yearly figures and prices, collected on 30 December 2026. We checked that the yearly price averages agree between INS bulletins of different years.
+
+- **World Bank** World Development Indicators, CC BY 4.0: inflation, prices, growth, income, reserves, money sent home, investment, population, health, schooling, internet, poverty, women in parliament, yearly dollar rate.
+- **IMF** World Economic Outlook: public debt, budget, unemployment.
+- **V-Dem** and **Transparency International**, through [Our World in Data](https://ourworldindata.org/), CC BY 4.0.
+- **INS** monthly bulletins of December 2010, 2011, 2019, 2020, 2021 and October 2026: average shop prices in Tunis, phosphate. INS tables: foreign visitors, state employees. We found no reuse terms, and reuse them as facts with their source and date.
+- **Official Journal**, as copied by [OpenFisca Tunisia](https://github.com/openfisca/openfisca-tunisia): the minimum wage since 1983 and the fixed prices of 1987. Only the facts are reused, not the code.
+- **Freedom House**, **International IDEA** and **Reporters Without Borders**: scores, turnout and ranks, quoted with their source. RSF ranks before 2025 are those quoted by the press.
+- Left out: the World Bank's national unemployment figure, because its value for 2021 (6.5%) breaks the series.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.

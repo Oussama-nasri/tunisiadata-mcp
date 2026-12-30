@@ -1,4 +1,934 @@
 {
+  "changed": {
+    "recorded": "2026-12-30",
+    "input": {
+      "about": "overview",
+      "from": "2011-01-14",
+      "to": "today"
+    },
+    "answer": {
+      "asked_at": "2026-12-30T02:58",
+      "about": "overview",
+      "from": {
+        "date": "2011-01-14",
+        "what": "After weeks of protests, President Ben Ali leaves the country"
+      },
+      "to": {
+        "date": "today",
+        "what": null
+      },
+      "dates": [
+        "1987-11-07",
+        "2011-01-14",
+        "2019-10-23",
+        "2020-03",
+        "2021-07-25",
+        "today"
+      ],
+      "rows": [
+        {
+          "id": "cost_of_living",
+          "topic": "money",
+          "name": "Cost of living (index)",
+          "name_fr": "Coût de la vie (indice)",
+          "name_ar": "كلفة المعيشة (مؤشر)",
+          "unit": "2010=100",
+          "from": {
+            "value": 100,
+            "of": "2010"
+          },
+          "to": {
+            "value": 249,
+            "of": "2026-10"
+          },
+          "change": {
+            "difference": 149,
+            "percent": 149,
+            "times": 2.49,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 38.7,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 100,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 155.3,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 164.1,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 173.4,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 249,
+              "of": "2026-10"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "An average basket. A family that spends more on food or rent feels another number.",
+          "note_fr": "Un panier moyen. Une famille qui dépense plus en nourriture ou en loyer ressent un autre chiffre.",
+          "note_ar": "سلة متوسطة. العائلة التي تنفق أكثر على الأكل أو الكراء تشعر برقم آخر.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=TN"
+          }
+        },
+        {
+          "id": "inflation",
+          "topic": "money",
+          "name": "Inflation",
+          "name_fr": "Inflation",
+          "name_ar": "التضخم",
+          "unit": "%",
+          "from": {
+            "value": 3.3,
+            "of": "2010"
+          },
+          "to": {
+            "value": 5.2,
+            "of": "2025"
+          },
+          "change": {
+            "difference": 1.9,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 8.2,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 3.3,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 6.7,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 5.6,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 5.7,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 5.2,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": {
+            "value": 5.6,
+            "of": "2026-11"
+          },
+          "note": "How fast prices rise in a year. When it falls, prices still rise, only more slowly.",
+          "note_fr": "La vitesse à laquelle les prix montent en un an. Quand elle baisse, les prix montent encore, mais moins vite.",
+          "note_ar": "سرعة ارتفاع الأسعار في سنة. عندما تنخفض تبقى الأسعار في ارتفاع، لكن بوتيرة أبطأ.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=TN"
+          }
+        },
+        {
+          "id": "euro",
+          "topic": "money",
+          "name": "1 euro",
+          "name_fr": "1 euro",
+          "name_ar": "1 يورو",
+          "unit": "TND",
+          "from": {
+            "value": 1.912,
+            "of": "2011-01-14"
+          },
+          "to": {
+            "value": 3.313,
+            "of": "2026-12-28"
+          },
+          "change": {
+            "difference": 1.401,
+            "percent": 73.3,
+            "times": 1.73,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 1.912,
+              "of": "2011-01-14"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 3.15,
+              "of": "2019-10-23"
+            },
+            {
+              "date": "2020-03",
+              "value": 3.175,
+              "of": "2020-03-02"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 3.291,
+              "of": "2021-07-23"
+            },
+            {
+              "date": "today",
+              "value": 3.313,
+              "of": "2026-12-28"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "The euro began in 1999.",
+          "note_fr": "L’euro existe depuis 1999.",
+          "note_ar": "بدأ العمل باليورو سنة 1999.",
+          "source": {
+            "name": "Banque Centrale de Tunisie, through Frankfurter",
+            "url": "https://frankfurter.dev/providers/bct/"
+          }
+        },
+        {
+          "id": "minimum_wage",
+          "topic": "money",
+          "name": "Minimum wage, 48 h a week",
+          "name_fr": "SMIG, 48 h par semaine",
+          "name_ar": "الأجر الأدنى، 48 ساعة",
+          "unit": "TND/month",
+          "from": {
+            "value": 272.48,
+            "of": "2011-01-14"
+          },
+          "to": {
+            "value": 554.736,
+            "of": "2026-12-30"
+          },
+          "change": {
+            "difference": 282.256,
+            "percent": 103.6,
+            "times": 2.04,
+            "after_inflation_percent": -18.2
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 105.04,
+              "of": "1987-11-07"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 272.48,
+              "of": "2011-01-14"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 403.104,
+              "of": "2019-10-23"
+            },
+            {
+              "date": "2020-03",
+              "value": 403.104,
+              "of": "2020-03"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 429.312,
+              "of": "2021-07-25"
+            },
+            {
+              "date": "today",
+              "value": 554.736,
+              "of": "2026-12-30"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "Gross, without allowances: the hourly rate × 208 hours, in force on that day. Some raises were decided later and backdated. It rises to 582.400 on 1 January 2027. It is the legal floor, not what most people earn.",
+          "note_fr": "Brut, sans les indemnités : le taux horaire × 208 heures, en vigueur ce jour-là. Certaines hausses ont été décidées plus tard, avec effet rétroactif. Il passe à 582,400 le 1er janvier 2027. C’est le plancher légal, pas ce que gagnent la plupart des gens.",
+          "note_ar": "خام ودون المنح: أجر الساعة × 208 ساعات، المعمول به في ذلك اليوم. بعض الزيادات تقررت لاحقا بمفعول رجعي. يصبح 582.400 يوم 1 جانفي 2027. هو الحد القانوني الأدنى وليس ما يكسبه أغلب الناس.",
+          "source": {
+            "name": "Official Journal, through OpenFisca Tunisia",
+            "url": "https://github.com/openfisca/openfisca-tunisia"
+          }
+        },
+        {
+          "id": "minimum_wage_real",
+          "topic": "money",
+          "name": "Minimum wage in today’s prices",
+          "name_fr": "SMIG aux prix d’aujourd’hui",
+          "name_ar": "الأجر الأدنى بأسعار اليوم",
+          "unit": "TND/month",
+          "from": {
+            "value": 678,
+            "of": "2011-01-14"
+          },
+          "to": {
+            "value": 555,
+            "of": "2026-12-30"
+          },
+          "change": {
+            "difference": -123,
+            "percent": -18.1,
+            "times": 0.82,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 676,
+              "of": "1987-11-07"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 678,
+              "of": "2011-01-14"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 646,
+              "of": "2019-10-23"
+            },
+            {
+              "date": "2020-03",
+              "value": 612,
+              "of": "2020-03"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 616,
+              "of": "2021-07-25"
+            },
+            {
+              "date": "today",
+              "value": 555,
+              "of": "2026-12-30"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "What that wage would be worth at the prices of October 2026. Our calculation, with the consumer price index.",
+          "note_fr": "Ce que vaudrait ce salaire aux prix d’octobre 2026. Notre calcul, avec l’indice des prix à la consommation.",
+          "note_ar": "قيمة ذلك الأجر بأسعار أكتوبر 2026. حسابنا بالاعتماد على مؤشر أسعار الاستهلاك.",
+          "source": {
+            "name": "Official Journal, through OpenFisca Tunisia",
+            "url": "https://github.com/openfisca/openfisca-tunisia"
+          }
+        },
+        {
+          "id": "unemployment",
+          "topic": "jobs",
+          "name": "Unemployment",
+          "name_fr": "Chômage",
+          "name_ar": "البطالة",
+          "unit": "%",
+          "from": {
+            "value": 13,
+            "of": "2010"
+          },
+          "to": {
+            "value": 15.2,
+            "of": "2025"
+          },
+          "change": {
+            "difference": 2.2,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 13,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 14.9,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 17.4,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 16.2,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 15.2,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": {
+            "value": 15,
+            "of": "2026-Q3"
+          },
+          "note": "Only people who look for work are counted. The IMF has no figure before 1990.",
+          "note_fr": "Seules les personnes qui cherchent un emploi sont comptées. Le FMI n’a pas de chiffre avant 1990.",
+          "note_ar": "يُحتسب فقط من يبحث عن عمل. ليس لصندوق النقد رقم قبل 1990.",
+          "source": {
+            "name": "IMF, World Economic Outlook",
+            "url": "https://www.imf.org/external/datamapper/LUR@WEO/TUN"
+          }
+        },
+        {
+          "id": "growth",
+          "topic": "state",
+          "name": "Economic growth",
+          "name_fr": "Croissance économique",
+          "name_ar": "النمو الاقتصادي",
+          "unit": "%",
+          "from": {
+            "value": 3,
+            "of": "2010"
+          },
+          "to": {
+            "value": 2.5,
+            "of": "2025"
+          },
+          "change": {
+            "difference": -0.5,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 6.7,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 3,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 1.6,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": -9,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 4.7,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 2.5,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": {
+            "value": 1.9,
+            "of": "2026-Q3"
+          },
+          "note": "One year says little: a good year often follows a very bad one.",
+          "note_fr": "Une seule année dit peu : une bonne année suit souvent une très mauvaise.",
+          "note_ar": "سنة واحدة لا تقول الكثير: السنة الجيدة تأتي غالبا بعد سنة سيئة جدا.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=TN"
+          }
+        },
+        {
+          "id": "income_per_person",
+          "topic": "money",
+          "name": "Output per person a year, inflation removed",
+          "name_fr": "PIB par habitant, hors inflation",
+          "name_ar": "الناتج الفردي السنوي دون تضخم",
+          "unit": "TND",
+          "from": {
+            "value": 7664,
+            "of": "2010"
+          },
+          "to": {
+            "value": 8008,
+            "of": "2025"
+          },
+          "change": {
+            "difference": 344,
+            "percent": 4.5,
+            "times": 1.04,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 4033,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 7664,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 8147,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 7355,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 7655,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 8008,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "What the country produces divided by its people. Not what a person earns.",
+          "note_fr": "Ce que le pays produit divisé par sa population. Ce n’est pas ce que gagne une personne.",
+          "note_ar": "ما تنتجه البلاد مقسوما على عدد السكان، وليس ما يكسبه الفرد.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KN?locations=TN"
+          }
+        },
+        {
+          "id": "public_debt",
+          "topic": "state",
+          "name": "Public debt",
+          "name_fr": "Dette publique",
+          "name_ar": "الدين العمومي",
+          "unit": "% of GDP",
+          "from": {
+            "value": 38.8,
+            "of": "2010"
+          },
+          "to": {
+            "value": 81.7,
+            "of": "2025"
+          },
+          "change": {
+            "difference": 42.9,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 38.8,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 67.3,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 77.7,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 79.7,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 81.7,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "The IMF has no figure before 1991.",
+          "note_fr": "Le FMI n’a pas de chiffre avant 1991.",
+          "note_ar": "ليس لصندوق النقد رقم قبل 1991.",
+          "source": {
+            "name": "IMF, World Economic Outlook",
+            "url": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/TUN"
+          }
+        },
+        {
+          "id": "poverty",
+          "topic": "life",
+          "name": "People below the national poverty line",
+          "name_fr": "Sous le seuil national de pauvreté",
+          "name_ar": "تحت خط الفقر الوطني",
+          "unit": "%",
+          "from": {
+            "value": 20.5,
+            "of": "2010"
+          },
+          "to": {
+            "value": 16.6,
+            "of": "2021"
+          },
+          "change": {
+            "difference": -3.9,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 20.5,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 15.2,
+              "of": "2015"
+            },
+            {
+              "date": "2020-03",
+              "value": 15.2,
+              "of": "2015"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 16.6,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 16.6,
+              "of": "2021"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "Measured by a survey about every five years. The last one is of 2021, so nobody has an official figure for today.",
+          "note_fr": "Mesurée par une enquête tous les cinq ans environ. La dernière est de 2021 : personne n’a de chiffre officiel pour aujourd’hui.",
+          "note_ar": "يُقاس بمسح كل خمس سنوات تقريبا. آخره سنة 2021، فلا يوجد رقم رسمي لليوم.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/SI.POV.NAHC?locations=TN"
+          }
+        },
+        {
+          "id": "democracy",
+          "topic": "freedoms",
+          "name": "Electoral democracy (V-Dem)",
+          "name_fr": "Démocratie électorale (V-Dem)",
+          "name_ar": "الديمقراطية الانتخابية (V-Dem)",
+          "unit": "score 0-1",
+          "from": {
+            "value": 0.19,
+            "of": "2010"
+          },
+          "to": {
+            "value": 0.4,
+            "of": "2025"
+          },
+          "change": {
+            "difference": 0.21,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 0.18,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 0.19,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 0.72,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 0.71,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 0.54,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 0.4,
+              "of": "2025"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "A score given by experts of an organisation, not a measurement. Say who gives it.",
+          "note_fr": "Une note donnée par des experts d’une organisation, pas une mesure.",
+          "note_ar": "نقطة يسندها خبراء منظمة، وليست قياسا.",
+          "source": {
+            "name": "V-Dem, through Our World in Data",
+            "url": "https://ourworldindata.org/grapher/electoral-democracy-index?country=~TUN"
+          }
+        },
+        {
+          "id": "press_rank",
+          "topic": "freedoms",
+          "name": "Press freedom rank (RSF), 1 is best",
+          "name_fr": "Rang liberté de la presse (RSF), 1 = mieux",
+          "name_ar": "ترتيب حرية الصحافة (مراسلون بلا حدود)، 1 الأفضل",
+          "unit": "rank",
+          "from": {
+            "value": 164,
+            "of": "2010"
+          },
+          "to": {
+            "value": 137,
+            "of": "2026"
+          },
+          "change": {
+            "difference": -27,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 164,
+              "of": "2010"
+            },
+            null,
+            {
+              "date": "2020-03",
+              "value": 72,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 73,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 137,
+              "of": "2026"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "A lower number is better. Out of 178 countries in 2010, 180 later. The method changed in 2022, so ranks before and after are not strictly comparable.",
+          "note_fr": "Un chiffre plus bas est meilleur. Sur 178 pays en 2010, 180 ensuite. La méthode a changé en 2022 : les rangs d’avant et d’après ne sont pas tout à fait comparables.",
+          "note_ar": "الرقم الأصغر أفضل. من بين 178 بلدا سنة 2010 ثم 180. تغيرت الطريقة سنة 2022، فالمقارنة قبلها وبعدها ليست دقيقة تماما.",
+          "source": {
+            "name": "Reporters Without Borders; older ranks as quoted by the press",
+            "url": "https://rsf.org/en/country/tunisia"
+          }
+        },
+        {
+          "id": "turnout_parliament",
+          "topic": "votes",
+          "name": "Turnout, parliament",
+          "name_fr": "Participation, législatives",
+          "name_ar": "المشاركة في التشريعية",
+          "unit": "%",
+          "from": {
+            "value": 89.4,
+            "of": "2009"
+          },
+          "to": {
+            "value": 11.2,
+            "of": "2022"
+          },
+          "change": {
+            "difference": -78.2,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 82.9,
+              "of": "1986"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 89.4,
+              "of": "2009"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 41.7,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 41.7,
+              "of": "2019"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 41.7,
+              "of": "2019"
+            },
+            {
+              "date": "today",
+              "value": 11.2,
+              "of": "2022"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "The rules for who is on the voters’ list changed several times, and before 2011 the results were announced by the Ministry of the Interior, not by an independent body. So rates of different periods are not measured the same way. 2011 is left out: 92.2% of those who registered themselves, but only about half of all adults. 2022 is the first round; the second, in January 2023, had 11.4%.",
+          "note_fr": "Les règles d’inscription ont changé plusieurs fois, et avant 2011 le ministère de l’Intérieur annonçait les résultats, pas une instance indépendante. Les taux de périodes différentes ne se mesurent donc pas de la même façon. 2011 est laissé de côté : 92,2 % des inscrits volontaires, mais environ la moitié des adultes. 2022 est le premier tour ; le second, en janvier 2023, a eu 11,4 %.",
+          "note_ar": "تغيرت قواعد التسجيل عدة مرات، وقبل 2011 كانت وزارة الداخلية تعلن النتائج لا هيئة مستقلة. لذلك لا تُقاس نسب الفترات المختلفة بالطريقة نفسها. تركنا 2011: 92.2% ممن سجلوا أنفسهم لكن نحو نصف البالغين فقط. 2022 هو الدور الأول، وبلغ الثاني في جانفي 2023 نسبة 11.4%.",
+          "source": {
+            "name": "International IDEA, voter turnout database",
+            "url": "https://www.idea.int/data-tools/data/country?country=228&database_theme=293"
+          }
+        },
+        {
+          "id": "life_expectancy",
+          "topic": "life",
+          "name": "Life expectancy",
+          "name_fr": "Espérance de vie",
+          "name_ar": "أمل الحياة",
+          "unit": "years",
+          "from": {
+            "value": 74.4,
+            "of": "2010"
+          },
+          "to": {
+            "value": 76.7,
+            "of": "2024"
+          },
+          "change": {
+            "difference": 2.3,
+            "percent": 3.1,
+            "times": 1.03,
+            "after_inflation_percent": null
+          },
+          "every_date": [
+            {
+              "date": "1987-11-07",
+              "value": 68,
+              "of": "1987"
+            },
+            {
+              "date": "2011-01-14",
+              "value": 74.4,
+              "of": "2010"
+            },
+            {
+              "date": "2019-10-23",
+              "value": 75.6,
+              "of": "2019"
+            },
+            {
+              "date": "2020-03",
+              "value": 75,
+              "of": "2020"
+            },
+            {
+              "date": "2021-07-25",
+              "value": 72.9,
+              "of": "2021"
+            },
+            {
+              "date": "today",
+              "value": 76.7,
+              "of": "2024"
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "2020 and 2021 fell in most countries because of Covid-19.",
+          "note_fr": "Recul en 2020 et 2021 dans la plupart des pays, à cause du Covid-19.",
+          "note_ar": "تراجع سنتي 2020 و2021 في أغلب البلدان بسبب كوفيد-19.",
+          "source": {
+            "name": "World Bank",
+            "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=TN"
+          }
+        }
+      ],
+      "check": null,
+      "every_year": null,
+      "other_starts": null,
+      "also": [
+        {
+          "date": "2011",
+          "what": "War in Libya, a neighbour and large trading partner"
+        },
+        {
+          "date": "2015",
+          "what": "Attacks at the Bardo museum and in Sousse"
+        },
+        {
+          "date": "2020",
+          "what": "Covid-19 worldwide"
+        },
+        {
+          "date": "2022",
+          "what": "War in Ukraine, and a worldwide rise in the price of food and energy"
+        }
+      ],
+      "source": {
+        "name": "INS, World Bank, IMF, Banque Centrale de Tunisie and others: see each row",
+        "url": "https://www.ins.tn/",
+        "licence": "World Bank and Our World in Data: CC BY 4.0. The others are public figures, quoted with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "Never say that an event or a person caused a change: these figures only show what came after what. Give what rose and what fell, and use neutral names: 25 July 2021 is called different things by supporters and critics, so just say the date.",
+        "Most figures are for a whole year. A date in January stands for the year before, any other date for its own year. Always say the year in `of`.",
+        "2010 is the last full year before 14 January 2011. Official figures of that time could not be freely checked by journalists or researchers.",
+        "A higher price alone does not mean people are poorer: compare it with wages and with the general rise of prices."
+      ]
+    }
+  },
   "events": {
     "recorded": "2026-12-30",
     "input": {

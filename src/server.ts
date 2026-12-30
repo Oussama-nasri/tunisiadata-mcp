@@ -7,6 +7,7 @@ import { registerDay } from './tools/day.ts';
 import { registerExchangeRate } from './tools/exchange-rate.ts';
 import { registerCuts } from './tools/cuts.ts';
 import { registerEvents } from './tools/events.ts';
+import { registerChanged } from './tools/changed.ts';
 import { registerFood } from './tools/food.ts';
 import { registerFuel } from './tools/fuel.ts';
 import { registerHolidays } from './tools/holidays.ts';
@@ -72,6 +73,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerCheap(server, deps);
   registerCheck(server, deps);
   registerEvents(server, deps);
+  registerChanged(server, deps);
   registerPlaces(server);
   registerLouage(server);
   registerMetro(server, deps);

@@ -22,6 +22,13 @@ test('headlines on cheaper food', async () => {
   expect(data.news).not.toBeNull();
 });
 
+test('the euro then and now', async () => {
+  const { data, error } = await (await live()).call('tunisia_what_changed', { about: 'euro' });
+  expect(error).toBeUndefined();
+  expect(data.notes.join()).not.toContain('could not be read');
+  expect(data.rows[0].to.value).toBeGreaterThan(2);
+});
+
 test('shows on sale', async () => {
   const { data, error } = await (await live()).call('tunisia_events', { when: 'month' });
   expect(error).toBeUndefined();
