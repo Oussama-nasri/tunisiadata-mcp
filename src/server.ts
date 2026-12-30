@@ -6,6 +6,7 @@ import { registerCoaches } from './tools/coaches.ts';
 import { registerDay } from './tools/day.ts';
 import { registerExchangeRate } from './tools/exchange-rate.ts';
 import { registerCuts } from './tools/cuts.ts';
+import { registerStrikes } from './tools/strikes.ts';
 import { registerHistory } from './tools/history.ts';
 import { registerEvents } from './tools/events.ts';
 import { registerChanged } from './tools/changed.ts';
@@ -42,9 +43,9 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
     { name: 'tunisiadata-mcp', version },
     {
       instructions:
-        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, food prices, announced water and power cuts and their history, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, university admission scores, school holidays and exam dates, student scholarships, housing and meals, bank fees, phone and internet plans, customs rules for Tunisians abroad, louage fares, and governorates and cities with their population and postal codes. ' +
+        'Everyday facts about Tunisia: dinar exchange rates, weather, trains, the metro, TGM and buses of Tunis, coaches between towns, prayer times, net salary, public holidays, fuel prices, food prices, announced water and power cuts and their history, strikes, electricity, gas and water bills, car tax, insurance and inspection, what to bring for official papers, university admission scores, school holidays and exam dates, student scholarships, housing and meals, bank fees, phone and internet plans, customs rules for Tunisians abroad, louage fares, and governorates and cities with their population and postal codes. ' +
         'Users may write in Tunisian Derja, in Arabic letters or in Arabizi (9 = ق, 7 = ح, 3 = ع, 5 = خ). Answer in the language and script they used. ' +
-        'For a greeting in the morning or a question about the whole day, start with tunisia_my_day. For how to get from one town to another, start with tunisia_trip. For a pharmacy open now, call tunisia_pharmacies: never name one from memory. For a water or power cut, call tunisia_water_power_cuts, and never say that there is no cut. For how often it was cut before, call tunisia_cuts_history. For a university score or what a student can study, call tunisia_university_scores. For school holidays, the bac or other exam dates, call tunisia_school_calendar. For a student scholarship, loan, foyer or restaurant, call tunisia_student_life. For what a bank charges, call tunisia_bank_fees. For a phone or internet plan, call tunisia_phone_plans. For what a Tunisian abroad can bring home, a car included, call tunisia_customs. ' +
+        'For a greeting in the morning or a question about the whole day, start with tunisia_my_day. For how to get from one town to another, start with tunisia_trip. For a pharmacy open now, call tunisia_pharmacies: never name one from memory. For a water or power cut, call tunisia_water_power_cuts, and never say that there is no cut. For how often it was cut before, call tunisia_cuts_history. For a strike, call tunisia_strikes, and never say that there is none. For a university score or what a student can study, call tunisia_university_scores. For school holidays, the bac or other exam dates, call tunisia_school_calendar. For a student scholarship, loan, foyer or restaurant, call tunisia_student_life. For what a bank charges, call tunisia_bank_fees. For a phone or internet plan, call tunisia_phone_plans. For what a Tunisian abroad can bring home, a car included, call tunisia_customs. ' +
         'Name the source, and mention any note that affects the answer. "lyoum" is today, "ghodwa" is tomorrow, "taw" is now.',
     },
   );
@@ -53,6 +54,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerPharmacy(server, deps);
   registerCuts(server, deps);
   registerHistory(server, deps);
+  registerStrikes(server, deps);
   registerFood(server);
   registerExchangeRate(server, deps);
   registerWeather(server, deps);

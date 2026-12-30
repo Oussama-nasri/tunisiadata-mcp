@@ -37,7 +37,7 @@ function kindOf(title: string, text: string): (typeof kinds)[number] | undefined
 
 // ---- Which places does it name?
 export interface Named { name: string; governorates: string[]; test: (text: string) => boolean; without: (text: string) => string }
-const flat = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f\u064B-\u0652ـ]/g, '').replace(/\b([A-Z])['’](?=[a-z])/g, '$1').replace(/[-‐–]/g, ' ').normalize('NFC');
+export const flat = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f\u064B-\u0652ـ]/g, '').replace(/\b([A-Z])['’](?=[a-z])/g, '$1').replace(/[-‐–]/g, ' ').normalize('NFC');
 /** Town names that are also ordinary Arabic words: homes, the train, new. They count only after "district", "town" or the like. */
 const words = new Set(['تونس', 'المدينة', 'الجديدة', 'المدينة الجديدة', 'مساكن', 'الزهور', 'الزهراء', 'القصر', 'القصور', 'السند', 'العلاء', 'العالية', 'العروسة', 'التحرير', 'العيون', 'السعيدة', 'الغريبة', 'سليمان', 'القطار', 'العمران', 'العمران الأعلى', 'العامرة', 'الميدة', 'غزالة', 'طينة', 'رواد', 'الوردية', 'قبلي', 'الناظور', 'صواف', 'عقارب', 'المحمدية']);
 const side = / (?:Nord|Sud|Est|Ouest|Ville|Medina|Erriadh|Jaouhara)$| (?:الشمالية|الجنوبية|الشرقية|الغربية|المدينة|الرياض|جوهرة)$/;
@@ -73,7 +73,7 @@ export const placesIn = (text: string) => {
 };
 
 // ---- Dates in the text
-const months = [['janvier', 'جانفي'], ['fevrier', 'فيفري'], ['mars', 'مارس'], ['avril', 'أفريل'], ['mai', 'ماي'], ['juin', 'جوان'], ['juillet', 'جويلية'], ['aout', 'أوت'], ['septembre', 'سبتمبر'], ['octobre', 'أكتوبر'], ['novembre', 'نوفمبر'], ['decembre', 'ديسمبر']];
+export const months = [['janvier', 'جانفي'], ['fevrier', 'فيفري'], ['mars', 'مارس'], ['avril', 'أفريل'], ['mai', 'ماي'], ['juin', 'جوان'], ['juillet', 'جويلية'], ['aout', 'أوت'], ['septembre', 'سبتمبر'], ['octobre', 'أكتوبر'], ['novembre', 'نوفمبر'], ['decembre', 'ديسمبر']];
 const dated = new RegExp(`(?<!\\d)(\\d{1,2})(?:er)? (${months.flat().join('|')})(?: (20\\d\\d))?${end}`, 'gu');
 /** The latest day named. Without a year, it is the one nearest to the day of publication. */
 export function lastDay(text: string, published: string): string | null {

@@ -1,5 +1,6 @@
 import * as z from 'zod';
 import { addDays, daysBetween, getText, ToolError, tunisNow, type Deps } from './core.ts';
+import { feeds, strikesIn, type Article, type Saved } from './tools/strike-news.ts';
 import { kinds, noticesIn, papers, window, type Notice } from './tools/cuts-news.ts';
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -28,6 +29,35 @@ export function merge(old: Kept[], fresh: Kept[]): Kept[] {
 /** One announcement on each line, so that a day's change is easy to read on GitHub. */
 export const write = ({ papers: read, notices }: Memory) => `{\n"papers": ${JSON.stringify(read)},\n"notices": [\n${notices.map((one) => JSON.stringify(one)).join(',\n')}\n]\n}\n`;
 
+/** One paper's feed. A paper always has articles: none means that its page has changed, not that nothing happened. */
+async function feed(deps: Deps, paper: string, url: string): Promise<string> {
+  const xml = await getText(deps, paper, new URL(url), 0, '');
+  const dates = [...xml.matchAll(/<(?:pubDate|news:publication_date)>([^<]+)</g)].filter(([, date]) => !Number.isNaN(Date.parse(date!)));
+  if (dates.length < 5) throw new ToolError('its page has changed, or is empty');
+  return xml;
+}
+
+/** The same for strikes. */
+export async function rememberStrikes(deps: Deps, saved: Saved, without: string[] = []): Promise<{ saved: Saved; added: number; problems: string[] }> {
+  const today = tunisNow(deps.now()).date;
+  const problems: string[] = [];
+  const read = { ...saved.read };
+  const found: Article[] = [];
+  await Promise.all(feeds.filter(({ paper }) => !without.includes(paper)).map(async (one) => {
+    try {
+      found.push(...strikesIn(await feed(deps, one.paper, one.url), one, today));
+      read[one.paper] = today;
+    } catch (error) {
+      if (!(error instanceof ToolError)) throw error;
+      problems.push(`${one.paper} (${one.url}): ${error.message}`);
+    }
+  }));
+  const seen = new Set<string>();
+  const articles = [...saved.articles, ...found].filter(({ link }) => !seen.has(link) && seen.add(link)).sort((a, b) => b.at - a.at || a.link.localeCompare(b.link));
+  return { saved: { read: Object.fromEntries(Object.entries(read).sort()), articles }, added: articles.length - saved.articles.length, problems };
+}
+export const writeStrikes = ({ read, articles }: Saved) => `{\n"read": ${JSON.stringify(read)},\n"articles": [\n${articles.map((one) => JSON.stringify(one)).join(',\n')}\n]\n}\n`;
+
 /** Reads the papers, except those in `without`, and adds what is new. A feed that looks wrong adds nothing, and is reported. */
 export async function remember(deps: Deps, memory: Memory, without: string[] = []): Promise<{ memory: Memory; added: number; problems: string[] }> {
   const today = tunisNow(deps.now()).date;
@@ -36,10 +66,7 @@ export async function remember(deps: Deps, memory: Memory, without: string[] = [
   const failed = new Set(without);
   await Promise.all(papers.filter(({ paper }) => !without.includes(paper)).map(async (one) => {
     try {
-      const xml = await getText(deps, one.paper, new URL(one.url), 0, '');
-      // A paper always has articles. None means that its page has changed, not that nothing happened.
-      const dates = [...xml.matchAll(/<(?:pubDate|news:publication_date)>([^<]+)</g)].filter(([, date]) => !Number.isNaN(Date.parse(date!)));
-      if (dates.length < 5) throw new ToolError('its page has changed, or is empty');
+      const xml = await feed(deps, one.paper, one.url);
       found.push(...noticesIn(xml, one, today).map(keep));
     } catch (error) {
       if (!(error instanceof ToolError)) throw error;

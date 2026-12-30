@@ -98,6 +98,20 @@ export async function getText(deps: Deps, provider: string, url: URL, cacheSecon
   throw new ToolError(`${provider} did not answer properly. Say so. ${instead}`);
 }
 
+/** For an answer made of several lookups: each address is fetched once. Never keep the result between answers. */
+export function fetchOnce(deps: Deps): Deps {
+  const asked = new Map<string, Promise<{ status: number; body: string }>>();
+  return {
+    ...deps,
+    async fetch(url, init) {
+      const known = asked.get(url) ?? deps.fetch(url, init).then(async (response) => ({ status: response.status, body: await response.text() }));
+      asked.set(url, known);
+      const { status, body } = await known;
+      return new Response(body, { status });
+    },
+  };
+}
+
 /** Check the shape of a provider's answer, so a silent format change becomes a clear error. */
 export function expectShape<T>(provider: string, schema: z.ZodType<T>, body: unknown): T {
   const result = schema.safeParse(body);

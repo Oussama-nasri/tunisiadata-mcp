@@ -1,4 +1,4 @@
-# Saves the water and power cuts announced each day in the branch "memory".
+# Saves the water and power cuts and the strikes announced each day in the branch "memory".
 name: Memory
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   # A change to the reader is tried at once.
   push:
     branches: [main]
-    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts]
+    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts, src/tools/strike-news.ts]
 permissions:
   contents: write
 concurrency:
@@ -36,5 +36,5 @@ jobs:
           git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "Cuts read on $(date -u +%F)"
+          git commit -am "Papers read on $(date -u +%F)"
           git push

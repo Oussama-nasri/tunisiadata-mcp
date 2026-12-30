@@ -50,6 +50,12 @@ test('today on national television', async () => {
   for (const { programmes } of data.channels) expect(programmes.length).toBeGreaterThan(10);
 });
 
+test('strikes in five papers, and the saved ones', async () => {
+  const { data, error } = await (await live()).call('tunisia_strikes', {});
+  expect(error).toBeUndefined();
+  expect(data.not_read).toEqual([]);
+});
+
 test('the saved list of cuts', async () => {
   const { data, error } = await (await live()).call('tunisia_cuts_history', {});
   expect(error).toBeUndefined();

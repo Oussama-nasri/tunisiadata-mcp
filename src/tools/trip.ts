@@ -6,6 +6,7 @@ import { loose } from '../text.ts';
 import { findStations, holidayOn, lineById, ramadanOn, rideOn, ridesOn, stationById, timetable } from '../timetable.ts';
 import { between, coachesOn, find } from './coaches.ts';
 import { search, stops } from './louage.ts';
+import { lastMinute, strikesOn, strikesShape } from './strikes.ts';
 
 const town = z.string().trim().min(2).max(80);
 export const input = z.object({
@@ -47,6 +48,7 @@ const output = z.object({
   cheapest: z.enum(modes).nullable().describe('Null when a price is missing or there is one option'),
   arrives_first: z.enum(modes).nullable().describe('Train or coach, by the timetable. Null when only one of them runs, or for another day without `after`. A louage has no timetable, so it is never compared'),
   shortest: z.object({ mode: z.enum(modes), date: z.string(), departs: z.string(), duration_min: z.number() }).nullable().describe('The one departure with the shortest ride, among all the trains and coaches left. Name its time: other departures of the same mode can be slower. Null when only one of the two runs'),
+  strikes: strikesShape.describe('Strikes in transport or fuel announced for these days, and those called off. An empty list does NOT mean that there is none. Null: no newspaper answered, so say that strikes could not be checked'),
   ...provenance,
 });
 
@@ -101,7 +103,7 @@ export function registerTrip(server: McpServer, deps: Deps) {
         'When the user has already chosen, use tunisia_trains, tunisia_intercity_bus or tunisia_louage for the full list. For trips inside Tunis, use tunisia_metro_bus.',
       inputSchema: input,
       outputSchema: output,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, openWorldHint: true },
     },
     async ({ from, to, date: requested, after }) => {
       const now = tunisNow(deps.now());
@@ -177,6 +179,8 @@ export function registerTrip(server: McpServer, deps: Deps) {
       const [train, bus, shared] = [has('train'), has('coach'), has('louage')];
       const days = new Set([date, ...options.flatMap((one) => one.date ?? [])]);
 
+      const strikes = await strikesOn(deps, now.date, [...days].sort(), [], ['transport', 'fuel', 'general']);
+
       const structuredContent = {
         from: a?.name ?? options[0]!.from,
         to: b?.name ?? options[0]!.to,
@@ -186,9 +190,11 @@ export function registerTrip(server: McpServer, deps: Deps) {
         cheapest,
         arrives_first: earliest === undefined ? null : (least(ends)?.mode ?? null),
         shortest: quickest ? { mode: quickest.mode, date: quickest.date, departs: quickest.one.departs, duration_min: quickest.one.duration_min } : null,
-        source: { name: 'SNCFT (trains, through Thniya), SNTRI (coaches), Ministère du Transport (louage fares of 2020)', url: train?.price ? faresUrl : bus ? 'https://sntri.com.tn' : train ? 'https://github.com/mohamedelhafi/thniya' : 'https://www.transport.tn/', licence: 'Train times ODbL 1.0; no reuse terms found for the others' },
+        strikes,
+        source: { name: 'SNCFT (trains, through Thniya), SNTRI (coaches), Ministère du Transport (louage fares of 2020), five newspapers (strikes)', url: train?.price ? faresUrl : bus ? 'https://sntri.com.tn' : train ? 'https://github.com/mohamedelhafi/thniya' : 'https://www.transport.tn/', licence: 'Train times ODbL 1.0; no reuse terms found for the others' },
         freshness: 'published' as const,
         notes: [
+          strikes?.list.length ? `Begin with the strikes: say what is touched, by the titles, and which were called off. ${lastMinute}` : strikes ? 'No transport strike was found for this day. Never say that there is none.' : 'The newspapers did not answer: say that strikes could not be checked.',
           ...(rides.length ? ['Times come from printed timetables, without delays or cancellations. Check at the station before an important trip.'] : []),
           ...options.filter((one) => one.date && one.date !== date).map((one) => `No ${one.mode} is left on ${date}. The ${one.mode} shown is on ${one.date}: say so.`),
           ...(train?.price ? ['Train fares are the typical ones on SNCFT’s site, which gives no date and says they vary with the train. dinars is second class, up_to is first class. They are listed one way round; we take the way back to cost the same.'] : []),

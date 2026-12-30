@@ -32,6 +32,7 @@ import { input as banks } from '../../src/tools/banks.ts';
 import { input as student } from '../../src/tools/student.ts';
 import { input as university } from '../../src/tools/university.ts';
 import { input as cuts } from '../../src/tools/cuts.ts';
+import { input as strikes } from '../../src/tools/strikes.ts';
 import { input as history } from '../../src/tools/history.ts';
 import { input as pharmacy } from '../../src/tools/pharmacy.ts';
 import { input as trip } from '../../src/tools/trip.ts';
@@ -45,7 +46,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(105);
+  expect(addresses).toHaveLength(108);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -74,7 +75,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -119,6 +120,9 @@ test('draws hostile, empty and overnight answers safely', () => {
   const mine = { ...examples.day.answer, place: evil, weather: null, day_off: event, coming_up: [event], cuts: { notices: [{ ...examples.cuts.answer.notices[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' }], more: 0, not_read: [] } };
   const shop = { ...examples.pharmacy.answer.pharmacies[0], name: evil, address: evil, phone: `"${evil}` };
   expect(draw('pharmacy', { ...examples.pharmacy.answer, place: evil, site_checked: evil, pharmacies: [shop] }, 'en', strings.en)).not.toContain('<img');
+  const stop = { ...examples.strikes.answer, strikes: [{ ...examples.strikes.answer.strikes[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' }] };
+  expect(draw('strikes', stop, 'en', strings.en)).not.toMatch(/<img|javascript:/);
+  for (const lang of langs) expect(draw('trip', { ...examples.trip.answer, strikes: null }, lang, strings[lang])).toContain(strings[lang].demo.stUnread);
   const past = { ...examples.history.answer, place: evil, governorate: evil, naming_place: 1, by_governorate: [{ governorate: evil, announced: 1 }], papers: [{ paper: evil, since: '2026-09-22', read: '2026-12-30', gaps: [] }], latest: [{ ...examples.history.answer.latest[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' }] };
   expect(draw('history', past, 'en', strings.en)).not.toMatch(/<img|javascript:/);
   const news = { ...examples.cuts.answer.notices[0], title: evil, places: [evil], paper: evil, link: 'javascript:alert(1)' };

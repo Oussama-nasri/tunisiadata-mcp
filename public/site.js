@@ -154,6 +154,14 @@ if (words) {
     // A field that needs correcting must be visible for the browser to point at it.
     form.addEventListener('invalid', () => { form.querySelector('.edit').open = true; }, true);
     form.addEventListener('submit', async (/** @type {SubmitEvent} */ event) => {
+      // The example was recorded on some day. Once that is over, ask about tomorrow.
+      for (const field of all('[data-ahead]', form)) {
+        const date = (/** @type {number} */ days) => new Date(Date.now() + days * 86_400_000).toLocaleDateString('en-CA', { timeZone: 'Africa/Tunis' });
+        if (field.value < date(0) && (!field.max || date(1) <= field.max)) {
+          field.value = date(1);
+          field.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
       event.preventDefault();
       if (button.disabled) return;
       const sent = input();
