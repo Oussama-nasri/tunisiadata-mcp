@@ -86,6 +86,15 @@ What we changed, all of it in the script:
 - The raises of 2026 to 2028 come from decree 63 of 30 April 2026, the averages from [INS](https://www.ins.tn/) (public service, 2018 to 2025).
 - The names of the jobs in English, French and Arabic are ours, and most of the short French names of the ranks.
 
+# Pay of private jobs
+
+`private-pay.json` was typed from the pay tables of the collective agreements printed in the Official Journal. Each sector has its gazette number and the address of the copy we read, on [paie-tunisie.com](https://paie-tunisie.com/) or [chaexpert.com](https://chaexpert.com/), on 30 December 2026. Only figures and official level names are reused, as facts from public legal texts.
+
+- Every figure was read by eye, then looked for in a second reading by software (Tesseract). Nine were not found by the software, all on poor scans; they were read again by eye. The building figures were compared with the gazette page and with OpenFisca Tunisia.
+- `[french name, arabic name, group, first step, last step]`: a month in dinars, or an hour where `hourly` is true. Groups: `w` workers and staff, `s` supervision, `m` managers, and names for schools and shops. `allowances` are transport and presence for a month.
+- Some French names of levels are our translation. Insurance, newspapers and road transport are shortened: one line covers several levels.
+- `survey_2022`: average and median base pay, from tables 13 and 15 of the survey of firms by [INS](https://www.ins.tn/), for managers, mid-level jobs, employees and workers.
+
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.

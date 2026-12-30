@@ -3960,19 +3960,91 @@
           "gross": 3106.7
         }
       ],
+      "private": [
+        {
+          "sector": "Private schools",
+          "sector_fr": "Écoles privées",
+          "sector_ar": "التعليم الخاص",
+          "table_since": "2015-09-01",
+          "gazette": "JORT 50, 2016-06-21",
+          "url": "https://paie-tunisie.com/docs/relatedInfo/prive-30.pdf",
+          "weekly_hours": null,
+          "levels": [
+            {
+              "level": "Professeur de premier cycle",
+              "level_ar": "أستاذ مرحلة أولى",
+              "base": {
+                "first_step": 773.974,
+                "last_step": 887.773
+              },
+              "allowances": null,
+              "net": {
+                "first_step": 660.887,
+                "last_step": 748.87
+              },
+              "minimum_wage_applies": false
+            },
+            {
+              "level": "Professeur",
+              "level_ar": "أستاذ",
+              "base": {
+                "first_step": 919.648,
+                "last_step": 1061.837
+              },
+              "allowances": null,
+              "net": {
+                "first_step": 773.513,
+                "last_step": 880.461
+              },
+              "minimum_wage_applies": false
+            },
+            {
+              "level": "Professeur principal",
+              "level_ar": "أستاذ أول",
+              "base": {
+                "first_step": 983.778,
+                "last_step": 1139.788
+              },
+              "allowances": null,
+              "net": {
+                "first_step": 823.088,
+                "last_step": 934.378
+              },
+              "minimum_wage_applies": false
+            }
+          ]
+        }
+      ],
+      "survey_2022": [
+        {
+          "group": "Managers and engineers · private education",
+          "group_fr": "Cadres · enseignement",
+          "group_ar": "إطارات · التعليم",
+          "average": 1165,
+          "median": 1159
+        }
+      ],
+      "minimum_wage": {
+        "hours_48": 582.4,
+        "hours_40": 493.304
+      },
       "jobs": [],
       "source": {
-        "name": "Decrees on public pay, collected by OpenFisca Tunisia; decree 63 of 30 April 2026; INS averages for 2025",
+        "name": "Decrees on public pay, collected by OpenFisca Tunisia; decree 63 of 30 April 2026; INS averages for 2025; for private firms, collective agreements in the official gazette (JORT)",
         "url": "https://github.com/openfisca/openfisca-tunisia",
         "licence": "Public legal texts. Only the figures are reused"
       },
       "freshness": "calculated",
       "notes": [
-        "The gross is the base pay of the rank plus its main monthly allowance. Transport, bonuses, night and duty shifts, extra hours, a post as head and family benefits are left out, so a real payslip is often higher. Say \"at least\" or \"about\".",
+        "Public jobs: the gross is the base pay of the rank plus its main monthly allowance. Transport, bonuses, night and duty shifts, extra hours, a post as head and family benefits are left out, so a real payslip is often higher. Say \"at least\" or \"about\".",
         "Calculated from the decrees as collected by OpenFisca Tunisia. Its authors mark the way several raises add up as probable, not certain, and this project could not open the original gazettes.",
         "The net is an estimate for a single person, after 12.95 % of contributions (CNRPS), income tax and the solidarity contribution.",
         "150 dinars of the monthly allowance (decree 2015-1162) were read in other decrees that quote it, not in its own text. Checked against the 1,724 net a month that the press gave for a secondary teacher in April 2026: it is inside this range for 2025.",
-        "The hours are hours in class, from an unofficial copy of the decrees (73-126 and later ones)."
+        "The hours are hours in class, from an unofficial copy of the decrees (73-126 and later ones).",
+        "Private jobs: these are the least that the pay table of the sector allows for a full month (48 hours a week where the table is by the hour), with 5 % more on 1 January of 2026, 2027 and 2028 (decree 68 of 2026) and never under the minimum wage. Firms may pay more. Say \"at least\", never \"the salary is\".",
+        "The level inside the table is written on the contract or the payslip. Do not guess it for a person. A firm that gave the same raise or more in the same year does not owe the 5 % again.",
+        "The table of private schools dates from 2015. No newer one was found. If one exists, the minimum is higher.",
+        "The INS survey is from 2022, when the minimum wage was near 460 dinars. Pay has gone up since. It has no figure for one job alone, none for firms under 6 people, and it counts public companies too."
       ]
     }
   },

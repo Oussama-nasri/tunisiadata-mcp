@@ -1,6 +1,6 @@
 {
   "name": "tunisiadata-mcp",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "description": "Everyday Tunisia for AI assistants: trains, metro, TGM and buses, coaches, louage fares, prayer times, net salary, weather, holidays, dinar rates, fuel prices, home bills, car tax, insurance and inspection, paperwork, places and postal codes, asked in Derja, Arabic, French or English.",
   "type": "module",
   "private": true,

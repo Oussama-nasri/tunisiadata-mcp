@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, public job pay, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
 
 [MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-one. It is read-only, needs no API key, and every answer names its source.
 
@@ -28,6 +28,7 @@
 | *9addech kén kilo l7am 9bal ethawra?* | `tunisia_what_changed` | [INS](https://www.ins.tn/), World Bank, IMF, central bank, Official Journal, V-Dem, Freedom House, RSF, CPJ, Afrobarometer, Arab Barometer, International IDEA |
 | *Win nas7er ellila fi Tounes?* | `tunisia_events` | [teskerti.tn](https://teskerti.tn/), culture headlines of the [national radio](https://www.radionationale.tn/) and [webdo.tn](https://www.webdo.tn/fr/) |
 | *9addech ychid ostedh thanawi?* | `tunisia_job_salary` | Decrees collected by [OpenFisca Tunisia](https://github.com/openfisca/openfisca-tunisia), decree 2026-63 and [INS](https://www.ins.tn/) |
+| *Quel est le salaire minimum d’un serveur d’hôtel ?* | `tunisia_job_salary` | Collective agreements in the official gazette, decree 2026-68 and the INS survey of firms |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
@@ -106,6 +107,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Exchange rates:** reference rates between banks. An exchange office applies its own.
 - **Prayer times:** official for the 31 towns the server knows. For other towns, or when INM does not answer, they are calculated: within 3 minutes of INM's in our checks, and leaning to the safe side for fasting.
 - **Public job pay:** the base pay and the main monthly allowance of 29 public jobs, 2026 to 2028. Transport, bonuses, duty shifts and family benefits are left out, so a real payslip is often higher. The figures come from decrees collected by OpenFisca Tunisia, whose authors call the way several raises add up probable, not certain; we could not open the original gazettes. We left out what looked wrong: police, army, customs, judges, tax and town hall staff, state workers, agrégés, sports teachers and one rank of nurses have no figure. The net is an estimate.
+- **Private job pay:** the least that the pay table of 16 sectors allows, for 18 jobs, with 5 % more each year from 2026 to 2028 (decree 2026-68) and never under the minimum wage. It is a legal floor, not the usual salary. The tables were read on scans kept by two payroll and accounting sites, by eye and then by software. Some are old (private schools 2015, road transport 2017, clinics and newspapers 2019) and a newer one may exist. For six jobs without a table there is only the 2022 INS survey, which counts many jobs together.
 - **Net salary:** an estimate for private-sector employees in 2026 and 2027. No civil servants, untaxed allowances or company insurance.
 - **Holidays:** 2026 and 2027, for the public administration. Religious dates can move by a day.
 - **Food:** not today’s prices. The fixed prices are the Trade Ministry’s list of 2021; it denied any rise in September 2026 but only confirmed the two breads by name. Vegetables, fruits and fish are monthly wholesale averages up to July 2026, not shop prices. `npm run data:food` adds the new months.

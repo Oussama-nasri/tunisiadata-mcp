@@ -168,7 +168,7 @@ function setupBox({ t, origin }: View) {
 
 function demo({ lang, t }: View) {
   const d = t.demo;
-  const jobOptions = (known: boolean) => jobNames(lang).filter(({ paid }) => paid === known).map(({ id, name }) => `<option value="${id}"${id === examples.jobs.input.job ? ' selected' : ''}>${esc(name)}</option>`).join('');
+  const jobOptions = (group: 'public' | 'private' | 'none') => jobNames(lang).filter(({ paid, sector }) => group === (sector === 'private' ? 'private' : paid ? 'public' : 'none')).map(({ id, name }) => `<option value="${id}"${id === examples.jobs.input.job ? ' selected' : ''}>${esc(name)}</option>`).join('');
   const field = (id: string, label: string, control: string) => `<div><label for="${id}">${esc(label)}</label>${control}</div>`;
   const currencies = [...new Set(['EUR', 'USD', 'LYD', 'DZD', 'GBP', 'SAR', ...rateInput.shape.currency.options])];
   const names = new Intl.DisplayNames([lang], { type: 'currency' });
@@ -258,7 +258,7 @@ function demo({ lang, t }: View) {
       field('family', d.family, pick('family', 'head_of_family', [[false, d.no], [true, d.yes]], examples.salary.input.head_of_family)) +
       field('children', d.children, `<input id="children" name="children" type="number" inputmode="numeric" min="0" max="20" step="1" value="${examples.salary.input.children}" required>`),
     jobs:
-      field('job', d.jbJob, `<select id="job" name="job" data-optional><option value="">${esc(d.jbAll)}</option>${jobOptions(true)}<optgroup label="${esc(d.jbUnpaid)}">${jobOptions(false)}</optgroup></select>`) +
+      field('job', d.jbJob, `<select id="job" name="job" data-optional><option value="">${esc(d.jbAll)}</option><optgroup label="${esc(d.jbPublic)}">${jobOptions('public')}</optgroup><optgroup label="${esc(d.jbPrivate)}">${jobOptions('private')}</optgroup><optgroup label="${esc(d.jbUnpaid)}">${jobOptions('none')}</optgroup></select>`) +
       field('job-year', d.year, pick('job-year', 'year', jobYears.map((year) => [year, String(year)]), examples.jobs.input.year)),
     holidays: field('holiday-date', d.date, `<input id="holiday-date" name="date" type="date" min="${holidaySpan.from}" max="${holidaySpan.to}" value="${examples.holidays.input.date}" required>`),
     bills:

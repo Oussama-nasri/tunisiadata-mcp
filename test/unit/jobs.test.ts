@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import data from '../../src/data/jobs.json' with { type: 'json' };
+import privatePay from '../../src/data/private-pay.json' with { type: 'json' };
 import { strings } from '../../src/site/strings.ts';
 import { findJob, jobIds, jobNames } from '../../src/tools/jobs.ts';
 import { connect } from '../helpers.ts';
@@ -18,11 +19,13 @@ test.each([
   ['instituteur', 'primary_teacher'], ['معلم', 'primary_teacher'], ['professeur des écoles primaires', 'primary_teacher'], ['nurses', 'nurse'], ['infirmière à Sfax', 'nurse'], ['ممرضة', 'nurse'], ['tbib', 'doctor'],
   ['médecins', 'doctor'], ['médecin spécialiste', 'specialist_doctor'], ['طبيب أسنان', 'dentist'], ['sage-femme', 'health_technician'], ['ingénieur', 'engineer'], ['مهندس معماري', 'architect'],
   ['policier', 'police'], ['maître assistant', 'university_teacher'], ['university professor', 'university_teacher'], ['infirmie', 'nurse'],
+  ['caissière', 'seller'], ['supermarket cashier', 'seller'], ['plombier', 'builder'], ['عساس', 'guard'], ['gardien d’école', 'state_worker'], ['bank teller', 'bank_clerk'], ['ingénieur informatique', 'developer'], ['waiter in a hotel', 'waiter'],
+  ['comptable', 'accountant'], ['call center', 'call_centre'], ['pharmacien', 'pharmacist'], ['préparateur en pharmacie', 'pharmacy_assistant'], ['femme de ménage', 'cleaner'],
 ])('jobs: "%s" is %s', (asked, id) => expect(findJob(asked)).toBe(id));
 
-test('jobs: a vague or a private job is never guessed', async () => {
-  for (const asked of ['teacher', 'prof', 'أستاذ', 'enseignant']) expect(() => findJob(asked)).toThrow(/Ask which one/);
-  for (const asked of ['plumber', 'waiter in a hotel', 'سائق تاكسي', 'comptable']) expect(() => findJob(asked)).toThrow(/do not guess a salary/);
+test('jobs: a vague or an unknown job is never guessed', async () => {
+  for (const asked of ['teacher', 'prof', 'أستاذ', 'enseignant', 'private school teacher', 'prof dans une école privée']) expect(() => findJob(asked)).toThrow(/Ask which one/);
+  for (const asked of ['taxi driver', 'سائق تاكسي', 'farmer', 'footballer']) expect(() => findJob(asked)).toThrow(/do not guess a salary/);
   expect((await call('tunisia_job_salary', { job: 'nurse', year: 2025 })).error).toMatch(/2026, 2027, 2028, not of 2025/);
 });
 
@@ -75,4 +78,62 @@ test('jobs: the whole list, best start first, as many as the site says', async (
   const known = jobs.filter((one: any) => one.gross);
   expect(known.map((one: any) => one.gross.start)).toEqual(known.map((one: any) => one.gross.start).toSorted((a: number, b: number) => b - a));
   for (const lang of ['en', 'fr', 'ar'] as const) expect(strings[lang].tools.list.jobs.covers).toContain(String(known.length));
+  const inFirms = jobs.filter((one: any) => one.sector === 'private');
+  for (const lang of ['en', 'fr', 'ar'] as const) expect(strings[lang].tools.list.jobs.covers).toContain(String(inFirms.length));
+  // The README says 16 sectors, 18 private jobs with a table and 6 without.
+  expect([Object.keys(privatePay.sectors).length, inFirms.filter((one: any) => one.private_minimum).length, inFirms.filter((one: any) => !one.private_minimum).length]).toEqual([16, 18, 6]);
+});
+
+test('private pay: every table is complete and climbs', () => {
+  for (const [id, sector] of Object.entries(privatePay.sectors)) {
+    expect(sector.gazette).toMatch(/^JORT \d+, \d{4}-\d\d-\d\d$/);
+    expect(sector.since).toMatch(/^20\d\d-\d\d-01$/);
+    expect(new URL(sector.url).hostname).toMatch(/^(paie-tunisie|chaexpert)\.com$/);
+    const seen: Record<string, number> = {};
+    for (const [fr, ar, group, first, last] of sector.levels as [string, string, string, number, number][]) {
+      expect(ar).toMatch(/^[\u0600-\u06ff\s\d()]+$/);
+      expect([id, fr, last >= first, first > (seen[group] ?? 0)]).toEqual([id, fr, true, true]);
+      seen[group] = first;
+      expect(sector.hourly ? first < 12 : first > 390).toBe(true);
+      if (sector.allowances) expect((sector.allowances as Record<string, number>)[group]).toBeGreaterThan(30);
+    }
+  }
+});
+
+test('private pay: 5 % a year on the last table, by hand', async () => {
+  const at = async (job: string, year: number) => (await pay({ job, year })).private[0];
+  // Shops, worker (10): 768.982 since 2024
+  expect((await at('cashier', 2026)).levels[1].base.first_step).toBe(807.431);
+  expect((await at('cashier', 2027)).levels[1].base.first_step).toBe(847.803);
+  expect((await at('cashier', 2026)).levels[1].allowances).toBe(93.599);
+  // Garages, by the hour: 3.119 x 1.05 = 3.275, 208 hours
+  expect((await at('mechanic', 2026)).levels[0].base.first_step).toBe(681.2);
+  // Clothing: its table already starts in 2026, so the 5 % begin in 2027
+  expect((await at('seamstress', 2026)).levels[0].base.first_step).toBeCloseTo(3.248 * 208, 3);
+  expect((await at('seamstress', 2027)).levels[0].base.first_step).toBe(709.28);
+  const guard = (await at('guard', 2026)).levels[0];
+  expect(guard).toMatchObject({ base: { first_step: 625.455 }, allowances: 42, minimum_wage_applies: false });
+  // 667.455 a month: 8,009.46 a year, 775.32 of CNSS, 723.41 of expenses, 6,511 taxable, 226.65 of tax, 32.56 of solidarity
+  expect(guard.net.first_step).toBeCloseTo((8_009.46 - 775.316 - 226.65 - 32.555) / 12, 2);
+});
+
+test('private pay: never under the minimum wage, and old tables are named', async () => {
+  for (const [year, smig] of [[2026, 554.736], [2027, 582.4], [2028, 611.52]] as const) {
+    const { private: [table], notes, minimum_wage } = await pay({ job: 'lorry driver', year });
+    expect(minimum_wage.hours_48).toBe(smig);
+    expect(table.levels[0]).toMatchObject({ base: { first_step: smig }, minimum_wage_applies: true });
+    expect(notes.join()).toContain('dates from 2017');
+  }
+  expect((await pay({ job: 'cashier' })).notes.join()).not.toContain('dates from');
+});
+
+test('private pay: public and private side by side, or only a survey', async () => {
+  const nurse = await pay({ job: 'nurse' });
+  expect([nurse.ranks.length > 0, nurse.private[0].sector, nurse.survey_2022[0].average]).toEqual([true, 'Private clinics', 901]);
+  expect((await pay({ job: 'primary teacher' })).private[0].levels.map((level: any) => level.level_ar)).toContain('معلم');
+  const developer = await pay({ job: 'développeur' });
+  expect([developer.ranks, developer.private, developer.averages_2025, developer.survey_2022.length]).toEqual([[], [], [], 2]);
+  expect(developer.notes.join()).toContain('do not turn them into the pay of this job');
+  expect(developer.source.url).toContain('ins.tn');
+  expect((await pay({ job: 'cashier' })).source.url).toContain('paie-tunisie.com');
 });
