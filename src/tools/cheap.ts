@@ -97,7 +97,7 @@ const plain = (text: string) =>
   text.replace(/<[^>]*>/g, '').replace(/&(?:#(\d{1,6})|([a-z]+));/g, (all, code, name) => (code ? String.fromCodePoint(Math.min(Number(code), 0x10ffff)) : entities[name] ?? all)).replace(/\s+/g, ' ').trim().slice(0, 200);
 
 /** What webdo wrote in the last three weeks. Its robots.txt allows this list by name. */
-async function headlines(deps: Deps, today: string): Promise<CheapAnswer['news']> {
+export async function headlines(deps: Deps, today: string, searches: string[], fits: RegExp, known: Set<string>): Promise<CheapAnswer['news']> {
   const ask = async (words: string) => {
     const url = new URL('https://www.webdo.tn/fr/wp-json/wp/v2/posts');
     url.search = new URLSearchParams({ search: words, after: `${addDays(today, -21)}T00:00:00`, per_page: '20', _fields: 'date,link,title' }).toString();
@@ -106,12 +106,11 @@ async function headlines(deps: Deps, today: string): Promise<CheapAnswer['news']
     return expectShape('webdo.tn', posts, body);
   };
   try {
-    const found = (await Promise.all(['producteur au consommateur', 'points de vente'].map(ask))).flat();
-    const known = new Set<string>([...sales.map(({ url }) => url), ...offers.map(({ url }) => url), pages.bizerteToo]);
+    const found = (await Promise.all(searches.map(ask))).flat();
     const news = found
       .filter(({ link }) => new URL(link).hostname === 'www.webdo.tn' && !known.has(link))
       .map(({ date, link, title }) => ({ date: date.slice(0, 10), title: plain(title.rendered), url: link }))
-      .filter(({ title }) => /points? de vente|producteur au consommateur|vente directe|prix préférentiel/i.test(title));
+      .filter(({ title }) => fits.test(title));
     return [...new Map(news.map((one) => [one.url, one])).values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   } catch (error) {
     console.error('webdo.tn:', error);
@@ -163,7 +162,7 @@ export function registerCheap(server: McpServer, deps: Deps) {
       all.sort((a, b) => band(a.km) - band(b.km) || statuses.indexOf(a.status) - statuses.indexOf(b.status) || (a.km ?? 0) - (b.km ?? 0));
       const close = here ? all.filter(({ km }) => km! <= 60).slice(0, 10) : all;
       const points = close.length ? close : all.slice(0, 3);
-      const news = await headlines(deps, now.date);
+      const news = await headlines(deps, now.date, ['producteur au consommateur', 'points de vente'], /points? de vente|producteur au consommateur|vente directe|prix préférentiel/i, new Set([...sales.map(({ url }) => url), ...offers.map(({ url }) => url), pages.bizerteToo]));
       const running = offers.filter(({ id, until }) => (!until || until >= now.date) && (!product || (id === 'dates_stands' ? 'dates' : 'olive_oil') === product));
       const old = daysBetween(checked, now.date);
       const answer: CheapAnswer = {

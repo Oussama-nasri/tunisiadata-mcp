@@ -6,16 +6,16 @@ import { foodIds, foods, type Food, type FoodId } from '../foods.ts';
 import { distance, loose } from '../text.ts';
 
 // The Trade Ministry's list of fixed shop prices, in millimes. It is dated 2021. To update: change the prices and the dates.
-const list = 'https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30';
+export const fixedList = 'https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30';
 const denied = '2026-09-24';
-const fixed: Partial<Record<FoodId, [price: number, unit: string, confirmed?: string]>> = {
+export const fixed: Partial<Record<FoodId, [price: number, unit: string, confirmed?: string]>> = {
   baguette: [190, 'one', '2026-04'], large_loaf: [230, 'one', '2026-04'],
   milk_carton: [1350, 'litre'], milk_bottle: [1300, 'litre'], milk_bottle_3: [1310, 'litre'], subsidised_oil: [900, 'litre'],
   sugar_loose: [1400, 'kg'], sugar_packed: [1520, 'kg'], sugar_cubes: [1945, 'kg'],
   semolina: [790, 'kg'], flour_packed: [850, 'kg'], flour_loose: [570, 'kg'], couscous: [795, 'kg'], pasta: [805, 'kg'], pasta_half: [410, '500 g'],
 };
-const market = 'https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62';
-const wholesale = data.millimes_per_kg as Partial<Record<FoodId, Record<string, number>>>;
+export const market = 'https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62';
+export const wholesale = data.millimes_per_kg as Partial<Record<FoodId, Record<string, number>>>;
 const latest = data.months.at(-1)!;
 const groups: Record<string, Food['group']> = Object.fromEntries(
   Object.entries({ staple: 'staples, basics, fixed prices, produits de base, مواد أساسية, مواد مدعمة', vegetable: 'vegetables, légumes, khodhra, خضر, خضرة', fruit: 'fruits, fruit, ghalla, غلال, غلة', fish: 'fish, poisson, poissons, hout, 7out, حوت, سمك' }).flatMap(([group, words]) => words.split(',').map((word) => [loose(word), group as Food['group']])),
@@ -49,7 +49,7 @@ const output = z.object({
 const round = (value: number, digits = 3) => (Math.sign(value) * Math.round(Math.abs(value) * 10 ** digits)) / 10 ** digits;
 const words = (id: FoodId) => { const { en, fr, ar, also } = foods[id]; return [id, en, fr, ar, ...also].map(loose); };
 
-function find(product: string): FoodId[] {
+export function find(product: string, scope = 'Meat, chicken, eggs, rice, coffee and olive oil are not covered.'): FoodId[] {
   const asked = loose(product);
   const group = groups[asked];
   if (group) return foodIds.filter((id) => foods[id].group === group);
@@ -60,7 +60,7 @@ function find(product: string): FoodId[] {
   // One slip in a long word is a typo. In a short one it can be another food.
   const near = asked.length >= 6 ? foodIds.filter((id) => words(id).some((word) => word.length >= 6 && distance(word, asked) === 1)) : [];
   if (near.length) return near;
-  throw new ToolError(`No price on record for "${product}". Say so, and do not guess one. Meat, chicken, eggs, rice, coffee and olive oil are not covered. Covered: ${foodIds.map((id) => foods[id].en).join('; ')}.`);
+  throw new ToolError(`No price on record for "${product}". Say so, and do not guess one. ${scope} Covered: ${foodIds.map((id) => foods[id].en).join('; ')}.`);
 }
 
 export function registerFood(server: McpServer) {
@@ -101,7 +101,7 @@ export function registerFood(server: McpServer) {
       const structuredContent = {
         products,
         source: isFixed
-          ? { name: 'Ministère du Commerce, list of fixed prices', url: list, licence: 'No reuse terms found; the ministry publishes the prices' }
+          ? { name: 'Ministère du Commerce, list of fixed prices', url: fixedList, licence: 'No reuse terms found; the ministry publishes the prices' }
           : { name: 'Observatoire National de l’Agriculture (ONAGRI), monthly sheets of Bir El Kassaa', url: market, licence: 'No reuse terms found; reused as facts with their source and month' },
         freshness: 'published' as const,
         notes: isFixed

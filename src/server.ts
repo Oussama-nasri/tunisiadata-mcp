@@ -21,6 +21,7 @@ import { registerCustoms } from './tools/customs.ts';
 import { registerRamadan } from './tools/ramadan.ts';
 import { registerTv } from './tools/tv.ts';
 import { registerCheap } from './tools/cheap.ts';
+import { registerCheck } from './tools/check.ts';
 import { registerPlans } from './tools/plans.ts';
 import { registerBanks } from './tools/banks.ts';
 import { registerStudent } from './tools/student.ts';
@@ -68,6 +69,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerRamadan(server, deps);
   registerTv(server, deps);
   registerCheap(server, deps);
+  registerCheck(server, deps);
   registerPlaces(server);
   registerLouage(server);
   registerMetro(server, deps);

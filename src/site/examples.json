@@ -1,4 +1,68 @@
 {
+  "check": {
+    "recorded": "2026-12-30",
+    "input": {
+      "product": "tomatoes",
+      "paid": 2.6
+    },
+    "answer": {
+      "asked_at": "2026-12-30 02:13",
+      "product": {
+        "id": "tomatoes",
+        "name": "Tomatoes",
+        "name_fr": "Tomates",
+        "name_ar": "طماطم"
+      },
+      "unit": "kg",
+      "paid": 2.6,
+      "bought_at": null,
+      "shop": "ordinary",
+      "verdict": "cannot_tell",
+      "difference": null,
+      "fixed": null,
+      "ceiling": null,
+      "margin": {
+        "percent": 25,
+        "ordered": "2026-01-21",
+        "status": "unconfirmed",
+        "most": null,
+        "trader_paid_at_least": 2.08,
+        "quoted_percent": 30,
+        "quoted_most": null,
+        "url": "https://www.lapresse.tn/2026/01/31/en-prevision-du-ramadan-2026-des-actions-proactives-pour-reguler-le-marche/"
+      },
+      "wholesale": {
+        "month": "2026-01",
+        "dinars": 1.255,
+        "with_margin": 1.569,
+        "url": "https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62"
+      },
+      "announced": {
+        "dinars": 1.8,
+        "to": null,
+        "from": "2026-12-26",
+        "until": "2026-12-27",
+        "url": "https://www.lapresse.tn/2026/12/25/grandes-surfaces-nouvelle-vague-de-reductions-sur-certains-produits-durant-ce-week-end"
+      },
+      "news": [],
+      "source": {
+        "name": "Orders of the Ministry of Trade as reported by La Presse and webdo.tn; wholesale averages of ONAGRI",
+        "url": "https://www.lapresse.tn/2026/01/31/en-prevision-du-ramadan-2026-des-actions-proactives-pour-reguler-le-marche/",
+        "licence": "Reused as facts with their source"
+      },
+      "freshness": "published",
+      "notes": [
+        "The rules here were last checked on 2026-12-30. The ministry often announces new limits before Ramadan: look at `news` first.",
+        "Never accuse the shop or call the price illegal. Say which rule you used, its date and whether it is known to be in force. If the price looks too high: ask for the receipt, then ask the trade inspection (contrôle économique) of the regional trade office.",
+        "No rule settles this price. Say so plainly, then give the reference prices with their dates. There is no single legal maximum for this food: it depends on what the trader paid.",
+        "The profit limit was ordered for Ramadan 2026. We did not find the text itself, only reports of it, and nothing that says whether it still applies. We take it as a share of what the trader paid.",
+        "In October 2026 the founder of a farmers’ union was quoted with other limits: 30% on the first 100 dinars, then 20%. No official text found: https://www.leconomistemaghrebin.com/2026/10/23/fruits-legumes-des-marges-hors-controle-font-exploser-le-panier-des-tunisiens/",
+        "`wholesale` is a monthly average for all qualities, not what this trader paid today. Top quality costs more. It gives an idea of the season, not a proof.",
+        "`announced` was a discount for a few days in supermarkets, so a normal price can be higher.",
+        "No headline on price limits in the last three weeks."
+      ]
+    }
+  },
   "cheap": {
     "recorded": "2026-12-29",
     "input": {

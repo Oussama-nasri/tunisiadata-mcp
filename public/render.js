@@ -477,6 +477,41 @@ function customs(answer, lang, t) {
   return `${words.cusResults[answer.result] ? `<p class="line"><b>${esc(words.cusResults[answer.result])}</b></p>` : ''}${checks.length ? `<div class="wide">${facts(checks)}</div>` : ''}<div class="wide">${facts(rows)}</div>`;
 }
 
+/** @type {Record<string, [en: string, fr: string, ar: string]>} */
+const extraFoods = { chicken: ['ready-to-cook chicken, 1 kg', 'poulet prêt à cuire, 1 kg', 'دجاج جاهز للطبخ، 1 كغ'], turkey: ['turkey escalope, 1 kg', 'escalope de dinde, 1 kg', 'شرائح الديك الرومي، 1 كغ'], beef: ['boneless beef, 1 kg', 'viande bovine sans os, 1 kg', 'لحم بقري دون عظم، 1 كغ'], water_05: ['a 0.5 L bottle of water', 'eau, 0,5 L', 'قارورة ماء 0.5 لتر'], water_1: ['a 1 L bottle of water', 'eau, 1 L', 'قارورة ماء 1 لتر'], water_15: ['a 1.5 L bottle of water', 'eau, 1,5 L', 'قارورة ماء 1.5 لتر'], water_2: ['a 2 L bottle of water', 'eau, 2 L', 'قارورة ماء 2 لتر'] };
+/** @param {string} id @param {string} lang @param {Strings} t @returns {string} */
+const foodName = (id, lang, t) => t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (id)] ?? extraFoods[id]?.[lang === 'fr' ? 1 : lang === 'ar' ? 2 : 0] ?? id;
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
+function check(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const { product, fixed, ceiling, margin, wholesale, announced } = answer;
+  /** @param {string} iso */
+  const date = (iso) => day(lang, iso, { day: 'numeric', month: 'long', year: 'numeric' });
+  /** @param {string} iso */
+  const month = (iso) => day(lang, `${iso}-01`, { month: 'long', year: 'numeric' });
+  /** @param {number} value */
+  const price = (value) => dinars(lang, value);
+  /** @type {[string, string][]} */
+  const rows = [];
+  if (fixed) rows.push([d.ckFixed, `<b>${price(fixed.dinars)}</b><br><small>${fixed.confirmed ? `${esc(d.confirmed)} ${esc(month(fixed.confirmed))}` : esc(d.oldList)}</small>`]);
+  if (ceiling) rows.push([d.ckMax, `<b>${price(ceiling.dinars)}</b><br><small>${esc(words.ckMaxWhen[ceiling.status].replace('{from}', date(ceiling.from)).replace('{until}', ceiling.until ? date(ceiling.until) : ''))}</small>`]);
+  if (margin) {
+    rows.push([d.ckMargin, `<b>${ltr(`${esc(number(lang, margin.percent, 0))}%`)}</b><br><small>${esc(d.ckMarginWhen.replace('{date}', date(margin.ordered)))}</small>`]);
+    if (margin.most !== null) rows.push([d.ckMost, `<b>${price(margin.most)}</b>${margin.quoted_most === null ? '' : `<br><small>${esc(d.ckQuoted).replace('{price}', () => price(margin.quoted_most)).replace('{percent}', esc(margin.quoted_percent))}</small>`}`]);
+    else rows.push([d.ckNeeds, `<b>${price(margin.trader_paid_at_least)}</b> ${esc(d.ckOrMore)}`]);
+  }
+  if (wholesale) rows.push([d.ckMarket, `${price(wholesale.dinars)} · ${esc(month(wholesale.month))}<br><small>${esc(d.ckWithMargin).replace('{price}', () => price(wholesale.with_margin))}</small>`]);
+  if (announced) rows.push([d.ckSale, `${price(announced.dinars)}${announced.to === null ? '' : ` – ${price(announced.to)}`}<br><small>${esc(d.ckSaleOn.replace('{from}', date(announced.from)).replace('{until}', date(announced.until)))}</small>`]);
+  const news = (answer.news ?? []).slice(0, 3).map((/** @type {any} */ one) => `<li><a href="${esc(one.url)}" rel="noopener" lang="fr"><bdi>${esc(one.title)}</bdi></a></li>`).join('');
+  return `<p class="line"><b>${esc(d.foods[/** @type {keyof Strings['demo']['foods']} */ (product.id)] ?? (lang === 'en' ? product.name : product[`name_${lang}`]))}</b> · ${price(answer.paid)}</p>
+  <p class="line"><b>${esc(words.ckVerdicts[answer.verdict])}</b>${answer.difference ? ` (${ltr(`${answer.difference > 0 ? '+' : '−'}${esc(number(lang, Math.abs(answer.difference), 3))}`)})` : ''}</p>
+  <div class="wide">${facts(rows)}</div>
+  <p class="line"><small>${esc(d.ckDo)}</small></p>${news ? `<p class="line"><small>${esc(d.ckNews)}</small></p><ul class="papers">${news}</ul>` : ''}`;
+}
+
 /** @param {any} answer @param {string} lang @param {Strings} t */
 function cheap(answer, lang, t) {
   const d = t.demo;
@@ -635,6 +670,7 @@ export function ask(tool, input, lang, t) {
   if (tool === 'metro' && !input.from) input = { ...input, from: input.to };
   if (tool === 'customs') input = { ...input, topic: t.demo.cusTopics[/** @type {keyof Strings['demo']['cusTopics']} */ (input.topic)] };
   if (tool === 'bills') input = { ...input, unit: input.kind === 'electricity' ? 'kWh' : 'm³', kind: t.demo.billKinds[/** @type {keyof Strings['demo']['billKinds']} */ (input.kind)] };
+  if (tool === 'check') input = { ...input, paid: number(lang, input.paid, 3), product: foodName(input.product, lang, t) };
   if (tool === 'food') input = { ...input, paid: input.paid && number(lang, input.paid, 3), product: t.demo.foods[/** @type {keyof Strings['demo']['foods']} */ (input.product)] ?? input.product };
   if (tool === 'car') input = { ...input, fuel: t.demo.carFuels[/** @type {keyof Strings['demo']['carFuels']} */ (input.fuel)] };
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
@@ -644,7 +680,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, trip, pharmacy, cuts, rates, weather, trains, prayer, salary, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
