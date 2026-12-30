@@ -173,9 +173,11 @@ function demo({ lang, t }: View) {
   /** A list whose values are numbers or yes/no, not text. The page reads them back as such. */
   const pick = (id: string, name: string, values: [number | boolean, string][], chosen: number | boolean) =>
     `<select id="${id}" name="${name}" data-json>${values.map(([value, label]) => `<option value="${value}"${value === chosen ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>`;
+  const fasts = timetable.ramadan.find(({ from }) => from > new Date().toISOString().slice(0, 10)); // not begun yet
   const forms: Record<ToolId, string> = {
     day:
       field('day-place', d.place, text('place', 'towns', examples.day.input.place, 'day-place')) +
+      (fasts ? field('day-date', d.ryDay, `<select id="day-date" name="date" data-optional><option value="">${esc(d.ryToday)}</option><option value="${fasts.from}">${esc(d.ryFirst)}</option></select>`) : '') +
       field('day-plate', d.plate, `<select id="day-plate" name="plate" data-optional><option value="">${esc(d.noCar)}</option>${(['even', 'odd'] as const).map((id) => `<option value="${id}"${id === examples.day.input.plate ? ' selected' : ''}>${esc(d.plates[id])}</option>`).join('')}</select>`) +
       field('day-first', d.firstRoad, `<input id="day-first" name="first_registered" type="date" data-optional min="1950-01-01" value="${examples.day.input.first_registered}">`),
     ramadan:

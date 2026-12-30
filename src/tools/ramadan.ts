@@ -14,7 +14,7 @@ import { locate } from './weather.ts';
 
 // Hours and transport below are those of Ramadan 2026 (19 February to 19 March), as announced that month.
 // To update when the new ones come out, usually in the last days before Ramadan: change the tables, then `year`.
-const year = 2026;
+export const year = 2026;
 const press = 'https://www.lapresse.tn/';
 const pages = {
   dates: `${press}2026/12/14/ramadan-2027-les-premieres-dates-se-precisent/`,
@@ -27,7 +27,7 @@ const pages = {
 export const topics = ['day', 'travel', 'month', 'hours', 'transport', 'food', 'zakat'] as const;
 export const places = ['offices', 'post', 'schools', 'bank'] as const;
 type Hours = [where: (typeof places)[number], bank: string | null, days: 'mon-thu' | 'fri' | 'sat' | 'mon-fri' | 'school_days', opens: string, closes: string];
-const hours: Hours[] = [
+export const hours: Hours[] = [
   ['offices', null, 'mon-thu', '08:00', '14:30'],
   ['offices', null, 'fri', '08:00', '13:30'],
   ['post', null, 'mon-thu', '08:00', '13:30'],
@@ -44,7 +44,7 @@ const hours: Hours[] = [
 
 /** From TRANSTU's poster. Each pair: towards the suburbs, then towards the centre. */
 type Pair = [out: string, back: string] | null;
-const rail: [line: string, end: string, end_ar: string, first: Pair, before: Pair, after: Pair, last: Pair][] = [
+export const rail: [line: string, end: string, end_ar: string, first: Pair, before: Pair, after: Pair, last: Pair][] = [
   ['metro 1', 'Ben Arous', 'بن عروس', ['03:52', '04:26'], ['17:30', '17:30'], ['19:15', '19:15'], ['22:30', '23:00']],
   ['metro 2', 'Ariana', 'أريانة', ['03:54', '04:32'], ['17:35', '17:40'], ['19:20', '19:20'], ['22:36', '23:06']],
   ['metro 3', 'Ibn Khaldoun', 'ابن خلدون', ['06:40', '07:15'], ['17:00', '17:30'], null, null],
@@ -59,7 +59,7 @@ const basket = ['tomatoes', 'potatoes', 'dry_onions', 'hot_peppers', 'sweet_pepp
 const seasons = [['2025-02', '2025-03'], ['2026-01', '2026-03']] as const;
 const wholesale = data.millimes_per_kg as Partial<Record<FoodId, Record<string, number>>>;
 
-const fitr = 2; // dinars a person, set by the Mufti on 12 March 2026
+export const fitr = 2; // dinars a person, set by the Mufti on 12 March 2026
 const nisab = 34_369.356; // for the year 1448, set on 18 June 2026: it covers Ramadan 2027
 const hijri = { from: '2026-06-16', to: '2027-06-05' };
 
@@ -134,7 +134,7 @@ const output = z.object({
 });
 export type RamadanAnswer = z.infer<typeof output>;
 
-const minutesOf = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+export const minutesOf = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 const clockOf = (all: number) => `${String(Math.floor(all / 60) % 24).padStart(2, '0')}:${String(all % 60).padStart(2, '0')}`;
 /** Minutes kept free on the road, for traffic and for getting home. */
 const margin = 15;

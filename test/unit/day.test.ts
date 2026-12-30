@@ -14,7 +14,7 @@ const day = async (now: string, args: Record<string, unknown>, answers?: Record<
 test('puts the weather, the prayers and what comes next in one answer', async () => {
   const { data, error } = await day('2026-12-26T08:00:00Z', { place: 'sfa9es', plate: 'odd', first_registered: '2021-06-15' });
   expect(error).toBeUndefined();
-  expect(data).toMatchObject({ place: 'Sfax', date: '2026-12-26', weekday: 'Saturday', weather: { now_c: 11.1 }, day_off: null, ramadan: false });
+  expect(data).toMatchObject({ place: 'Sfax', date: '2026-12-26', weekday: 'Saturday', weather: { now_c: 11.1 }, day_off: null, ramadan: null, fast_tomorrow: null, too_far: false });
   expect(data.prayers).toMatchObject({ official: true, next: 'dhuhr' });
   expect(data.coming_up.map((one: any) => [one.what, one.date, one.days_left])).toEqual([
     ['holiday', '2027-01-01', 6], ['vignette', '2027-04-05', 100], ['inspection', '2027-06-15', 171],
@@ -70,4 +70,45 @@ test('without the newspapers, says that cuts could not be checked', async () => 
   const { data } = await day('2026-12-26T08:00:00Z', { place: 'Sfax' });
   expect(data.cuts).toBeNull();
   expect(data.notes.join()).toContain('could not be checked');
+});
+
+/** INM answers for any day asked. */
+const everyDay = (now: string, args: Record<string, unknown>) => {
+  const base = at(now, { 'open-meteo': fixture('forecast') });
+  return connect({ ...base, fetch: async (url, init) => {
+    const date = /horaire_gouvernorat\/([\d-]+)/.exec(url)?.[1];
+    return date ? Response.json(prayers(date)) : base.fetch(url, init);
+  } }).then(({ call }) => call('tunisia_my_day', args));
+};
+
+test('in Ramadan, starts with iftar and what changes that day', async () => {
+  const { data, error } = await everyDay('2027-02-08T14:00:00Z', { place: 'Sfax' }); // a Monday, 15:00 in Tunisia
+  expect(error).toBeUndefined();
+  expect(data.ramadan).toMatchObject({ number: 1, days_after: 29, announced: false, iftar: '18:02', fast_begins: '05:38', fast_minutes: 744, next: { what: 'iftar', in_minutes: 182 }, metro: [], year: 2026, zakat_fitr: null });
+  expect(data.ramadan.open).toEqual([{ where: 'offices', opens: '08:00', closes: '14:30' }, { where: 'post', opens: '08:00', closes: '13:30' }, { where: 'bank', opens: '08:30', closes: '12:45' }]);
+  expect(data.fast_tomorrow).toBe('05:38');
+  expect(data.notes.join()).toContain('Ramadan 2026');
+  const night = (await everyDay('2027-02-08T20:00:00Z', { place: 'Sfax' })).data.ramadan.next;
+  expect(night).toEqual({ what: 'fast_begins', at: '05:38', in_minutes: 180 + 338 });
+  expect((await everyDay('2027-02-09T03:00:00Z', { place: 'Sfax' })).data.ramadan.next).toMatchObject({ what: 'fast_begins', in_minutes: 98 });
+});
+
+test('in Ramadan, follows the weekday, the town and the end of the month', async () => {
+  const on = async (date: string, place = 'Sfax') => (await everyDay('2026-12-30T09:00:00Z', { place, date })).data;
+  const friday = await on('2027-02-12', 'La Marsa');
+  expect(friday).toMatchObject({ too_far: true, weather: null, cuts: null });
+  expect(friday.ramadan.open[0]).toEqual({ where: 'offices', opens: '08:00', closes: '13:30' });
+  expect(friday.ramadan.metro).toHaveLength(7);
+  expect(friday.ramadan.metro.at(-1)).toMatchObject({ line: 'TGM', to_suburbs: '17:15', to_centre: '17:00' });
+  expect((await on('2027-02-13')).ramadan.open.map((one: any) => one.where)).toEqual(['post']);
+  expect((await on('2027-02-14')).ramadan.open).toEqual([]);
+  expect(friday.notes.join()).not.toContain('did not answer');
+  const last = await on('2027-03-09');
+  expect(last).toMatchObject({ ramadan: { number: 30, days_after: 0, zakat_fitr: 2, next: null }, fast_tomorrow: null, coming_up: [{ what: 'holiday', name: 'Eid al-Fitr', days_left: 1 }, { what: 'holiday' }] });
+});
+
+test('the evening before Ramadan, gives the first fast and waits for the Mufti', async () => {
+  const { data } = await everyDay('2027-02-07T17:00:00Z', { place: 'Sfax' });
+  expect(data).toMatchObject({ ramadan: null, fast_tomorrow: '05:38' });
+  expect(data.notes.join()).toContain('Mufti announces it on the evening of 2027-02-07');
 });

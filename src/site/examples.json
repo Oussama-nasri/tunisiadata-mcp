@@ -1,4 +1,86 @@
 {
+  "day": {
+    "recorded": "2026-12-30",
+    "input": {
+      "place": "Sfax",
+      "plate": "odd",
+      "first_registered": "2021-06-15"
+    },
+    "answer": {
+      "place": "Sfax",
+      "date": "2026-12-30",
+      "weekday": "Wednesday",
+      "weather": {
+        "conditions": "overcast",
+        "min_c": 10.1,
+        "max_c": 18.2,
+        "rain_mm": 0,
+        "rain_chance_percent": 0,
+        "max_wind_kmh": 11.2,
+        "now_c": 10.6
+      },
+      "prayers": {
+        "fajr": "05:53",
+        "dhuhr": "12:26",
+        "asr": "14:57",
+        "maghrib": "17:18",
+        "isha": "18:46",
+        "official": true,
+        "next": "fajr"
+      },
+      "cuts": {
+        "notices": [],
+        "more": 0,
+        "not_read": []
+      },
+      "day_off": null,
+      "too_far": false,
+      "ramadan": null,
+      "fast_tomorrow": null,
+      "coming_up": [
+        {
+          "what": "holiday",
+          "name": "New Year’s Day",
+          "name_fr": "Jour de l'an",
+          "name_ar": "رأس السنة الميلادية",
+          "date": "2027-01-01",
+          "estimated": false,
+          "days_left": 2
+        },
+        {
+          "what": "vignette",
+          "name": "Last day to pay the vignette",
+          "name_fr": "Dernier jour pour payer la vignette",
+          "name_ar": "آخر أجل لدفع معلوم الجولان",
+          "date": "2027-04-05",
+          "estimated": false,
+          "days_left": 96
+        },
+        {
+          "what": "inspection",
+          "name": "Technical inspection due",
+          "name_fr": "Visite technique à faire",
+          "name_ar": "آخر أجل للفحص الفني",
+          "date": "2027-06-15",
+          "estimated": true,
+          "days_left": 167
+        }
+      ],
+      "source": {
+        "name": "Weather data by Open-Meteo.com (weather), INM (prayers), Tuniscope and La Presse (cuts), Thniya (holidays)",
+        "url": "https://open-meteo.com/",
+        "licence": "Weather CC BY 4.0, and from Open-Meteo free for non-commercial use only; holidays ODbL; INM asks for its written agreement before its services are passed on"
+      },
+      "freshness": "forecast",
+      "notes": [
+        "The weather is a forecast from models. For official warnings, check the national weather service (INM, meteo.tn).",
+        "Cuts: no announcement was found. Never say that there is no cut.",
+        "Holidays are the days off of the public administration. Religious dates follow the moon and can move by a day; the official announcement decides.",
+        "Vignette: this server cannot see whether it is already paid. For a private car; a company, a leased car and a motorcycle have other dates. For the price, use tunisia_car_costs.",
+        "Inspection: the date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts."
+      ]
+    }
+  },
   "changed": {
     "recorded": "2026-12-30",
     "input": {
@@ -2967,86 +3049,6 @@
       "notes": [
         "These are the scores of 2026. The guide itself calls them only an approximate indicator: they are known after the choices, and between 2025 and 2026 half of them moved by about 7 points or more. Never say that a student will be admitted or refused.",
         "Public universities and the main round only. Programme names in French and English are our translations: the code and the Arabic name count. The guide advises at least 6 choices."
-      ]
-    }
-  },
-  "day": {
-    "recorded": "2026-12-28",
-    "input": {
-      "place": "Sfax",
-      "plate": "odd",
-      "first_registered": "2021-06-15"
-    },
-    "answer": {
-      "place": "Sfax",
-      "date": "2026-12-28",
-      "weekday": "Monday",
-      "weather": {
-        "conditions": "light rain",
-        "min_c": 11.6,
-        "max_c": 18.8,
-        "rain_mm": 0.2,
-        "rain_chance_percent": 53,
-        "max_wind_kmh": 15.8,
-        "now_c": 11.7
-      },
-      "prayers": {
-        "fajr": "05:52",
-        "dhuhr": "12:25",
-        "asr": "14:56",
-        "maghrib": "17:17",
-        "isha": "18:45",
-        "official": true,
-        "next": "fajr"
-      },
-      "cuts": {
-        "notices": [],
-        "more": 0,
-        "not_read": []
-      },
-      "day_off": null,
-      "ramadan": false,
-      "coming_up": [
-        {
-          "what": "holiday",
-          "name": "New Year’s Day",
-          "name_fr": "Jour de l'an",
-          "name_ar": "رأس السنة الميلادية",
-          "date": "2027-01-01",
-          "estimated": false,
-          "days_left": 4
-        },
-        {
-          "what": "vignette",
-          "name": "Last day to pay the vignette",
-          "name_fr": "Dernier jour pour payer la vignette",
-          "name_ar": "آخر أجل لدفع معلوم الجولان",
-          "date": "2027-04-05",
-          "estimated": false,
-          "days_left": 98
-        },
-        {
-          "what": "inspection",
-          "name": "Technical inspection due",
-          "name_fr": "Visite technique à faire",
-          "name_ar": "آخر أجل للفحص الفني",
-          "date": "2027-06-15",
-          "estimated": true,
-          "days_left": 169
-        }
-      ],
-      "source": {
-        "name": "Open-Meteo.com (weather), INM (prayers), Tuniscope and La Presse (cuts), Thniya (holidays)",
-        "url": "https://open-meteo.com/",
-        "licence": "Weather CC BY 4.0, free for non-commercial use; holidays ODbL; no reuse terms found for INM"
-      },
-      "freshness": "forecast",
-      "notes": [
-        "The weather is a forecast from models. For official warnings, check the national weather service (INM, meteo.tn).",
-        "Cuts: no announcement was found. Never say that there is no cut.",
-        "Holidays are the days off of the public administration. Religious dates follow the moon and can move by a day; the official announcement decides.",
-        "Vignette: this server cannot see whether it is already paid. For a private car; a company, a leased car and a motorcycle have other dates. For the price, use tunisia_car_costs.",
-        "Inspection: the date supposes that the earlier ones were done on time. The date on the last certificate is the one that counts."
       ]
     }
   },

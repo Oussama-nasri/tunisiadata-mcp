@@ -8,7 +8,7 @@
 
 | You ask | Tool | Source |
 |---|---|---|
-| *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, announced cuts, holidays and car dates in one answer, from the sources below |
+| *sbe7 el khir, chnowa fama lyoum fi Sfax?* | `tunisia_my_day` | Weather, prayers, announced cuts, holidays and car dates in one answer; in Ramadan, iftar, opening hours and the last metro too, from the sources below |
 | *famma 9assan ma fi Gabès?* | `tunisia_water_power_cuts` | [Tuniscope](https://www.tuniscope.com/) and [La Presse](https://www.lapresse.tn/), read live |
 | *win famma pharmacie de nuit fi Sfax?* | `tunisia_pharmacies` | [pharmaciedegarde.tn](https://www.pharmaciedegarde.tn/), read live |
 | *kifech nemchi men sfax l tounes ghodwa?* | `tunisia_trip` | SNCFT and SNTRI timetables, SNCFT’s typical fares, the ministry’s louage fares with an estimate |
@@ -125,6 +125,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Is this price allowed?** Not a legal opinion. Most vegetables, fruits and fish have no single maximum price: the limit is on the shop’s profit, so the answer depends on what the trader paid. The limits were ordered for Ramadan 2026; we only read reports of them, and found nothing that says whether they still apply. When no rule settles a price, the tool says so.
 - **Cheaper food:** nobody publishes a full list of the producer-to-consumer points, so some are missing. The list was gathered by hand from announcements; new headlines of webdo.tn are read live. Each point says how sure we are that it is open.
 - **Television:** today’s schedule covers Watania 1 and 2 only, read live. The page carries no date. The Ramadan 2027 series are those the newspaper Assabah reported, not confirmed by the channels, and no times are out yet.
+- **My day in Ramadan:** opening hours, metro times and zakat al-fitr are those of Ramadan 2026 until the new ones are out, and each answer says so. Days more than 6 days ahead come without weather or cuts.
 - **Ramadan:** expected dates until the Mufti speaks. "Home before iftar?" uses the normal train and coach timetables, because the Ramadan ones are not out, and an estimate for the road. Iftar for a day comes from INM; the month timetable is calculated, up to 5 minutes on the safe side. Opening hours and metro times are those of Ramadan 2026 until the new ones are announced. No religious rulings.
 - **Customs:** the rules on the customs site, read on 29 December 2026, after decree 2024-370. The tool compares them with what the user says. Customs decide. It does not work out the duties on a car in dinars.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
