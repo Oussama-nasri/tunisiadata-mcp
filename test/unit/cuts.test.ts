@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { lastDay, placesIn } from '../../src/tools/cuts.ts';
+import { lastDay, placesIn } from '../../src/tools/cuts-news.ts';
 import { connect } from '../helpers.ts';
 
 /** Feeds like those of the papers, with invented notices. */
@@ -47,6 +47,7 @@ test('leaves out old news, other subjects and links to other sites', async () =>
   const now = 'Mon, 28 Dec 2026 08:00:00 +0100';
   const { data } = await ask({}, feed(
     item('STEG : le ministre parle des coupures d’électricité de l’été', 'Un bilan de la STEG.', now),
+    item('Sousse : retour à la normale après la coupure annoncée', 'La SONEDE a annoncé la fin de la coupure d’eau.', now),
     item('Factures STEG : paiement suspendu', 'La STEG a annoncé une suspension.', now),
     item('Coupure d’eau annoncée', 'Une panne chez un voisin.', now),
     item('Coupure d’eau à Sfax', 'La SONEDE a annoncé une coupure.', now, 'https://evil.example/'),

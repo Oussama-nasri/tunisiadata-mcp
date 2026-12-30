@@ -1,5 +1,5 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { expect, test } from 'vitest';
+import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import worker from '../../src/index.ts';
 
 const post = (body: unknown, headers: Record<string, string> = {}, env = {}) =>
@@ -14,6 +14,10 @@ const post = (body: unknown, headers: Record<string, string> = {}, env = {}) =>
 const list = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
 
 // The 2026-07-28 protocol dropped the opening handshake; most apps still speak the 2025 one.
+// This one goes through the real entry point, which reads the real clock.
+beforeAll(() => void vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-28T08:00:00Z') }));
+afterAll(() => void vi.useRealTimers());
+
 test.each(['2026-07-28', '2025-11-25'])('serves a real client speaking %s', async (version) => {
   const client = new Client({ name: 'test', version: '1' }, { versionNegotiation: { mode: version > '2026' ? 'auto' : 'legacy' } });
   await client.connect(
@@ -22,7 +26,7 @@ test.each(['2026-07-28', '2025-11-25'])('serves a real client speaking %s', asyn
     }),
   );
   expect(client.getNegotiatedProtocolVersion()).toBe(version);
-  expect((await client.listTools()).tools).toHaveLength(31);
+  expect((await client.listTools()).tools).toHaveLength(32);
   const result: any = await client.callTool({ name: 'tunisia_trains', arguments: { from: 'Tunis', to: 'Sfax', date: '2026-12-30' } });
   expect(result.structuredContent.trains[0].departs).toBe('07:25');
   await client.close();

@@ -50,6 +50,13 @@ test('today on national television', async () => {
   for (const { programmes } of data.channels) expect(programmes.length).toBeGreaterThan(10);
 });
 
+test('the saved list of cuts', async () => {
+  const { data, error } = await (await live()).call('tunisia_cuts_history', {});
+  expect(error).toBeUndefined();
+  expect(data.announced).toBeGreaterThan(20);
+  expect(data.notes.join()).not.toContain('was last read on');
+});
+
 test('official prayer times', async () => {
   const { data } = await (await live()).call('tunisia_prayer_times', { place: 'Djerba' });
   expect(data.official).toBe(true);

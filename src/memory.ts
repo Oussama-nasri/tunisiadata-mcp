@@ -1,0 +1,80 @@
+import * as z from 'zod';
+import { addDays, daysBetween, getText, ToolError, tunisNow, type Deps } from './core.ts';
+import { kinds, noticesIn, papers, window, type Notice } from './tools/cuts-news.ts';
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/** One announcement as it is kept: facts, the title and the link, not the text of the article. */
+export const kept = z.object({
+  kind: z.enum(kinds), title: z.string(), places: z.array(z.string()), governorates: z.array(z.string()),
+  published: day, last_day_named: day.nullable(), paper: z.string(), link: z.string().startsWith('https://'),
+});
+/** The papers' state: read since when, last read when, and the days that nobody read. */
+export const memoryShape = z.object({
+  papers: z.record(z.string(), z.object({ since: day, read: day, gaps: z.array(z.object({ from: day, to: day })) })),
+  notices: z.array(kept),
+});
+export type Memory = z.infer<typeof memoryShape>;
+export type Kept = z.infer<typeof kept>;
+
+export const keep = ({ kind, title, places, named, published, last_day_named, paper, link }: Notice): Kept =>
+  ({ kind, title, places, governorates: [...new Set(named.flatMap(({ governorates }) => governorates))], published, last_day_named, paper, link });
+
+/** Newest first. The same article is kept once, as it was first saved. */
+export function merge(old: Kept[], fresh: Kept[]): Kept[] {
+  const seen = new Set<string>();
+  return [...old, ...fresh].filter(({ link }) => !seen.has(link) && seen.add(link)).sort((a, b) => b.published.localeCompare(a.published) || a.link.localeCompare(b.link));
+}
+
+/** One announcement on each line, so that a day's change is easy to read on GitHub. */
+export const write = ({ papers: read, notices }: Memory) => `{\n"papers": ${JSON.stringify(read)},\n"notices": [\n${notices.map((one) => JSON.stringify(one)).join(',\n')}\n]\n}\n`;
+
+/** Reads the papers and adds what is new. A feed that looks wrong adds nothing, and is reported. */
+export async function remember(deps: Deps, memory: Memory): Promise<{ memory: Memory; added: number; problems: string[] }> {
+  const today = tunisNow(deps.now()).date;
+  const problems: string[] = [];
+  const found: Kept[] = [];
+  const failed = new Set<string>();
+  await Promise.all(papers.map(async (one) => {
+    try {
+      const xml = await getText(deps, one.paper, new URL(one.url), 0, '');
+      // A paper always has articles. None means that its page has changed, not that nothing happened.
+      const dates = [...xml.matchAll(/<(?:pubDate|news:publication_date)>([^<]+)</g)].filter(([, date]) => !Number.isNaN(Date.parse(date!)));
+      if (dates.length < 5) throw new ToolError('its page has changed, or is empty');
+      found.push(...noticesIn(xml, one, today).map(keep));
+    } catch (error) {
+      if (!(error instanceof ToolError)) throw error;
+      failed.add(one.paper);
+      problems.push(`${one.paper} (${one.url}): ${error.message}`);
+    }
+  }));
+  const read = Object.fromEntries(Object.entries(memory.papers).map(([paper, state]) => {
+    if (failed.has(paper)) return [paper, state];
+    // Each reading looks back over some days. Only a longer silence leaves a hole.
+    const hole = daysBetween(state.read, today) > window;
+    return [paper, { ...state, read: today, gaps: hole ? [...state.gaps, { from: addDays(state.read, 1), to: addDays(today, -window - 1) }] : state.gaps }];
+  }));
+  const notices = merge(memory.notices, found);
+  return { memory: { papers: read, notices }, added: notices.length - memory.notices.length, problems };
+}
+
+const sameCut = (a: Kept, b: Kept) =>
+  a.kind === b.kind && a.places.some((name) => b.places.includes(name)) &&
+  (a.last_day_named && b.last_day_named ? a.last_day_named === b.last_day_named : Math.abs(daysBetween(a.published, b.published)) <= 1);
+
+/** Two papers often announce the same cut. This counts it once, and keeps the first notice of each. */
+export function cutsIn(notices: Kept[]): Kept[] {
+  const cuts: Kept[][] = [];
+  for (const one of notices.toReversed()) {
+    const known = cuts.find((group) => group.some((other) => sameCut(one, other)));
+    if (known) known.push(one);
+    else cuts.push([one]);
+  }
+  return cuts
+    .map((group) => ({
+      ...group[0]!,
+      places: [...new Set(group.flatMap(({ places }) => places))],
+      governorates: [...new Set(group.flatMap(({ governorates }) => governorates))],
+      last_day_named: group.map(({ last_day_named }) => last_day_named).find(Boolean) ?? null,
+    }))
+    .toReversed();
+}
