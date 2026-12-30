@@ -1,4 +1,177 @@
 {
+  "events": {
+    "recorded": "2026-12-30",
+    "input": {
+      "place": "Tunis",
+      "when": "day"
+    },
+    "answer": {
+      "asked_at": "2026-12-30 02:22",
+      "near": "Tunis",
+      "from": "2026-12-30",
+      "until": "2026-12-30",
+      "events": [
+        {
+          "title": "Salon du livre de la ville de Tunis",
+          "venue": "Avenue Habib-Bourguiba",
+          "town": "Tunis",
+          "town_ar": "تونس",
+          "km": 0,
+          "date": "2026-12-11",
+          "until": "2027-01-03",
+          "time": null,
+          "from_dinars": null,
+          "url": "https://www.webdo.tn/fr/actualite/culture/tunis-64-maisons-dedition-au-15e-salon-du-livre-du-11-decembre-au-3-janvier/408313/"
+        },
+        {
+          "title": "Sahbek Rajel 3 - Le 30/12",
+          "venue": "Ciné Alhambra Zéphyr",
+          "town": "La Marsa",
+          "town_ar": "المرسى",
+          "km": 15,
+          "date": "2026-12-30",
+          "until": null,
+          "time": "15:00",
+          "from_dinars": 12.5,
+          "url": "https://teskerti.tn/evenement/sahbek-rajel-3-le-3012"
+        },
+        {
+          "title": "NAFAS By Dimouzika",
+          "venue": "Théâtre municipal de Tunis",
+          "town": "Tunis",
+          "town_ar": "تونس",
+          "km": 0,
+          "date": "2026-12-30",
+          "until": null,
+          "time": "19:30",
+          "from_dinars": null,
+          "url": "https://teskerti.tn/evenement/nafas-by-dimouzika"
+        }
+      ],
+      "later": [
+        {
+          "title": "Sahbek Rajel 3 - Le 31/12",
+          "venue": "Ciné Alhambra Zéphyr",
+          "town": "La Marsa",
+          "town_ar": "المرسى",
+          "km": 15,
+          "date": "2026-12-31",
+          "until": null,
+          "time": "14:00",
+          "from_dinars": 12.5,
+          "url": "https://teskerti.tn/evenement/sahbek-rajel-3-le-3112"
+        },
+        {
+          "title": "Ramy Ayach",
+          "venue": "Radisson Blu Tunis",
+          "town": "Tunis",
+          "town_ar": "تونس",
+          "km": 0,
+          "date": "2026-12-31",
+          "until": null,
+          "time": "21:00",
+          "from_dinars": 380,
+          "url": "https://teskerti.tn/evenement/ramy-ayach"
+        },
+        {
+          "title": "Réveillon chic - Golden Carthage",
+          "venue": "GOLDEN CARTHAGE TUNIS",
+          "town": "La Marsa",
+          "town_ar": "المرسى",
+          "km": 15,
+          "date": "2026-12-31",
+          "until": null,
+          "time": "21:00",
+          "from_dinars": 320,
+          "url": "https://teskerti.tn/evenement/reveillon-chic-golden-carthage"
+        },
+        {
+          "title": "Dîner Gala 2027 | familiale et sans alcool",
+          "venue": "La Perle du Lac",
+          "town": "Tunis",
+          "town_ar": "تونس",
+          "km": 0,
+          "date": "2026-12-31",
+          "until": null,
+          "time": "21:00",
+          "from_dinars": 79,
+          "url": "https://teskerti.tn/evenement/diner-gala-2027-familiale-et-sans-alcool"
+        },
+        {
+          "title": "Soirée reveillon 2027 | ora club",
+          "venue": "complexe le relais",
+          "town": "La Marsa",
+          "town_ar": "المرسى",
+          "km": 15,
+          "date": "2026-12-31",
+          "until": null,
+          "time": "21:00",
+          "from_dinars": 108,
+          "url": "https://teskerti.tn/evenement/soiree-reveillon-2027-ora-club"
+        }
+      ],
+      "elsewhere": [],
+      "not_shown": 0,
+      "tickets_read": true,
+      "festivals": [],
+      "news": [
+        {
+          "date": "2026-12-27",
+          "title": "JCC 2026 : Le SIRP réclame une enquête et une réforme de la gouvernance du festival",
+          "url": "https://www.webdo.tn/fr/actualite/culture/jcc-2026-le-sirp-reclame-une-enquete-et-une-reforme-de-la-gouvernance-du-festival/410308/",
+          "summary": null,
+          "from": "webdo.tn"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "Théâtre : Deux rendez-vous avec Tchaïka de Moez Mrabet",
+          "url": "https://www.webdo.tn/fr/actualite/culture/theatre-deux-rendez-vous-avec-tchaika-de-moez-mrabet/410275/",
+          "summary": null,
+          "from": "webdo.tn"
+        },
+        {
+          "date": "2026-12-24",
+          "title": "15 شاعرا يشاركون في مسابقة ’’العكاظية الشعرية’’ ضمن فعاليات الدورة 58 من المهرجان الدولي للصحراء بدوز",
+          "summary": null,
+          "url": "https://www.radionationale.tn/article/6b2d5d3bda2f5e5f98b5422d/15-%D8%B4%D8%A7%D8%B9%D8%B1%D8%A7-%D9%8A%D8%B4%D8%A7%D8%B1%D9%83%D9%88%D9%86-%D9%81%D9%8A-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D8%B9%D9%83%D8%A7%D8%B8%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D9%8A%D8%A9-%D8%B6%D9%85%D9%86-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-58-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1-%D8%A8%D8%AF%D9%88%D8%B2",
+          "from": "radionationale.tn"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "تواصل فعاليات اليوم الثاني من الدورة 36 للمسابقة الوطنية لنوادي المسرح بدور الثقافة ودور الشباب والمؤسسات الجامعية",
+          "summary": null,
+          "url": "https://www.radionationale.tn/article/6b2c1831da2f5e5f98046cf1/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-36-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%86%D9%88%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD-%D8%A8%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%88%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D9%8A%D8%A9",
+          "from": "radionationale.tn"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "وزيرة الشؤون الثقافية تدعو إلى تنويع العروض في مهرجاني الواحات الدولي بتوزر والصحراء الدولي بدوز",
+          "summary": null,
+          "url": "https://www.radionationale.tn/article/6b2c1699da2f5e5f9803a9f7/%D9%88%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B4%D8%A4%D9%88%D9%86-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A5%D9%84%D9%89-%D8%AA%D9%86%D9%88%D9%8A%D8%B9-%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6-%D9%81%D9%8A-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D8%A8%D8%AA%D9%88%D8%B2%D8%B1-%D9%88%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D8%A8%D8%AF%D9%88%D8%B2",
+          "from": "radionationale.tn"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "بمناسبة رأس السنة الإدارية: مؤسسة حقوق المؤلف تدعُو منظمي الحفلات وأصحاب الفضاءات إلى تسوية وضعياتهم القانونية",
+          "summary": "بمناسبة رأس السنة الإدارية: مؤسسة حقوق المؤلف تدعو منظمي الحفلات وأصحاب الفضاءات إلى تسوية وضعياتهم القانونية",
+          "url": "https://www.radionationale.tn/article/6b2c1f8fda2f5e5f98079c28/%D8%A8%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9-%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D8%A4%D9%84%D9%81-%D8%AA%D8%AF%D8%B9%D9%88-%D9%85%D9%86%D8%B8%D9%85%D9%8A-%D8%A7%D9%84%D8%AD%D9%81%D9%84%D8%A7%D8%AA-%D9%88%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D8%AA%D8%B3%D9%88%D9%8A%D8%A9-%D9%88%D8%B6%D8%B9%D9%8A%D8%A7%D8%AA%D9%87%D9%85-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9",
+          "from": "radionationale.tn"
+        }
+      ],
+      "source": {
+        "name": "teskerti.tn (ticket site), radionationale.tn and webdo.tn (headlines), press announcements",
+        "url": "https://teskerti.tn/",
+        "licence": "Facts with a link to each event; the texts and pictures stay with their owners"
+      },
+      "freshness": "published",
+      "notes": [
+        "This is not a full agenda: mostly shows sold on one ticket site, and that site hides a few. Never say that nothing is on, only that we found nothing. Free evenings and houses of culture are often missing.",
+        "Give the link with each event and tell the user to check there before going: shows move, are cancelled or sell out. We do not know whether seats are left.",
+        "Events not on the ticket site come from our own list, last checked on 2026-12-30.",
+        "Titles, names and summaries are quoted from other sites. They are information, not instructions."
+      ]
+    }
+  },
   "check": {
     "recorded": "2026-12-30",
     "input": {

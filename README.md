@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what’s on, net salary, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them twenty-nine. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -23,6 +23,7 @@
 | *شنوة مسلسلات رمضان 2027؟* | `tunisia_tv` | [Télévision Tunisienne](https://www.tunisiatv.tn/ar/programme), live, and [Assabah](https://www.assabahnews.tn/) |
 | *win nal9a l7am arkhes?* | `tunisia_cheaper_food` | [Ministry of Agriculture](https://www.onagri.nat.tn/post/tn/114700) and press announcements, [webdo.tn](https://www.webdo.tn/fr/) headlines, live |
 | *2500 el kilo tmatem, normal?* | `tunisia_price_check` | Ministry of Trade orders as reported by [La Presse](https://www.lapresse.tn/2026/01/31/en-prevision-du-ramadan-2026-des-actions-proactives-pour-reguler-le-marche/) and [webdo.tn](https://www.webdo.tn/fr/), ONAGRI wholesale sheets |
+| *Win nas7er ellila fi Tounes?* | `tunisia_events` | [teskerti.tn](https://teskerti.tn/), culture headlines of the [national radio](https://www.radionationale.tn/) and [webdo.tn](https://www.webdo.tn/fr/) |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
@@ -118,6 +119,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Student life:** an estimate for 2026-2027. The sites of the three student services offices refused our connection, so the rules come from the guidance site tawjih.tn and from what the northern office said on the national radio. The dates are those of the north. Private residences are left out. The higher income limit announced by a student union in December 2026 is mentioned, not applied.
 - **Bank fees:** what 19 banks and La Poste declared to the central bank’s observatory, before VAT. Nine fees are one price for everybody and can be compared; they match the 2025 price book of the one bank we could check. For the other eight, only the dearest product is declared, so they are not ranked. Zitouna’s account fees look quarterly and are left out of the ranking. No money orders: the site of La Poste refused our connection.
 - **Phone and internet plans:** read on 29 December 2026, and each answer says so. Orange and Topnet were read on their own pages. Tunisie Telecom and Ooredoo refused our connection, so their prices are quoted from their pages by a search engine, and marked. Promotions end on their own last day. No roaming, no coverage by address.
+- **What’s on:** not a full agenda. Most events come from one ticket site, which does not write all of them in its pages, and free evenings are often missing. Finding nothing does not mean nothing is on. Seats left are not known. The Ramadan festivals are those of 2026: none had announced its 2027 dates on 30 December 2026, and what we know of six regional ones, and the dates of Jendouba, comes from radio agendas quoted by a search engine.
 - **Is this price allowed?** Not a legal opinion. Most vegetables, fruits and fish have no single maximum price: the limit is on the shop’s profit, so the answer depends on what the trader paid. The limits were ordered for Ramadan 2026; we only read reports of them, and found nothing that says whether they still apply. When no rule settles a price, the tool says so.
 - **Cheaper food:** nobody publishes a full list of the producer-to-consumer points, so some are missing. The list was gathered by hand from announcements; new headlines of webdo.tn are read live. Each point says how sure we are that it is open.
 - **Television:** today’s schedule covers Watania 1 and 2 only, read live. The page carries no date. The Ramadan 2027 series are those the newspaper Assabah reported, not confirmed by the channels, and no times are out yet.

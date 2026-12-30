@@ -141,7 +141,7 @@ label:has(:focus-visible) { outline: 2px solid var(--accent); } fieldset input {
 .fields label { display: block; margin-bottom: 4px; font-weight: 500; color: var(--faint); }
 .fields :is(input, select) { width: 100%; height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); font-size: 14px; }
 .problem { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; }
-.answer { font-variant-numeric: tabular-nums; } .answer bdi { white-space: nowrap; }
+.answer { font-variant-numeric: tabular-nums; } .answer bdi { white-space: nowrap; } .answer .papers bdi { white-space: normal; }
 .answer .line { font-size: 14px; color: var(--muted); margin-bottom: 8px; } .line b { color: var(--ink); }
 .figure { font-size: 2.1rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 6px; } .figure small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }

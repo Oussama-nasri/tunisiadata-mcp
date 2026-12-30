@@ -23,7 +23,7 @@ const channelIds = Object.keys(channels) as [Channel, ...Channel[]];
 // What Assabah reported for Ramadan 2027. When the channels publish their own schedules, usually in the
 // last days before Ramadan, correct this list, fill in `time` and move `checked`.
 const checked = '2026-12-29';
-const season = { year: 2027, from: '2027-02-08', to: '2027-03-09' };
+export const season = { year: 2027, from: '2027-02-08', to: '2027-03-09' };
 export const states = ['reported', 'not_settled'] as const;
 type Series = [title: string, title_ar: string, kind: 'drama' | 'comedy' | 'other', channel: string | null, director: Person | null, cast: Person[], state: (typeof states)[number]];
 /** Everyone named below, as Assabah writes them. */

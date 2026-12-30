@@ -22,6 +22,14 @@ test('headlines on cheaper food', async () => {
   expect(data.news).not.toBeNull();
 });
 
+test('shows on sale', async () => {
+  const { data, error } = await (await live()).call('tunisia_events', { when: 'month' });
+  expect(error).toBeUndefined();
+  expect(data.tickets_read).toBe(true);
+  expect([...data.events, ...data.later].length).toBeGreaterThan(0);
+  expect(data.news).not.toBeNull();
+});
+
 test('headlines on price limits', async () => {
   const { data, error } = await (await live()).call('tunisia_price_check', { product: 'poulet', paid: 9 });
   expect(error).toBeUndefined();
