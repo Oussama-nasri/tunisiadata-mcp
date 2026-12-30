@@ -1,5 +1,5 @@
 {
-"papers": {"La Presse":{"since":"2026-09-22","read":"2026-12-30","gaps":[]},"Tuniscope":{"since":"2026-12-16","read":"2026-12-30","gaps":[]}},
+"papers": {"La Presse":{"since":"2026-09-22","read":"2026-12-30","gaps":[]},"Tuniscope":{"since":"2026-12-16","read":"2026-12-29","gaps":[]}},
 "notices": [
 {"kind":"power","title":"سكان الكرم.. ردّوا بالكم! انقطاع الكهرباء يشمل هذه الأنهج خلال 4 أيام","places":["Le Kram"],"governorates":["Tunis"],"published":"2026-12-29","last_day_named":null,"paper":"Tuniscope","link":"https://www.tuniscope.com/ar/article/447815/arabe/actu-arabe/steg-155811"},
 {"kind":"power","title":"Le Kram : attention aux coupures d’électricité ! Voici les rues concernées jusqu’au 2 janvier","places":["Le Kram"],"governorates":["Tunis"],"published":"2026-12-29","last_day_named":"2027-01-02","paper":"Tuniscope","link":"https://www.tuniscope.com/article/447818/actualites/tunisie/kram-520712"},
