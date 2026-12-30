@@ -1,5 +1,6 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { makeServer } from './server.ts';
+import { iftarCalendar } from './site/iftar.ts';
 import { addresses, site } from './site/pages.ts';
 
 interface Env {
@@ -13,7 +14,7 @@ const text = (body: string, status: number, headers: Record<string, string> = {}
 
 export default {
   async fetch(request: Request, env: Env = {}): Promise<Response> {
-    const { pathname, origin } = new URL(request.url);
+    const { pathname, origin, searchParams } = new URL(request.url);
 
     if (pathname === '/mcp') {
       // Web pages on other sites have no reason to call this from a visitor's browser.
@@ -35,6 +36,10 @@ export default {
     if (pathname === '/robots.txt') return text(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`, 200);
     if (pathname === '/sitemap.xml')
       return text(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${addresses.map((path) => `<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>`, 200, { 'Content-Type': 'application/xml' });
+
+    const town = /^\/iftar\/([a-z-]+)\.ics$/.exec(pathname)?.[1];
+    const file = town && iftarCalendar(town, searchParams);
+    if (file) return text(file, 200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': `attachment; filename="iftar-${town}.ics"` });
 
     // Styles, scripts and fonts are files in public/. Cloudflare serves those before this code runs.
     const page = site(pathname, origin);

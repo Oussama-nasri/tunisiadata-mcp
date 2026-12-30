@@ -212,3 +212,14 @@ dt { font-weight: 600; margin-bottom: 8px; } [dir=ltr] dt { text-align: left; } 
   .prompt > pre { height: 12rem; } .copier:not(.small) { min-height: 44px; } td, .compare th { padding-inline-end: 6px; } .docs article { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* The iftar timetable */
+.season { padding-top: 40px; } .season a { display: block; padding: 14px 20px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--muted); font-size: 15px; } .season a:hover { border-color: var(--line-strong); color: var(--ink); } .season b { color: var(--accent-ink); margin-inline-end: 8px; }
+.iftar { padding-block: 72px 24px; } .iftar h2 { font-size: 1.15rem; margin: 36px 0 12px; } .iftar .fields { margin-top: 0; max-width: 30rem; } .iftar .one { max-width: 18rem; } .iftar label { font-size: 13px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 32px 72px; align-items: start; }
+.iftar canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.act { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 10px; background: none; font-size: 15px; font-weight: 500; text-decoration: none; } .act:hover { background: var(--raised); color: var(--ink); }
+.hints { font-size: 14px; color: var(--muted); padding-inline-start: 0; margin-bottom: 12px; } ul.hints { padding-inline-start: 18px; }
+.iftar .answer, p.hints { max-width: 42rem; } .answer .month td:first-child { color: var(--faint); width: 2.6rem; } .answer .month :is(th, td):nth-child(2) { text-align: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } .iftar { padding-top: 48px; } .iftar canvas { max-width: 24rem; } }

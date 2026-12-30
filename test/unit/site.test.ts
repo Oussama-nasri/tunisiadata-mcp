@@ -44,14 +44,14 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(99);
+  expect(addresses).toHaveLength(102);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
     for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       const [target, hash] = href!.split('#') as [string, string?];
       const page = pages.get(target);
-      expect(page !== undefined || existsSync(`public${target}`), `${path} links to ${href}`).toBe(true);
+      expect(page !== undefined || target.includes('.ics?') || existsSync(`public${target}`), `${path} links to ${href}`).toBe(true);
       if (hash) expect(page, `${path} links to ${href}`).toContain(`id="${hash}"`);
     }
   }

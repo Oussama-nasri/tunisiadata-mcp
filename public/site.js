@@ -1,4 +1,5 @@
 // @ts-check
+import { monthTable, nameOf, picture, rowsOf } from './iftar.js';
 import { ask, callText, draw } from './render.js';
 
 /** @param {string} query @param {ParentNode} [root] @returns {any[]} */
@@ -193,4 +194,64 @@ if (words) {
       }
     });
   }
+}
+
+// The iftar page: a town gives a table, a picture and a calendar file.
+const iftar = document.getElementById('iftar');
+if (iftar) {
+  const { lang, from, towns, w } = JSON.parse(document.getElementById('iftar-data')?.textContent ?? '');
+  const canvas = /** @type {HTMLCanvasElement} */ (iftar.querySelector('canvas'));
+  const [town, beforeIftar, beforeFast] = /** @type {[HTMLSelectElement, HTMLSelectElement, HTMLSelectElement]} */ (['#town', '#before-iftar', '#before-fast'].map((query) => iftar.querySelector(query)));
+  const [save, share, add] = ['save', 'share', 'add'].map((act) => /** @type {any} */ (iftar.querySelector(`[data-act=${act}]`)));
+  const problem = /** @type {HTMLElement} */ (iftar.querySelector('[role=status]'));
+  /** One drawing at a time, so that a quick change of town never leaves the wrong picture. */
+  let drawing = Promise.resolve();
+  /** @returns {Promise<File>} */
+  const file = async () => {
+    await drawing;
+    const blob = await new Promise((done) => { canvas.toBlob(done, 'image/png'); });
+    if (!blob) throw new Error('No picture');
+    return new File([/** @type {Blob} */ (blob)], `iftar-${town.value}.png`, { type: 'image/png' });
+  };
+  const link = () => {
+    const query = new URLSearchParams({ lang });
+    if (beforeIftar.value) query.set('iftar', beforeIftar.value);
+    if (beforeFast.value) query.set('fast', beforeFast.value);
+    add.href = `/iftar/${town.value}.ics?${query}`;
+  };
+  const show = () => {
+    const one = towns[town.value];
+    const rows = rowsOf(from, one);
+    /** @type {HTMLElement} */ (iftar.querySelector('.answer')).innerHTML = monthTable(rows, lang, w);
+    canvas.setAttribute('aria-label', w.alt.replace('{town}', nameOf(lang, one)));
+    drawing = drawing.then(() => picture(canvas, one, rows, lang, w)).catch(() => { problem.textContent = w.failed; problem.hidden = false; });
+    link();
+  };
+  // A shared address can name the town: /iftar/?town=sfax
+  const asked = new URLSearchParams(location.search).get('town') ?? '';
+  if (Object.hasOwn(towns, asked)) town.value = asked;
+  show();
+  town.addEventListener('change', () => {
+    show();
+    try { history.replaceState(null, '', `?town=${town.value}`); } catch {}
+  });
+  for (const field of [beforeIftar, beforeFast]) field.addEventListener('change', link);
+  save.addEventListener('click', async () => {
+    try {
+      const image = await file();
+      const down = document.createElement('a');
+      down.href = URL.createObjectURL(image);
+      down.download = image.name;
+      down.click();
+      setTimeout(() => URL.revokeObjectURL(down.href), 10_000);
+    } catch { problem.textContent = w.failed; problem.hidden = false; }
+  });
+  share.hidden = !navigator.canShare?.({ files: [new File([''], 'x.png', { type: 'image/png' })] });
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share({ files: [await file()], title: `${w.page} · ${nameOf(lang, towns[town.value])}` });
+    } catch (error) {
+      if (/** @type {Error} */ (error).name !== 'AbortError') { problem.textContent = w.failed; problem.hidden = false; }
+    }
+  });
 }

@@ -36,6 +36,7 @@ import { input as pharmacyInput } from '../tools/pharmacy.ts';
 import { input as tripInput } from '../tools/trip.ts';
 import { input as weatherInput } from '../tools/weather.ts';
 import examples from './examples.json' with { type: 'json' };
+import { iftarBanner, iftarBody, iftarWords } from './iftar.ts';
 import { again, check, copy, down, mark, moon, out, sun } from './icons.ts';
 import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
@@ -51,7 +52,7 @@ const example = (id: ToolId, lang: Lang) => {
   return { input: { procedure, language: lang }, answer: guide(procedure, lang) };
 };
 
-const pages = ['', 'docs/', ...toolIds.map((id) => `docs/${id}/`)];
+const pages = ['', 'iftar/', 'docs/', ...toolIds.map((id) => `docs/${id}/`)];
 
 interface View { lang: Lang; t: Strings; origin: string }
 const base = (lang: Lang) => (lang === 'en' ? '/' : `/${lang}/`);
@@ -103,7 +104,7 @@ ${langs.map((other) => `<link rel="alternate" hreflang="${other}" href="${esc(or
 <footer class="bottom"><div class="wrap">
   <div class="about"><a class="brand" href="${home}">${mark}<bdi>TunisiaData</bdi></a><p>${esc(t.footer.independent)}</p><p>${esc(t.footer.licence)}</p></div>
   <div><h2>${esc(t.footer.project)}</h2><ul><li>${outside(repo, esc(t.footer.code))}</li><li>${outside(`${repo}/issues`, esc(t.footer.issues))}</li><li>${outside(`${repo}/tree/main/bench`, esc(t.footer.questions))}</li></ul></div>
-  <div><h2>${esc(t.footer.use)}</h2><ul><li>${link('docs/', t.docs.setup)}</li>${toolIds.map((id) => `<li>${link(`docs/${id}/`, t.tools.list[id].name)}</li>`).join('')}<li>${outside(`${repo}/blob/main/docs/HOW-IT-WORKS.md`, esc(t.footer.guide))}</li></ul></div>
+  <div><h2>${esc(t.footer.use)}</h2><ul><li>${link('docs/', t.docs.setup)}</li><li>${link('iftar/', iftarWords[lang].page)}</li>${toolIds.map((id) => `<li>${link(`docs/${id}/`, t.tools.list[id].name)}</li>`).join('')}<li>${outside(`${repo}/blob/main/docs/HOW-IT-WORKS.md`, esc(t.footer.guide))}</li></ul></div>
   <div><h2>${esc(t.footer.data)}</h2><ul><li>${outside('https://github.com/mohamedelhafi/thniya', '<bdi>SNCFT, Thniya</bdi>')} <bdi>ODbL</bdi></li><li>${outside('https://open-meteo.com/', '<bdi>Weather data by Open-Meteo.com</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://api.met.no/', '<bdi>Data from MET Norway</bdi>')} <bdi>CC BY 4.0</bdi></li><li>${outside('https://frankfurter.dev/providers/bct/', '<bdi>BCT, Frankfurter</bdi>')}</li>${(['metro', 'coaches', 'louage', 'prayer', 'salary', 'fuel', 'bills', 'paperwork', 'university', 'school', 'student', 'banks', 'plans', 'customs', 'places'] as const).map((id) => `<li>${outside(esc(examples[id].answer.source.url), esc(t.tools.list[id].source))}</li>`).join('')}</ul></div>
 </div><div class="wrap base"><span>${esc(t.footer.made)}</span><span>${esc(t.footer.unofficial)}</span></div></footer>
 </body>
@@ -342,6 +343,7 @@ function home(view: View) {
   <ul class="facts">${t.facts.map((fact) => `<li>${check}${esc(fact)}</li>`).join('')}</ul>
   <p class="metrics">${metrics.map(([count, label]) => `<span><b>${count}</b> ${esc(label)}</span>`).join('')}</p></div>
   ${setupBox(view)}</section>
+${iftarBanner(lang, base(lang))}
 ${demo(view)}
 <section class="section wrap" id="tools"><h2>${esc(t.tools.title)}</h2><p class="intro">${esc(t.tools.intro)}</p>
   <ul class="rows">${toolIds.map((id) => {
@@ -440,7 +442,7 @@ export function site(pathname: string, origin: string): { status: 200 | 404; htm
   if (pages.includes(page)) {
     const right = base(lang) + page;
     if (pathname !== right) return { redirect: right };
-    const html = page === '' ? home(view) : page === 'docs/' ? docsSetup(view) : docsTool(view, page.split('/')[1] as ToolId);
+    const html = page === '' ? home(view) : page === 'iftar/' ? shell(view, page, `${iftarWords[lang].page} · TunisiaData`, iftarBody(lang)) : page === 'docs/' ? docsSetup(view) : docsTool(view, page.split('/')[1] as ToolId);
     return { status: 200, html };
   }
   const { missing, footer } = view.t;
