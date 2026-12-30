@@ -368,14 +368,14 @@ function history(answer, lang, t) {
   /** @param {number} value */
   const count = (value) => ltr(esc(number(lang, value, 0)));
   /** @param {any} item */
-  const row = (item) => `<tr><td>${esc(day(lang, `${item.month}-01`, { month: 'long', year: 'numeric' }))}${item.whole ? '' : `<br><small>${esc(d.htPart)}</small>`}</td><td>${count(item.water)}</td><td>${count(item.power)}</td></tr>`;
+  const row = (item) => `<tr><td>${esc(day(lang, `${item.month}-01`, { month: 'long', year: 'numeric' }))}<br><small>${item.read_in.length ? `<bdi>${esc(item.read_in.join(', '))}</bdi>` : esc(d.htPart)}</small></td><td>${count(item.water)}</td><td>${count(item.power)}</td></tr>`;
   const where = answer.governorate ? `<bdi>${esc(answer.naming_place === null ? answer.place : answer.governorate)}</bdi>` : esc(d.htAll);
   return `<p class="figure">${count(answer.announced)} <small>${esc(d.htAnnounced)}</small></p>
   <p class="line">${where} · ${esc(day(lang, answer.from, short))} – ${esc(day(lang, answer.to, short))}${answer.naming_place === null ? '' : ` · <b>${count(answer.naming_place)}</b> ${esc(d.htNaming)} (<bdi>${esc(answer.place)}</bdi>)`}</p>
   ${answer.announced ? table([d.htMonth, d.supplies.water, d.supplies.power], answer.by_month.map(row).join(''), 'scores') : `<p class="line"><b>${esc(d.htNone)}</b></p>`}
   ${answer.by_governorate.length ? table([d.htGovernorate, d.htAnnounced], answer.by_governorate.slice(0, 6).map((/** @type {any} */ item) => `<tr><td><bdi>${esc(item.governorate)}</bdi></td><td>${count(item.announced)}</td></tr>`).join(''), 'scores') : ''}
   ${answer.latest.length ? `<p class="line"><b>${esc(d.htLatest)}</b></p><div class="wide next">${facts(answer.latest.slice(0, 4).map((/** @type {any} */ item) => cutRow(item, lang, t)))}</div>` : ''}
-  <p class="line">${answer.papers.map((/** @type {any} */ one) => `<bdi>${esc(one.paper)}</bdi> · ${esc(d.htSince)} ${esc(day(lang, one.since, short))}`).join('<br>')}</p>`;
+  <p class="line">${answer.papers.map((/** @type {any} */ one) => `<bdi>${esc(one.paper)}</bdi> · ${esc(day(lang, one.since, short))} – ${esc(day(lang, one.read, short))}`).join('<br>')}</p>`;
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */

@@ -3143,25 +3143,29 @@
           "month": "2026-09",
           "water": 0,
           "power": 1,
-          "whole": false
+          "read_in": []
         },
         {
           "month": "2026-10",
           "water": 0,
           "power": 1,
-          "whole": false
+          "read_in": [
+            "La Presse"
+          ]
         },
         {
           "month": "2026-11",
           "water": 1,
           "power": 0,
-          "whole": false
+          "read_in": [
+            "La Presse"
+          ]
         },
         {
           "month": "2026-12",
           "water": 0,
           "power": 2,
-          "whole": false
+          "read_in": []
         }
       ],
       "by_governorate": [],

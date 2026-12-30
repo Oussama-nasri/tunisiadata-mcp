@@ -26,7 +26,7 @@ test('counts a cut announced in two papers once, and keeps what both say', () =>
 test('counts by month for a town and its governorate, and says what it cannot know', async () => {
   const { data } = await ask({ place: 'el hamma' });
   expect(data).toMatchObject({ governorate: 'Gabès', from: '2026-09-22', to: '2026-12-28', announced: 2, naming_place: 2, water: 2, power: 0, by_governorate: [] });
-  expect(data.by_month).toEqual(['2026-09', '2026-10', '2026-11', '2026-12'].map((month) => ({ month, water: month === '2026-11' ? 2 : 0, power: 0, whole: false })));
+  expect(data.by_month).toEqual(['2026-09', '2026-10', '2026-11', '2026-12'].map((month) => ({ month, water: month === '2026-11' ? 2 : 0, power: 0, read_in: ['2026-10', '2026-11'].includes(month) ? ['La Presse'] : [] })));
   expect(data.notes.join()).toMatch(/never "happened".*Tuniscope was read only from 2026-12-16.*Never call the difference a rise/s);
   expect((await ask({ place: 'Bizerte' })).data).toMatchObject({ announced: 0, naming_place: null });
   expect((await ask({ place: 'Bizerte' })).data.notes.join()).toContain('Never say that there was no cut');
@@ -42,9 +42,9 @@ test('covers the whole country, one kind, or some days', async () => {
   expect((await ask({}, '{"notices":[]}')).error).toContain('changed its data format');
 });
 
-test('calls a month whole only when every paper was read all through it', async () => {
+test('says which papers were read all through a month', async () => {
   const papers = (gaps: { from: string; to: string }[]): Memory => ({ papers: { 'La Presse': { since: '2026-09-22', read: '2026-12-28', gaps } }, notices: memory.notices });
-  const wholes = async (gaps: { from: string; to: string }[]) => (await ask({}, write(papers(gaps)))).data.by_month.filter(({ whole }: { whole: boolean }) => whole).map(({ month }: { month: string }) => month);
+  const wholes = async (gaps: { from: string; to: string }[]) => (await ask({}, write(papers(gaps)))).data.by_month.filter(({ read_in }: { read_in: string[] }) => read_in.length).map(({ month }: { month: string }) => month);
   expect(await wholes([])).toEqual(['2026-10', '2026-11']);
   expect(await wholes([{ from: '2026-10-28', to: '2026-11-02' }])).toEqual([]);
 });
@@ -74,4 +74,12 @@ test('a page that changed adds nothing, is reported, and leaves the date of the 
 test('writes down the days that nobody read', async () => {
   const { memory: next } = await read(old, '2027-01-10T09:00:00Z');
   expect(next.papers.Tuniscope).toEqual({ since: '2026-12-16', read: '2027-01-10', gaps: [{ from: '2026-12-29', to: '2027-01-02' }] });
+});
+
+test('leaves a paper that refuses robots alone', async () => {
+  const asked: string[] = [];
+  const { memory: next, problems } = await remember({ now: () => new Date('2027-01-05T09:00:00Z'), fetch: async (url) => (asked.push(url), new Response(old)) }, memory, ['La Presse']);
+  expect(asked.join()).not.toContain('lapresse');
+  expect(problems).toEqual([]);
+  expect(next.papers['La Presse']!.read).toBe('2026-12-28');
 });

@@ -27,7 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node scripts/remember.ts memory
+      # La Presse refuses requests from GitHub (HTTP 403). We respect that.
+      - run: node scripts/remember.ts memory 'La Presse'
       - name: Keep what was read
         if: ${{ !cancelled() }}
         working-directory: memory

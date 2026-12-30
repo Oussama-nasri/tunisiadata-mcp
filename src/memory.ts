@@ -28,13 +28,13 @@ export function merge(old: Kept[], fresh: Kept[]): Kept[] {
 /** One announcement on each line, so that a day's change is easy to read on GitHub. */
 export const write = ({ papers: read, notices }: Memory) => `{\n"papers": ${JSON.stringify(read)},\n"notices": [\n${notices.map((one) => JSON.stringify(one)).join(',\n')}\n]\n}\n`;
 
-/** Reads the papers and adds what is new. A feed that looks wrong adds nothing, and is reported. */
-export async function remember(deps: Deps, memory: Memory): Promise<{ memory: Memory; added: number; problems: string[] }> {
+/** Reads the papers, except those in `without`, and adds what is new. A feed that looks wrong adds nothing, and is reported. */
+export async function remember(deps: Deps, memory: Memory, without: string[] = []): Promise<{ memory: Memory; added: number; problems: string[] }> {
   const today = tunisNow(deps.now()).date;
   const problems: string[] = [];
   const found: Kept[] = [];
-  const failed = new Set<string>();
-  await Promise.all(papers.map(async (one) => {
+  const failed = new Set(without);
+  await Promise.all(papers.filter(({ paper }) => !without.includes(paper)).map(async (one) => {
     try {
       const xml = await getText(deps, one.paper, new URL(one.url), 0, '');
       // A paper always has articles. None means that its page has changed, not that nothing happened.

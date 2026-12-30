@@ -54,7 +54,7 @@ test('the saved list of cuts', async () => {
   const { data, error } = await (await live()).call('tunisia_cuts_history', {});
   expect(error).toBeUndefined();
   expect(data.announced).toBeGreaterThan(20);
-  expect(data.notes.join()).not.toContain('was last read on');
+  expect(data.notes.join()).not.toContain('Tuniscope was last read on');
 });
 
 test('official prayer times', async () => {
