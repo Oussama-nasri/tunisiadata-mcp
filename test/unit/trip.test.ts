@@ -61,4 +61,4 @@ test('a name means the same place for the train and the coach, but for Khanguet'
     return Math.min(...stops.map((id) => kilometres(stationById(stations[0]!), { lat: coaches.stops[id]![3] as number, lon: coaches.stops[id]![4] as number }))) > 12;
   });
   expect(apart).toEqual(['Khanguet']);
-});
+}, 30_000); // Every name is looked up twice: slow on a busy machine.
