@@ -7,7 +7,7 @@
       "to": "today"
     },
     "answer": {
-      "asked_at": "2026-12-30T02:58",
+      "asked_at": "2026-12-30T03:24",
       "about": "overview",
       "from": {
         "date": "2011-01-14",
@@ -47,6 +47,12 @@
             "times": 2.49,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -110,6 +116,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -176,6 +188,12 @@
             "times": 1.73,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             null,
             {
@@ -235,6 +253,12 @@
             "times": 2.04,
             "after_inflation_percent": -18.2
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -298,6 +322,12 @@
             "times": 0.82,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -361,6 +391,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             null,
             {
@@ -423,6 +459,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -489,6 +531,12 @@
             "times": 1.04,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -552,6 +600,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             null,
             {
@@ -611,6 +665,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             null,
             {
@@ -650,19 +710,23 @@
           }
         },
         {
-          "id": "democracy",
-          "topic": "freedoms",
+          "id": "vdem_democracy",
+          "topic": "democracy",
           "name": "Electoral democracy (V-Dem)",
           "name_fr": "Démocratie électorale (V-Dem)",
           "name_ar": "الديمقراطية الانتخابية (V-Dem)",
           "unit": "score 0-1",
           "from": {
             "value": 0.19,
-            "of": "2010"
+            "of": "2010",
+            "low": 0.18,
+            "high": 0.21
           },
           "to": {
             "value": 0.4,
-            "of": "2025"
+            "of": "2025",
+            "low": 0.34,
+            "high": 0.44
           },
           "change": {
             "difference": 0.21,
@@ -670,43 +734,61 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": "better",
+          "first_known": null,
+          "kind": "experts",
+          "who": "V-Dem, a research institute of the University of Gothenburg, Sweden. Paid partly by the Swedish Research Council. Several experts per question; it publishes its margin of error.",
+          "who_fr": "V-Dem, institut de recherche de l’université de Göteborg, Suède. Financé en partie par le Conseil suédois de la recherche. Plusieurs experts par question ; il publie sa marge d’erreur.",
+          "who_ar": "V-Dem، معهد بحث بجامعة غوتنبرغ في السويد. يموله جزئيا المجلس السويدي للبحث. عدة خبراء لكل سؤال، وينشر هامش الخطأ.",
           "every_date": [
             {
               "date": "1987-11-07",
               "value": 0.18,
-              "of": "1987"
+              "of": "1987",
+              "low": 0.17,
+              "high": 0.2
             },
             {
               "date": "2011-01-14",
               "value": 0.19,
-              "of": "2010"
+              "of": "2010",
+              "low": 0.18,
+              "high": 0.21
             },
             {
               "date": "2019-10-23",
               "value": 0.72,
-              "of": "2019"
+              "of": "2019",
+              "low": 0.67,
+              "high": 0.79
             },
             {
               "date": "2020-03",
               "value": 0.71,
-              "of": "2020"
+              "of": "2020",
+              "low": 0.65,
+              "high": 0.77
             },
             {
               "date": "2021-07-25",
-              "value": 0.54,
-              "of": "2021"
+              "value": 0.71,
+              "of": "2020",
+              "low": 0.65,
+              "high": 0.77
             },
             {
               "date": "today",
               "value": 0.4,
-              "of": "2025"
+              "of": "2025",
+              "low": 0.34,
+              "high": 0.44
             }
           ],
           "minutes_of_work": null,
           "latest": null,
-          "note": "A score given by experts of an organisation, not a measurement. Say who gives it.",
-          "note_fr": "Une note donnée par des experts d’une organisation, pas une mesure.",
-          "note_ar": "نقطة يسندها خبراء منظمة، وليست قياسا.",
+          "note": "0: none, 1: full. Free elections, right to form parties, free speech. 2022, a year without a parliament, is the lowest since 2010. For 25 July 2021 we give the score of 2020, the last full year before it: the score of 2021 mixes the months before and after.",
+          "note_fr": "0 : aucune, 1 : complète. Élections libres, droit de créer des partis, liberté de parole. 2022, année sans parlement, est la plus basse depuis 2010. Pour le 25 juillet 2021, nous donnons la note de 2020, dernière année complète : celle de 2021 mélange l’avant et l’après.",
+          "note_ar": "0: منعدمة، 1: كاملة. انتخابات حرة وحق تكوين الأحزاب وحرية الكلام. سنة 2022، دون برلمان، هي الأدنى منذ 2010. بالنسبة إلى 25 جويلية 2021 نعطي نقطة 2020، آخر سنة كاملة قبله، لأن نقطة 2021 تخلط ما قبله وما بعده.",
           "source": {
             "name": "V-Dem, through Our World in Data",
             "url": "https://ourworldindata.org/grapher/electoral-democracy-index?country=~TUN"
@@ -714,7 +796,7 @@
         },
         {
           "id": "press_rank",
-          "topic": "freedoms",
+          "topic": "press",
           "name": "Press freedom rank (RSF), 1 is best",
           "name_fr": "Rang liberté de la presse (RSF), 1 = mieux",
           "name_ar": "ترتيب حرية الصحافة (مراسلون بلا حدود)، 1 الأفضل",
@@ -733,6 +815,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": "experts",
+          "who": "Reporters Without Borders, an organisation in Paris that defends journalists. Paid by public grants, donations, sponsors and its own sales.",
+          "who_fr": "Reporters sans frontières, organisation de défense des journalistes à Paris. Financée par des subventions publiques, des dons, des mécènes et ses ventes.",
+          "who_ar": "مراسلون بلا حدود، منظمة في باريس تدافع عن الصحفيين. تمولها منح عمومية وتبرعات ورعاة ومبيعاتها.",
           "every_date": [
             null,
             {
@@ -759,12 +847,91 @@
           ],
           "minutes_of_work": null,
           "latest": null,
-          "note": "A lower number is better. Out of 178 countries in 2010, 180 later. The method changed in 2022, so ranks before and after are not strictly comparable.",
-          "note_fr": "Un chiffre plus bas est meilleur. Sur 178 pays en 2010, 180 ensuite. La méthode a changé en 2022 : les rangs d’avant et d’après ne sont pas tout à fait comparables.",
-          "note_ar": "الرقم الأصغر أفضل. من بين 178 بلدا سنة 2010 ثم 180. تغيرت الطريقة سنة 2022، فالمقارنة قبلها وبعدها ليست دقيقة تماما.",
+          "note": "A lower number is better. Out of 178 countries in 2010, 180 later. A rank also moves when other countries change. The method changed in 2022, so ranks before and after cannot be compared strictly.",
+          "note_fr": "Un chiffre plus bas est meilleur. Sur 178 pays en 2010, 180 ensuite. Un rang bouge aussi quand d’autres pays changent. La méthode a changé en 2022 : les rangs d’avant et d’après ne sont pas strictement comparables.",
+          "note_ar": "الرقم الأصغر أفضل. من بين 178 بلدا سنة 2010 ثم 180. يتغير الترتيب أيضا عندما تتغير بلدان أخرى. تغيرت الطريقة سنة 2022، فلا تصح المقارنة الدقيقة قبلها وبعدها.",
           "source": {
-            "name": "Reporters Without Borders; older ranks as quoted by the press",
+            "name": "Reporters Without Borders; ranks before 2023 as quoted by the press",
             "url": "https://rsf.org/en/country/tunisia"
+          }
+        },
+        {
+          "id": "wb_corruption",
+          "topic": "corruption",
+          "name": "Control of corruption (World Bank)",
+          "name_fr": "Maîtrise de la corruption (Banque mondiale)",
+          "name_ar": "التحكم في الفساد (البنك الدولي)",
+          "unit": "score 0-100",
+          "from": {
+            "value": 44.1,
+            "of": "2010",
+            "low": 37.9,
+            "high": 50.3
+          },
+          "to": {
+            "value": 43.9,
+            "of": "2025",
+            "low": 38.5,
+            "high": 49.4
+          },
+          "change": {
+            "difference": -0.2,
+            "percent": null,
+            "times": null,
+            "after_inflation_percent": null
+          },
+          "reading": "unclear",
+          "first_known": null,
+          "kind": "mixed",
+          "who": "World Bank, owned by its member states, Tunisia included. It combines many surveys and expert scores into one, with a margin of error. V-Dem and other organisations are among its ingredients, so it is not a separate witness.",
+          "who_fr": "Banque mondiale, propriété de ses États membres, dont la Tunisie. Elle combine de nombreuses enquêtes et notes d’experts, avec une marge d’erreur. V-Dem et d’autres organisations en font partie : ce n’est donc pas un témoin séparé.",
+          "who_ar": "البنك الدولي، تملكه الدول الأعضاء ومنها تونس. يجمع عدة استطلاعات ونقاط خبراء في رقم واحد مع هامش خطأ. V-Dem ومنظمات أخرى من مصادره، فهو ليس شاهدا مستقلا.",
+          "every_date": [
+            null,
+            {
+              "date": "2011-01-14",
+              "value": 44.1,
+              "of": "2010",
+              "low": 37.9,
+              "high": 50.3
+            },
+            {
+              "date": "2019-10-23",
+              "value": 46.8,
+              "of": "2019",
+              "low": 41.3,
+              "high": 52.2
+            },
+            {
+              "date": "2020-03",
+              "value": 47.7,
+              "of": "2020",
+              "low": 42.2,
+              "high": 53.1
+            },
+            {
+              "date": "2021-07-25",
+              "value": 47.7,
+              "of": "2020",
+              "low": 42.2,
+              "high": 53.1
+            },
+            {
+              "date": "today",
+              "value": 43.9,
+              "of": "2025",
+              "low": 38.5,
+              "high": 49.4
+            }
+          ],
+          "minutes_of_work": null,
+          "latest": null,
+          "note": "100 is the cleanest. Nine sources in 2010, thirteen now. For 25 July 2021 we give the score of 2020, the last full year before it: the score of 2021 mixes the months before and after.",
+          "note_fr": "100 : le plus propre. Neuf sources en 2010, treize aujourd’hui. Pour le 25 juillet 2021, nous donnons la note de 2020, dernière année complète : celle de 2021 mélange l’avant et l’après.",
+          "note_ar": "100: الأنزه. تسعة مصادر سنة 2010 وثلاثة عشر الآن. بالنسبة إلى 25 جويلية 2021 نعطي نقطة 2020، آخر سنة كاملة قبله، لأن نقطة 2021 تخلط ما قبله وما بعده.",
+          "source": {
+            "name": "World Bank, Worldwide Governance Indicators",
+            "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators"
           }
         },
         {
@@ -788,6 +955,12 @@
             "times": null,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -851,6 +1024,12 @@
             "times": 1.03,
             "after_inflation_percent": null
           },
+          "reading": null,
+          "first_known": null,
+          "kind": null,
+          "who": null,
+          "who_fr": null,
+          "who_ar": null,
           "every_date": [
             {
               "date": "1987-11-07",
@@ -923,7 +1102,9 @@
       "freshness": "published",
       "notes": [
         "Never say that an event or a person caused a change: these figures only show what came after what. Give what rose and what fell, and use neutral names: 25 July 2021 is called different things by supporters and critics, so just say the date.",
-        "Most figures are for a whole year. A date in January stands for the year before, any other date for its own year. Always say the year in `of`.",
+        "Most figures are for a whole year. A date in January stands for the year before, any other date for its own year (for yearly scores of democracy, press freedom and corruption, 25 July 2021 stands for 2020). Always say the year in `of`.",
+        "Democracy, press freedom and corruption cannot be measured directly. Give several kinds of evidence, not one score: what was counted, what Tunisians answer, what experts think. Name the publisher each time and say who pays for it (`who`), so people can judge for themselves.",
+        "Say clearly where the sources disagree. `reading` is the direction on the publisher’s own scale; when it is unclear, do not call it a rise or a fall. World Bank scores already include some of the others, so do not count them as extra proof.",
         "2010 is the last full year before 14 January 2011. Official figures of that time could not be freely checked by journalists or researchers.",
         "A higher price alone does not mean people are poorer: compare it with wages and with the general rise of prices."
       ]

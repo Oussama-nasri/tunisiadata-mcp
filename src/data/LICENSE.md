@@ -71,6 +71,10 @@ What we changed, all of it in the script:
 - **INS** monthly bulletins of December 2010, 2011, 2019, 2020, 2021 and October 2026: average shop prices in Tunis, phosphate. INS tables: foreign visitors, state employees. We found no reuse terms, and reuse them as facts with their source and date.
 - **Official Journal**, as copied by [OpenFisca Tunisia](https://github.com/openfisca/openfisca-tunisia): the minimum wage since 1983 and the fixed prices of 1987. Only the facts are reused, not the code.
 - **Freedom House**, **International IDEA** and **Reporters Without Borders**: scores, turnout and ranks, quoted with their source. RSF ranks before 2025 are those quoted by the press.
+- **V-Dem** 16 also gives its margins of error, from its [dataset](https://github.com/vdeminstitute/vdemdata). **World Bank** Worldwide Governance Indicators (CC BY 4.0) with theirs, and its Enterprise Surveys.
+- **Afrobarometer** results for Tunisia of 2013, 2015, 2018, 2020, 2022 and 2024, and **Arab Barometer** reports of 2016 to 2023: percentages quoted with their source. Two answers are sometimes added up ("completely" and "somewhat" free).
+- **Committee to Protect Journalists**: number of journalists in prison on 1 December.
+- Left out: Afrobarometer's 2020 answers on media freedom, whose published table seems to be in reverse order.
 - Left out: the World Bank's national unemployment figure, because its value for 2021 (6.5%) breaks the series.
 
 # Town coordinates

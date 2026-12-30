@@ -535,8 +535,18 @@ function changed(answer, lang, t) {
     const digits = row.unit === 'score 0-1' ? 2 : row.unit === 'rank' || Number.isInteger(change.difference) ? 0 : 1;
     return `${ltr(signed(change.difference, digits))}${row.unit.startsWith('%') ? ` ${esc(d.wcPoints)}` : ''}`;
   };
+  /** The margin of error. @param {any} row @param {any} point */
+  const range = (row, point) => (point.low === undefined ? '' : `<br>${ltr([point.low, point.high].map((edge) => esc(number(lang, edge, row.unit === 'score 0-1' ? 2 : 0))).join('–'))}`);
+  /** @param {any} row */
+  const reading = (row) => (row.reading ? ` · ${esc(d.wcReadings[/** @type {keyof Strings['demo']['wcReadings']} */ (row.reading)])}` : '');
+  /** @param {any} row */
+  const kind = (row) => (row.kind ? `<br><small>${esc(d.wcKinds[/** @type {keyof Strings['demo']['wcKinds']} */ (row.kind)])}</small>` : '');
+  /** @param {any} row */
+  const link = (row) => `<a href="${esc(row.source.url)}" rel="noopener">${esc(d.wcSource)}</a>`;
+  /** @param {any} row */
+  const whoOf = (row) => (lang === 'en' ? row.who : row[`who_${lang}`]);
   /** @param {any} row @param {any} point */
-  const cell = (row, point) => (point ? `<b>${figure(point.value, row.unit)}</b><br><small>${esc(time(point.of))}</small>` : `<small>${esc(d.wcNone)}</small>`);
+  const cell = (row, point) => (point ? `<b>${figure(point.value, row.unit)}</b><br><small>${esc(time(point.of))}${range(row, point)}</small>` : `<small>${esc(d.wcNone)}</small>`);
   /** @param {any} side */
   const when = (side) => d.wcDates[side.date] ?? time(side.date);
   const events = [answer.from, answer.to].filter((side) => d.wcWhat[side.date]).map((side) => `${esc(when(side))}: ${esc(d.wcWhat[side.date])}`).join('<br>');
@@ -544,8 +554,10 @@ function changed(answer, lang, t) {
   /** @param {any} row */
   const noteOf = (row) => (lang === 'en' ? row.note : row[`note_${lang}`]);
   const cautions = answer.rows.filter(noteOf);
+  /** @type {string[]} */
+  const people = [...new Set(/** @type {string[]} */ (answer.rows.map(whoOf).filter(Boolean)))];
   if (answer.every_year === null)
-    return `${intro}<div class="wide">${table(['', when(answer.from), when(answer.to)], answer.rows.map((/** @type {any} */ row) => `<tr><td>${esc(name(row))}${row.change ? `<br><small>${moved(row, row.change)}</small>` : ''}</td><td>${cell(row, row.from)}</td><td>${cell(row, row.to)}</td></tr>`).join(''), 'compare then')}</div>${cautions.length ? `<details class="codes"><summary>${esc(d.wcNotes)}</summary><ul class="papers">${cautions.map((/** @type {any} */ row) => `<li><b>${esc(name(row))}</b>: ${esc(noteOf(row))}</li>`).join('')}</ul></details>` : ''}`;
+    return `${intro}<div class="wide">${table(['', when(answer.from), when(answer.to)], answer.rows.map((/** @type {any} */ row) => `<tr><td>${esc(name(row))}${kind(row)}${row.change ? `<br><small>${moved(row, row.change)}${reading(row)}</small>` : ''}<br><small>${link(row)}</small></td><td>${cell(row, row.from)}${row.first_known ? `<br><small>${esc(d.wcFirst)}: <b>${figure(row.first_known.value, row.unit)}</b> ${esc(time(row.first_known.of))}</small>` : ''}</td><td>${cell(row, row.to)}</td></tr>`).join(''), 'compare then')}</div>${answer.rows.some(reading) ? `<p class="line"><small>${esc(d.wcScale)}</small></p>` : ''}${people.length ? `<details class="codes"><summary>${esc(d.wcWho)}</summary><ul class="papers">${people.map((text) => `<li>${esc(text)}</li>`).join('')}</ul></details>` : ''}${cautions.length ? `<details class="codes"><summary>${esc(d.wcNotes)}</summary><ul class="papers">${cautions.map((/** @type {any} */ row) => `<li><b>${esc(name(row))}</b>: ${esc(noteOf(row))}</li>`).join('')}</ul></details>` : ''}`;
   const [row] = answer.rows;
   const { check } = answer;
   const verdict = check
@@ -557,11 +569,11 @@ function changed(answer, lang, t) {
   const dates = answer.dates.map((/** @type {string} */ date, /** @type {number} */ n) => {
     const point = row.every_date[n];
     const minutes = row.minutes_of_work?.[n];
-    return [d.wcDates[date] ?? date, point ? `<b>${figure(point.value, row.unit)}</b> <small>${esc(time(point.of))}</small>${minutes ? `<br><small>${long(minutes)} ${esc(d.wcWork)}</small>` : ''}` : `<small>${esc(d.wcNone)}</small>`];
+    return [d.wcDates[date] ?? date, point ? `<b>${figure(point.value, row.unit)}</b> <small>${esc(time(point.of))}${range(row, point).replace('<br>', ' · ')}</small>${minutes ? `<br><small>${long(minutes)} ${esc(d.wcWork)}</small>` : ''}` : `<small>${esc(d.wcNone)}</small>`];
   });
   const starts = (answer.other_starts ?? []).map((/** @type {any} */ one) => [one.from, moved(row, one)]);
   const note = noteOf(row);
-  return `${verdict}<p class="line"><b>${esc(name(row))}</b></p>${row.change ? `<p class="${check ? 'line' : 'figure'}">${moved(row, row.change)} <small>${esc(when(answer.from))} → ${esc(when(answer.to))}</small></p>` : ''}${real === null || real === undefined ? '' : `<p class="line">${ltr(`${signed(real)}%`)} ${esc(d.wcReal)}</p>`}${intro}<div class="wide">${facts(dates)}</div>${starts.length ? `<p class="line"><b>${esc(d.wcStarts)}</b></p>${facts(starts)}` : ''}${note ? `<p class="line"><small>${esc(note)}</small></p>` : ''}<p class="line"><small><a href="${esc(row.source.url)}" rel="noopener"><span dir="ltr" lang="en">${esc(row.source.name)}</span></a></small></p>`;
+  return `${verdict}<p class="line"><b>${esc(name(row))}</b>${kind(row)}</p>${row.change ? `<p class="${check ? 'line' : 'figure'}">${moved(row, row.change)} <small>${row.reading ? `${esc(d.wcReadings[/** @type {keyof Strings['demo']['wcReadings']} */ (row.reading)])} · ` : ''}${esc(when(answer.from))} → ${esc(when(answer.to))}</small></p>` : ''}${real === null || real === undefined ? '' : `<p class="line">${ltr(`${signed(real)}%`)} ${esc(d.wcReal)}</p>`}${intro}<div class="wide">${facts(dates)}</div>${starts.length ? `<p class="line"><b>${esc(d.wcStarts)}</b></p>${facts(starts)}` : ''}${[note, whoOf(row)].filter(Boolean).map((text) => `<p class="line"><small>${esc(text)}</small></p>`).join('')}<p class="line"><small><a href="${esc(row.source.url)}" rel="noopener"><span dir="ltr" lang="en">${esc(row.source.name)}</span></a></small></p>`;
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */

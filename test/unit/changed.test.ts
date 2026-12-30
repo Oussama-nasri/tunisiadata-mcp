@@ -2,7 +2,8 @@ import { expect, test } from 'vitest';
 import history from '../../src/data/history.json' with { type: 'json' };
 import { ask, draw } from '../../public/render.js';
 import { langs, strings } from '../../src/site/strings.ts';
-import { abouts, figures, hourly, items, judge, moments, yearOf } from '../../src/tools/changed.ts';
+import { abouts, figures, hourly, items, judge, moments, read, yearOf } from '../../src/tools/changed.ts';
+import { publishers } from '../../src/scores.ts';
 import { connect } from '../helpers.ts';
 
 const at = async (now = '2026-12-30T17:00:00Z', broken = false) => {
@@ -16,7 +17,7 @@ const at = async (now = '2026-12-30T17:00:00Z', broken = false) => {
 
 test('every figure and product has data, names and a source', () => {
   expect(Object.keys(items).sort()).toEqual(Object.keys(history.prices).sort());
-  for (const id of Object.keys(figures).filter((one) => !one.startsWith('minimum_wage'))) expect(Object.keys(history.series), id).toContain(id);
+  for (const id of Object.keys(figures).filter((one) => !one.startsWith('minimum_wage'))) expect([...Object.keys(history.series), ...Object.keys(history.surveys)], id).toContain(id);
   for (const { name, note } of [...Object.values(figures), ...Object.values(items)]) for (const words of [name, note ?? ['x', 'x', 'x']]) expect(words.every(Boolean) && words.length).toBe(3);
 });
 
@@ -102,4 +103,43 @@ test('draws every choice in three languages', async () => {
     }
   }
   expect(ask('changed', { about: 'euro', from: '2011-01-14', to: 'today', said: 1.5 }, 'en', strings.en)).toContain('was it');
+});
+
+test('every score says how it is made, who publishes it and who pays', () => {
+  for (const topic of ['democracy', 'press', 'corruption']) {
+    const own = Object.values(figures).filter((one) => one.topic === topic);
+    expect(new Set(own.map(({ kind }) => kind)).size, topic).toBeGreaterThanOrEqual(3);
+    for (const one of own) expect(one.kind && one.who && publishers[one.who].every(Boolean) && one.note && one.source[1].startsWith('https://'), one.name[0]).toBeTruthy();
+  }
+  for (const [id, years] of Object.entries(history.margins)) for (const [year, [low, high]] of Object.entries(years)) {
+    const value = (history.series as Record<string, Record<string, number>>)[id]![year]!;
+    expect(low! <= value && value <= high!, `${id} ${year}`).toBe(true);
+  }
+  for (const [id, answers] of Object.entries(history.surveys)) expect(Object.keys(answers), id).toEqual(Object.keys(answers).toSorted());
+});
+
+test('compares democracy scores before and after 25 July 2021 with whole years', async () => {
+  const { rows, notes } = await (await at())({ about: 'democracy', from: '2021-07-25' });
+  const find = (id: string) => rows.find((row: { id: string }) => row.id === id);
+  expect(find('vdem_democracy')).toMatchObject({ from: { value: 0.71, of: '2020', low: 0.65, high: 0.77 }, to: { value: 0.4, of: '2025' }, reading: 'worse', kind: 'experts' });
+  expect(find('satisfied_democracy')).toMatchObject({ from: { value: 54.4, of: '2020-03' }, reading: 'unclear', kind: 'survey' });
+  expect(find('freedom_house').who).toContain('US government');
+  expect(notes.join()).toContain('disagree');
+});
+
+test('does not call a change what lies within the margin of error', async () => {
+  const { rows } = await (await at())({ about: 'corruption' });
+  const reading = Object.fromEntries(rows.map((row: { id: string; reading: string | null }) => [row.id, row.reading]));
+  expect(reading).toMatchObject({ wb_corruption: 'unclear', vdem_corruption: 'better', ti_corruption: null, firms_bribed: null });
+  expect(rows.find((row: { id: string }) => row.id === 'corruption_rose')).toMatchObject({ from: null, first_known: { value: 64, of: '2015-05' } });
+  expect(read('press_rank', { value: 73, of: '2021' }, { value: 137, of: '2026' })).toBeNull();
+});
+
+test('gives the survey known on the day, not a later or a very old one', async () => {
+  const ask = await at();
+  const value = async (about: string, from: string) => (await ask({ about, from })).rows[0].from;
+  expect(await value('speech_guaranteed', '2021-07-25')).toMatchObject({ value: 70, of: '2021-03' });
+  expect(await value('journalists_jailed', '2011-01-14')).toEqual({ value: 1, of: '2010-12' });
+  expect(await value('journalists_jailed', '2019-10-23')).toBeNull();
+  expect(await value('free_media', '2020-03')).toBeNull();
 });
