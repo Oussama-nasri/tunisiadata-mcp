@@ -67,7 +67,7 @@
         }
       ],
       "source": {
-        "name": "Weather data by Open-Meteo.com (weather), INM (prayers), Tuniscope and La Presse (cuts), Thniya (holidays)",
+        "name": "Weather data by Open-Meteo.com (weather), INM (prayers), Tuniscope, La Presse, Kapitalis and Business News (cuts), Thniya (holidays)",
         "url": "https://open-meteo.com/",
         "licence": "Weather CC BY 4.0, and from Open-Meteo free for non-commercial use only; holidays ODbL; INM asks for its written agreement before its services are passed on"
       },
@@ -3110,7 +3110,7 @@
         "map": "https://winodhaw.com/coupures"
       },
       "source": {
-        "name": "Tuniscope and La Presse, read live",
+        "name": "Tuniscope, La Presse, Kapitalis and Business News, read live",
         "url": "https://www.tuniscope.com/",
         "licence": "News articles. Name the paper and give the link of each notice"
       },
@@ -3150,7 +3150,9 @@
           "water": 0,
           "power": 1,
           "read_in": [
-            "La Presse"
+            "La Presse",
+            "Kapitalis",
+            "Business News"
           ]
         },
         {
@@ -3158,7 +3160,9 @@
           "water": 1,
           "power": 0,
           "read_in": [
-            "La Presse"
+            "La Presse",
+            "Kapitalis",
+            "Business News"
           ]
         },
         {
@@ -3242,10 +3246,22 @@
           "since": "2026-12-16",
           "read": "2026-12-30",
           "gaps": []
+        },
+        {
+          "paper": "Kapitalis",
+          "since": "2026-09-22",
+          "read": "2026-12-30",
+          "gaps": []
+        },
+        {
+          "paper": "Business News",
+          "since": "2026-09-22",
+          "read": "2026-12-30",
+          "gaps": []
         }
       ],
       "source": {
-        "name": "Notices in Tuniscope and La Presse, saved every day by this project",
+        "name": "Notices in Tuniscope, La Presse, Kapitalis and Business News, saved every day by this project",
         "url": "https://github.com/Oussama-nasri/tunisiadata-mcp/tree/memory",
         "licence": "Facts, titles and links only. Name the paper and give the link of a notice"
       },

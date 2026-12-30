@@ -57,9 +57,13 @@ export async function remember(deps: Deps, memory: Memory, without: string[] = [
   return { memory: { papers: read, notices }, added: notices.length - memory.notices.length, problems };
 }
 
-const sameCut = (a: Kept, b: Kept) =>
-  a.kind === b.kind && a.places.some((name) => b.places.includes(name)) &&
-  (a.last_day_named && b.last_day_named ? a.last_day_named === b.last_day_named : Math.abs(daysBetween(a.published, b.published)) <= 1);
+function sameCut(a: Kept, b: Kept): boolean {
+  if (a.kind !== b.kind) return false;
+  const day = !!a.last_day_named && a.last_day_named === b.last_day_named;
+  // A notice that names no place ("the zones concerned") can only be told by its day.
+  if (!a.places.length || !b.places.length) return day;
+  return a.places.some((name) => b.places.includes(name)) && (day || (!(a.last_day_named && b.last_day_named) && Math.abs(daysBetween(a.published, b.published)) <= 1));
+}
 
 /** Two papers often announce the same cut. This counts it once, and keeps the first notice of each. */
 export function cutsIn(notices: Kept[]): Kept[] {

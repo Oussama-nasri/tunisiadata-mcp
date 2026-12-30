@@ -1,4 +1,4 @@
-// Finds the notices of water and power cuts in the feeds of two newspapers.
+// Finds the notices of water and power cuts in the feeds of four newspapers.
 import { addDays, daysBetween, tunisNow } from '../core.ts';
 import { clean } from '../text.ts';
 import { governorates } from './places.ts';
@@ -12,18 +12,22 @@ export const papers = [
   { paper: 'La Presse', url: 'https://www.lapresse.tn/tag/steg/feed/', link: 'https://www.lapresse.tn/' },
   // Titles only, of the last two days. It has the notices that the paper forgot to tag.
   { paper: 'La Presse', url: 'https://www.lapresse.tn/news-sitemap.xml', link: 'https://www.lapresse.tn/' },
+  { paper: 'Kapitalis', url: 'https://kapitalis.com/tunisie/tag/sonede/feed/', link: 'https://kapitalis.com/tunisie/' },
+  { paper: 'Business News', url: 'https://businessnews.com.tn/tag/sonede/feed/', link: 'https://businessnews.com.tn/' },
 ];
 
 // ---- Is it about a cut? The paper also writes about budgets, bills and next summer.
-const cut = /coupures?|interruptions?|perturbations?|suspension|انقطاع|اضطراب|قطع|يقص|تقطع/i;
+const cut = /coupures?|sans (?:eau|courant|[ée]lectricit[ée])|interruptions?|perturbations?|suspension|انقطاع|اضطراب|قطع|يقص|تقطع/i;
 const water = /\beau\b|sonede|الماء|المياه|بالماء|الصوناد/i;
 const power = /[ée]lectri|\bcourant\b|\bsteg\b|الكهرباء|الكهربائي|الضو|الستاغ/i;
 const supplier = /sonede|exploitation et de distribution des eaux|\bsteg\b|soci[ée]t[ée] tunisienne de l['’][ée]lectricit[ée]|الصوناد|استغلال وتوزيع المياه|الستاغ|الشركة التونسية للكهرباء/i;
 const planned = /annonc|pr[ée]vu|programm|attendue|jusqu|alerte|avis|touch[ée]|concern[ée]|أعلن|برمج|مبرمج|سيتم|ستشمل|سيترتب|المعنية|بلاغ|غدوة|إلى غاية/i;
 function kindOf(title: string, text: string): (typeof kinds)[number] | undefined {
-  if (!cut.test(text) || !supplier.test(text) || !planned.test(text) || /retour à la normale|عودة (?:الماء|المياه|الكهرباء|التزويد)|facture|paiement|فاتورة|فواتير|crédit|قرض/i.test(title)) return;
+  if (!cut.test(text) || !supplier.test(text) || !planned.test(text) || /retour à la normale|site web|relativis|craintes|عودة (?:الماء|المياه|الكهرباء|التزويد)|facture|paiement|فاتورة|فواتير|crédit|قرض/i.test(title)) return;
   // The title says which one. A water cut can be caused by work on the power lines.
   for (const part of [title, text]) {
+    if (/sans eau/i.test(part)) return 'water';
+    if (/sans (?:courant|[ée]lectricit[ée])/i.test(part)) return 'power';
     const [w, p] = [water.test(part), power.test(part)];
     if (w !== p) return w ? 'water' : 'power';
     if (w) return 'both';

@@ -191,7 +191,7 @@ export function registerDay(server: McpServer, deps: Deps) {
         fast_tomorrow,
         coming_up,
         source: {
-          name: `${tooFar ? '' : `${sky?.source.name ?? 'No weather source'} (weather), `}${prayer.official ? 'INM' : 'adhan-js'} (prayers), ${tooFar ? '' : 'Tuniscope and La Presse (cuts), '}Thniya (holidays)${month ? `, announcements and TRANSTU poster of Ramadan ${year} (hours, metro)` : ''}`,
+          name: `${tooFar ? '' : `${sky?.source.name ?? 'No weather source'} (weather), `}${prayer.official ? 'INM' : 'adhan-js'} (prayers), ${tooFar ? '' : 'Tuniscope, La Presse, Kapitalis and Business News (cuts), '}Thniya (holidays)${month ? `, announcements and TRANSTU poster of Ramadan ${year} (hours, metro)` : ''}`,
           url: tooFar ? 'https://www.meteo.tn/fr/heures-prieres' : (sky?.source.url ?? 'https://open-meteo.com/'),
           licence: 'Weather CC BY 4.0, and from Open-Meteo free for non-commercial use only; holidays ODbL; INM asks for its written agreement before its services are passed on',
         },

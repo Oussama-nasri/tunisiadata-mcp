@@ -20,6 +20,7 @@ const ask = async (input: Record<string, unknown>, body: string | null = write(m
 test('counts a cut announced in two papers once, and keeps what both say', () => {
   const cuts = cutsIn(memory.notices);
   expect(cuts.map(({ title }) => title)).toEqual(['e', 'd', 'c', 'a']);
+  expect(cutsIn([notice('vague', { places: [], governorates: [] }), ...memory.notices])).toHaveLength(4);
   expect(cuts.at(-1)!.places).toEqual(['Gabès', 'El Hamma']);
 });
 

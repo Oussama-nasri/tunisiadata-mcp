@@ -48,6 +48,7 @@ test('leaves out old news, other subjects and links to other sites', async () =>
   const { data } = await ask({}, feed(
     item('STEG : le ministre parle des coupures d’électricité de l’été', 'Un bilan de la STEG.', now),
     item('Sousse : retour à la normale après la coupure annoncée', 'La SONEDE a annoncé la fin de la coupure d’eau.', now),
+    item('La Steg rétablit son site web après une interruption', 'La Steg annonce la fin de l’interruption. Électricité.', now),
     item('Factures STEG : paiement suspendu', 'La STEG a annoncé une suspension.', now),
     item('Coupure d’eau annoncée', 'Une panne chez un voisin.', now),
     item('Coupure d’eau à Sfax', 'La SONEDE a annoncé une coupure.', now, 'https://evil.example/'),
@@ -80,4 +81,13 @@ test('reads the last day named, across a new year', () => {
   expect(lastDay('إلى السبت 2 جانفي', '2026-12-30')).toBe('2027-01-02');
   expect(lastDay('depuis le 3 mars 2020', '2026-12-30')).toBeNull();
   expect(lastDay('ce samedi', '2026-12-30')).toBeNull();
+});
+
+test('reads each paper, and understands "without water"', async () => {
+  const now = 'Mon, 28 Dec 2026 08:00:00 +0100';
+  const dry = item('Kasserine : plusieurs heures sans eau potable', 'La Sonede a annoncé des travaux ce mardi.', now, 'https://businessnews.com.tn/2026/12/28/a/');
+  const planned = item('Une coupure annoncée par la Sonede à Bizerte', 'Coupure d’eau.', now, 'https://kapitalis.com/tunisie/2026/12/28/b/');
+  const { data } = await ask({}, feed(), feed(dry, planned));
+  expect(data.notices.map(({ paper, places }: { paper: string; places: string[] }) => [paper, ...places]).sort()).toEqual([['Business News', 'Kasserine'], ['Kapitalis', 'Bizerte']]);
+  expect(data.notices.map(({ kind }: { kind: string }) => kind)).toEqual(['water', 'water']);
 });

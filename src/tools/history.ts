@@ -21,7 +21,7 @@ const output = z.object({
   governorate: z.string().nullable(),
   from: z.string().describe('First day counted. Nothing is known before it'),
   to: z.string(),
-  announced: z.number().describe('Announced cuts in the governorate, or the whole country. Notices of the same cut in two papers count once. It is NOT the number of cuts that happened'),
+  announced: z.number().describe('Announced cuts in the governorate, or the whole country. Notices of the same cut in several papers count once. It is NOT the number of cuts that happened'),
   naming_place: z.number().nullable().describe('Of those, the ones whose title or summary names this very place. The streets are often only in the article, so it is a minimum'),
   water: z.number(),
   power: z.number(),
@@ -91,7 +91,7 @@ export function registerHistory(server: McpServer, deps: Deps) {
         by_governorate: areas.length ? [] : governorates,
         latest: cuts.slice(0, 10).map(({ governorates: _, ...one }) => one),
         papers,
-        source: { name: 'Notices in Tuniscope and La Presse, saved every day by this project', url: page, licence: 'Facts, titles and links only. Name the paper and give the link of a notice' },
+        source: { name: 'Notices in Tuniscope, La Presse, Kapitalis and Business News, saved every day by this project', url: page, licence: 'Facts, titles and links only. Name the paper and give the link of a notice' },
         freshness: 'published' as const,
         notes: [
           `Say "announced", never "happened": sudden cuts are not announced, and the papers miss some notices. Nothing is saved before ${start}.`,

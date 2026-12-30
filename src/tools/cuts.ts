@@ -39,7 +39,7 @@ const show = ({ at: _, named: __, text: ___, ...one }: Notice) => one;
 /** The notices of the last days for these governorates, newest first, and the ones that name no place. No governorate: the whole country. */
 async function announced(deps: Deps, today: string, areas: string[], place?: string, kind?: 'water' | 'power') {
   const answers = await Promise.allSettled(papers.map((one) => getText(deps, one.paper, new URL(one.url), 600, '')));
-  if (answers.every(({ status }) => status === 'rejected')) throw new ToolError(`Neither newspaper answered, so nothing is known about announced cuts. Say so. If the supply is off now: ${report.water}; ${report.power}.`);
+  if (answers.every(({ status }) => status === 'rejected')) throw new ToolError(`None of the newspapers answered, so nothing is known about announced cuts. Say so. If the supply is off now: ${report.water}; ${report.power}.`);
   const not_read = [...new Set(papers.map(({ paper }) => paper))].filter((name) => papers.every(({ paper }, i) => paper !== name || answers[i]!.status === 'rejected'));
 
   const seen = new Set<string>();
@@ -71,7 +71,7 @@ export function registerCuts(server: McpServer, deps: Deps) {
     {
       title: 'Announced water and power cuts in Tunisia',
       description:
-        'Water cuts (SONEDE) and power cuts (STEG) announced in the last seven days, read live from two Tunisian newspapers, with the town, the date and the link. ' +
+        'Water cuts (SONEDE) and power cuts (STEG) announced in the last seven days, read live from four Tunisian newspapers, with the town, the date and the link. ' +
         'For questions like "famma 9assan ma fi Gabès?", "الضو باش يقص غدوة في الكرم؟" or "coupure d’eau à Médenine ?". ' +
         'It cannot see sudden cuts or say that there is no cut. When the supply is off right now, it gives the numbers to call.',
       inputSchema: input,
@@ -94,7 +94,7 @@ export function registerCuts(server: McpServer, deps: Deps) {
         days_searched: window,
         not_read: names,
         report,
-        source: { name: 'Tuniscope and La Presse, read live', url: 'https://www.tuniscope.com/', licence: 'News articles. Name the paper and give the link of each notice' },
+        source: { name: 'Tuniscope, La Presse, Kapitalis and Business News, read live', url: 'https://www.tuniscope.com/', licence: 'News articles. Name the paper and give the link of each notice' },
         freshness: 'published' as const,
         notes: [
           here.length ? 'Give the date of each notice, and its link for the streets and the hours. Check day_passed first: an old notice is not news.' : 'No announcement was found. Never say that there is no cut: sudden cuts are not announced, and the papers miss some notices.',

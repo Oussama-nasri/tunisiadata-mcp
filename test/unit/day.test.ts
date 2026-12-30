@@ -60,7 +60,7 @@ test('shows the announced cuts of the governorate that are not over, once each, 
   const base = at('2026-12-26T10:00:00Z', { 'open-meteo': fixture('forecast'), 'meteo.tn': prayers('2026-12-26') });
   const { call } = await connect({ ...base, fetch: async (url, init) => (url.includes('tuniscope') ? new Response(news) : url.includes('lapresse') ? new Response('', { status: 503 }) : base.fetch(url, init)) });
   const { data } = await call('tunisia_my_day', { place: 'sfa9es' });
-  expect(data.cuts).toMatchObject({ more: 0, not_read: ['La Presse'], notices: [{ places: ['Sfax'], kind: 'power', last_day_named: '2026-12-27' }, { places: ['Agareb'], kind: 'water' }] });
+  expect(data.cuts).toMatchObject({ more: 0, not_read: ['La Presse', 'Kapitalis', 'Business News'], notices: [{ places: ['Sfax'], kind: 'power', last_day_named: '2026-12-27' }, { places: ['Agareb'], kind: 'water' }] });
   expect(data.cuts.notices).toHaveLength(2);
   expect((await call('tunisia_my_day', { place: 'Sfax', date: '2026-12-28' })).data.cuts.notices).toMatchObject([{ places: ['Agareb'] }]);
   expect((await call('tunisia_my_day', { place: 'Bizerte' })).data).toMatchObject({ cuts: { notices: [] } });
