@@ -4133,6 +4133,94 @@
       ]
     }
   },
+  "complain": {
+    "recorded": "2026-12-31",
+    "input": {
+      "problem": "online_order",
+      "place": "Sfax",
+      "language": "en"
+    },
+    "answer": {
+      "title": "An online order: late, wrong or to send back",
+      "urgent": null,
+      "steps": [
+        {
+          "who": "The seller, in writing",
+          "how": "Say what is wrong and what you want: repair, exchange or money back. Keep a copy.",
+          "phones": [],
+          "email": null,
+          "online": null,
+          "source_name": null,
+          "source_url": null
+        },
+        {
+          "who": "The consumer service of the Ministry of Trade",
+          "how": "It settles disputes between buyers and shops or service providers. Fill in its complaint form and attach your papers.",
+          "phones": [
+            "71 354 455"
+          ],
+          "email": null,
+          "online": "https://commerce.gov.tn/storage/Qualite/%D8%B4%D9%83%D8%A7%D9%8A%D8%A9_1.pdf",
+          "source_name": "Ministry of Trade, consumer disputes",
+          "source_url": "https://www.commerce.gov.tn/Reglement-r%C3%A9clamations-consommateurs"
+        },
+        {
+          "who": "The regional trade office · Sfax",
+          "how": "Outside the capital, this is where the ministry sends consumers.",
+          "phones": [
+            "74 405 210"
+          ],
+          "email": null,
+          "online": null,
+          "source_name": "Ministry of Trade, contact page",
+          "source_url": "https://www.commerce.gov.tn/contact"
+        },
+        {
+          "who": "The district judge (juge cantonal)",
+          "how": "For claims up to 7,000 dinars. File a written request at the court office. The judge first tries to make both sides agree. You can go without a lawyer.",
+          "phones": [],
+          "email": null,
+          "online": null,
+          "source_name": "Code of civil procedure, articles 39 and 43 to 49",
+          "source_url": "https://www.jurisitetunisie.com/tunisie/codes/cpcc/menu.html"
+        }
+      ],
+      "bring": [
+        "The order, the advert and the seller’s page, as screenshots",
+        "Proof of payment and the delivery slip with its date",
+        "Every letter and message, with its date"
+      ],
+      "time_limits": [
+        {
+          "rule": "10 working days after delivery to change your mind and send it back. You pay for the return (article 30)",
+          "source_name": "Law 2000-83 on electronic commerce",
+          "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+        },
+        {
+          "rule": "10 working days after delivery to return it if it is not what you ordered or came late (article 31)",
+          "source_name": "Law 2000-83 on electronic commerce",
+          "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+        },
+        {
+          "rule": "The seller then has 10 working days to pay you back",
+          "source_name": "Law 2000-83 on electronic commerce",
+          "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_2000-83_090800_fr.pdf"
+        }
+      ],
+      "governorate": "Sfax",
+      "checked_on": "2026-12-31",
+      "source": {
+        "name": "Ministry of Trade, consumer disputes",
+        "url": "https://www.commerce.gov.tn/Reglement-r%C3%A9clamations-consommateurs",
+        "licence": "No reuse terms found; public information on procedures"
+      },
+      "freshness": "published",
+      "notes": [
+        "No return for a change of mind on personalised or perishable goods, opened recordings or software, newspapers, or a service already started at the buyer’s request (article 32). If the seller has disappeared, or was never real, use the topic scam.",
+        "This is a guide to the right door, not legal advice. A step without a source, and most of the papers to bring, are our own advice. Phone numbers change: if one does not answer, say so and offer the next step. Never add an office, a number or a time limit from memory."
+      ]
+    }
+  },
   "holidays": {
     "input": {
       "date": "2026-12-27"

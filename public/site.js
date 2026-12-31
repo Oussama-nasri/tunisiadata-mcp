@@ -125,7 +125,7 @@ if (words) {
     const button = form.querySelector('.run');
     const [problem, answer, src] = ['.problem', '.answer', '.src'].map((query) => form.querySelector(query));
     /** Whether a field goes with the chosen kind or topic. @param {any} field */
-    const belongs = (field) => field.dataset.for.split(' ').includes((form.elements.kind ?? form.elements.topic ?? form.elements.about).value);
+    const belongs = (field) => field.dataset.for.split(' ').includes((form.elements.kind ?? form.elements.topic ?? form.elements.about ?? form.elements.problem).value);
     const input = () => {
       /** @type {Record<string, unknown>} */
       const values = Object.fromEntries(new FormData(form));
@@ -200,7 +200,7 @@ if (words) {
           const { source, official } = result.structuredContent;
           const link = src.querySelector('a');
           link.href = source.url;
-          link.textContent = official === false || tool === 'paperwork' || sent.who === 'university' ? source.name : sourceName;
+          link.textContent = official === false || tool === 'paperwork' || tool === 'complain' || sent.who === 'university' ? source.name : sourceName;
           showAnswer(true);
         }
       } catch {

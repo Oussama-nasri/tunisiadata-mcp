@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, who to complain to, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-five. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-six. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -31,6 +31,7 @@
 | *What does an AI engineer earn in Tunisia?* | `tunisia_job_salary` | Lowest, usual and highest pay, and the median asked, from articles of [Tanitjobs](https://www.tanitjobs.com/) |
 | *Quel est le salaire minimum d’un serveur d’hôtel ?* | `tunisia_job_salary` | Collective agreements in the official gazette, decree 2026-68 and the INS survey of firms |
 | *Mon patron me paie 600 dinars pour 48 heures, est-ce légal ?* | `tunisia_pay_check` | Minimum wage (decree 2026-67), sector pay tables, and the [Labour Code](https://www.jurisitetunisie.com/tunisie/codes/ct/menu.html) |
+| *win nechki b 7anout ma 7abech yrajja3li flousi?* | `tunisia_complaint` | [Ministry of Trade](https://www.commerce.gov.tn/contact), [Labour Code](https://www.jurisitetunisie.com/tunisie/codes/ct/menu.html), court codes, [bank mediation](https://oif.tn/reclamation-et-mediation/) and others, named at each step |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
@@ -103,6 +104,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 ## Limits
 
 - **Trains:** the printed winter timetable, valid 1 September 2026 to 30 June 2027. No delays, fares or trips with a change. No Ramadan timetable: the tool warns on those dates. The Sahel metro poster prints no dates or running days, so the source assumes the same period and a daily service.
+- **Complaints:** 17 kinds of problem, read on 31 December 2026. We did not call the numbers, and some come from the press. No official addresses for the labour inspection were found, and no time limit for STEG, SONEDE, operators or insurers. Private doctors and clinics are not covered. It is a guide, not legal advice.
 - **Louages:** 1,410 lines from the official lists of February 2020, for every governorate but Zaghouan. Fares rose in December 2022 without a new list, so the fare for today is an estimate: the 2020 fare plus 15%. It came within 50 millimes of six fares published for Sfax that month. Another rise was discussed in 2026, and we could not confirm it. No timetable and no stations. In 35 cases two official lists give different fares, and the answer shows both.
 - **Metro, TGM and buses of Tunis:** all 219 lines of TRANSTU's winter 2026-2027 posters, with the first and last departure each way and the wait at peak times. Nobody publishes the time of each departure, so the tool cannot say when the next one comes. Winter times only: it warns in Ramadan and in summer. Lists of bus stops were mostly recorded before September 2023, and 41 lines have none. A trip has at most one change with buses, or two on rails alone. No private buses.
 - **Intercity buses:** 168 daily departures of SNTRI, read from its site on 28 December 2026. Direct coaches only, and no regional companies. The price is worked out from the distance, and came within 0.1 dinar of the 41 prices checked. SNTRI does not print running days: five lines skip a day according to its open data, and the others are taken as daily. 24 stops and two return trips are left out because their times contradict each other.

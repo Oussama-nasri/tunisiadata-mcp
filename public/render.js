@@ -269,6 +269,23 @@ function paperwork(answer, lang, t) {
   <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
 }
 
+/** Which door to knock on, in order. @param {any} answer @param {string} lang @param {Strings} t */
+function complain(answer, lang, t) {
+  /** Numbers to tap. @param {string[]} phones */
+  const calls = (phones) => phones.map((phone) => `<a href="tel:${esc(phone.replace(/\s/g, ''))}">${ltr(esc(phone))}</a>`).join(' · ');
+  /** @param {any} item */
+  const from = (item) => (item.source_url ? `${esc(t.demo.coSource)}: <a href="${esc(item.source_url)}">${ltr(esc(new URL(item.source_url).host.replace('www.', '')))}</a>` : esc(t.demo.coOwn));
+  /** @param {any} step */
+  const reach = (step) => [step.phones.length ? calls(step.phones) : '', step.email ? `<a href="mailto:${esc(step.email)}">${ltr(esc(step.email))}</a>` : '', step.online ? `${esc(t.demo.online)}: <a href="${esc(step.online)}">${ltr(esc(new URL(step.online).host.replace('www.', '')))}</a>` : ''].filter(Boolean).join(' · ');
+  return `<p class="line"><b>${esc(answer.title)}</b></p>
+  ${answer.urgent ? `<p class="line"><b>${esc(t.demo.coFirst)}:</b> ${esc(answer.urgent.say)} · <b>${calls(answer.urgent.phones)}</b></p>` : ''}
+  <ol class="papers">${answer.steps.map((/** @type {any} */ step) => `<li><b>${esc(step.who)}</b><br>${esc(step.how)}${reach(step) ? `<br>${reach(step)}` : ''}<br><small>${from(step)}</small></li>`).join('')}</ol>
+  ${answer.time_limits.length ? `<p class="line"><b>${esc(t.demo.coLimits)}</b></p><ul class="papers">${answer.time_limits.map((/** @type {any} */ limit) => `<li>${esc(limit.rule)} <small>${from(limit)}</small></li>`).join('')}</ul>` : ''}
+  <p class="line"><b>${esc(t.demo.coBring)}</b></p>
+  <ul class="papers">${answer.bring.map((/** @type {string} */ item) => `<li>${esc(item)}</li>`).join('')}</ul>
+  <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
+}
+
 /** Where a place is, on the open map. @param {{ lat: number, lon: number }} item @param {Strings} t */
 export const mapLink = (item, t) => `<a href="https://www.openstreetmap.org/?mlat=${esc(item.lat)}&amp;mlon=${esc(item.lon)}#map=11/${esc(item.lat)}/${esc(item.lon)}">${esc(t.demo.map)}</a>`;
 /** What to know about a governorate or a city. @param {any} item @param {string} lang @param {Strings} t */
@@ -902,11 +919,12 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'complain') input = { problem: t.demo.coNames[/** @type {keyof Strings['demo']['coNames']} */ (input.problem)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
