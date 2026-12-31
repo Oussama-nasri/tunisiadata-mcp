@@ -4,7 +4,7 @@
 
 **Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-four. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-five. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -30,6 +30,7 @@
 | *9addech ychid ostedh thanawi?* | `tunisia_job_salary` | Decrees collected by [OpenFisca Tunisia](https://github.com/openfisca/openfisca-tunisia), decree 2026-63 and [INS](https://www.ins.tn/) |
 | *What does an AI engineer earn in Tunisia?* | `tunisia_job_salary` | Lowest, usual and highest pay, and the median asked, from articles of [Tanitjobs](https://www.tanitjobs.com/) |
 | *Quel est le salaire minimum d’un serveur d’hôtel ?* | `tunisia_job_salary` | Collective agreements in the official gazette, decree 2026-68 and the INS survey of firms |
+| *Mon patron me paie 600 dinars pour 48 heures, est-ce légal ?* | `tunisia_pay_check` | Minimum wage (decree 2026-67), sector pay tables, and the [Labour Code](https://www.jurisitetunisie.com/tunisie/codes/ct/menu.html) |
 | *3andi 2000 brut, 9addech yjini net?* | `tunisia_net_salary` | [Tax code](https://jibaya.tn/), [finance laws](https://www.finances.gov.tn/fr/loi_finance) and decree 2026-67 |
 | *Quel est le prochain jour férié ?* | `tunisia_holidays` | Decree 2021-223, dates from Thniya |
 | *khlast 250 millimes fel bagit, normal?* | `tunisia_food_prices` | [Ministry of Trade](https://commerce.gov.tn/prix-a-la-consommation-des-produits-homologues_11_30) list of fixed prices, and [ONAGRI](https://www.onagri.nat.tn/Marche-de-gros-bir-el-kasaa/fr/62) wholesale sheets |
@@ -109,6 +110,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Prayer times:** official for the 31 towns the server knows. For other towns, or when INM does not answer, they are calculated: within 3 minutes of INM's in our checks, and leaning to the safe side for fasting.
 - **Public job pay:** the base pay and the main monthly allowance of 29 public jobs, 2026 to 2028. Transport, bonuses, duty shifts and family benefits are left out, so a real payslip is often higher. The figures come from decrees collected by OpenFisca Tunisia, whose authors call the way several raises add up probable, not certain; we could not open the original gazettes. We left out what looked wrong: police, army, customs, judges, tax and town hall staff, state workers, agrégés, sports teachers and one rank of nurses have no figure. The net is an estimate.
 - **Private job pay:** the least that the pay table of 16 sectors allows, for 18 jobs, with 5 % more each year from 2026 to 2028 (decree 2026-68) and never under the minimum wage. It is a legal floor, not the usual salary. The tables were read on scans kept by two payroll and accounting sites, by eye and then by software. Some are old (private schools 2015, road transport 2017, clinics and newspapers 2019) and a newer one may exist. For cleaners and hairdressers there is only the 2022 INS survey, which counts many jobs together.
+- **Is this pay legal:** a comparison, not legal advice. It has the minimum wage and the pay tables of 16 sectors. For any other job it knows only the minimum wage, and says so. It never guesses the level: that is on the contract or the payslip. From 40 to 48 hours a week it takes the lower reading of the law, and from a net pay the gross is only estimated, for a single person. It leaves out people under 18, apprentices, internships, public staff, home and farm workers. We read the Labour Code on an independent legal site and in the notes of OpenFisca Tunisia.
 - **Market examples:** the lowest, the usual and the highest pay, and the median that candidates ask for, for 50 jobs, read on Tanitjobs.com, one job site, on 31 December 2026. They are not official. The median is what candidates ask for in their CV, not what they are paid, often for a wider group than the job. The site does not say how it made its ranges by experience, and some of its pages disagree. IT ranges are gross, the others net.
 - **Net salary:** an estimate for private-sector employees in 2026 and 2027. No civil servants, untaxed allowances or company insurance.
 - **Holidays:** 2026 and 2027, for the public administration. Religious dates can move by a day.

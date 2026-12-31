@@ -136,9 +136,19 @@ if (words) {
       return values;
     };
     const sourceName = src.querySelector('a').textContent;
+    /** Shows only the pay levels of the chosen job. */
+    const showLevels = () => {
+      const { job, level } = form.elements;
+      if (!job || !level) return;
+      for (const option of all('[data-jobs]', level)) option.hidden = option.disabled = !option.dataset.jobs.split(' ').includes(job.value);
+      for (const group of all('optgroup', level)) group.hidden = all('option', group).every((/** @type {any} */ option) => option.hidden);
+      if (level.selectedOptions[0]?.disabled) level.value = '';
+      level.parentElement.hidden = all('optgroup', level).every((/** @type {any} */ group) => group.hidden);
+    };
     /** Shows only the fields that belong to the chosen kind. */
     const showFields = () => {
       for (const field of all('[data-for]', form)) field.parentElement.hidden = !belongs(field);
+      showLevels();
     };
     showFields();
     const showQuestion = () => {

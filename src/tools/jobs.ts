@@ -26,8 +26,8 @@ type Category = 'A1' | 'A2' | 'A3' | 'B' | 'C' | 'D';
 const raises: Record<Category, [number, number, number]> = { A1: [120, 120, 120], A2: [120, 120, 120], A3: [100, 105, 105], B: [100, 105, 105], C: [90, 90, 90], D: [90, 90, 90] };
 const averages: Record<Category, number> = { A1: 3106.7, A2: 2387.5, A3: 2099.8, B: 2031.4, C: 1760.4, D: 1758.3 };
 const publicRate = 0.092 + 0.0275 + 0.01;
-const solidarity: Record<number, number> = { 2026: 0.005, 2027: 0.01, 2028: 0.01 };
-const minimumWage: Record<number, { hours_48: number; hours_40: number }> = { 2026: { hours_48: 554.736, hours_40: 470.251 }, 2027: { hours_48: 582.4, hours_40: 493.304 }, 2028: { hours_48: 611.52, hours_40: 517.571 } };
+export const solidarity: Record<number, number> = { 2026: 0.005, 2027: 0.01, 2028: 0.01 };
+export const minimumWage: Record<number, { hours_48: number; hours_40: number }> = { 2026: { hours_48: 554.736, hours_40: 470.251 }, 2027: { hours_48: 582.4, hours_40: 493.304 }, 2028: { hours_48: 611.52, hours_40: 517.571 } };
 export const jobYears = Object.keys(solidarity).map(Number);
 
 type Hours = { weekly: number; kind: 'teaching' | 'work'; after_20_years?: number; after_25_years?: number };
@@ -183,6 +183,17 @@ function marketOf(id: JobId) {
 const surveyUrl = 'https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/enqu%C3%AAte%20empl%20salair-2022_0.pdf';
 export const jobNames = (language: 'en' | 'fr' | 'ar') => jobIds.map((id) => ({ id, name: jobs[id][language], paid: isPaid(id), sector: jobs[id].private?.only ? ('private' as const) : ('public' as const) }));
 
+/** The pay tables that cover this job in private firms, with the levels it can have. */
+export const tablesOf = (id: JobId) => (jobs[id].private?.sectors ?? []).map(([key, ...groups]) => ({ ...sectors[key], levels: sectors[key].levels.filter(([, , group]) => groups.includes(group)) }));
+export { sectors as payTables };
+/** Whether this is a job of the state only, with no private firm. */
+export const isPublicOnly = (id: JobId) => !jobs[id].private;
+/** An amount of a table with the 5 % of decree 68 for each 1 January since the table. */
+export function withRaises(value: number, since: string, year: number) {
+  for (let i = Math.max(2025, Number(since.slice(0, 4))); i < year; i++) value = round(value * 1.05);
+  return value;
+}
+
 export const input = z.object({
   job: z.string().trim().min(2).max(100).optional().describe('One job, public or private, in any language: teacher in a lycée, infirmier, طبيب, caissière, macon, bank teller. Say which school level for a teacher. Leave out to list them all.'),
   year: z.number().int().optional().describe('2026, 2027 or 2028: the raises of these three years are already fixed. Leave out for the current year.'),
@@ -255,7 +266,7 @@ export function registerJobs(server: McpServer, deps: Deps) {
       title: 'Pay and hours of public and private jobs in Tunisia',
       description:
         'What a job pays in Tunisia. Public jobs: teachers, doctors, nurses, engineers, clerks and more, gross and net, rank by rank, with their legal hours. Private jobs: the legal minimum of the sector pay table (hotels, shops, banks, building, garages, clothing, clinics, private schools, security and more) what firms really paid in the 2022 INS survey, and market examples (lowest, median, highest) for about 50 jobs: software, AI, data, chemical, civil, mechanical and other engineers, lawyers, accountants, marketing and more. With the raises already fixed for 2026, 2027 and 2028. ' +
-        'For questions like "9addech ychid ostedh thanawi?", "كم راتب ممرض في تونس؟", "salaire d’une caissière ?" "chhal ychid ingénieur informatique?" or "what does an AI engineer earn in Tunisia?". Do not use it to say if one pay is legal: the level of the person in the table is on their contract.',
+        'For questions like "9addech ychid ostedh thanawi?", "كم راتب ممرض في تونس؟", "salaire d’une caissière ?" "chhal ychid ingénieur informatique?" or "what does an AI engineer earn in Tunisia?". To compare one person’s pay with the legal minimum, use tunisia_pay_check.',
       inputSchema: input,
       outputSchema: output,
       annotations: { readOnlyHint: true, openWorldHint: false },
@@ -275,24 +286,18 @@ export function registerJobs(server: McpServer, deps: Deps) {
 
       const smig = minimumWage[year]!;
       const privateOf = (one: JobId) =>
-        (jobs[one].private?.sectors ?? []).map(([key, ...groups]) => {
-          const sector = sectors[key];
-          const raisesDue = year - Math.max(2025, Number(sector.since.slice(0, 4)));
-          const monthly = (value: number) => {
-            for (let i = 0; i < raisesDue; i++) value = round(value * 1.05);
-            return Math.max(smig.hours_48, round(sector.hourly ? value * 208 : value)); // 48 hours a week are 208 hours a month
-          };
+        tablesOf(one).map((sector) => {
+          // 48 hours a week are 208 hours a month
+          const monthly = (value: number) => { const raised = withRaises(value, sector.since, year); return Math.max(smig.hours_48, round(sector.hourly ? raised * 208 : raised)); };
           return {
             sector: sector.en, sector_fr: sector.fr, sector_ar: sector.ar, table_since: sector.since, gazette: sector.gazette, url: sector.url, weekly_hours: sector.hours,
-            levels: sector.levels
-              .filter(([, , group]) => groups.includes(group))
-              .map(([level, level_ar, group, first, last]) => {
-                const base = { first_step: monthly(first), last_step: monthly(last) };
-                let allowances = sector.allowances?.[group] ?? null;
-                for (let i = 0; allowances !== null && i < raisesDue; i++) allowances = round(allowances * 1.05);
-                const take = (value: number) => round(payslip(value + (allowances ?? 0), 12, family, css).net / 12);
-                return { level, level_ar, base, allowances, net: { first_step: take(base.first_step), last_step: take(base.last_step) }, minimum_wage_applies: base.first_step === smig.hours_48 };
-              }),
+            levels: sector.levels.map(([level, level_ar, group, first, last]) => {
+              const base = { first_step: monthly(first), last_step: monthly(last) };
+              const extra = sector.allowances?.[group];
+              const allowances = extra === undefined ? null : withRaises(extra, sector.since, year);
+              const take = (value: number) => round(payslip(value + (allowances ?? 0), 12, family, css).net / 12);
+              return { level, level_ar, base, allowances, net: { first_step: take(base.first_step), last_step: take(base.last_step) }, minimum_wage_applies: base.first_step === smig.hours_48 };
+            }),
           };
         });
 

@@ -172,6 +172,32 @@ function jobs(answer, lang, t) {
 }
 
 /** @param {any} answer @param {string} lang @param {Strings} t */
+function paycheck(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const local = lang === 'en' ? '' : `_${lang}`;
+  const { overtime } = answer;
+  /** @param {number} value */
+  const money = (value) => ltr(esc(number(lang, Math.round(value), 0)));
+  const wage = answer.minimum_wage;
+  /** @type {[string, string][]} */
+  const lines = [
+    [d.pcCompared, answer.approximate ? `${esc(d.pcAbout)} ${ltr(`${esc(number(lang, Math.round(answer.gross_monthly), 0))} TND`)}` : dinars(lang, answer.gross_monthly)],
+    ...(answer.base === null ? [] : [/** @type {[string, string]} */ ([d.pcBaseGiven, dinars(lang, answer.base)])]),
+    [d.pcLeast, dinars(lang, wage.least)],
+    [d.pcOvertime, overtime.rates.map((/** @type {any} */ rate) => esc((rate.over === null ? d.pcOverContract : d.pcOver).replace('{percent}', rate.percent).replace('{hours}', rate.over))).join('<br>')],
+  ];
+  if (overtime.hours_a_week) lines.push([d.pcOwed.replace('{hours}', number(lang, overtime.hours_a_week, 0)), dinars(lang, overtime.at_least)]);
+  const tables = answer.tables.map((/** @type {any} */ one) => `<p class="line"><b>${esc(one[`sector${local}`])}</b><br><small>${esc(d.jbTable)} ${esc(day(lang, one.table_since))}${one.table_since < '2024-01-01' ? ` · ${esc(d.pcOld)}` : ''}</small></p>
+  <div class="wide">${table([d.jbLevel, d.pcFirst, d.pcLast], one.levels.map((/** @type {any} */ level) => `<tr><td><span dir="auto">${esc(lang === 'ar' ? level.level_ar : level.level)}</span><br><small>${esc(words.pcResults[level.result])}</small></td><td><b>${money(level.first_step)}</b></td><td><b>${money(level.last_step)}</b></td></tr>`).join(''), 'compare')}</div>`);
+  return `<p class="line"><b>${esc(words.pcVerdicts[answer.verdict])}</b>${answer.missing ? `<br>${esc(d.pcMissing).replace('{money}', () => ltr(`${esc(number(lang, Math.floor(answer.missing), 0))} TND`))}` : ''}</p>
+  ${facts(lines)}
+  ${tables.length ? `<p class="line"><small>${esc(answer.base === null ? d.pcWhole : d.pcBaseOnly)}</small></p>${tables.join('')}` : `<p class="line"><small>${esc(d.pcNoTable)}</small></p>`}
+  <p class="line"><b>${esc(d.pcWhatNow)}</b></p><ol class="papers">${d.pcSteps.map((/** @type {string} */ step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
+}
+
+/** @param {any} answer @param {string} lang @param {Strings} t */
 function holidays(answer, lang, t) {
   /** @param {string} date */
   const short = (date) => day(lang, date, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
@@ -867,6 +893,7 @@ export function ask(tool, input, lang, t) {
   }
   if (tool === 'strikes') input = { ...input, sector: t.demo.stSectors[/** @type {keyof Strings['demo']['stSectors']} */ (input.sector)] ?? t.demo.stAll };
   if (tool === 'jobs') input = { ...input, job: t.demo.jbJobs[/** @type {keyof Strings['demo']['jbJobs']} */ (input.job)] ?? input.job };
+  if (tool === 'paycheck') input = { ...input, pay: number(lang, input.pay, Number.isInteger(input.pay) ? 0 : 3), per: t.demo.pcPers[/** @type {'month' | 'hour'} */ (input.per ?? 'month')], job: t.demo.jbJobs[/** @type {keyof Strings['demo']['jbJobs']} */ (input.job)] ?? input.job ?? ' ' };
   if (tool === 'history') input = { ...input, from: day(lang, input.from ?? '2026-09-22', { day: 'numeric', month: 'long', year: 'numeric' }) };
   if (tool === 'events') input = { ...input, when: t.demo.evWhen[/** @type {keyof Strings['demo']['evWhen']} */ (input.when)] };
   if (tool === 'check') input = { ...input, paid: number(lang, input.paid, 3), product: foodName(input.product, lang, t) };
@@ -879,7 +906,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

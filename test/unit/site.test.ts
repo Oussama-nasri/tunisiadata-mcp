@@ -41,13 +41,14 @@ import { input as places } from '../../src/tools/places.ts';
 import { input as prayer } from '../../src/tools/prayer.ts';
 import { input as salary } from '../../src/tools/salary.ts';
 import { input as jobs } from '../../src/tools/jobs.ts';
+import { input as paycheck } from '../../src/tools/paycheck.ts';
 import { input as trains } from '../../src/tools/trains.ts';
 import { input as weather } from '../../src/tools/weather.ts';
 
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(111);
+  expect(addresses).toHaveLength(114);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -76,7 +77,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -142,6 +143,9 @@ test('draws hostile, empty and overnight answers safely', () => {
   const rank = { ...examples.jobs.answer.ranks[0], rank: evil, rank_ar: evil };
   const listed = { ...examples.jobs.answer, job: null, hours: null, ranks: [], averages_2025: [], jobs: [{ id: 'x', name: evil, name_ar: evil, gross: null, net: null, private_minimum: null, market: null }, { id: 'y', name: evil, name_ar: evil, gross: null, net: null, private_minimum: { gross: { start: 1, top: 2 }, net: { start: 1, top: 2 } } }, { id: 'z', name: evil, name_ar: evil, gross: null, net: null, private_minimum: null, market: { lowest: 1, experienced: { low: 1, high: 2 }, median_asked: null, highest: 2, pay: 'net' } }, { id: 'w', name: evil, name_ar: evil, sector: 'private', gross: null, net: null, private_minimum: null, market: { lowest: null, experienced: null, median_asked: 3, highest: null, pay: 'unknown' } }, { id: 'nurse', name: evil, name_ar: evil, private_minimum: null, gross: { start: 1, top: 2 }, net: { start: 1, top: 2 } }] };
   for (const answer of [{ ...examples.jobs.answer, ranks: [rank], averages_2025: [{ category: evil, gross: 1 }] }, { ...examples.jobs.answer, ranks: [], hours: null }, { ...examples.jobs.answer, ranks: [], private: [] }, { ...examples.jobs.answer, private: [{ sector: evil, sector_fr: evil, sector_ar: evil, table_since: '2024-01-01', weekly_hours: evil, levels: [{ level: evil, level_ar: evil, base: { first_step: 1, last_step: 2 }, allowances: null, net: { first_step: 1, last_step: 2 }, minimum_wage_applies: true }] }], survey_2022: [{ group: evil, group_fr: evil, group_ar: evil, average: 1, median: 2 }] }, { ...examples.jobs.answer, market: { lowest: 1, experienced: { low: 1, high: 2 }, median_asked: 2, highest: 3, pay: 'gross', asked: { who: evil, who_fr: evil, who_ar: evil, quarter: 1, median: 2, three_quarters: 3, by_experience: null }, ranges: [{ role: evil, role_fr: evil, role_ar: evil, starting: null, experienced: { low: 1, high: 2 }, senior: { low: 2, high: null } }] } }, listed]) for (const lang of languages) expect(draw('jobs', answer, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
+  const [wages] = examples.paycheck.answer.tables;
+  const paid = { ...wages!.levels[0], level: evil, level_ar: evil };
+  for (const more of [{ missing: null, tables: [] }, { approximate: true, base: 700, tables: [{ ...wages, sector: evil, sector_fr: evil, sector_ar: evil, table_since: '2015-09-01', levels: [paid, { ...paid, allowances: null, result: 'reaches' }] }], overtime: { hours_a_week: 6, at_least: 121, rates: [{ over: null, percent: evil }], over_the_limit: false } }]) for (const lang of languages) expect(draw('paycheck', { ...examples.paycheck.answer, ...more }, lang, strings[lang])).not.toMatch(/<img|undefined|null|NaN/);
   const helped = { ...examples.student.answer, office: { ...examples.student.answer.office, name: evil, name_ar: evil, phone: evil } };
   for (const lang of languages) expect(draw('student', helped, lang, strings[lang])).not.toMatch(/<img|undefined|null/);
   const [chosen] = examples.trip.answer.options;

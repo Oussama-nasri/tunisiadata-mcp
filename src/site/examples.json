@@ -4049,6 +4049,90 @@
       ]
     }
   },
+  "paycheck": {
+    "recorded": "2026-12-31",
+    "input": {
+      "pay": 800,
+      "per": "month",
+      "pay_is": "gross",
+      "hours": 48,
+      "job": "waiter",
+      "level": "Exécution, échelle 3",
+      "year": 2027
+    },
+    "answer": {
+      "year": 2027,
+      "verdict": "under_table",
+      "missing": 188.585,
+      "approximate": false,
+      "gross_monthly": 800,
+      "base": null,
+      "hours": 48,
+      "minimum_wage": {
+        "least": 582.4,
+        "hours_48": 582.4,
+        "hours_40": 493.304
+      },
+      "job": {
+        "id": "waiter",
+        "name": "Waiter",
+        "name_fr": "Serveur",
+        "name_ar": "نادل"
+      },
+      "tables": [
+        {
+          "sector": "Tourist hotels",
+          "sector_fr": "Hôtels touristiques",
+          "sector_ar": "النزل السياحية",
+          "table_since": "2025-05-01",
+          "gazette": "JORT 115, 2024-09-20",
+          "url": "https://paie-tunisie.com/docs/relatedInfo/arrete2024-3398arabe-72.pdf",
+          "levels": [
+            {
+              "level": "Exécution, échelle 3",
+              "level_ar": "تنفيذ 3",
+              "first_step": 988.585,
+              "last_step": 1305.039,
+              "base_first_step": 834.61,
+              "allowances": 153.975,
+              "result": "under"
+            }
+          ]
+        }
+      ],
+      "overtime": {
+        "hours_a_week": 0,
+        "at_least": 0,
+        "rates": [
+          {
+            "over": 48,
+            "percent": 75
+          }
+        ],
+        "over_the_limit": false
+      },
+      "steps": [
+        "Compare with the payslip. By law it shows the job or qualification, the hours, the hourly or monthly base pay, each allowance and the gross (Labour Code, article 143).",
+        "Ask the employer which collective agreement and which level apply. The level is on the contract or the payslip.",
+        "If it still looks too low, go to the labour inspection (inspection du travail) of your region with the contract, the payslips and a note of your hours. It can also explain the level.",
+        "The labour court (conseil de prud’hommes) settles a dispute that stays open (article 183). Claims last one year after the end of the job (articles 147 and 148).",
+        "A payslip taken without protest does not give up what is owed (article 145)."
+      ],
+      "source": {
+        "name": "Decree 2026-67 (minimum wage), sector pay tables with decree 2026-68, Labour Code",
+        "url": "https://www.jurisitetunisie.com/tunisie/codes/ct/menu.html",
+        "licence": "Public legal texts"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "This compares figures. It is not legal advice, and it never proves that an employer breaks the law: say \"looks under the minimum\", say what it depends on, and send the person to the labour inspection.",
+        "Not covered: people under 18, apprentices and internship contracts (SIVP and others), who have other rules; public staff; home and farm workers. The minimum of a farm worker is 22.4 dinars a day (decree 2026-66).",
+        "The tables apply to firms of that sector: a cook in a hotel, not in a café. Check the sector first.",
+        "5 % a year was added to the table for 2026, 2027 and 2028 (decree 2026-68). A firm that gave as much in the same year does not owe it twice (article 4).",
+        "The base pay was not given, so the whole pay was compared with base plus transport and presence allowances. A bonus can hide a base that is too low: ask for the base."
+      ]
+    }
+  },
   "holidays": {
     "input": {
       "date": "2026-12-27"
