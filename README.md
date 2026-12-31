@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Oussama-nasri/tunisiadata-mcp/actions/workflows/ci.yml)
 
-**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, who to complain to, rumours already checked, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, cities and postal codes, in Derja, Arabic, French or English.**
+**Ask your AI about everyday Tunisia: trains, metro and buses, louage fares, prayer times, Ramadan, TV, cheaper food, price checks, what changed since 2011, what’s on, net salary, job pay, who to complain to, rumours already checked, weather, holidays, dinar rates, fuel and food prices, home bills, car costs, paperwork, university scores, school and exam dates, student aid, bank fees, phone and internet plans, customs, a checklist for coming home, cities and postal codes, in Derja, Arabic, French or English.**
 
-[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-seven. It is read-only, needs no API key, and every answer names its source.
+[MCP](https://modelcontextprotocol.io/) is the standard that lets AI apps call outside tools. This server gives them thirty-eight. It is read-only, needs no API key, and every answer names its source.
 
 | You ask | Tool | Source |
 |---|---|---|
@@ -45,6 +45,7 @@
 | *9adeh el bourse f licence?* | `tunisia_student_life` | [tawjih.tn](https://tawjih.tn/) and the northern student services office on the [Radio Nationale](https://www.radionationale.tn/) |
 | *9adeh tenue de compte fel BIAT?* | `tunisia_bank_fees` | [Observatory of financial inclusion](https://oif.tn/tarification-bancaire-et-de-la-poste/), Central Bank of Tunisia |
 | *a7sen forfait internet b 30 dinars?* | `tunisia_phone_plans` | The price pages of Tunisie Telecom, Ooredoo, [Orange](https://www.orange.tn/) and [Topnet](https://www.topnet.tn/) |
+| *rawe7 fel sif bel karhba, chnowa lazemni n7adher?* | `tunisia_coming_home` | [Tunisian Customs](https://www.douane.gov.tn/), [OTE](https://ote.nat.tn/), [E-Consulat](https://www.econsulat.tn/), [CTN](https://www.ctn.com.tn/), [Your Europe](https://europa.eu/youreurope/) and others, named on each step; the dinar rate and strikes live |
 | *najjem njib karhba FCR?* | `tunisia_customs` | [Tunisian Customs](https://www.douane.gov.tn/), decree 2024-370 |
 | *9addech men wa7ed yoskon fi sfax? w el code postal?* | `tunisia_places` | [INS](https://www.ins.tn/) census and [OpenStreetMap](https://www.openstreetmap.org/copyright), through [map-tunisia](https://github.com/Alaa-Taieb/map-tunisia); postal codes from [TuniPost](https://github.com/walidsa3d/tunipost) |
 
@@ -144,6 +145,7 @@ The command prints your address. Open it for a home page with setup steps; the M
 - **Iftar page (`/iftar/`):** a month for 31 towns as a table, a picture and a calendar file. The times are calculated: against INM’s for 15 February and 9 March 2027 they lay 0 to 5 minutes on the safe side. The dates are the expected ones.
 - **My day in Ramadan:** opening hours, metro times and zakat al-fitr are those of Ramadan 2026 until the new ones are out, and each answer says so. Days more than 6 days ahead come without weather or cuts.
 - **Ramadan:** expected dates until the Mufti speaks. "Home before iftar?" uses the normal train and coach timetables, because the Ramadan ones are not out, and an estimate for the road. Iftar for a day comes from INM; the month timetable is calculated, up to 5 minutes on the safe side. Opening hours and metro times are those of Ramadan 2026 until the new ones are announced. No religious rulings.
+- **Coming home:** rules read by hand on 31 December 2026 for one adult who has lived abroad for a year or more. Each step has its link, or is marked as our own advice. The passport rule for two nationalities was read for France, and the way back is covered for the European Union only. Not covered: ticket prices, how long a foreign driving licence may be used, military service. No page settles if a Tunisian parent who travels alone with the children needs the other’s permission. The tool never asks for a document number.
 - **Customs:** the rules on the customs site, read on 29 December 2026, after decree 2024-370. The tool compares them with what the user says. Customs decide. It does not work out the duties on a car in dinars.
 - **Places:** 24 governorates and 278 cities, with the 2014 and 2024 censuses. Douz Nord and Douz Sud are counted as one city. Areas are measured on OpenStreetMap, so official ones can differ, above all for Tunis.
 - **Distances:** in a straight line, so the road is longer. For 90 cities the map has no point for the town, and the middle of the area is used.

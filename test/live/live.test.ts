@@ -75,3 +75,11 @@ test('official prayer times', async () => {
   const { data } = await (await live()).call('tunisia_prayer_times', { place: 'Djerba' });
   expect(data.official).toBe(true);
 });
+
+test('a visit home: the rate of the day', async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data, error } = await (await live()).call('tunisia_coming_home', { arrival: today, departure: today, lives_in: 'france', way: 'plane', cash: 1000 });
+  expect(error).toBeUndefined();
+  expect(data.money.dinars).toBeGreaterThan(2000);
+  expect(data.strikes_looked_up).toBe(true);
+});

@@ -2188,6 +2188,847 @@
       ]
     }
   },
+  "visit": {
+    "recorded": "2026-12-31",
+    "input": {
+      "arrival": "2027-07-10",
+      "departure": "2027-08-25",
+      "lives_in": "france",
+      "way": "ferry",
+      "car": true,
+      "cash": 8000
+    },
+    "answers": {
+      "en": {
+        "arrival": "2027-07-10",
+        "departure": "2027-08-25",
+        "days": 47,
+        "warnings": [
+          "Your cash is worth about 26,457 dinars: you must declare it on the way in."
+        ],
+        "dates": [
+          {
+            "what": "last_office_day",
+            "date": "2027-08-25",
+            "days_left": 237
+          },
+          {
+            "what": "car_permit_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          },
+          {
+            "what": "cash_declaration_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          }
+        ],
+        "money": {
+          "amount": 8000,
+          "currency": "EUR",
+          "dinars": 26457,
+          "rate_date": "2026-12-30",
+          "must_declare": true,
+          "declare_to_take_back": true
+        },
+        "days_in_a_year": null,
+        "during": {
+          "holidays": [
+            {
+              "name": "Republic Day",
+              "from": "2027-07-25",
+              "to": "2027-07-25",
+              "estimated": false
+            },
+            {
+              "name": "Women’s Day",
+              "from": "2027-08-13",
+              "to": "2027-08-13",
+              "estimated": false
+            },
+            {
+              "name": "Mawlid",
+              "from": "2027-08-14",
+              "to": "2027-08-14",
+              "estimated": true
+            }
+          ],
+          "ramadan": null,
+          "office_days": 32,
+          "summer_hours": true
+        },
+        "strikes": null,
+        "strikes_looked_up": false,
+        "steps": [
+          {
+            "when": "before",
+            "id": "passports",
+            "title": "Check every passport",
+            "do": "Tunisians, children too, need a Tunisian passport that is valid on the way in and on the way out. With a second nationality, also take the passport or card of that country, for the way back. We read this in the French rules for people with both nationalities; from another country, ask your consulate. A foreigner who comes with you needs a passport valid 3 more months on arrival.",
+            "by": null,
+            "source_name": "French Foreign Ministry, entry and stay in Tunisia",
+            "source_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-entree-sejour"
+          },
+          {
+            "when": "before",
+            "id": "residence_card",
+            "title": "Check your right to go back",
+            "do": "Your residence card abroad must still be valid on the day you go back. If not, the company can refuse to take you. Renew it before you travel.",
+            "by": null,
+            "source_name": null,
+            "source_url": null
+          },
+          {
+            "when": "before",
+            "id": "health_france",
+            "title": "Health: ask for form SE 351-04",
+            "do": "It is for people with Tunisian nationality only, not both, who are insured in France through work or paid unemployment and come on leave. Ask your CPAM or MSA before leaving: the CNAM then covers care you cannot put off, for up to 3 months. If you also have French nationality, it does not apply: take a travel insurance, and keep every paid bill.",
+            "by": null,
+            "source_name": "Cleiss, health cover on holiday in Tunisia",
+            "source_url": "https://www.cleiss.fr/particuliers/partir/vacances/tunisie.html"
+          },
+          {
+            "when": "before",
+            "id": "car_papers",
+            "title": "Car: get the papers ready",
+            "do": "The registration document. If the car is not yours, a written permission from its owner, with the signature legalised.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "before",
+            "id": "car_insurance",
+            "title": "Car: insurance that covers Tunisia",
+            "do": "Customs check the insurance on the way in. Ask your insurer for the international card (green card), and look at the list of countries on it: TN must not be crossed out.",
+            "by": null,
+            "source_name": "La Presse, on foreign vehicles and their insurance (November 2025)",
+            "source_url": "https://www.lapresse.tn/2025/11/16/46-millions-de-dinars-dindemnisations-pour-les-accidents-de-vehicules-etrangers-en-tunisie/"
+          },
+          {
+            "when": "before",
+            "id": "car_online",
+            "title": "Car: ask for the permit online",
+            "do": "Use “Rokhsati” on the customs site, or their phone app “Smart Traveller”: you get a QR code to show at the port. Customs say that the permit (diptyque) becomes fully electronic in 2027, so check their site just before you leave.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "bags_list",
+            "title": "Make the list of what you bring",
+            "do": "Customs have an online list for it, “Amtiati”. Keep the purchase invoices: they decide what the things are worth.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "ferry_check",
+            "title": "Ferry: check the sailing, then come early",
+            "do": "CTN asks you to check in at least 4 hours before boarding, both ways. It moved and cancelled sailings in early January 2027 because of the weather, so look at its site the day before. Another company has its own rules.",
+            "by": "2027-07-10",
+            "source_name": "CTN, practical information",
+            "source_url": "https://www.ctn.com.tn/infos-pratiques"
+          },
+          {
+            "when": "border",
+            "id": "gifts",
+            "title": "Presents and belongings: 5,000 dinars free",
+            "do": "Per person, 18 or older, from 1 January to 31 December, in one or more trips. You must have lived abroad for a year, with 183 days in Tunisia at most in that year. What is not used is lost, and goods to sell are not covered.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "border",
+            "id": "cash_in",
+            "title": "Declare your cash on the way in",
+            "do": "Required from 20,000 dinars’ worth. Below that, still do it if you may want to take more than 5,000 dinars’ worth out again: without the stamped paper you cannot. Customs advise to declare any amount. There is an online form. Tunisian dinars may not come in.",
+            "by": null,
+            "source_name": "Tunisian Customs, online currency declaration",
+            "source_url": "https://www.douane.gov.tn/declaration-devise/"
+          },
+          {
+            "when": "border",
+            "id": "car_permit",
+            "title": "Car: a permit for 3 months",
+            "do": "Read the end date on it: that date counts, not ours. Name the customs office where you may want to renew.",
+            "by": "2027-10-10",
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "border",
+            "id": "medicines",
+            "title": "Medicines: with the prescription",
+            "do": "Only for your own use and for the length of the stay.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "stay",
+            "id": "offices",
+            "title": "Do your papers in the first days",
+            "do": "Some take days, and offices close on holidays. If someone must act for you after you leave (a house, a bank, a court), the OTE site has models of a power of attorney. A signature is legalised in person, here at a town hall or later at your consulate.",
+            "by": null,
+            "source_name": "Office des Tunisiens à l’Étranger, useful documents",
+            "source_url": "https://ote.nat.tn/fr/centre-dinformations/documents-utiles/"
+          },
+          {
+            "when": "leaving",
+            "id": "car_out",
+            "title": "Car: do not leave without it",
+            "do": "You cannot leave Tunisia while the car stays, unless it is settled first at customs: stored with them, or its duties paid.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "leaving",
+            "id": "cash_out",
+            "title": "Money on the way out",
+            "do": "Spend or change your dinars: they may not go out. Foreign notes: up to 5,000 dinars’ worth without a paper, up to 30,000 with the declaration stamped on the way in. It is good for 3 months and one trip. Above that, through a bank.",
+            "by": null,
+            "source_name": "Tunisian Customs, foreign currency",
+            "source_url": "https://www.douane.gov.tn/devises-et-change/"
+          },
+          {
+            "when": "leaving",
+            "id": "stamp",
+            "title": "The 60-dinar travel stamp",
+            "do": "The law asks it from people who live in Tunisia, so not from you: keep proof that you live abroad at hand. Family who live in Tunisia and travel with you pay it, but the law exempts someone whose husband or wife lives abroad, and children with a parent abroad.",
+            "by": null,
+            "source_name": "Law 84-2 on the travel tax, articles 12 to 15",
+            "source_url": "https://www.jurisitetunisie.com/tunisie/codes/voyage/taxevoyages.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_food",
+            "title": "Food: no meat, no milk products",
+            "do": "Not even a little, and not cooked: no merguez, no kadid, no cheese. They are taken away and there can be a fine. Fish up to 20 kg, honey up to 2 kg.",
+            "by": null,
+            "source_name": "Your Europe, food and plants",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_plants",
+            "title": "Fruit and plants: dates yes, the rest no",
+            "do": "Dates, bananas, pineapples, coconuts and durians pass freely. Any other fresh fruit, vegetable, flower or plant needs a plant health certificate, so leave the figs and the mint at home.",
+            "by": null,
+            "source_name": "European Commission, plants in passengers’ luggage",
+            "source_url": "https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en"
+          },
+          {
+            "when": "after",
+            "id": "eu_goods",
+            "title": "What you bring back: 430 euros free",
+            "do": "Per traveller, by plane or ferry; 300 euros by road. Besides: 200 cigarettes in most countries, 40 in some, and 1 litre of spirits or 2 litres of sparkling wine.",
+            "by": null,
+            "source_name": "Your Europe, alcohol, tobacco and other goods",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_cash",
+            "title": "10,000 euros in cash: declare",
+            "do": "The EU asks for its own declaration from 10,000 euros, in or out. It is not the Tunisian one: do both.",
+            "by": null,
+            "source_name": "Your Europe, carrying cash",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_en.htm"
+          }
+        ],
+        "bring": [
+          "Tunisian passport, and the old one if it is new",
+          "Residence card or passport of the country where you live",
+          "Tunisian identity card",
+          "List of what you bring, and the invoices",
+          "Prescriptions",
+          "Form SE 351-04 if you have it, or the travel insurance",
+          "Car: registration, international insurance card, driving licence"
+        ],
+        "help": {
+          "name": "Office des Tunisiens à l’Étranger (OTE)",
+          "free_in_tunisia": "80 100 227",
+          "from_abroad": "+216 71 343 665",
+          "desks": [
+            "Ports of La Goulette, Radès and Zarzis; on board Tanit and Carthage in summer"
+          ],
+          "source_url": "https://ote.nat.tn/fr/ote/nos-representations-en-tunisie/les-bureaux-daccueil-de-lote/"
+        },
+        "checked_on": "2026-12-31",
+        "source": {
+          "name": "Tunisian Customs, OTE, E-Consulat, CTN, European Union, Tunisian press: named on each step",
+          "url": "https://www.douane.gov.tn/retour-provisoire/",
+          "licence": "Public information of administrations; reused as facts with its source"
+        },
+        "freshness": "published",
+        "notes": [
+          "Say the warnings first, then the steps in order. Each rule has its link; a step without one is our own advice. Officers at the border decide on each case.",
+          "Everything here is for one adult who has lived abroad for a year or more. Do not add a rule, a fee or a phone number from memory.",
+          "Cash was changed at the central bank rate of 2026-12-30. Customs can use another rate: near a limit, declare.",
+          "Strikes are announced shortly before: ask again from 2027-06-26, or use tunisia_strikes.",
+          "Not covered: prices and seats of flights and ferries, how long a foreign driving licence may be used, military service, visas of other countries.",
+          "For more: tunisia_customs (a car to keep under the FCR, furniture), tunisia_paperwork (each paper), tunisia_phone_plans (a SIM), tunisia_trip (from the port or airport home), tunisia_exchange_rate."
+        ]
+      },
+      "fr": {
+        "arrival": "2027-07-10",
+        "departure": "2027-08-25",
+        "days": 47,
+        "warnings": [
+          "Votre argent vaut environ 26 457 dinars : la déclaration à l’entrée est obligatoire."
+        ],
+        "dates": [
+          {
+            "what": "last_office_day",
+            "date": "2027-08-25",
+            "days_left": 237
+          },
+          {
+            "what": "car_permit_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          },
+          {
+            "what": "cash_declaration_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          }
+        ],
+        "money": {
+          "amount": 8000,
+          "currency": "EUR",
+          "dinars": 26457,
+          "rate_date": "2026-12-30",
+          "must_declare": true,
+          "declare_to_take_back": true
+        },
+        "days_in_a_year": null,
+        "during": {
+          "holidays": [
+            {
+              "name": "Fête de la République",
+              "from": "2027-07-25",
+              "to": "2027-07-25",
+              "estimated": false
+            },
+            {
+              "name": "Fête de la femme",
+              "from": "2027-08-13",
+              "to": "2027-08-13",
+              "estimated": false
+            },
+            {
+              "name": "Mouled",
+              "from": "2027-08-14",
+              "to": "2027-08-14",
+              "estimated": true
+            }
+          ],
+          "ramadan": null,
+          "office_days": 32,
+          "summer_hours": true
+        },
+        "strikes": null,
+        "strikes_looked_up": false,
+        "steps": [
+          {
+            "when": "before",
+            "id": "passports",
+            "title": "Vérifiez chaque passeport",
+            "do": "Les Tunisiens, enfants compris, ont besoin d’un passeport tunisien valide à l’entrée et à la sortie. Avec une deuxième nationalité, prenez aussi le passeport ou la carte de ce pays, pour le retour. C’est la règle lue pour les Franco-Tunisiens ; depuis un autre pays, demandez à votre consulat. Un étranger qui vous accompagne a besoin d’un passeport encore valide 3 mois à l’arrivée.",
+            "by": null,
+            "source_name": "French Foreign Ministry, entry and stay in Tunisia",
+            "source_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-entree-sejour"
+          },
+          {
+            "when": "before",
+            "id": "residence_card",
+            "title": "Vérifiez votre droit au retour",
+            "do": "Votre titre de séjour à l’étranger doit encore être valide le jour du retour. Sinon, la compagnie peut refuser de vous embarquer. Renouvelez-le avant de partir.",
+            "by": null,
+            "source_name": null,
+            "source_url": null
+          },
+          {
+            "when": "before",
+            "id": "health_france",
+            "title": "Santé : demandez le formulaire SE 351-04",
+            "do": "Il est réservé aux personnes de nationalité tunisienne seulement, sans la française, assurées en France par leur travail ou un chômage indemnisé, et qui viennent en congé. Demandez-le à votre CPAM ou MSA avant de partir : la CNAM prend alors en charge les soins qui ne peuvent pas attendre, jusqu’à 3 mois. Avec la double nationalité, il ne s’applique pas : prenez une assurance voyage et gardez les factures payées.",
+            "by": null,
+            "source_name": "Cleiss, health cover on holiday in Tunisia",
+            "source_url": "https://www.cleiss.fr/particuliers/partir/vacances/tunisie.html"
+          },
+          {
+            "when": "before",
+            "id": "car_papers",
+            "title": "Voiture : préparez les papiers",
+            "do": "La carte grise. Si la voiture n’est pas à vous, une autorisation écrite du propriétaire, avec signature légalisée.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "before",
+            "id": "car_insurance",
+            "title": "Voiture : une assurance qui couvre la Tunisie",
+            "do": "La douane contrôle l’assurance à l’entrée. Demandez à votre assureur la carte internationale (carte verte) et regardez la liste des pays : TN ne doit pas être barré.",
+            "by": null,
+            "source_name": "La Presse, on foreign vehicles and their insurance (November 2025)",
+            "source_url": "https://www.lapresse.tn/2025/11/16/46-millions-de-dinars-dindemnisations-pour-les-accidents-de-vehicules-etrangers-en-tunisie/"
+          },
+          {
+            "when": "before",
+            "id": "car_online",
+            "title": "Voiture : demandez l’autorisation en ligne",
+            "do": "Utilisez « Rokhsati » sur le site de la douane, ou son application « Smart Traveller » : vous recevez un code QR à montrer au port. La douane annonce une autorisation (diptyque) entièrement électronique en 2027 : regardez son site juste avant de partir.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "bags_list",
+            "title": "Faites la liste de ce que vous apportez",
+            "do": "La douane a une liste en ligne pour cela, « Amtiati ». Gardez les factures d’achat : elles servent à fixer la valeur.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "ferry_check",
+            "title": "Ferry : vérifiez le départ, puis venez tôt",
+            "do": "La CTN demande de s’enregistrer au moins 4 heures avant l’embarquement, dans les deux sens. Elle a déplacé et annulé des traversées début janvier 2027 à cause de la météo : regardez son site la veille. Une autre compagnie a ses propres règles.",
+            "by": "2027-07-10",
+            "source_name": "CTN, practical information",
+            "source_url": "https://www.ctn.com.tn/infos-pratiques"
+          },
+          {
+            "when": "border",
+            "id": "gifts",
+            "title": "Cadeaux et effets : 5 000 dinars sans taxe",
+            "do": "Par personne de 18 ans ou plus, du 1er janvier au 31 décembre, en un ou plusieurs voyages. Il faut avoir vécu un an à l’étranger, avec 183 jours au plus en Tunisie cette année-là. Le reste non utilisé est perdu, et les marchandises à vendre ne sont pas couvertes.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "border",
+            "id": "cash_in",
+            "title": "Déclarez votre argent à l’entrée",
+            "do": "Obligatoire à partir de la valeur de 20 000 dinars. En dessous, faites-le quand même si vous pensez ressortir plus de la valeur de 5 000 dinars : sans le papier visé, c’est impossible. La douane conseille de déclarer tout montant. Il y a un formulaire en ligne. Les dinars tunisiens ne peuvent pas entrer.",
+            "by": null,
+            "source_name": "Tunisian Customs, online currency declaration",
+            "source_url": "https://www.douane.gov.tn/declaration-devise/"
+          },
+          {
+            "when": "border",
+            "id": "car_permit",
+            "title": "Voiture : une autorisation de 3 mois",
+            "do": "Lisez la date de fin : c’est elle qui compte, pas la nôtre. Indiquez le bureau de douane où vous pourriez la renouveler.",
+            "by": "2027-10-10",
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "border",
+            "id": "medicines",
+            "title": "Médicaments : avec l’ordonnance",
+            "do": "Seulement pour votre usage et pour la durée du séjour.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "stay",
+            "id": "offices",
+            "title": "Faites vos papiers dès les premiers jours",
+            "do": "Certains prennent des jours, et les bureaux ferment les jours fériés. Si quelqu’un doit agir pour vous après votre départ (maison, banque, tribunal), le site de l’OTE a des modèles de procuration. Une signature se légalise en personne, ici à la municipalité ou plus tard au consulat.",
+            "by": null,
+            "source_name": "Office des Tunisiens à l’Étranger, useful documents",
+            "source_url": "https://ote.nat.tn/fr/centre-dinformations/documents-utiles/"
+          },
+          {
+            "when": "leaving",
+            "id": "car_out",
+            "title": "Voiture : ne partez pas sans elle",
+            "do": "Vous ne pouvez pas quitter la Tunisie en laissant la voiture, sauf si la douane a réglé son cas avant : dépôt chez elle, ou droits payés.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "leaving",
+            "id": "cash_out",
+            "title": "L’argent à la sortie",
+            "do": "Dépensez ou changez vos dinars : ils ne peuvent pas sortir. Billets étrangers : jusqu’à la valeur de 5 000 dinars sans papier, jusqu’à 30 000 avec la déclaration visée à l’entrée. Elle vaut 3 mois et un seul voyage. Au-delà, par une banque.",
+            "by": null,
+            "source_name": "Tunisian Customs, foreign currency",
+            "source_url": "https://www.douane.gov.tn/devises-et-change/"
+          },
+          {
+            "when": "leaving",
+            "id": "stamp",
+            "title": "Le timbre de voyage de 60 dinars",
+            "do": "La loi le demande aux personnes qui résident en Tunisie, donc pas à vous : gardez une preuve de votre résidence à l’étranger. La famille qui vit en Tunisie et voyage avec vous le paie, mais la loi exonère la personne dont le conjoint réside à l’étranger, et les enfants dont un parent y réside.",
+            "by": null,
+            "source_name": "Law 84-2 on the travel tax, articles 12 to 15",
+            "source_url": "https://www.jurisitetunisie.com/tunisie/codes/voyage/taxevoyages.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_food",
+            "title": "Nourriture : ni viande, ni produits laitiers",
+            "do": "Même un peu, même cuits : pas de merguez, de kadid ni de fromage. Ils sont saisis et une amende est possible. Poisson jusqu’à 20 kg, miel jusqu’à 2 kg.",
+            "by": null,
+            "source_name": "Your Europe, food and plants",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_plants",
+            "title": "Fruits et plantes : les dattes oui, le reste non",
+            "do": "Dattes, bananes, ananas, noix de coco et durians passent librement. Tout autre fruit, légume, fleur ou plante fraîche demande un certificat phytosanitaire : laissez les figues et la menthe à la maison.",
+            "by": null,
+            "source_name": "European Commission, plants in passengers’ luggage",
+            "source_url": "https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en"
+          },
+          {
+            "when": "after",
+            "id": "eu_goods",
+            "title": "Ce que vous rapportez : 430 euros sans taxe",
+            "do": "Par voyageur, en avion ou en ferry ; 300 euros par la route. En plus : 200 cigarettes dans la plupart des pays, 40 dans certains, et 1 litre d’alcool fort ou 2 litres de mousseux.",
+            "by": null,
+            "source_name": "Your Europe, alcohol, tobacco and other goods",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_cash",
+            "title": "10 000 euros en espèces : déclarez",
+            "do": "L’UE demande sa propre déclaration à partir de 10 000 euros, à l’entrée comme à la sortie. Ce n’est pas la tunisienne : faites les deux.",
+            "by": null,
+            "source_name": "Your Europe, carrying cash",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_en.htm"
+          }
+        ],
+        "bring": [
+          "Passeport tunisien, et l’ancien s’il est neuf",
+          "Titre de séjour ou passeport du pays où vous vivez",
+          "Carte d’identité tunisienne",
+          "Liste de ce que vous apportez, et les factures",
+          "Ordonnances",
+          "Formulaire SE 351-04 si vous l’avez, ou l’assurance voyage",
+          "Voiture : carte grise, carte internationale d’assurance, permis de conduire"
+        ],
+        "help": {
+          "name": "Office des Tunisiens à l’Étranger (OTE)",
+          "free_in_tunisia": "80 100 227",
+          "from_abroad": "+216 71 343 665",
+          "desks": [
+            "Ports de La Goulette, Radès et Zarzis ; à bord du Tanit et du Carthage en été"
+          ],
+          "source_url": "https://ote.nat.tn/fr/ote/nos-representations-en-tunisie/les-bureaux-daccueil-de-lote/"
+        },
+        "checked_on": "2026-12-31",
+        "source": {
+          "name": "Tunisian Customs, OTE, E-Consulat, CTN, European Union, Tunisian press: named on each step",
+          "url": "https://www.douane.gov.tn/retour-provisoire/",
+          "licence": "Public information of administrations; reused as facts with its source"
+        },
+        "freshness": "published",
+        "notes": [
+          "Say the warnings first, then the steps in order. Each rule has its link; a step without one is our own advice. Officers at the border decide on each case.",
+          "Everything here is for one adult who has lived abroad for a year or more. Do not add a rule, a fee or a phone number from memory.",
+          "Cash was changed at the central bank rate of 2026-12-30. Customs can use another rate: near a limit, declare.",
+          "Strikes are announced shortly before: ask again from 2027-06-26, or use tunisia_strikes.",
+          "Not covered: prices and seats of flights and ferries, how long a foreign driving licence may be used, military service, visas of other countries.",
+          "For more: tunisia_customs (a car to keep under the FCR, furniture), tunisia_paperwork (each paper), tunisia_phone_plans (a SIM), tunisia_trip (from the port or airport home), tunisia_exchange_rate."
+        ]
+      },
+      "ar": {
+        "arrival": "2027-07-10",
+        "departure": "2027-08-25",
+        "days": 47,
+        "warnings": [
+          "يساوي مالك نحو 26.457 دينار: التصريح به عند الدخول واجب."
+        ],
+        "dates": [
+          {
+            "what": "last_office_day",
+            "date": "2027-08-25",
+            "days_left": 237
+          },
+          {
+            "what": "car_permit_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          },
+          {
+            "what": "cash_declaration_ends",
+            "date": "2027-10-10",
+            "days_left": 283
+          }
+        ],
+        "money": {
+          "amount": 8000,
+          "currency": "EUR",
+          "dinars": 26457,
+          "rate_date": "2026-12-30",
+          "must_declare": true,
+          "declare_to_take_back": true
+        },
+        "days_in_a_year": null,
+        "during": {
+          "holidays": [
+            {
+              "name": "عيد الجمهورية",
+              "from": "2027-07-25",
+              "to": "2027-07-25",
+              "estimated": false
+            },
+            {
+              "name": "عيد المرأة",
+              "from": "2027-08-13",
+              "to": "2027-08-13",
+              "estimated": false
+            },
+            {
+              "name": "المولد النبوي",
+              "from": "2027-08-14",
+              "to": "2027-08-14",
+              "estimated": true
+            }
+          ],
+          "ramadan": null,
+          "office_days": 32,
+          "summer_hours": true
+        },
+        "strikes": null,
+        "strikes_looked_up": false,
+        "steps": [
+          {
+            "when": "before",
+            "id": "passports",
+            "title": "تثبّت من كل جوازات السفر",
+            "do": "يحتاج التونسيون، والأطفال أيضًا، إلى جواز سفر تونسي صالح عند الدخول وعند الخروج. ولمن له جنسية ثانية، يأخذ معه أيضًا جواز ذلك البلد أو بطاقته للعودة. قرأنا هذه القاعدة لمزدوجي الجنسية التونسية الفرنسية، ومن بلد آخر اسأل قنصليتك. أما الأجنبي المرافق لك فيحتاج إلى جواز صالح 3 أشهر أخرى عند الوصول.",
+            "by": null,
+            "source_name": "French Foreign Ministry, entry and stay in Tunisia",
+            "source_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-entree-sejour"
+          },
+          {
+            "when": "before",
+            "id": "residence_card",
+            "title": "تثبّت من حقك في العودة",
+            "do": "يجب أن تكون بطاقة إقامتك في الخارج صالحة يوم العودة، وإلا فقد ترفض الشركة نقلك. جدّدها قبل السفر.",
+            "by": null,
+            "source_name": null,
+            "source_url": null
+          },
+          {
+            "when": "before",
+            "id": "health_france",
+            "title": "الصحة: اطلب الاستمارة SE 351-04",
+            "do": "هي لمن له الجنسية التونسية فقط دون الفرنسية، ومؤمَّن في فرنسا بعمله أو ببطالة مدفوعة، وقادم في عطلة. اطلبها من CPAM أو MSA قبل السفر، فيتكفل الكنام بالعلاج الذي لا ينتظر، إلى حد 3 أشهر. أما مزدوج الجنسية فلا تنطبق عليه: خذ تأمين سفر واحتفظ بالفواتير المدفوعة.",
+            "by": null,
+            "source_name": "Cleiss, health cover on holiday in Tunisia",
+            "source_url": "https://www.cleiss.fr/particuliers/partir/vacances/tunisie.html"
+          },
+          {
+            "when": "before",
+            "id": "car_papers",
+            "title": "السيارة: جهّز الأوراق",
+            "do": "البطاقة الرمادية. وإن لم تكن السيارة لك، فترخيص كتابي من صاحبها بإمضاء معرَّف به.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "before",
+            "id": "car_insurance",
+            "title": "السيارة: تأمين يشمل تونس",
+            "do": "تراقب الديوانة التأمين عند الدخول. اطلب من مؤمّنك البطاقة الدولية (البطاقة الخضراء) وانظر قائمة البلدان فيها: يجب ألا يكون رمز TN مشطوبًا.",
+            "by": null,
+            "source_name": "La Presse, on foreign vehicles and their insurance (November 2025)",
+            "source_url": "https://www.lapresse.tn/2025/11/16/46-millions-de-dinars-dindemnisations-pour-les-accidents-de-vehicules-etrangers-en-tunisie/"
+          },
+          {
+            "when": "before",
+            "id": "car_online",
+            "title": "السيارة: اطلب رخصة الجولان عن بعد",
+            "do": "استعمل «رخصتي» في موقع الديوانة أو تطبيقها «Smart Traveller»، فتحصل على رمز QR تستظهر به في الميناء. وأعلنت الديوانة أن رخصة الجولان (diptyque) تصبح إلكترونية بالكامل سنة 2027، فانظر موقعها قبيل السفر.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "bags_list",
+            "title": "أعدّ قائمة ما تجلبه",
+            "do": "للديوانة قائمة على الإنترنت لذلك، «أمتعتي». احتفظ بفواتير الشراء، فبها تُحدَّد القيمة.",
+            "by": null,
+            "source_name": "Business News, reminders by customs (June 2026)",
+            "source_url": "https://businessnews.com.tn/2026/06/19/tre-fcr-devises-et-formalites-en-ligne-les-rappels-de-la-douane-avant-lete/1406641/"
+          },
+          {
+            "when": "before",
+            "id": "ferry_check",
+            "title": "الباخرة: تثبّت من الرحلة ثم احضر باكرًا",
+            "do": "تطلب الشركة التونسية للملاحة التسجيل قبل الصعود بأربع ساعات على الأقل، ذهابًا وإيابًا. وقد غيّرت وألغت رحلات في أوائل جانفي 2027 بسبب الطقس، فانظر موقعها في اليوم السابق. وللشركات الأخرى قواعدها.",
+            "by": "2027-07-10",
+            "source_name": "CTN, practical information",
+            "source_url": "https://www.ctn.com.tn/infos-pratiques"
+          },
+          {
+            "when": "border",
+            "id": "gifts",
+            "title": "الهدايا والأمتعة: 5000 دينار دون أداء",
+            "do": "لكل شخص عمره 18 سنة أو أكثر، من 1 جانفي إلى 31 ديسمبر، في سفرة أو أكثر. يُشترط العيش في الخارج سنة، مع 183 يومًا على الأكثر في تونس خلالها. وما لا يُستعمل يضيع، ولا يشمل ذلك البضائع المعدة للبيع.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "border",
+            "id": "cash_in",
+            "title": "صرّح بأموالك عند الدخول",
+            "do": "واجب ابتداءً مما يعادل 20.000 دينار. ودون ذلك صرّح أيضًا إن كنت قد تُخرج أكثر مما يعادل 5000 دينار، فلا يمكن ذلك دون الوثيقة المؤشرة. وتنصح الديوانة بالتصريح بأي مبلغ. توجد استمارة على الإنترنت. ولا يجوز إدخال الدينار التونسي.",
+            "by": null,
+            "source_name": "Tunisian Customs, online currency declaration",
+            "source_url": "https://www.douane.gov.tn/declaration-devise/"
+          },
+          {
+            "when": "border",
+            "id": "car_permit",
+            "title": "السيارة: رخصة لمدة 3 أشهر",
+            "do": "اقرأ تاريخ نهايتها، فهو المعتمد لا تاريخنا. وحدّد مكتب الديوانة الذي قد تجددها فيه.",
+            "by": "2027-10-10",
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "border",
+            "id": "medicines",
+            "title": "الأدوية: مع الوصفة",
+            "do": "لاستعمالك الشخصي فقط ولمدة الإقامة.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary return",
+            "source_url": "https://www.douane.gov.tn/retour-provisoire/"
+          },
+          {
+            "when": "stay",
+            "id": "offices",
+            "title": "أنجز أوراقك في الأيام الأولى",
+            "do": "بعضها يستغرق أيامًا، والإدارات تغلق في العطل. وإن كان أحد سينوبك بعد سفرك (منزل، بنك، محكمة)، ففي موقع ديوان التونسيين بالخارج نماذج توكيل. والتعريف بالإمضاء يكون حضوريًا، هنا في البلدية أو لاحقًا في القنصلية.",
+            "by": null,
+            "source_name": "Office des Tunisiens à l’Étranger, useful documents",
+            "source_url": "https://ote.nat.tn/fr/centre-dinformations/documents-utiles/"
+          },
+          {
+            "when": "leaving",
+            "id": "car_out",
+            "title": "السيارة: لا تغادر من دونها",
+            "do": "لا يمكنك مغادرة تونس وترك السيارة إلا بعد تسوية وضعيتها لدى الديوانة: إيداعها لديها أو دفع معاليمها.",
+            "by": null,
+            "source_name": "Tunisian Customs, temporary admission",
+            "source_url": "https://www.douane.gov.tn/admission-temporaire/"
+          },
+          {
+            "when": "leaving",
+            "id": "cash_out",
+            "title": "المال عند الخروج",
+            "do": "أنفق دنانيرك أو صرّفها، فلا يجوز إخراجها. أما العملة الأجنبية فإلى ما يعادل 5000 دينار دون وثيقة، وإلى 30.000 بالتصريح المؤشر عند الدخول، وهو صالح 3 أشهر ولسفرة واحدة. وما زاد فعن طريق بنك.",
+            "by": null,
+            "source_name": "Tunisian Customs, foreign currency",
+            "source_url": "https://www.douane.gov.tn/devises-et-change/"
+          },
+          {
+            "when": "leaving",
+            "id": "stamp",
+            "title": "طابع السفر بـ60 دينارًا",
+            "do": "يفرضه القانون على المقيمين في تونس، أي ليس عليك: اجعل ما يثبت إقامتك في الخارج في متناولك. أما أفراد العائلة المقيمون في تونس والمسافرون معك فيدفعونه، لكن القانون يعفي من يقيم زوجه في الخارج، والأبناء الذين يقيم أحد والديهم في الخارج.",
+            "by": null,
+            "source_name": "Law 84-2 on the travel tax, articles 12 to 15",
+            "source_url": "https://www.jurisitetunisie.com/tunisie/codes/voyage/taxevoyages.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_food",
+            "title": "الطعام: لا لحوم ولا مشتقات حليب",
+            "do": "ولو قليلًا ولو مطبوخًا: لا مرقاز ولا قديد ولا جبن. تُحجز وقد تُفرض خطية. السمك إلى 20 كغ والعسل إلى 2 كغ.",
+            "by": null,
+            "source_name": "Your Europe, food and plants",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_plants",
+            "title": "الغلال والنباتات: التمر نعم، والباقي لا",
+            "do": "يمر التمر والموز والأناناس وجوز الهند والدوريان بحرية. وكل ما عداها من غلال وخضر وزهور ونباتات طازجة يحتاج إلى شهادة صحية نباتية، فاترك التين والنعناع في البيت.",
+            "by": null,
+            "source_name": "European Commission, plants in passengers’ luggage",
+            "source_url": "https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en"
+          },
+          {
+            "when": "after",
+            "id": "eu_goods",
+            "title": "ما تعود به: 430 يورو دون أداء",
+            "do": "لكل مسافر، بالطائرة أو الباخرة، و300 يورو برًا. وفوق ذلك: 200 سيجارة في أغلب البلدان و40 في بعضها، ولتر من المشروبات القوية أو لتران من الخمر الفوار.",
+            "by": null,
+            "source_name": "Your Europe, alcohol, tobacco and other goods",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm"
+          },
+          {
+            "when": "after",
+            "id": "eu_cash",
+            "title": "10.000 يورو نقدًا: صرّح بها",
+            "do": "يطلب الاتحاد الأوروبي تصريحه الخاص ابتداءً من 10.000 يورو، دخولًا وخروجًا. وهو غير التصريح التونسي: قم بالاثنين.",
+            "by": null,
+            "source_name": "Your Europe, carrying cash",
+            "source_url": "https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_en.htm"
+          }
+        ],
+        "bring": [
+          "جواز السفر التونسي، والقديم إن كان جديدًا",
+          "بطاقة الإقامة أو جواز البلد الذي تعيش فيه",
+          "بطاقة التعريف التونسية",
+          "قائمة ما تجلبه والفواتير",
+          "الوصفات الطبية",
+          "الاستمارة SE 351-04 إن كانت لديك، أو تأمين السفر",
+          "السيارة: البطاقة الرمادية وبطاقة التأمين الدولية ورخصة السياقة"
+        ],
+        "help": {
+          "name": "ديوان التونسيين بالخارج",
+          "free_in_tunisia": "80 100 227",
+          "from_abroad": "+216 71 343 665",
+          "desks": [
+            "موانئ حلق الوادي ورادس وجرجيس، وعلى متن تانيت وقرطاج صيفًا"
+          ],
+          "source_url": "https://ote.nat.tn/fr/ote/nos-representations-en-tunisie/les-bureaux-daccueil-de-lote/"
+        },
+        "checked_on": "2026-12-31",
+        "source": {
+          "name": "Tunisian Customs, OTE, E-Consulat, CTN, European Union, Tunisian press: named on each step",
+          "url": "https://www.douane.gov.tn/retour-provisoire/",
+          "licence": "Public information of administrations; reused as facts with its source"
+        },
+        "freshness": "published",
+        "notes": [
+          "Say the warnings first, then the steps in order. Each rule has its link; a step without one is our own advice. Officers at the border decide on each case.",
+          "Everything here is for one adult who has lived abroad for a year or more. Do not add a rule, a fee or a phone number from memory.",
+          "Cash was changed at the central bank rate of 2026-12-30. Customs can use another rate: near a limit, declare.",
+          "Strikes are announced shortly before: ask again from 2027-06-26, or use tunisia_strikes.",
+          "Not covered: prices and seats of flights and ferries, how long a foreign driving licence may be used, military service, visas of other countries.",
+          "For more: tunisia_customs (a car to keep under the FCR, furniture), tunisia_paperwork (each paper), tunisia_phone_plans (a SIM), tunisia_trip (from the port or airport home), tunisia_exchange_rate."
+        ]
+      }
+    }
+  },
   "customs": {
     "recorded": "2026-12-29",
     "input": {

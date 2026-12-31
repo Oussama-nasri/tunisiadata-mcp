@@ -286,6 +286,40 @@ function complain(answer, lang, t) {
   <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
 }
 
+/** A visit home, from the papers to the way back. @param {any} answer @param {string} lang @param {Strings} t */
+function visit(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const { money, during, strikes, help } = answer;
+  const year = answer.days_in_a_year;
+  /** @param {string} date */
+  const when = (date) => esc(day(lang, date));
+  /** @param {any} item */
+  const span = (item) => (item.from === item.to ? when(item.from) : `${when(item.from)} – ${when(item.to)}`) + (item.estimated ? ` <small>(${esc(d.hmMoon)})</small>` : '');
+  /** @param {string} phone */
+  const call = (phone) => `<a href="tel:${esc(phone.replace(/\s/g, ''))}">${ltr(esc(phone))}</a>`;
+  /** @type {[string, string][]} */
+  const rows = answer.dates.map((/** @type {any} */ item) => [words.hmDates[item.what], when(item.date)]);
+  if (money) rows.unshift([d.hmMoney, money.dinars === null ? esc(d.hmNoRate) : ltr(`${esc(number(lang, money.dinars, 0))} TND`)]);
+  if (year) rows.push([d.hmYear, `${esc(year.total)} <small>${esc(d.hmOf.replace('{most}', year.most))}</small>`]);
+  rows.push([d.hmOffice, `${esc(during.office_days)}${during.summer_hours ? `<br><small>${esc(d.hmSummer)}</small>` : ''}`]);
+  if (during.ramadan) rows.push([d.hmRamadan, span(during.ramadan)]);
+  if (during.holidays.length) rows.push([d.hmHolidays, during.holidays.map((/** @type {any} */ item) => `${esc(item.name)}: ${span(item)}`).join('<br>')]);
+  /** @param {any} step */
+  const one = (step) => `<li><b>${esc(step.title)}</b>${step.by ? ` <small>${esc(d.hmBy)} ${when(step.by)}</small>` : ''}<br>${esc(step.do)}<br><small>${/^https:\/\//.test(step.source_url ?? '') ? `${esc(d.coSource)}: <a href="${esc(step.source_url)}">${ltr(esc(new URL(step.source_url).host.replace('www.', '')))}</a>` : esc(d.coOwn)}</small></li>`;
+  const parts = Object.entries(d.hmMoments).map(([id, name]) => ({ name, steps: answer.steps.filter((/** @type {any} */ step) => step.when === id) })).filter(({ steps }) => steps.length);
+  /** @param {any} item */
+  const strike = (item) => `<li>${/^https:\/\//.test(item.link) ? `<a href="${esc(item.link)}" dir="auto">${esc(item.title)}</a>` : esc(item.title)}${item.status === 'called_off' ? ` <b>${esc(d.hmCalled)}</b>` : ''} <small>· ${ltr(esc(item.paper))} · ${when(item.published)}</small></li>`;
+  return `${answer.warnings.length ? `<p class="line"><b>${esc(d.hmWatch)}</b></p><ul class="papers">${answer.warnings.map((/** @type {string} */ text) => `<li><b>${esc(text)}</b></li>`).join('')}</ul>` : `<p class="line"><b>${esc(d.hmFine)}</b></p>`}
+  <div class="wide">${facts(rows)}</div>
+  ${strikes ? (strikes.list.length ? `<p class="line"><b>${esc(d.hmStrikes)}</b></p><ul class="papers">${strikes.list.map(strike).join('')}</ul>` : `<p class="line">${esc(d.hmNoStrike)}</p>`) : ''}
+  ${parts.map(({ name, steps }, i) => `<details class="stage"${i ? '' : ' open'}><summary><span>${esc(name)}</span><small>${steps.length}</small></summary><ol class="papers">${steps.map(one).join('')}</ol></details>`).join('')}
+  <details class="stage"><summary><span>${esc(d.hmBring)}</span><small>${answer.bring.length}</small></summary><ul class="papers">${answer.bring.map((/** @type {string} */ item) => `<li>${esc(item)}</li>`).join('')}</ul></details>
+  <p class="line"><b>${esc(d.hmHelp)}</b>: ${esc(help.name)}, ${call(help.free_in_tunisia)} (${esc(d.hmFree)}), ${call(help.from_abroad)} (${esc(d.hmAbroad)}). ${esc(help.desks.join(' '))}</p>
+  <p class="line">${esc(d.lastRead)} ${when(answer.checked_on)}</p>`;
+}
+
 /** What fact-checkers already said on a near subject. @param {any} answer @param {string} lang @param {Strings} t */
 function rumour(answer, lang, t) {
   /** @param {any} item */
@@ -932,13 +966,14 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'visit') input = { arrival: input.arrival && day(lang, input.arrival), departure: input.departure && day(lang, input.departure) };
   if (tool === 'rumour' && input.rumour?.length > 90) input = { rumour: `${input.rumour.slice(0, 90)}…` };
   if (tool === 'complain') input = { problem: t.demo.coNames[/** @type {keyof Strings['demo']['coNames']} */ (input.problem)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
