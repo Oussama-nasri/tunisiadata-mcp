@@ -1,4 +1,4 @@
-# Saves the water and power cuts and the strikes announced each day in the branch "memory".
+# Saves the water and power cuts and the strikes announced and the rumours checked each day in the branch "memory".
 name: Memory
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   # A change to the reader is tried at once.
   push:
     branches: [main]
-    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts, src/tools/strike-news.ts]
+    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts, src/tools/strike-news.ts, src/tools/checks.ts]
 permissions:
   contents: write
 concurrency:

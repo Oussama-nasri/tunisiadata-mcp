@@ -41,7 +41,7 @@ h1, h2 { font-weight: 600; text-wrap: balance; margin: 0; }
 p, dd, li { text-wrap: pretty; }
 p, dl, dd, ul { margin: 0; }
 b { font-weight: 600; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button, summary { cursor: pointer; }
 code, pre { font-family: var(--mono); }
 pre { margin: 0; text-align: left; font-size: 12.5px; line-height: 1.65; overflow-x: auto; }
@@ -139,7 +139,8 @@ label:has(:focus-visible) { outline: 2px solid var(--accent); } fieldset input {
 .call pre { margin-top: 8px; padding: 10px 12px; max-height: 15rem; font-size: 12px; background: var(--soft); border-radius: 8px; color: var(--muted); }
 .fields { display: grid; align-items: end; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 12px; margin-top: 10px; }
 .fields label { display: block; margin-bottom: 4px; font-weight: 500; color: var(--faint); }
-.fields :is(input, select) { width: 100%; height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); font-size: 14px; }
+.fields textarea { height: auto; min-height: 84px; resize: vertical; line-height: 1.5; }
+.fields :is(input, select, textarea) { width: 100%; height: 40px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); font-size: 14px; }
 .problem { padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14px; }
 .answer { font-variant-numeric: tabular-nums; } .answer bdi { white-space: nowrap; } .answer .papers bdi { white-space: normal; }
 .answer .line { font-size: 14px; color: var(--muted); margin-bottom: 8px; } .line b { color: var(--ink); }

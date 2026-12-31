@@ -50,6 +50,14 @@ test('today on national television', async () => {
   for (const { programmes } of data.channels) expect(programmes.length).toBeGreaterThan(10);
 });
 
+test('rumours: the newest checks of BN Check, and the saved list', async () => {
+  const { data, error } = await (await live()).call('tunisia_rumour_check', { rumour: 'La Chine supprime le visa pour les Tunisiens', arabic: 'الصين تلغي التأشيرة على التونسيين' });
+  expect(error).toBeUndefined();
+  expect(data.found).toBe(true);
+  expect(data.not_read).not.toContain('the saved list of checks');
+  expect(data.searched).toBeGreaterThan(1200);
+});
+
 test('strikes in five papers, and the saved ones', async () => {
   const { data, error } = await (await live()).call('tunisia_strikes', {});
   expect(error).toBeUndefined();

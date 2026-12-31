@@ -286,6 +286,19 @@ function complain(answer, lang, t) {
   <p class="line">${esc(t.demo.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
 }
 
+/** What fact-checkers already said on a near subject. @param {any} answer @param {string} lang @param {Strings} t */
+function rumour(answer, lang, t) {
+  /** @param {any} item */
+  const title = (item) => (/^https:\/\//.test(item.link) ? `<a href="${esc(item.link)}" dir="auto">${esc(item.title)}</a>` : esc(item.title));
+  /** @param {any} item */
+  const verdict = (item) => (item.verdict ? `<b>${esc(t.demo.ruVerdicts[/** @type {keyof Strings['demo']['ruVerdicts']} */ (item.verdict)])}</b>` : esc(t.demo.ruInTitle));
+  return `${answer.found ? `<p class="line"><b>${esc(t.demo.ruChecks)}</b><br><small>${esc(t.demo.ruRead)}</small></p>
+  <ul class="papers">${answer.checks.map((/** @type {any} */ item) => `<li>${title(item)}<br>${verdict(item)} <small>· ${ltr(esc(item.by))} · ${esc(day(lang, item.date))}</small></li>`).join('')}</ul>` : `<p class="line"><b>${esc(t.demo.ruNone)}</b></p>`}
+  ${answer.signs.length ? `<p class="line"><b>${esc(t.demo.ruSigns)}</b></p><ul class="papers">${answer.signs.map((/** @type {any} */ item) => `<li>${esc(t.demo.ruSign[/** @type {keyof Strings['demo']['ruSign']} */ (item.sign)])}</li>`).join('')}</ul><p class="line"><small>${esc(t.demo.ruSignProof)}</small></p>` : ''}
+  ${answer.headlines.length ? `<p class="line"><b>${esc(t.demo.ruPapers)}</b></p><ul class="papers">${answer.headlines.map((/** @type {any} */ item) => `<li>${title(item)} <small>· ${ltr(esc(item.paper))} · ${esc(day(lang, item.date))}</small></li>`).join('')}</ul>` : ''}
+  ${answer.not_read.length ? `<p class="line"><small>${esc(t.demo.ruMissing)} ${ltr(esc(answer.not_read.join(', ')))}</small></p>` : ''}`;
+}
+
 /** Where a place is, on the open map. @param {{ lat: number, lon: number }} item @param {Strings} t */
 export const mapLink = (item, t) => `<a href="https://www.openstreetmap.org/?mlat=${esc(item.lat)}&amp;mlon=${esc(item.lon)}#map=11/${esc(item.lat)}/${esc(item.lon)}">${esc(t.demo.map)}</a>`;
 /** What to know about a governorate or a city. @param {any} item @param {string} lang @param {Strings} t */
@@ -919,12 +932,13 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'rumour' && input.rumour?.length > 90) input = { rumour: `${input.rumour.slice(0, 90)}…` };
   if (tool === 'complain') input = { problem: t.demo.coNames[/** @type {keyof Strings['demo']['coNames']} */ (input.problem)] };
   if (tool === 'paperwork') input = { procedure: t.demo.papers[/** @type {keyof Strings['demo']['papers']} */ (input.procedure)] };
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, customs, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
