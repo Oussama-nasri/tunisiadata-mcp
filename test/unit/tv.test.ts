@@ -26,6 +26,14 @@ const at = async (now: string, pages: [string | null, string | null] = [one, two
 };
 const titles = (list: any[]) => list.map(({ title }) => title);
 
+test('asks once more when the site sends an empty page', async () => {
+  let asked = 0;
+  const { call } = await connect({ fetch: async () => (asked++ ? new Response(one) : new Response('<html></html>')) });
+  const { data } = await call('tunisia_tv', { channel: 'watania1' });
+  expect(asked).toBe(2);
+  expect(data.channels[0].programmes.length).toBeGreaterThan(3);
+});
+
 test('says what is on now, on Tunisian time', async () => {
   // Tunisia is at UTC+1.
   const on = async (now: string) => (await (await at(now)).ask()).channels.map((c: any) => titles(c.now));

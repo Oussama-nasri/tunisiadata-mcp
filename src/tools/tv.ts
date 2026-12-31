@@ -165,10 +165,15 @@ export function registerTv(server: McpServer, deps: Deps) {
         const read = await Promise.all(
           wanted.map(async (id) => {
             const { name, name_ar, id: key } = channels[id];
-            const url = `${site}/ar/programme/1/${key}/${id}`;
+            const url = `${site}/ar/programme/4/${key}/${id}`; // the number its own menu uses; the list is the same with another
             try {
-              const programmes = readSchedule(await getText(deps, 'tunisiatv.tn', new URL(url), 900, ''));
-              if (programmes.length < 3) throw new ToolError('No schedule on the page');
+              const load = async (address: string) => {
+                const list = readSchedule(await getText(deps, 'tunisiatv.tn', new URL(address), 900, ''));
+                if (list.length < 3) throw new ToolError('No schedule on the page');
+                return list;
+              };
+              // The site sometimes sends an empty page or a 404 for a page that exists, so ask once more.
+              const programmes = await load(url).catch(() => load(url.replace('/programme/4/', '/programme/1/')));
               const on = time < '06:00' ? [] : programmes.filter(({ from, to, after_midnight }) => !after_midnight && from <= time && (time <= to || to < from));
               return { id, name, name_ar, url, now: on, programmes };
             } catch (error) {
