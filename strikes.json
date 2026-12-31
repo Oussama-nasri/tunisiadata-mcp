@@ -1,6 +1,7 @@
 {
 "read": {"Babnet":"2026-12-31","Business News":"2026-12-31","Kapitalis":"2026-12-31","La Presse":"2026-12-30","Tuniscope":"2026-12-31"},
 "articles": [
+{"sector":"shops","title":"Bijoutiers : la grève levée, mais la colère et les revendications demeurent","called_off":true,"days":{"first":"2026-12-26","last":"2026-12-26"},"places":[],"governorates":[],"published":"2026-12-31","paper":"Business News","link":"https://businessnews.com.tn/2026/12/31/bijoutiers-la-greve-levee-mais-la-colere-et-les-revendications-demeurent/1436120/","at":1798728813000},
 {"sector":"shops","title":"غرفتا تجار وصانعي المصوغ تقرران رفع الاضراب المفتوح","called_off":true,"days":{"first":"2026-12-30","last":"2026-12-30"},"places":[],"governorates":[],"published":"2026-12-31","paper":"Babnet","link":"https://www.babnet.net/cadredetail-342483.asp","at":1798719788000},
 {"sector":"health","title":"الأطباء الشبان يقرّون إضراباً عاماً ب5 أيام بداية من 11 جانفي ومسيرة وطنية نحو وزارة الصحة","called_off":false,"days":{"first":"2027-01-11","last":"2027-01-15"},"places":[],"governorates":[],"published":"2026-12-29","paper":"Babnet","link":"https://www.babnet.net/rttdetail-342376.asp","at":1798578413000},
 {"sector":"municipal","title":"Agents municipaux : faute d’avancées, la grève aura lieu","called_off":false,"days":null,"places":[],"governorates":[],"published":"2026-12-28","paper":"Business News","link":"https://businessnews.com.tn/2026/12/28/agents-municipaux-faute-davancees-la-greve-aura-lieu/1435635/","at":1798470560000},
