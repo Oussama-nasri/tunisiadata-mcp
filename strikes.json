@@ -1,5 +1,5 @@
 {
-"read": {"Babnet":"2026-12-31","Business News":"2026-12-31","Kapitalis":"2026-12-31","La Presse":"2026-12-30","Tuniscope":"2026-12-31"},
+"read": {"Babnet":"2027-01-01","Business News":"2027-01-01","Kapitalis":"2027-01-01","La Presse":"2026-12-30","Tuniscope":"2027-01-01"},
 "articles": [
 {"sector":"shops","title":"Bijoutiers : la grève levée, mais la colère et les revendications demeurent","called_off":true,"days":{"first":"2026-12-26","last":"2026-12-26"},"places":[],"governorates":[],"published":"2026-12-31","paper":"Business News","link":"https://businessnews.com.tn/2026/12/31/bijoutiers-la-greve-levee-mais-la-colere-et-les-revendications-demeurent/1436120/","at":1798728813000},
 {"sector":"shops","title":"غرفتا تجار وصانعي المصوغ تقرران رفع الاضراب المفتوح","called_off":true,"days":{"first":"2026-12-30","last":"2026-12-30"},"places":[],"governorates":[],"published":"2026-12-31","paper":"Babnet","link":"https://www.babnet.net/cadredetail-342483.asp","at":1798719788000},
