@@ -361,6 +361,32 @@ function farm(answer, lang, t) {
   return html;
 }
 
+/** Which kinds of business have a website, as bars. @param {any} answer @param {string} lang @param {Strings} t */
+function business(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const names = d.buNames;
+  const { chosen, ranking, all_kinds: all } = answer;
+  const area = answer.area.name === 'Tunisia' ? d.buTunisia : lang === 'ar' ? answer.area.name_ar : answer.area.name;
+  /** @param {string} text @param {Record<string, unknown>} values */
+  const fill = (text, values) => esc(text.replace(/\{(\w+)\}/g, (_, name) => String(values[name])));
+  /** @param {any} list */
+  const bars = (list) => `<table class="seasons kinds"><tbody>${list.map((/** @type {any} */ one) => `<tr${one.now ? ' class="now"' : ''}><th scope="row">${esc(one.name)}</th><td><svg aria-hidden="true" height="10"><rect height="10" width="${Number(one.value) || 0}%"/></svg></td><td>${ltr(`${esc(number(lang, one.value, 0))}%`)}</td></tr>`).join('')}</tbody></table>`;
+  let html = '';
+  if (chosen) {
+    const about = { kind: names[chosen.id] ?? chosen.name, area, own: number(lang, chosen.own_website, 0), listed: number(lang, chosen.listed, 0) };
+    html += chosen.own_website_pct === null
+      ? `<p class="line"><b>${esc(about.kind)}, ${esc(area)}</b></p><p class="line">${fill(d.buFew, about)}</p>`
+      : `<p class="figure">${ltr(`${esc(number(lang, chosen.own_website_pct, 0))}%`)} <small>${esc(d.buOwn)}</small></p><p class="line">${fill(d.buOf, about)}</p><p class="line"><b>${fill(d.buRank, { place: chosen.place_in_ranking, count: answer.kinds_ranked })}</b></p>`;
+  }
+  const rows = ranking.map((/** @type {any} */ one) => ({ name: names[one.id] ?? one.name, value: one.own_website_pct, place: one.place, now: one.id === chosen?.id }));
+  if (chosen?.place_in_ranking && !rows.some((/** @type {any} */ one) => one.now)) rows.push({ name: names[chosen.id] ?? chosen.name, value: chosen.own_website_pct, now: true });
+  if (all.own_website_pct !== null) rows.push({ name: d.buEvery, value: all.own_website_pct });
+  html += `<p class="line"><b>${esc(d.buKinds)} · ${esc(area)}</b></p>${bars(rows)}`;
+  if (chosen && answer.area.name === 'Tunisia' && chosen.by_governorate.length > 1) html += `<p class="line"><b>${esc(d.buRegions)}</b></p>${bars(chosen.by_governorate.map((/** @type {any} */ one) => ({ name: lang === 'ar' ? one.governorate_ar : one.governorate, value: one.own_website_pct })))}`;
+  return `${html}<p class="line"><b>${esc(d.buSelling)}</b></p><ul class="papers">${answer.selling_online.map((/** @type {any} */ one) => `<li><b>${ltr(esc(number(lang, one.value, one.value % 1 ? 1 : 0)))}</b>${one.id === 'named_pct' ? '' : ' '}${esc(/** @type {any} */ (d.buFacts)[one.id])} ${/^https:\/\//.test(one.link) ? `<small><a href="${esc(one.link)}">${esc(day(lang, one.reported))}</a></small>` : ''}</li>`).join('')}</ul>`;
+}
+
 /** What fact-checkers already said on a near subject. @param {any} answer @param {string} lang @param {Strings} t */
 function rumour(answer, lang, t) {
   /** @param {any} item */
@@ -1007,6 +1033,11 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'business') {
+    const text = input.kind ? t.demo.asks.business : t.demo.asks.businessAll;
+    input = { kind: /** @type {any} */ (t.demo.buNames)[input.kind] ?? input.kind, place: input.governorate || t.demo.buTunisia };
+    return esc(text).replace(/\{(\w+)\}/g, (_, key) => `<bdi>${esc(input[key])}</bdi>`);
+  }
   if (tool === 'farm' && !input.crop) return esc(t.demo.asks.farmField).replace('{place}', `<b>${esc(input.place)}</b>`);
   if (tool === 'farm') input = { ...input, crop: /** @type {any} */ (t.demo.fmCrops)[input.crop] ?? input.crop };
   if (tool === 'visit') input = { arrival: input.arrival && day(lang, input.arrival), departure: input.departure && day(lang, input.departure) };
@@ -1016,7 +1047,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, business, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

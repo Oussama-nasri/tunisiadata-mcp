@@ -108,3 +108,5 @@ What we changed, all of it in the script:
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.
 
 `rain.json` and `stations.json`: rain totals of 2015 to 2026 and the names of the gauges, taken as facts from the daily bulletins of the Ministry of Agriculture on [onagri.nat.tn](https://www.onagri.nat.tn/Pluviometrie-journaliere/fr/181). No reuse terms were found there. Most positions come from our own list of places, so they are those of the town, not of the gauge.
+
+`business.json`: counts made by `scripts/build-business.py` from the places of [Overture Maps](https://docs.overturemaps.org/guides/places/), release 2026-12-16.0. Overture gives this theme under CDLA-Permissive-2.0 (Meta, Microsoft and others), Apache-2.0 (Foursquare) and CC0-1.0 (AllThePlaces). Only counts are here: no name, address or phone of a business. `business-kinds.json` is our own grouping of Overture’s categories.

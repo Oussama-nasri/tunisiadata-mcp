@@ -3488,6 +3488,292 @@
       ]
     }
   },
+  "business": {
+    "recorded": "2027-01-01",
+    "input": {
+      "kind": "fast_food",
+      "order": "most"
+    },
+    "answer": {
+      "area": {
+        "name": "Tunisia",
+        "name_ar": "تونس"
+      },
+      "all_kinds": {
+        "listed": 31062,
+        "own_website": 7400,
+        "own_website_pct": 24
+      },
+      "chosen": {
+        "id": "fast_food",
+        "name": "Fast food and pizza",
+        "name_fr": "Fast-food et pizzerias",
+        "name_ar": "أكلات سريعة وبيتزا",
+        "listed": 1299,
+        "own_website": 96,
+        "own_website_pct": 7,
+        "site_builder_pct": 0,
+        "place_in_ranking": 57,
+        "by_governorate": [
+          {
+            "governorate": "Tunis",
+            "governorate_ar": "تونس",
+            "listed": 318,
+            "own_website_pct": 10
+          },
+          {
+            "governorate": "Ben Arous",
+            "governorate_ar": "بن عروس",
+            "listed": 110,
+            "own_website_pct": 10
+          },
+          {
+            "governorate": "Monastir",
+            "governorate_ar": "المنستير",
+            "listed": 51,
+            "own_website_pct": 10
+          },
+          {
+            "governorate": "Bizerte",
+            "governorate_ar": "بنزرت",
+            "listed": 53,
+            "own_website_pct": 9
+          },
+          {
+            "governorate": "Ariana",
+            "governorate_ar": "أريانة",
+            "listed": 139,
+            "own_website_pct": 8
+          },
+          {
+            "governorate": "Médenine",
+            "governorate_ar": "مدنين",
+            "listed": 62,
+            "own_website_pct": 8
+          },
+          {
+            "governorate": "Nabeul",
+            "governorate_ar": "نابل",
+            "listed": 128,
+            "own_website_pct": 7
+          },
+          {
+            "governorate": "Sfax",
+            "governorate_ar": "صفاقس",
+            "listed": 124,
+            "own_website_pct": 5
+          },
+          {
+            "governorate": "Sousse",
+            "governorate_ar": "سوسة",
+            "listed": 136,
+            "own_website_pct": 4
+          }
+        ]
+      },
+      "ranking": [
+        {
+          "place": 1,
+          "id": "transport",
+          "name": "Freight and logistics",
+          "name_fr": "Transport et logistique",
+          "name_ar": "نقل ولوجستيك",
+          "listed": 61,
+          "own_website": 49,
+          "own_website_pct": 80
+        },
+        {
+          "place": 2,
+          "id": "software",
+          "name": "Software and IT companies",
+          "name_fr": "Logiciels et informatique (SSII)",
+          "name_ar": "برمجيات وشركات إعلامية",
+          "listed": 259,
+          "own_website": 199,
+          "own_website_pct": 77
+        },
+        {
+          "place": 3,
+          "id": "solar",
+          "name": "Solar and energy installers",
+          "name_fr": "Solaire et énergie",
+          "name_ar": "طاقة شمسية",
+          "listed": 92,
+          "own_website": 70,
+          "own_website_pct": 76
+        },
+        {
+          "place": 4,
+          "id": "industry",
+          "name": "Industrial companies",
+          "name_fr": "Sociétés industrielles",
+          "name_ar": "شركات صناعية",
+          "listed": 979,
+          "own_website": 598,
+          "own_website_pct": 61
+        },
+        {
+          "place": 5,
+          "id": "marketing",
+          "name": "Advertising and marketing agencies",
+          "name_fr": "Agences de publicité et marketing",
+          "name_ar": "وكالات إشهار وتسويق",
+          "listed": 246,
+          "own_website": 146,
+          "own_website_pct": 59
+        },
+        {
+          "place": 6,
+          "id": "electronics",
+          "name": "Electronics and computer shops",
+          "name_fr": "Électronique et informatique",
+          "name_ar": "إلكترونيك وإعلامية",
+          "listed": 443,
+          "own_website": 250,
+          "own_website_pct": 56
+        },
+        {
+          "place": 7,
+          "id": "travel",
+          "name": "Travel agencies",
+          "name_fr": "Agences de voyages",
+          "name_ar": "وكالات أسفار",
+          "listed": 1019,
+          "own_website": 574,
+          "own_website_pct": 56
+        },
+        {
+          "place": 8,
+          "id": "car_rental",
+          "name": "Car rental",
+          "name_fr": "Location de voitures",
+          "name_ar": "كراء سيارات",
+          "listed": 143,
+          "own_website": 79,
+          "own_website_pct": 55
+        },
+        {
+          "place": 9,
+          "id": "property",
+          "name": "Estate agents",
+          "name_fr": "Agences immobilières",
+          "name_ar": "وكالات عقارية",
+          "listed": 1077,
+          "own_website": 576,
+          "own_website_pct": 53
+        },
+        {
+          "place": 10,
+          "id": "builders",
+          "name": "Builders and contractors",
+          "name_fr": "Bâtiment et entrepreneurs",
+          "name_ar": "بناء ومقاولات",
+          "listed": 181,
+          "own_website": 96,
+          "own_website_pct": 53
+        },
+        {
+          "place": 11,
+          "id": "hotels",
+          "name": "Hotels",
+          "name_fr": "Hôtels",
+          "name_ar": "نزل",
+          "listed": 1115,
+          "own_website": 534,
+          "own_website_pct": 48
+        },
+        {
+          "place": 12,
+          "id": "language_schools",
+          "name": "Language and training centres",
+          "name_fr": "Centres de langues et de formation",
+          "name_ar": "مراكز لغات وتكوين",
+          "listed": 285,
+          "own_website": 130,
+          "own_website_pct": 46
+        },
+        {
+          "place": 13,
+          "id": "car_dealers",
+          "name": "Car dealers",
+          "name_fr": "Concessionnaires et vente de voitures",
+          "name_ar": "بيع سيارات",
+          "listed": 241,
+          "own_website": 102,
+          "own_website_pct": 42
+        },
+        {
+          "place": 14,
+          "id": "printing",
+          "name": "Printers",
+          "name_fr": "Imprimeries",
+          "name_ar": "مطابع",
+          "listed": 239,
+          "own_website": 99,
+          "own_website_pct": 41
+        },
+        {
+          "place": 15,
+          "id": "insurance",
+          "name": "Insurance offices",
+          "name_fr": "Assurances",
+          "name_ar": "تأمين",
+          "listed": 99,
+          "own_website": 40,
+          "own_website_pct": 40
+        }
+      ],
+      "kinds_ranked": 59,
+      "too_few": [],
+      "selling_online": [
+        {
+          "id": "paying_sites",
+          "value": 1005,
+          "period": "2025",
+          "what": "Websites that take electronic payment, counted by the Central Bank",
+          "reported": "2026-04-07",
+          "link": "https://www.tuniscope.com/article/428896/business/economie/commerce-electronique-201611"
+        },
+        {
+          "id": "dinars",
+          "value": 1229000000,
+          "period": "January to September 2026",
+          "what": "Dinars paid in e-commerce, 24% more than in the same months of 2025, in nearly 18 million payments",
+          "reported": "2026-12-08",
+          "link": "https://www.lapresse.tn/2026/12/08/commerce-electronique-1229-milliard-de-dinars-de-transactions-en-tunisie-sur-neuf-mois-en-hausse-de-24/"
+        },
+        {
+          "id": "shops",
+          "value": 5565,
+          "period": "October and November 2026",
+          "what": "Active online shops found by the private directory Fiable.tn",
+          "reported": "2026-11-23",
+          "link": "https://kapitalis.com/tunisie/2026/11/23/les-boutiques-en-ligne-tunisiennes-sont-rarement-identifiables/"
+        },
+        {
+          "id": "named_pct",
+          "value": 18.5,
+          "period": "October and November 2026",
+          "what": "Percent of those shops that say who the seller is (company name, tax number or register number)",
+          "reported": "2026-11-23",
+          "link": "https://kapitalis.com/tunisie/2026/11/23/les-boutiques-en-ligne-tunisiennes-sont-rarement-identifiables/"
+        }
+      ],
+      "map_release": "2026-12-16",
+      "source": {
+        "name": "Overture Maps, places (Meta, Foursquare, Microsoft and others)",
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "licence": "CDLA-Permissive-2.0, Apache-2.0 and CC0-1.0; counted by this project"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "What this measures: of the businesses on a worldwide map list, how many give a website of their own. Nearly all the list comes from Facebook pages, so it says nothing about businesses without a page, and \"has a Facebook page\" can’t be compared between kinds. Say \"of the businesses listed\", never \"of all businesses in Tunisia\".",
+        "Having a website is not the same as selling online. No source splits online sales by kind of business: do not guess which kind sells most.",
+        "An estimate: owners choose the kind and the link themselves. We did not open the sites, so some are dead. In a sample read by eye, about 1 link in 15 looked wrong or belonged to somebody else. Differences of a few points mean nothing.",
+        "Branches of chains and networks (the same website on 5 places or more, 673 of them) are left out, or petrol brands and phone operators would hide the small shops."
+      ]
+    }
+  },
   "plans": {
     "recorded": "2026-12-29",
     "input": {
