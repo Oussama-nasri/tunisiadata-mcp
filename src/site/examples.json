@@ -3759,6 +3759,32 @@
           "link": "https://kapitalis.com/tunisie/2026/11/23/les-boutiques-en-ligne-tunisiennes-sont-rarement-identifiables/"
         }
       ],
+      "history": {
+        "about": "Fast food and pizza",
+        "months": [
+          {
+            "release": "2026-11-18",
+            "listed": 1233,
+            "own_website": 102,
+            "own_website_pct": 8
+          },
+          {
+            "release": "2026-12-16",
+            "listed": 1299,
+            "own_website": 96,
+            "own_website_pct": 7
+          }
+        ],
+        "same_businesses": [
+          {
+            "since": "2026-11-18",
+            "to": "2026-12-16",
+            "businesses": 1118,
+            "with_website_then": 91,
+            "with_website_now": 89
+          }
+        ]
+      },
       "map_release": "2026-12-16",
       "source": {
         "name": "Overture Maps, places (Meta, Foursquare, Microsoft and others)",
@@ -3770,7 +3796,9 @@
         "What this measures: of the businesses on a worldwide map list, how many give a website of their own. Nearly all the list comes from Facebook pages, so it says nothing about businesses without a page, and \"has a Facebook page\" can’t be compared between kinds. Say \"of the businesses listed\", never \"of all businesses in Tunisia\".",
         "Having a website is not the same as selling online. No source splits online sales by kind of business: do not guess which kind sells most.",
         "An estimate: owners choose the kind and the link themselves. We did not open the sites, so some are dead. In a sample read by eye, about 1 link in 15 looked wrong or belonged to somebody else. Differences of a few points mean nothing.",
-        "Branches of chains and networks (the same website on 5 places or more, 673 of them) are left out, or petrol brands and phone operators would hide the small shops."
+        "Branches of chains and networks (the same website on 5 places or more, 673 of them) are left out, or petrol brands and phone operators would hide the small shops.",
+        "`history` is for all Tunisia, since 2026-11-18. The list grows every month and new pages rarely have a website, so the share can fall while nobody lost a site. To say whether businesses get more websites, use `same_businesses` and give the numbers. A handful more or less is not a trend, and the data does not say why.",
+        "Only 2 months are saved so far: too short to speak of a trend."
       ]
     }
   },

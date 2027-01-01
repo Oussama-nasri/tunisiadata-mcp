@@ -1,11 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { parse } from 'yaml';
 import kinds from '../../src/data/business-kinds.json' with { type: 'json' };
 import data from '../../src/data/business.json' with { type: 'json' };
-import { type Answer, fewest, findKind, kindIds } from '../../src/tools/business.ts';
+import { type Answer, businessAt, businessShape, fewest, findKind, kindIds } from '../../src/tools/business.ts';
 import { governorates } from '../../src/tools/places.ts';
 import { connect } from '../helpers.ts';
 
-const ask = async (input: Record<string, unknown>) => await (await connect({})).call('tunisia_business_online', input) as { data: Answer; error?: string };
+const kindsOf = (cell: number[]) => Object.fromEntries(kindIds.map((id) => [id, cell]));
+const memory = {
+  checked: '2026-12-28', latest: data,
+  months: [{ release: '2026-11-18', kinds: kindsOf([100, 20, 1]), same: null }, { release: '2026-12-16', kinds: kindsOf([120, 21, 1]), same: { since: '2026-11-18', kinds: kindsOf([95, 20, 21]) } }],
+};
+const ask = async (input: Record<string, unknown>, saved: unknown = memory) => await (await connect({ fetch: async (url) => { expect(url).toBe(businessAt); return saved ? Response.json(saved) : new Response('no', { status: 503 }); } })).call('tunisia_business_online', input) as { data: Answer; error?: string };
 
 test('the counts fit together', () => {
   expect(Object.keys(data.kinds)).toEqual(Object.keys(kinds));
@@ -55,4 +62,28 @@ test('gives no share when there are too few', async () => {
 test('refuses unknown names', async () => {
   expect((await ask({ kind: 'submarines' })).error).toContain('Jewellers');
   expect((await ask({ sector: 'food' })).error).toBeTruthy();
+});
+
+test('tells a growing list from businesses that get a website', async () => {
+  const { data: answer } = await ask({ kind: 'bijouterie' });
+  expect(answer.history).toMatchObject({ about: 'Jewellers', months: [{ own_website_pct: 20 }, { own_website_pct: 18 }], same_businesses: [{ since: '2026-11-18', to: '2026-12-16', businesses: 95, with_website_then: 20, with_website_now: 21 }] });
+  expect(answer.notes.join()).toContain('too short to speak of a trend');
+  const { data: all } = await ask({});
+  expect(all.history!.months[0]!.listed).toBe(100 * kindIds.length);
+});
+
+test('without the saved counts, or with broken ones, it uses its own copy and no history', async () => {
+  for (const broken of [null, { latest: 'x' }]) {
+    const { data: answer, error } = await ask({ kind: 'bijouterie' }, broken);
+    expect(error).toBeUndefined();
+    expect(answer.history).toBeNull();
+    expect(answer.chosen!.listed).toBeGreaterThan(fewest);
+    expect(answer.notes.join()).toContain('Say nothing about a change over time');
+  }
+});
+
+test('the shape holds for the copy, and the robot never runs beside the other one', () => {
+  expect(businessShape.safeParse(memory).success).toBe(true);
+  const read = (name: string) => parse(readFileSync(new URL(`../../.github/workflows/${name}.yml`, import.meta.url), 'utf8')) as { concurrency: unknown };
+  expect(read('business').concurrency).toEqual(read('memory').concurrency);
 });

@@ -176,6 +176,7 @@ test('draws hostile, empty and overnight answers safely', () => {
   for (const lang of languages) {
     const shops = examples.business.answer;
     const odd = { ...shops, area: { name: evil, name_ar: evil }, chosen: { ...shops.chosen, id: 'x', name: evil, own_website_pct: null }, ranking: [{ ...shops.ranking[0], id: 'x', name: evil }], selling_online: [{ ...shops.selling_online[0], link: evil }] };
+    expect(draw('business', { ...shops, history: null }, lang, strings[lang])).not.toMatch(/undefined|null|NaN/);
     expect(draw('business', odd, lang, strings[lang])).not.toMatch(/<img|javascript:|undefined|null|NaN/);
     const field = examples.farm.answer;
     const bad = { ...field, prices: [{ ...field.prices[0], what: evil, what_fr: evil, what_ar: evil, link: 'javascript:alert(1)' }], dams: { ...field.dams, percent: evil, link: 'javascript:alert(1)' }, rain: { ...field.rain, season: { ...field.rain.season, station: evil, station_ar: evil }, stations: [{ ...field.rain.stations[0], name: evil, name_ar: evil }] }, weather: { ...field.weather, days: [{ ...field.weather.days[0], spray_hours: [{ from: evil, to: evil }] }] } };

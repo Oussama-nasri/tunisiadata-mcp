@@ -1,0 +1,37 @@
+# Adds each new release of Overture Maps (about one a month) to business.json in the branch "memory": counts only, no names.
+name: Business
+on:
+  schedule:
+    - cron: '47 3 * * 5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/business.yml, scripts/build-business.py, scripts/business-requirements.txt, src/data/business-kinds.json]
+permissions:
+  contents: write
+# The same group as memory.yml: two runs never push to the branch at once.
+concurrency:
+  group: memory
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: memory
+          path: memory
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q --only-binary :all: -r scripts/business-requirements.txt
+          "$RUNNER_TEMP/v/bin/python" scripts/build-business.py track memory/business.json
+      - name: Keep the counts
+        if: ${{ !cancelled() }}
+        working-directory: memory
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Businesses read on $(date -u +%F)"
+          git push

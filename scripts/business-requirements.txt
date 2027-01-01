@@ -1,0 +1,10 @@
+# For build-business.py. Every package is pinned, so a new version never runs by surprise.
+certifi==2026.11.20
+charset-normalizer==3.5.3
+filelock==4.7.0
+idna==3.22
+pyarrow==27.0.0
+requests==2.34.2
+requests-file==3.0.1
+tldextract==5.4.0
+urllib3==2.8.1

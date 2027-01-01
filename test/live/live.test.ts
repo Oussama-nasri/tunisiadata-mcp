@@ -90,3 +90,10 @@ test('farmer’s day: measured rain from the memory branch, and a forecast', asy
   expect(data.rain.stations.length).toBeGreaterThan(0);
   expect(data.weather.days.length).toBe(3);
 });
+
+test('which businesses have a website: the saved months', async () => {
+  const { data, error } = await (await live()).call('tunisia_business_online', { kind: 'fast food' });
+  expect(error).toBeUndefined();
+  expect(data.history.months.length).toBeGreaterThan(1);
+  expect(Date.now() - Date.parse(data.map_release)).toBeLessThan(80 * 86_400_000);
+});

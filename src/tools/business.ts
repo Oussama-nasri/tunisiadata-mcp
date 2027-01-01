@@ -1,17 +1,26 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod';
-import { provenance, ToolError } from '../core.ts';
-import data from '../data/business.json' with { type: 'json' };
+import { type Deps, expectShape, getText, provenance, ToolError } from '../core.ts';
+import inside from '../data/business.json' with { type: 'json' };
 import kindData from '../data/business-kinds.json' with { type: 'json' };
 import { distance, loose } from '../text.ts';
 import { governorates, point } from './places.ts';
 
 /** [listed, with an own website, with a free page at a site builder] */
-type Cell = [listed: number, own: number, builder: number];
+const cellShape = z.tuple([z.number(), z.number(), z.number()]);
+type Cell = z.infer<typeof cellShape>;
+const counted = z.object({ release: z.iso.date(), chain_branches_left_out: z.number(), kinds: z.record(z.string(), z.record(z.string(), cellShape)) });
+/** What a program on GitHub counts at each release of the map (scripts/build-business.py), in the branch "memory". */
+export const businessShape = z.object({
+  checked: z.string(),
+  latest: counted,
+  /** `same`: the businesses in this release and in the one of `since`: [how many, with a website then, with one now]. */
+  months: z.array(z.object({ release: z.iso.date(), kinds: z.record(z.string(), cellShape), same: z.object({ since: z.iso.date(), kinds: z.record(z.string(), cellShape) }).nullable() })),
+});
+export const businessAt = 'https://raw.githubusercontent.com/Oussama-nasri/tunisiadata-mcp/memory/business.json';
 export type KindId = keyof typeof kindData;
 export const kindIds = Object.keys(kindData) as KindId[];
 export const kindNames = (lang: 'en' | 'fr' | 'ar') => Object.fromEntries(kindIds.map((id) => [id, kindData[id][lang]])) as Record<KindId, string>;
-const counts = data.kinds as unknown as Record<KindId, Record<string, Cell>>;
 /** With fewer businesses than this, a share says little, so none is given. */
 export const fewest = 30;
 const places = 'https://docs.overturemaps.org/guides/places/';
@@ -41,6 +50,11 @@ export const output = z.object({
   kinds_ranked: z.number(),
   too_few: z.array(z.string()).describe('Kinds with too few businesses here to rank'),
   selling_online: z.array(z.object({ id: z.enum(online.map(({ id }) => id) as [string, ...string[]]), value: z.number(), period: z.string(), what: z.string(), reported: z.string(), link: z.string() })),
+  history: z.object({
+    about: z.string().describe('The kind, or "All kinds", in all Tunisia'),
+    months: z.array(z.object({ release: z.string(), ...share.shape })),
+    same_businesses: z.array(z.object({ since: z.string(), to: z.string(), businesses: z.number(), with_website_then: z.number(), with_website_now: z.number() })).describe('Only businesses listed in both months. This shows a real change; `months` also moves when the list grows'),
+  }).nullable(),
   map_release: z.string(),
   ...provenance,
 });
@@ -60,10 +74,17 @@ const pct = (part: number, all: number) => (all < fewest ? null : Math.round((pa
 const add = (cells: Cell[]) => cells.reduce<Cell>((sum, cell) => [sum[0] + cell[0], sum[1] + cell[1], sum[2] + cell[2]], [0, 0, 0]);
 const label = (id: KindId) => ({ id, name: kindData[id].en, name_fr: kindData[id].fr, name_ar: kindData[id].ar });
 
-export function business(asked: z.infer<typeof input>): Answer {
+export async function business(deps: Deps, asked: z.infer<typeof input>): Promise<Answer> {
+  const saved = await getText(deps, 'The saved counts', new URL(businessAt), 21_600, '').then((text) => {
+    let body: unknown;
+    try { body = JSON.parse(text); } catch { body = null; }
+    return expectShape('The saved counts', businessShape, body);
+  }).catch((error: unknown) => { if (!(error instanceof ToolError)) throw error; return null; });
+  const data = saved?.latest ?? counted.parse(inside);
+  const counts = (kind: KindId) => data.kinds[kind] ?? {};
   const id = asked.kind ? findKind(asked.kind) : null;
   const end = asked.governorate ? point(asked.governorate).end : null;
-  const cell = (kind: KindId) => (end ? counts[kind][end.governorate] ?? [0, 0, 0] : add(Object.values(counts[kind]))) as Cell;
+  const cell = (kind: KindId) => (end ? counts(kind)[end.governorate] ?? [0, 0, 0] : add(Object.values(counts(kind)))) as Cell;
   const cells = kindIds.map((kind) => ({ kind, cell: cell(kind) }));
   const shown = ([listed, own]: Cell) => ({ listed, own_website: own, own_website_pct: pct(own, listed) });
   const sorted = cells.filter((one) => one.cell[0] >= fewest).sort((a, b) => b.cell[1] / b.cell[0] - a.cell[1] / a.cell[0] || b.cell[0] - a.cell[0]);
@@ -79,17 +100,29 @@ export function business(asked: z.infer<typeof input>): Answer {
   else if (mine && mine[0] < 100) notes.push(`Only ${mine[0]} of this kind are listed here, so the share is rough.`);
   if (end && end.name !== end.governorate) notes.push(`The figures are for the whole governorate of ${end.governorate}, not for ${end.name} alone.`);
   if (asked.order === 'least') notes.push('A kind with few websites is not proof that its owners want one: many work well with Facebook, Instagram or the phone alone. Say so to somebody looking for customers.');
+  const pick = (kinds: Record<string, Cell>) => (id ? kinds[id] ?? [0, 0, 0] : add(Object.values(kinds))) as Cell;
+  const months = saved?.months.slice(-24) ?? [];
+  if (!saved) notes.push(`The month-by-month counts can’t be read now. These figures are the ones of ${data.release}, kept inside the server. Say nothing about a change over time.`);
+  else {
+    notes.push(`\`history\` is for all Tunisia${end ? ', not for this governorate' : ''}, since ${months[0]?.release}. The list grows every month and new pages rarely have a website, so the share can fall while nobody lost a site. To say whether businesses get more websites, use \`same_businesses\` and give the numbers. A handful more or less is not a trend, and the data does not say why.`);
+    if (months.length < 6) notes.push(`Only ${months.length} months are saved so far: too short to speak of a trend.`);
+  }
   return {
     area: end ? { name: end.governorate, name_ar: end.governorate_ar } : { name: 'Tunisia', name_ar: 'تونس' },
     all_kinds: shown(add(cells.map((one) => one.cell))),
     chosen: id && mine && {
       ...label(id), ...shown(mine), site_builder_pct: pct(mine[2], mine[0]), place_in_ranking: ranked.find((one) => one.id === id)?.place ?? null,
-      by_governorate: governorates.flatMap(({ fr, ar }) => { const [listed, own] = counts[id][fr] ?? [0, 0]; const value = pct(own, listed); return value === null ? [] : [{ governorate: fr, governorate_ar: ar, listed, own_website_pct: value }]; }).sort((a, b) => b.own_website_pct - a.own_website_pct || b.listed - a.listed),
+      by_governorate: governorates.flatMap(({ fr, ar }) => { const [listed, own] = counts(id)[fr] ?? [0, 0]; const value = pct(own, listed); return value === null ? [] : [{ governorate: fr, governorate_ar: ar, listed, own_website_pct: value }]; }).sort((a, b) => b.own_website_pct - a.own_website_pct || b.listed - a.listed),
     },
     ranking: (asked.order === 'most' ? ranked : ranked.toReversed()).slice(0, asked.limit),
     kinds_ranked: ranked.length,
     too_few: cells.filter((one) => one.cell[0] < fewest).map((one) => kindData[one.kind].en),
     selling_online: online.map((one) => ({ ...one })),
+    history: saved && {
+      about: id ? kindData[id].en : 'All kinds',
+      months: months.map(({ release, kinds }) => ({ release, ...shown(pick(kinds)) })),
+      same_businesses: months.flatMap(({ release, same }) => { if (!same) return []; const [businesses, then, now] = pick(same.kinds); return [{ since: same.since, to: release, businesses, with_website_then: then, with_website_now: now }]; }),
+    },
     map_release: data.release,
     source: { name: 'Overture Maps, places (Meta, Foursquare, Microsoft and others)', url: places, licence: 'CDLA-Permissive-2.0, Apache-2.0 and CC0-1.0; counted by this project' },
     freshness: 'calculated',
@@ -97,20 +130,20 @@ export function business(asked: z.infer<typeof input>): Answer {
   };
 }
 
-export function registerBusiness(server: McpServer) {
+export function registerBusiness(server: McpServer, deps: Deps) {
   server.registerTool(
     'tunisia_business_online',
     {
       title: 'Which businesses in Tunisia have a website',
       description:
-        'Compares about 60 kinds of business in Tunisia (fast food, jewellers, hotels, dentists, garages…) by the share that has a website of its own, for the country or one governorate, with the official figures on online shopping. ' +
+        'Compares about 60 kinds of business in Tunisia (fast food, jewellers, hotels, dentists, garages…) by the share that has a website of its own, for the country or one governorate, month by month since November 2026, with the official figures on online shopping. ' +
         'For questions like "chkoun 3andou site web akther, les bijouteries walla les fast-foods?", "أنو المحلات اللي ما عندهاش موقع؟" or "which shops could I sell websites to in Sfax?". It gives counts, never names of businesses.',
       inputSchema: input,
       outputSchema: output,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, openWorldHint: true },
     },
-    (asked) => {
-      const structuredContent = business(asked);
+    async (asked) => {
+      const structuredContent = await business(deps, asked);
       return { content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
     },
   );

@@ -41,7 +41,7 @@ import { registerTrip } from './tools/trip.ts';
 import { registerUniversity } from './tools/university.ts';
 import { registerWeather } from './tools/weather.ts';
 
-export const version = '0.45.0';
+export const version = '0.46.0';
 const liveDeps: Deps = { fetch: (url, init) => fetch(url, init), now: () => new Date() };
 
 /** One server object per request: it holds no state, so any machine can answer. */
@@ -84,7 +84,7 @@ export function makeServer(deps: Deps = liveDeps): McpServer {
   registerPlans(server, deps);
   registerComingHome(server, deps);
   registerFarm(server, deps);
-  registerBusiness(server);
+  registerBusiness(server, deps);
   registerCustoms(server, deps);
   registerRamadan(server, deps);
   registerTv(server, deps);

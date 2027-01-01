@@ -384,6 +384,14 @@ function business(answer, lang, t) {
   if (all.own_website_pct !== null) rows.push({ name: d.buEvery, value: all.own_website_pct });
   html += `<p class="line"><b>${esc(d.buKinds)} · ${esc(area)}</b></p>${bars(rows)}`;
   if (chosen && answer.area.name === 'Tunisia' && chosen.by_governorate.length > 1) html += `<p class="line"><b>${esc(d.buRegions)}</b></p>${bars(chosen.by_governorate.map((/** @type {any} */ one) => ({ name: lang === 'ar' ? one.governorate_ar : one.governorate, value: one.own_website_pct })))}`;
+  const past = answer.history;
+  if (past?.months.length > 1) {
+    const last = past.same_businesses.at(-1);
+    /** @param {string} date */
+    const when = (date) => day(lang, date, { day: 'numeric', month: 'short', year: 'numeric' });
+    html += `<p class="line"><b>${esc(d.buMonths)} · ${esc(d.buTunisia)}</b></p><div class="wide">${table([d.buMonth, d.buShare, d.buListed], past.months.slice(-12).map((/** @type {any} */ one) => `<tr><th scope="row">${esc(when(one.release))}</th><td>${one.own_website_pct === null ? '–' : ltr(`${esc(number(lang, (one.own_website * 100) / one.listed, 1))}%`)}</td><td>${esc(number(lang, one.listed, 0))}</td></tr>`).join(''), 'rides field')}</div>
+    ${last ? `<p class="line">${fill(d.buSame, { businesses: number(lang, last.businesses, 0), then: number(lang, last.with_website_then, 0), now: number(lang, last.with_website_now, 0), since: when(last.since), to: when(last.to) })}</p>` : ''}`;
+  }
   return `${html}<p class="line"><b>${esc(d.buSelling)}</b></p><ul class="papers">${answer.selling_online.map((/** @type {any} */ one) => `<li><b>${ltr(esc(number(lang, one.value, one.value % 1 ? 1 : 0)))}</b>${one.id === 'named_pct' ? '' : ' '}${esc(/** @type {any} */ (d.buFacts)[one.id])} ${/^https:\/\//.test(one.link) ? `<small><a href="${esc(one.link)}">${esc(day(lang, one.reported))}</a></small>` : ''}</li>`).join('')}</ul>`;
 }
 
