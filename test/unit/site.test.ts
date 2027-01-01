@@ -26,6 +26,7 @@ import { input as check } from '../../src/tools/check.ts';
 import { input as cheap } from '../../src/tools/cheap.ts';
 import { input as tv } from '../../src/tools/tv.ts';
 import { input as ramadan } from '../../src/tools/ramadan.ts';
+import { input as farm } from '../../src/tools/farm.ts';
 import { input as visit } from '../../src/tools/coming-home.ts';
 import { input as customs } from '../../src/tools/customs.ts';
 import { input as plans } from '../../src/tools/plans.ts';
@@ -51,7 +52,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(123);
+  expect(addresses).toHaveLength(126);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -80,7 +81,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain: complaint, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain: complaint, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -170,6 +171,12 @@ test('draws hostile, empty and overnight answers safely', () => {
     const bad = { ...trip, warnings: [evil], bring: [evil], money: { dinars: null }, days_in_a_year: { total: evil, most: 183 }, strikes: { list: [strike], not_read: [] }, during: { office_days: evil, summer_hours: false, holidays: [{ name: evil, from: '2027-02-10', to: '2027-02-11', estimated: true }], ramadan: { from: '2027-02-08', to: '2027-03-09', estimated: true } }, steps: [{ when: 'stay', title: evil, do: evil, by: '2027-02-10', source_url: 'javascript:alert(1)' }], help: { ...trip.help, name: evil, desks: [evil] } };
     expect(draw('visit', bad, lang, strings[lang])).not.toMatch(/<img|javascript:|undefined|null|NaN/);
     expect(draw('visit', { ...trip, warnings: [], strikes: { list: [], not_read: [] } }, lang, strings[lang])).toContain(strings[lang].demo.hmFine);
+  }
+  for (const lang of languages) {
+    const field = examples.farm.answer;
+    const bad = { ...field, prices: [{ ...field.prices[0], what: evil, what_fr: evil, what_ar: evil, link: 'javascript:alert(1)' }], dams: { ...field.dams, percent: evil, link: 'javascript:alert(1)' }, rain: { ...field.rain, season: { ...field.rain.season, station: evil, station_ar: evil }, stations: [{ ...field.rain.stations[0], name: evil, name_ar: evil }] }, weather: { ...field.weather, days: [{ ...field.weather.days[0], spray_hours: [{ from: evil, to: evil }] }] } };
+    expect(draw('farm', bad, lang, strings[lang])).not.toMatch(/<img|javascript:|undefined|null|NaN/);
+    expect(draw('farm', { ...field, rain: null, weather: null, water: null, cold: null, dams: null }, lang, strings[lang])).toContain(strings[lang].demo.fmNoRain);
   }
   const lie = { title: evil, verdict: 'false', date: '2026-12-22', by: evil, link: 'javascript:alert(1)' };
   const told = { found: true, checks: [lie, { ...lie, verdict: null }], headlines: [{ title: evil, paper: evil, date: '2026-12-22', link: 'javascript:alert(1)' }], signs: [{ sign: 'secret', why: '' }], not_read: [evil] };

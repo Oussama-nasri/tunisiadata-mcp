@@ -106,3 +106,5 @@ What we changed, all of it in the script:
 # Town coordinates
 
 The coordinates in `src/places.ts` come from [GeoNames](https://www.geonames.org/) (CC BY 4.0), through Open-Meteo.
+
+`rain.json` and `stations.json`: rain totals of 2015 to 2026 and the names of the gauges, taken as facts from the daily bulletins of the Ministry of Agriculture on [onagri.nat.tn](https://www.onagri.nat.tn/Pluviometrie-journaliere/fr/181). No reuse terms were found there. Most positions come from our own list of places, so they are those of the town, not of the gauge.

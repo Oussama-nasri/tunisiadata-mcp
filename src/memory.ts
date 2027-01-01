@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import { addDays, daysBetween, getText, ToolError, tunisNow, type Deps } from './core.ts';
 import { feeds, strikesIn, type Article, type Saved } from './tools/strike-news.ts';
+import { daily, links, type DaySheet, type Rain } from './rain.ts';
 import { kinds, noticesIn, papers, window, type Notice } from './tools/cuts-news.ts';
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -109,3 +110,44 @@ export function cutsIn(notices: Kept[]): Kept[] {
     }))
     .toReversed();
 }
+
+export const rainPage = 'https://www.onagri.nat.tn/Pluviometrie-journaliere/fr/181?limit=25';
+/** The small file the tool reads holds this many days. The archive holds them all. */
+const rainDays = 45;
+/** The ministry's rain sheets that are not saved yet. `textOf` gives the two texts of a PDF. */
+export async function rememberRain(deps: Deps, saved: Rain, archive: DaySheet[], textOf: (pdf: Uint8Array) => { layout: string; boxes: () => string }): Promise<{ saved: Rain; archive: DaySheet[]; added: number; problems: string[] }> {
+  const today = tunisNow(deps.now()).date;
+  const problems: string[] = [];
+  let found: { date: string; link: string }[];
+  try {
+    found = links(await getText(deps, 'ONAGRI', new URL(rainPage), 0, ''));
+    if (found.length < 3) throw new ToolError('its page has changed, or is empty');
+  } catch (error) {
+    if (!(error instanceof ToolError)) throw error;
+    return { saved, archive, added: 0, problems: [`ONAGRI (${rainPage}): ${error.message}`] };
+  }
+  const sheets = new Map(archive.map((one) => [one.date, one]));
+  const unread = new Map(saved.unread.map((one) => [one.date, one]));
+  let full = saved.bulletin;
+  let added = 0;
+  for (const { date, link } of found.filter((one) => !sheets.has(one.date) && one.date <= addDays(today, 1))) {
+    try {
+      const response = await deps.fetch(link, { signal: AbortSignal.timeout(20_000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const { layout, boxes } = textOf(new Uint8Array(await response.arrayBuffer()));
+      const { sheet, season } = daily(date, link, layout, boxes);
+      sheets.set(date, sheet);
+      unread.delete(date);
+      added++;
+      if (sheet.other) problems.push(`rain sheet of ${date}: ${sheet.other} rows with a station that we don't know (${link})`);
+      if (season && date > full.date) full = { date, link, season };
+    } catch (error) {
+      unread.set(date, { date, link });
+      problems.push(`rain sheet of ${date} (${link}): ${(error as Error).message}`);
+    }
+  }
+  const all = [...sheets.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const recent = <T extends { date: string }>(list: T[]) => list.filter(({ date }) => date > addDays(today, -rainDays) || date >= full.date);
+  return { saved: { read: today, bulletin: full, sheets: recent(all), unread: recent([...unread.values()]) }, archive: all, added, problems };
+}
+export const writeArchive = (sheets: DaySheet[]) => `[\n${sheets.map((one) => JSON.stringify(one)).join(',\n')}\n]\n`;

@@ -200,7 +200,7 @@ if (words) {
           const { source, official } = result.structuredContent;
           const link = src.querySelector('a');
           link.href = source.url;
-          link.textContent = official === false || tool === 'paperwork' || tool === 'complain' || tool === 'visit' || sent.who === 'university' ? source.name : sourceName;
+          link.textContent = official === false || tool === 'paperwork' || tool === 'complain' || tool === 'visit' || tool === 'farm' || sent.who === 'university' ? source.name : sourceName;
           showAnswer(true);
         }
       } catch {

@@ -1,4 +1,4 @@
-# Saves the water and power cuts and the strikes announced and the rumours checked each day in the branch "memory".
+# Saves the water and power cuts and the strikes announced and the rumours checked and the rain measured each day in the branch "memory".
 name: Memory
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   # A change to the reader is tried at once.
   push:
     branches: [main]
-    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts, src/tools/strike-news.ts, src/tools/checks.ts]
+    paths: [.github/workflows/memory.yml, scripts/remember.ts, src/memory.ts, src/tools/cuts-news.ts, src/tools/strike-news.ts, src/tools/checks.ts, src/rain.ts, src/data/stations.json]
 permissions:
   contents: write
 concurrency:
@@ -27,6 +27,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      # pdftotext reads the ministry's rain sheets.
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq --no-install-recommends poppler-utils
       # La Presse refuses requests from GitHub (HTTP 403). We respect that.
       - run: node scripts/remember.ts memory 'La Presse'
       - name: Keep what was read
@@ -36,5 +38,5 @@ jobs:
           git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "Papers read on $(date -u +%F)"
+          git commit -am "Read on $(date -u +%F)"
           git push

@@ -3145,6 +3145,349 @@
       ]
     }
   },
+  "farm": {
+    "recorded": "2027-01-01",
+    "input": {
+      "place": "Béja",
+      "crop": "wheat",
+      "days": 3
+    },
+    "answer": {
+      "place": "Béja",
+      "governorate": "Béja",
+      "crop": {
+        "id": "wheat",
+        "name": "Wheat",
+        "name_fr": "Blé",
+        "name_ar": "قمح"
+      },
+      "rain": {
+        "last_sheet": "2026-12-30",
+        "stations": [
+          {
+            "name": "Béja Nord",
+            "name_ar": "باجة الشمالية",
+            "governorate": "Béja",
+            "km": 0.3,
+            "latest": {
+              "date": "2026-12-30",
+              "mm": 1.8
+            },
+            "week": {
+              "from": "2026-12-24",
+              "to": "2026-12-30",
+              "mm": 16.4,
+              "days_unknown": 2
+            },
+            "month": {
+              "from": "2026-12-01",
+              "to": "2026-12-30",
+              "mm": 31,
+              "days_unknown": 10
+            }
+          },
+          {
+            "name": "Béja Sud",
+            "name_ar": "باجة الجنوبية",
+            "governorate": "Béja",
+            "km": 0.3,
+            "latest": {
+              "date": "2026-12-30",
+              "mm": 0
+            },
+            "week": {
+              "from": "2026-12-24",
+              "to": "2026-12-30",
+              "mm": 4.5,
+              "days_unknown": 4
+            },
+            "month": {
+              "from": "2026-12-01",
+              "to": "2026-12-30",
+              "mm": 13.5,
+              "days_unknown": 13
+            }
+          },
+          {
+            "name": "Amdoun",
+            "name_ar": "عمدون",
+            "governorate": "Béja",
+            "km": 9.9,
+            "latest": {
+              "date": "2026-12-30",
+              "mm": 2
+            },
+            "week": {
+              "from": "2026-12-24",
+              "to": "2026-12-30",
+              "mm": 19,
+              "days_unknown": 4
+            },
+            "month": {
+              "from": "2026-12-01",
+              "to": "2026-12-30",
+              "mm": 46,
+              "days_unknown": 13
+            }
+          },
+          {
+            "name": "Balta Bouawene",
+            "name_ar": "بلطة بوعوان",
+            "governorate": "Jendouba",
+            "km": 21.3,
+            "latest": {
+              "date": "2026-12-30",
+              "mm": 2
+            },
+            "week": {
+              "from": "2026-12-24",
+              "to": "2026-12-30",
+              "mm": 18,
+              "days_unknown": 4
+            },
+            "month": {
+              "from": "2026-12-01",
+              "to": "2026-12-30",
+              "mm": 43.1,
+              "days_unknown": 13
+            }
+          }
+        ],
+        "season": {
+          "station": "Béja Nord",
+          "station_ar": "باجة الشمالية",
+          "km": 0.3,
+          "mm": 113,
+          "up_to": "2026-12-30",
+          "days_unknown": 2,
+          "same_day_before": [
+            {
+              "season": "2015-16",
+              "mm": 218
+            },
+            {
+              "season": "2016-17",
+              "mm": 175
+            },
+            {
+              "season": "2017-18",
+              "mm": 158
+            },
+            {
+              "season": "2018-19",
+              "mm": 310
+            },
+            {
+              "season": "2019-20",
+              "mm": 259
+            },
+            {
+              "season": "2020-21",
+              "mm": 228
+            },
+            {
+              "season": "2021-22",
+              "mm": 329
+            },
+            {
+              "season": "2022-23",
+              "mm": 205
+            },
+            {
+              "season": "2023-24",
+              "mm": 210
+            },
+            {
+              "season": "2024-25",
+              "mm": 246
+            },
+            {
+              "season": "2025-26",
+              "mm": 183
+            }
+          ],
+          "median_before": 218,
+          "wetter_than": 0,
+          "normal_year_mm": 584
+        }
+      },
+      "weather": {
+        "days": [
+          {
+            "date": "2027-01-01",
+            "min_c": 6.2,
+            "max_c": 13.4,
+            "rain_mm": 2.3,
+            "wind_max_kmh": 14.3,
+            "gusts_kmh": 29.5,
+            "evaporation_mm": 0.8,
+            "risks": [],
+            "spray_hours": [
+              {
+                "from": "12:00",
+                "to": "18:00"
+              }
+            ]
+          },
+          {
+            "date": "2027-01-02",
+            "min_c": 4.7,
+            "max_c": 16,
+            "rain_mm": 0.2,
+            "wind_max_kmh": 13.1,
+            "gusts_kmh": 27.4,
+            "evaporation_mm": 1.6,
+            "risks": [],
+            "spray_hours": [
+              {
+                "from": "09:00",
+                "to": "17:00"
+              }
+            ]
+          },
+          {
+            "date": "2027-01-03",
+            "min_c": 7.7,
+            "max_c": 12.1,
+            "rain_mm": 7.9,
+            "wind_max_kmh": 21.4,
+            "gusts_kmh": 45,
+            "evaporation_mm": 0.9,
+            "risks": [],
+            "spray_hours": [
+              {
+                "from": "16:00",
+                "to": "18:00"
+              }
+            ]
+          }
+        ],
+        "spray_limits": "Between 06:00 and 18:00; wind 3 to 19 km/h; 5 to 25 °C; humidity 40% or more; no rain in that hour and the 3 after it"
+      },
+      "water": {
+        "days_counted": 3,
+        "evaporation_mm": 3.2,
+        "rain_expected_mm": 10.4,
+        "needs": [
+          {
+            "stage": "start",
+            "coefficient": 0.7,
+            "uses_mm": 2.2,
+            "after_rain_mm": 0,
+            "m3_per_hectare": 0
+          },
+          {
+            "stage": "full",
+            "coefficient": 1.15,
+            "uses_mm": 3.7,
+            "after_rain_mm": 0,
+            "m3_per_hectare": 0
+          },
+          {
+            "stage": "end",
+            "coefficient": 0.3,
+            "uses_mm": 1,
+            "after_rain_mm": 0,
+            "m3_per_hectare": 0
+          }
+        ]
+      },
+      "cold": {
+        "lowest_c": 4.7,
+        "date": "2027-01-02",
+        "limits": [
+          {
+            "part": "germination",
+            "damage_from_c": -9,
+            "worse_at_c": -10,
+            "status": "safe"
+          },
+          {
+            "part": "flowers",
+            "damage_from_c": -1,
+            "worse_at_c": -2,
+            "status": "safe"
+          },
+          {
+            "part": "fruit",
+            "damage_from_c": -2,
+            "worse_at_c": -4,
+            "status": "safe"
+          }
+        ]
+      },
+      "prices": [
+        {
+          "what": "Durum wheat of the 2026 harvest, bought from the farmer",
+          "what_fr": "Blé dur de la récolte 2026, acheté à l’agriculteur",
+          "what_ar": "قمح صلب من صابة 2026، عند الشراء من الفلاح",
+          "dinars": 140,
+          "unit": "quintal",
+          "date": "2026-06-11",
+          "link": "https://businessnews.com.tn/2026/06/11/recolte-cerealiere-2026-le-gouvernement-fixe-les-prix-de-reception-et-les-primes-de-livraison-rapide/1405619/",
+          "kind": "state",
+          "without_premium": 100,
+          "premium_until": "2026-08-31"
+        },
+        {
+          "what": "Certified durum wheat seed, season 2026-27",
+          "what_fr": "Semence certifiée de blé dur, saison 2026-27",
+          "what_ar": "بذور ممتازة من القمح الصلب، موسم 2026-27",
+          "dinars": 170,
+          "unit": "quintal",
+          "date": "2026-08-17",
+          "link": "https://businessnews.com.tn/2026/08/17/cereales-le-ministere-de-lagriculture-fixe-les-prix-des-semences-pour-la-saison-2026-2027/1414508/",
+          "kind": "state"
+        },
+        {
+          "what": "Soft wheat of the 2026 harvest, bought from the farmer",
+          "what_fr": "Blé tendre de la récolte 2026, acheté à l’agriculteur",
+          "what_ar": "قمح لين من صابة 2026، عند الشراء من الفلاح",
+          "dinars": 110,
+          "unit": "quintal",
+          "date": "2026-06-11",
+          "link": "https://businessnews.com.tn/2026/06/11/recolte-cerealiere-2026-le-gouvernement-fixe-les-prix-de-reception-et-les-primes-de-livraison-rapide/1405619/",
+          "kind": "state",
+          "without_premium": 80,
+          "premium_until": "2026-08-31"
+        },
+        {
+          "what": "Certified soft wheat seed, season 2026-27",
+          "what_fr": "Semence certifiée de blé tendre, saison 2026-27",
+          "what_ar": "بذور ممتازة من القمح اللين، موسم 2026-27",
+          "dinars": 140,
+          "unit": "quintal",
+          "date": "2026-08-17",
+          "link": "https://businessnews.com.tn/2026/08/17/cereales-le-ministere-de-lagriculture-fixe-les-prix-des-semences-pour-la-saison-2026-2027/1414508/",
+          "kind": "state"
+        }
+      ],
+      "dams": {
+        "date": "2026-12-23",
+        "percent": 42.3,
+        "north": 50,
+        "cap_bon": 57,
+        "centre": 9.3,
+        "link": "https://businessnews.com.tn/2026/12/23/stress-hydrique-les-barrages-affichent-423-de-remplissage-mais-des-disparites-inquietantes/1435052/"
+      },
+      "source": {
+        "name": "ONAGRI (rain), Open-Meteo (forecast), FAO (water, frost)",
+        "url": "https://www.onagri.nat.tn/Pluviometrie-journaliere/fr/181",
+        "licence": "ONAGRI: no reuse terms found; reused as facts with their source and date. Forecast: https://open-meteo.com/, CC BY 4.0; free for non-commercial use. FAO: figures quoted with their source"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "Rain: measured by the ministry’s gauges, on sheets up to the morning of 2026-12-30. The ministry does not publish one every day. Rain is local: a gauge a few kilometres away can differ a lot from the field.",
+        "Season: some days after the last full bulletin (2026-12-25) have no sheet. Say \"at least 113 mm\".",
+        "Spraying: the 19 km/h is the French limit (https://aida.ineris.fr/reglementation/arrete-040517-relatif-a-mise-marche-a-lutilisation-produits-phytopharmaceutiques), the other limits are our own, and no Tunisian rule was found. The label of the product comes first, for the weather, the protection, the distance to houses and water, and the days before harvest. Never name a product or a dose from this answer.",
+        "A forecast is for an area of several kilometres. On clear, calm nights a hollow can be 2 to 3 °C colder. For warnings, see the national weather service (INM, meteo.tn).",
+        "Water: FAO’s figures (https://www.fao.org/4/x0490e/x0490e0b.htm) for a healthy, well-watered crop, times the evaporation of the forecast. It is what the crop uses, not what to irrigate: soil still wet from rain may be enough, and rain-fed crops live on less. Advise to look at the soil first.",
+        "Cold: the temperatures that harm this crop are FAO’s (https://www.fao.org/4/y7223e/y7223e0a.htm). They change with the variety and how long the cold lasts.",
+        "State prices: as the press reported them on the date given; a newer decision may exist. Wheat, barley: the full price held only until `premium_until`. Prices of the 2027 harvest are not known.",
+        "Not covered: the price of fertiliser, pests and diseases, and the soil. For advice on the spot: the farm advice office (CTV or CRDA) of the delegation."
+      ]
+    }
+  },
   "plans": {
     "recorded": "2026-12-29",
     "input": {

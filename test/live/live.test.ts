@@ -83,3 +83,10 @@ test('a visit home: the rate of the day', async () => {
   expect(data.money.dinars).toBeGreaterThan(2000);
   expect(data.strikes_looked_up).toBe(true);
 });
+
+test('farmer’s day: measured rain from the memory branch, and a forecast', async () => {
+  const { data, error } = await (await live()).call('tunisia_farmers_day', { place: 'Béja', crop: 'wheat' });
+  expect(error).toBeUndefined();
+  expect(data.rain.stations.length).toBeGreaterThan(0);
+  expect(data.weather.days.length).toBe(3);
+});

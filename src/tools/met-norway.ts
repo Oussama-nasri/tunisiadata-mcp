@@ -10,7 +10,7 @@ const agent = 'tunisiadata-mcp github.com/Oussama-nasri/tunisiadata-mcp';
 const period = z.object({ summary: z.object({ symbol_code: z.string() }), details: z.object({ precipitation_amount: z.number().optional(), air_temperature_max: z.number().optional(), air_temperature_min: z.number().optional() }) });
 const step = z.object({
   time: z.string(),
-  data: z.object({ instant: z.object({ details: z.object({ air_temperature: z.number(), wind_speed: z.number() }) }), next_1_hours: period.optional(), next_6_hours: period.optional() }),
+  data: z.object({ instant: z.object({ details: z.object({ air_temperature: z.number(), wind_speed: z.number(), relative_humidity: z.number().optional() }) }), next_1_hours: period.optional(), next_6_hours: period.optional() }),
 });
 const shape = z.object({ properties: z.object({ timeseries: z.array(step).min(1) }) });
 
@@ -24,18 +24,23 @@ const rank = (symbol: string) => skies.findIndex(([pattern]) => pattern.test(sym
 const words = (symbol: string) => skies[rank(symbol)]?.[1] ?? `unknown (${symbol})`;
 const round = (value: number) => Math.round(value * 10) / 10;
 
-/** The forecast of MET Norway, in days of Tunisia. Their steps are of one hour, and after two or three days of six. */
-export async function metForecast(deps: Deps, spot: { lat: number; lon: number }, days: number) {
+/** Their forecast as it comes: steps of one hour, and after two or three days of six. */
+export async function metSteps(deps: Deps, spot: { lat: number; lon: number }) {
   const url = new URL('https://api.met.no/weatherapi/locationforecast/2.0/complete');
   // They ask for four decimals at most; two are about a kilometre, and let neighbours share an answer.
   url.search = new URLSearchParams({ lat: spot.lat.toFixed(2), lon: spot.lon.toFixed(2) }).toString();
   const { status, body } = await getJson(deps, provider, url, 1800, { 'User-Agent': agent });
   if (status !== 200) throw new ToolError(`${provider} refused the request (HTTP ${status}). Say so; do not guess the weather.`);
-  const now = deps.now();
-  const steps = expectShape(provider, shape, body).properties.timeseries.map(({ time, data }) => {
+  return expectShape(provider, shape, body).properties.timeseries.map(({ time, data }) => {
     const next = data.next_1_hours ?? data.next_6_hours;
-    return { at: new Date(time), next, here: data.instant.details };
+    return { at: new Date(time), next, hourly: !!data.next_1_hours, here: data.instant.details };
   });
+}
+
+/** The forecast of MET Norway, in days of Tunisia. */
+export async function metForecast(deps: Deps, spot: { lat: number; lon: number }, days: number) {
+  const now = deps.now();
+  const steps = await metSteps(deps, spot);
   const started = steps.filter(({ at }) => at <= now);
   const current = started.at(-1) ?? steps[0]!;
   if (Math.abs(current.at.getTime() - now.getTime()) > 3 * 3_600_000) throw new ToolError(`${provider} sent an old forecast. Say so; do not guess the weather.`);

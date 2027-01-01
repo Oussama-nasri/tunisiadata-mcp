@@ -320,6 +320,47 @@ function visit(answer, lang, t) {
   <p class="line">${esc(d.lastRead)} ${when(answer.checked_on)}</p>`;
 }
 
+/** A field: measured rain, hours to spray, cold, water and prices. @param {any} answer @param {string} lang @param {Strings} t */
+function farm(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const { rain, weather, water, cold, dams } = answer;
+  const local = lang === 'en' ? '' : `_${lang}`;
+  /** @param {number} value */
+  const mm = (value) => ltr(`${esc(number(lang, value, value % 1 ? 1 : 0))} mm`);
+  /** @param {string} text @param {Record<string, unknown>} values */
+  const fill = (text, values) => esc(text.replace(/\{(\w+)\}/g, (_, name) => String(values[name])));
+  /** @param {any} spell */
+  const sum = (spell) => `${mm(spell.mm)}${spell.days_unknown ? '&nbsp;+' : ''}`;
+  let html = '';
+  const season = rain?.season;
+  if (season) {
+    const past = season.same_day_before;
+    const most = Math.max(1, season.mm, ...past.map((/** @type {any} */ one) => one.mm));
+    /** @param {string} name @param {number} value @param {boolean} [now] */
+    const bar = (name, value, now) => `<tr${now ? ' class="now"' : ''}><th scope="row">${now ? esc(name) : ltr(esc(name))}</th><td><svg aria-hidden="true" height="10"><rect height="10" width="${Number(((value * 100) / most).toFixed(1))}%"/></svg></td><td>${mm(value)}</td></tr>`;
+    html += `<p class="line"><b>${esc(d.fmSeason)}</b> · ${fill(d.fmAt, { station: lang === 'ar' ? season.station_ar : season.station, km: number(lang, season.km, 0) })}</p>
+    <p class="figure">${season.days_unknown ? `<small>${esc(d.fmLeast)}</small> ` : ''}${mm(season.mm)}</p>
+    <div class="wide">${facts([...(season.median_before === null ? [] : [/** @type {[string, string]} */ ([d.fmMiddle.replace('{count}', past.length), mm(season.median_before)])]), [d.fmYear, mm(season.normal_year_mm)]])}</div>
+    ${past.length >= 5 ? `<p class="line">${fill(season.wetter_than ? d.fmRank : d.fmDriest, { less: season.wetter_than, count: past.length })}</p><p class="line"><b>${esc(d.fmSeasons)}</b></p><table class="seasons"><tbody>${past.map((/** @type {any} */ one) => bar(one.season, one.mm)).join('')}${bar(d.fmNow, season.mm, true)}</tbody></table>` : ''}`;
+  }
+  if (rain?.stations.length) html += `<div class="wide">${table([d.fmGauge, d.fmLast, d.fmWeek, d.fmMonth], rain.stations.map((/** @type {any} */ one) => `<tr><th scope="row">${esc(lang === 'ar' ? one.name_ar : one.name)} <small>${ltr(`${esc(number(lang, one.km, 0))} km`)}</small></th><td>${one.latest ? `${mm(one.latest.mm)} <small>${esc(day(lang, one.latest.date, { day: 'numeric', month: 'short' }))}</small>` : '–'}</td><td>${sum(one.week)}</td><td>${sum(one.month)}</td></tr>`).join(''), 'rides field')}</div><p class="line"><small>${esc(d.fmMissing)}</small></p>`;
+  if (!rain) html += `<p class="line">${esc(d.fmNoRain)}</p>`;
+  if (weather) {
+    html += `<p class="line"><b>${esc(d.fmNext)}</b></p><div class="wide">${table([d.fmDay, d.fmTemp, d.fmRain, d.fmWind, d.fmSpray], weather.days.map((/** @type {any} */ one) => `<tr><th scope="row">${esc(day(lang, one.date, { weekday: 'short', day: 'numeric' }))}${one.risks.length ? `<br><small><b>${one.risks.map((/** @type {string} */ risk) => esc(words.fmRisks[risk])).join(', ')}</b></small>` : ''}</th><td>${ltr(`${esc(number(lang, one.min_c, 0))}–${esc(number(lang, one.max_c, 0))} °C`)}</td><td>${mm(one.rain_mm)}</td><td>${ltr(`${esc(number(lang, one.wind_max_kmh, 0))} km/h`)}</td><td>${one.spray_hours === null ? esc(d.fmUnknown) : one.spray_hours.map((/** @type {any} */ hours) => ltr(`${esc(hours.from)}–${esc(hours.to)}`)).join('<br>') || esc(d.fmNoHours)}</td></tr>`).join(''), 'rides field')}</div><p class="line"><small>${esc(d.fmSpray)}: ${esc(d.fmLimits)}</small></p>`;
+  } else html += `<p class="line">${esc(d.fmNoSky)}</p>`;
+  if (water) html += `<p class="line"><b>${fill(d.fmWater, { days: water.days_counted })}</b></p><div class="wide">${facts(water.needs.map((/** @type {any} */ need) => [words.fmStages[need.stage], `${mm(need.uses_mm)} <small>· ${esc(d.fmAfter)}: ${mm(need.after_rain_mm)}, ${ltr(esc(number(lang, need.m3_per_hectare, 0)))} ${esc(d.fmHectare)}</small>`]))}</div>`;
+  if (cold) html += `<p class="line"><b>${fill(d.fmCold, { lowest: number(lang, cold.lowest_c, 1) })}</b></p><div class="wide">${facts(cold.limits.map((/** @type {any} */ one) => [words.fmParts[one.part], `${esc(words.fmStatus[one.status])} <small>· ${esc(d.fmFrom)} ${ltr(`${esc(number(lang, one.damage_from_c, 1))} °C`)}</small>`]))}</div>`;
+  if (answer.prices.length) html += `<p class="line"><b>${esc(d.fmPrices)}</b></p><ul class="papers">${answer.prices.map((/** @type {any} */ one) => {
+    const over = one.premium_until && one.premium_until < (weather?.days[0].date ?? rain?.last_sheet ?? '');
+    const when = one.kind === 'state' ? day(lang, one.date) : day(lang, `${one.date}-01`, { month: 'long', year: 'numeric' });
+    return `<li><b>${ltr(`${esc(number(lang, one.dinars, one.dinars % 1 ? 3 : 0))} TND`)}</b> ${esc(words.fmPer[one.unit])} · ${esc(one[`what${local}`])}${over ? `<br>${fill(d.fmWithout, { dinars: `${number(lang, one.without_premium, 0)} TND`, date: day(lang, one.premium_until) })}` : ''}<br><small>${esc(one.kind === 'state' ? d.fmState : d.fmWholesale)}, ${/^https:\/\//.test(one.link) ? `<a href="${esc(one.link)}">${esc(when)}</a>` : esc(when)}</small></li>`;
+  }).join('')}</ul>`;
+  if (dams) html += `<p class="line"><b>${fill(d.fmDams, { date: day(lang, dams.date) })}</b>: ${/^https:\/\//.test(dams.link) ? `<a href="${esc(dams.link)}">${fill(d.fmDam, dams)}</a>` : fill(d.fmDam, dams)}</p>`;
+  return html;
+}
+
 /** What fact-checkers already said on a near subject. @param {any} answer @param {string} lang @param {Strings} t */
 function rumour(answer, lang, t) {
   /** @param {any} item */
@@ -966,6 +1007,8 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'farm' && !input.crop) return esc(t.demo.asks.farmField).replace('{place}', `<b>${esc(input.place)}</b>`);
+  if (tool === 'farm') input = { ...input, crop: /** @type {any} */ (t.demo.fmCrops)[input.crop] ?? input.crop };
   if (tool === 'visit') input = { arrival: input.arrival && day(lang, input.arrival), departure: input.departure && day(lang, input.departure) };
   if (tool === 'rumour' && input.rumour?.length > 90) input = { rumour: `${input.rumour.slice(0, 90)}…` };
   if (tool === 'complain') input = { problem: t.demo.coNames[/** @type {keyof Strings['demo']['coNames']} */ (input.problem)] };
@@ -973,7 +1016,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
