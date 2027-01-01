@@ -102,3 +102,18 @@ test('keeps a point in the main town when the middle of a wide delegation is far
   const { data } = await ask('2026-12-28T04:00:00Z', south, 'Tataouine');
   expect(data.pharmacies.map((one: any) => [one.name, one.position])).toEqual([['N0', 'map'], ['N1', 'area']]);
 });
+
+test('on a holiday, reads hours that are for one date, and trusts no list of another day', async () => {
+  const duty = (date: string) => {
+    const one = shop('Garde', 34.74, 10.76);
+    const { openingHoursSpecification: _, ...item } = one.item;
+    const specialOpeningHoursSpecification = { '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date, opens: '08:30', closes: '19:30' };
+    return sheet('Pharmacies de garde à Sfax le 01/01/2027', [{ ...one, item: { ...item, specialOpeningHoursSpecification } }], '1er janvier 2027 à 10:00');
+  };
+  expect((await ask('2027-01-01T09:17:00Z', duty('2027-01-01'))).data).toMatchObject({ service: 'duty', site_checked: '2027-01-01 10:00', pharmacies: [{ name: 'Garde', open_until: '19:30' }] });
+  for (const other of ['2026-12-27', '2027-01-03']) {
+    const { data, error } = await ask('2027-01-01T09:17:00Z', duty(other));
+    expect(data).toBeUndefined();
+    expect(error).toContain('no pharmacy open now');
+  }
+});

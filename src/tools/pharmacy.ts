@@ -42,6 +42,8 @@ const output = z.object({
 
 const text = z.string().trim().max(200);
 const hours = z.object({ dayOfWeek: z.union([z.string(), z.array(z.string())]).optional(), opens: z.string(), closes: z.string() });
+/** Hours of one day only: how the site writes a duty. */
+const special = hours.extend({ validFrom: z.iso.date(), validThrough: z.iso.date() });
 const listed = z.object({
   name: text.min(1),
   url: z.string(),
@@ -50,6 +52,7 @@ const listed = z.object({
   address: z.object({ addressLocality: text.optional(), streetAddress: text.optional() }),
   geo: z.object({ latitude: z.number().min(30).max(38), longitude: z.number().min(7).max(12) }).optional(),
   openingHoursSpecification: z.union([hours, z.array(hours)]).optional(),
+  specialOpeningHoursSpecification: z.union([special, z.array(special)]).optional(),
 });
 const list = z.object({ '@type': z.literal('ItemList'), name: z.string(), itemListElement: z.array(z.object({ item: listed })) });
 
@@ -139,8 +142,10 @@ function locate(item: z.infer<typeof listed>, governorate: string): { at: Point 
 
 /** The end of the opening time that `minutes` falls in, or undefined when it falls in none. */
 function closing(item: z.infer<typeof listed>, date: string, minutes: number): string | null | undefined {
-  const all = [item.openingHoursSpecification ?? []].flat();
-  if (!all.length) return null;
+  const days = [item.specialOpeningHoursSpecification ?? []].flat();
+  // A duty is for its own day. A list left from another day must not open a pharmacy today.
+  const all = days.length ? days.filter(({ validFrom, validThrough }) => validFrom <= date && date <= validThrough) : [item.openingHoursSpecification ?? []].flat();
+  if (!all.length) return days.length ? undefined : null;
   const today = new Date(`${date}T00:00:00Z`).getUTCDay();
   return all.find(({ dayOfWeek, opens, closes }) => {
     const on = (day: number) => !dayOfWeek || [dayOfWeek].flat().some((name) => name.endsWith(weekdays[day]!));
