@@ -3488,6 +3488,138 @@
       ]
     }
   },
+  "opening": {
+    "recorded": "2027-01-02",
+    "input": {
+      "kind": "gyms",
+      "place": "Sousse Medina"
+    },
+    "answer": {
+      "kind": {
+        "id": "gyms",
+        "name": "Gyms",
+        "name_fr": "Salles de sport",
+        "name_ar": "قاعات رياضة",
+        "listed_in_tunisia": 1066,
+        "permit": {
+          "id": "other",
+          "text": "We did not find this kind on the official list of activities that need a permit (decree 2018-417, changed in 2022). That is not \"no rules\": a book of rules (cahier des charges), a diploma or the rules of a profession can still apply.",
+          "link": "https://inkyfada.com/wp-content/uploads/2021/07/1-liste-des-secteurs-soumis-a-autorisation-FR.pdf"
+        }
+      },
+      "place": {
+        "name": "Sousse Medina",
+        "name_ar": "سوسة المدينة",
+        "governorate": "Sousse",
+        "governorate_ar": "سوسة",
+        "whole_governorate": false,
+        "people": 32220,
+        "businesses_listed": 978
+      },
+      "here": {
+        "listed": 12,
+        "usual": 33,
+        "level": "fewer"
+      },
+      "governorate": {
+        "name": "Sousse",
+        "name_ar": "سوسة",
+        "governorate": "Sousse",
+        "governorate_ar": "سوسة",
+        "whole_governorate": true,
+        "people": 762281,
+        "businesses_listed": 3328,
+        "listed": 94,
+        "usual": 112,
+        "level": "usual"
+      },
+      "nearby": [
+        {
+          "name": "Hammam Sousse",
+          "name_ar": "حمام سوسة",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "whole_governorate": false,
+          "people": 48899,
+          "businesses_listed": 583,
+          "listed": 19,
+          "usual": 20,
+          "level": "usual",
+          "km": 2.8
+        },
+        {
+          "name": "Sousse Jaouhara",
+          "name_ar": "سوسة جوهرة",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "whole_governorate": false,
+          "people": 97535,
+          "businesses_listed": 886,
+          "listed": 28,
+          "usual": 30,
+          "level": "usual",
+          "km": 2.8
+        },
+        {
+          "name": "Akouda",
+          "name_ar": "أكودة",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "whole_governorate": false,
+          "people": 39174,
+          "businesses_listed": 283,
+          "listed": 10,
+          "usual": 10,
+          "level": "usual",
+          "km": 4.2
+        },
+        {
+          "name": "Sousse Erriadh",
+          "name_ar": "سوسة الرياض",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "whole_governorate": false,
+          "people": 71464,
+          "businesses_listed": 69,
+          "listed": 4,
+          "usual": 2,
+          "level": "too_few_to_say",
+          "km": 5.7
+        },
+        {
+          "name": "Kalaa Sghira",
+          "name_ar": "القلعة الصغرى",
+          "governorate": "Sousse",
+          "governorate_ar": "سوسة",
+          "whole_governorate": false,
+          "people": 45743,
+          "businesses_listed": 27,
+          "listed": 4,
+          "usual": 1,
+          "level": "too_few_to_say",
+          "km": 5.8
+        }
+      ],
+      "governorates": null,
+      "towns": null,
+      "kinds": null,
+      "map_release": "2026-12-16",
+      "source": {
+        "name": "Overture Maps, places (Meta, Foursquare, Microsoft and others), and the decree 2018-417",
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "licence": "CDLA-Permissive-2.0, Apache-2.0 and CC0-1.0; counted by this project"
+      },
+      "freshness": "calculated",
+      "notes": [
+        "This is a hint, not advice to open. \"fewer\" can mean room for one more, or that there are not enough customers, that rents are high, or that the shops there have no page. The data can’t tell which. Never say \"open here\" or promise that it will work.",
+        "What is counted: businesses on a worldwide map list, nearly all from Facebook pages. Many real shops are missing: of about 2,375 pharmacies in Tunisia it has 216. Never say \"there are N gyms in Sousse\", say \"N are listed\".",
+        "Shops in big coastal towns have pages far more often than inland: 69 businesses are listed per 10,000 people in Tunis, and 3 in Kasserine. So never divide listed by people to compare towns. The field usual corrects this: it is the number this place would have if its listed businesses were split between kinds as in all Tunisia.",
+        "Pages that give only the name of the town are placed in its centre, so the centre looks fuller and the outskirts emptier. Owners choose the kind themselves, and a closed shop can stay listed.",
+        "`permit` comes from the decree of May 2018 and its changes of April 2022. The minister said in December 2025 that more permits would be ended; we found no newer list. Before paying for anything, ask the municipality and the ministry in charge.",
+        "What decides is on the street: count the shops by foot, at the hours customers come, ask the rent, and ask two owners what they sell in a day."
+      ]
+    }
+  },
   "business": {
     "recorded": "2027-01-01",
     "input": {

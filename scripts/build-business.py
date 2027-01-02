@@ -11,7 +11,7 @@ It reads the places of Overture Maps (https://docs.overturemaps.org/guides/place
 only the parts that touch Tunisia. Only counts leave this script: no name of a business, no phone, no address.
 
 Counted: places in Tunisia, with a confidence of 0.5 or more, one for each Facebook page.
-Left out: branches of a chain, a network or an ordering service, that is, 5 places or more that give the same website.
+Left out of the website counts (but not of `towns`, where a branch is a competitor too): branches of a chain, a network or an ordering service, that is, 5 places or more that give the same website.
 Own website: an address that is not a page on a social network, a map, a directory or a booking site.
 Site builder: a free address below the name of the builder, such as shop.wixsite.com.
 
@@ -82,11 +82,12 @@ def site(url):
 
 KINDS = json.loads((DATA / 'business-kinds.json').read_text())
 KIND_OF = {name: kind for kind, one in KINDS.items() for name in one['from']}
-SPOTS = [(math.radians(p[2]), math.radians(p[3]), g['fr']) for g in json.loads((DATA / 'places.json').read_text()) for c in g['cities'] for p in c['imadas']]
+SPOTS = [(math.radians(p[2]), math.radians(p[3]), g['fr'], c['fr']) for g in json.loads((DATA / 'places.json').read_text()) for c in g['cities'] for p in c['imadas']]
 
 
 def businesses(copy):
-    """{id: (kind, governorate, 3 own website | 2 site builder | 1 page | 0 nothing)}, and how many branches were left out."""
+    """{id: (kind, governorate, 3 own website | 2 site builder | 1 page | 0 nothing)}, how many branches were left out,
+    and how many of each kind are in each town, branches included."""
     best = {}
     for row in pq.read_table(copy).to_pylist():
         if not row['addresses'] or row['addresses'][0]['country'] != 'TN' or (row['confidence'] or 0) < SURE: continue
@@ -95,23 +96,25 @@ def businesses(copy):
         page = (row['socials'] or [row['id']])[0]
         if page not in best or rank > best[page][0]: best[page] = (rank, host, row)
     branches = Counter(host for rank, host, _ in best.values() if rank == 3)
-    kept, left = {}, 0
+    kept, left, towns = {}, 0, defaultdict(lambda: defaultdict(Counter))
     for rank, host, row in best.values():
         kind = KIND_OF.get((row['taxonomy'] or {}).get('primary'))
         if not kind: continue
-        if rank == 3 and branches[host] >= CHAIN: left += 1; continue
         lat, lon = math.radians(row['bbox']['ymin']), math.radians(row['bbox']['xmin'])
-        where = min(SPOTS, key=lambda s: (s[0] - lat) ** 2 + ((s[1] - lon) * math.cos(lat)) ** 2)[2]
-        kept[row['id']] = (kind, where, rank)
-    return kept, left
+        where, town = min(SPOTS, key=lambda s: (s[0] - lat) ** 2 + ((s[1] - lon) * math.cos(lat)) ** 2)[2:]
+        towns[where][town][kind] += 1
+        if rank == 3 and branches[host] >= CHAIN: left += 1
+        else: kept[row['id']] = (kind, where, rank)
+    return kept, left, towns
 
 
-def count(release, kept, left):
+def count(release, kept, left, towns):
     cells = {kind: defaultdict(lambda: [0, 0, 0]) for kind in KINDS}
     for kind, where, rank in kept.values():
         cell = cells[kind][where]
         cell[0] += 1; cell[1] += rank == 3; cell[2] += rank == 2
-    return {'release': release[:10], 'chain_branches_left_out': left, 'kinds': {kind: dict(sorted(one.items())) for kind, one in cells.items()}}
+    return {'release': release[:10], 'chain_branches_left_out': left, 'kinds': {kind: dict(sorted(one.items())) for kind, one in cells.items()},
+            'towns': {where: {town: dict(sorted(kinds.items())) for town, kinds in sorted(one.items())} for where, one in sorted(towns.items())}}
 
 
 def month(counted, since, before, now):
@@ -150,12 +153,12 @@ def track(target):
         for release in new:
             last = saved['months'][-1]['release'] if saved['months'] else None
             since = next((one for one in reversed(there) if one[:10] == last), None)
-            kept, left = get(release)
+            kept, left, towns = get(release)
             if last:
                 was = sum(one[0] for one in saved['months'][-1]['kinds'].values())
                 # A jump like this means that Overture changed its categories or its sources, not that Tunisia changed.
                 if not 0.75 <= len(kept) / was <= 1.35: raise SystemExit(f'::error::{release} lists {len(kept)} businesses, {last} had {was}. Look at it by hand; nothing was saved.')
-            counted = count(release, kept, left)
+            counted = count(release, kept, left, towns)
             saved['months'].append(month(counted, since, get(since)[0] if since else None, kept))
             saved['latest'] = counted
             print(f'{release}: {len(kept)} businesses, compared with {since}')

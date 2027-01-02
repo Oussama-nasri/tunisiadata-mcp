@@ -9,7 +9,12 @@ import { governorates, point } from './places.ts';
 /** [listed, with an own website, with a free page at a site builder] */
 const cellShape = z.tuple([z.number(), z.number(), z.number()]);
 type Cell = z.infer<typeof cellShape>;
-const counted = z.object({ release: z.iso.date(), chain_branches_left_out: z.number(), kinds: z.record(z.string(), z.record(z.string(), cellShape)) });
+const townShape = z.record(z.string(), z.record(z.string(), z.record(z.string(), z.number())));
+const counted = z.object({
+  release: z.iso.date(), chain_branches_left_out: z.number(), kinds: z.record(z.string(), z.record(z.string(), cellShape)),
+  /** Governorate, town, kind: how many are listed, branches of chains included. For tunisia_where_to_open. */
+  towns: townShape.optional(),
+});
 /** What a program on GitHub counts at each release of the map (scripts/build-business.py), in the branch "memory". */
 export const businessShape = z.object({
   checked: z.string(),
@@ -72,15 +77,25 @@ export function findKind(text: string): KindId {
 
 const pct = (part: number, all: number) => (all < fewest ? null : Math.round((part * 100) / all));
 const add = (cells: Cell[]) => cells.reduce<Cell>((sum, cell) => [sum[0] + cell[0], sum[1] + cell[1], sum[2] + cell[2]], [0, 0, 0]);
-const label = (id: KindId) => ({ id, name: kindData[id].en, name_fr: kindData[id].fr, name_ar: kindData[id].ar });
+export const label = (id: KindId) => ({ id, name: kindData[id].en, name_fr: kindData[id].fr, name_ar: kindData[id].ar });
 
-export async function business(deps: Deps, asked: z.infer<typeof input>): Promise<Answer> {
+/** The newest counts, from GitHub or from inside the server; `saved` is null when GitHub can't be read. */
+async function newest(deps: Deps) {
   const saved = await getText(deps, 'The saved counts', new URL(businessAt), 21_600, '').then((text) => {
     let body: unknown;
     try { body = JSON.parse(text); } catch { body = null; }
     return expectShape('The saved counts', businessShape, body);
   }).catch((error: unknown) => { if (!(error instanceof ToolError)) throw error; return null; });
-  const data = saved?.latest ?? counted.parse(inside);
+  return { saved, data: saved?.latest ?? counted.parse(inside) };
+}
+/** What is listed in each town, and the release it was counted in. */
+export async function listedTowns(deps: Deps) {
+  const { data } = await newest(deps);
+  return data.towns ? { release: data.release, towns: data.towns } : { release: inside.release, towns: townShape.parse(inside.towns) };
+}
+
+export async function business(deps: Deps, asked: z.infer<typeof input>): Promise<Answer> {
+  const { saved, data } = await newest(deps);
   const counts = (kind: KindId) => data.kinds[kind] ?? {};
   const id = asked.kind ? findKind(asked.kind) : null;
   const end = asked.governorate ? point(asked.governorate).end : null;

@@ -361,6 +361,39 @@ function farm(answer, lang, t) {
   return html;
 }
 
+/** Whether a kind of business is rare or common in a town. @param {any} answer @param {string} lang @param {Strings} t */
+function opening(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const names = d.buNames;
+  const { kind, place, here } = answer;
+  /** @param {any} one */
+  const name = (one) => (lang === 'ar' ? one.name_ar : one.name);
+  /** @param {string} text @param {Record<string, unknown>} values */
+  const fill = (text, values) => esc(text.replace(/\{(\w+)\}/g, (_, key) => String(values[key])));
+  /** @param {any} one @param {boolean} [region] */
+  const label = (one, region) => `${esc(one.whole_governorate ? d.opWhole.replace('{place}', name(one)) : name(one))}${region ? `<br><small>${esc(lang === 'ar' ? one.governorate_ar : one.governorate)}</small>` : ''}`;
+  /** @param {any} one */
+  const level = (one) => esc(/** @type {any} */ (d.opLevels)[one.level] ?? '–');
+  /** @param {string} head @param {any[]} rows @param {(one: any) => string} first */
+  const rows = (head, rows, first) => `<div class="wide">${table([head, d.opListed, d.opUsual], rows.map((one) => `<tr><th scope="row">${first(one)}</th><td>${esc(number(lang, one.listed, 0))}</td><td>${esc(number(lang, one.usual, 0))}</td></tr>`).join(''), 'rides field spots')}</div>`;
+  /** @param {string} title @param {{ fewer: any[], more: any[] }} lists @param {(one: any) => string} first */
+  const both = (title, lists, first) => /** @type {const} */ ([['fewer', d.opFewer], ['more', d.opMore]]).map(([side, words]) => `<p class="line"><b>${esc(title)} · ${esc(words)}</b></p>${lists[side].length ? rows(title, lists[side], first) : `<p class="line">${esc(d.opNone)}</p>`}`).join('');
+  let html = '';
+  if (place) html += here
+    ? `<p class="line"><b>${esc(names[kind.id] ?? kind.name)} · ${esc(name(place))}</b></p><p class="figure">${level(here)}</p><p class="line">${fill(d.opHere, { place: name(place), listed: number(lang, here.listed, 0), usual: number(lang, here.usual, 0) })}</p>`
+    : `<p class="line"><b>${esc(name(place))}</b></p>`;
+  else if (kind) html += `<p class="line"><b>${esc(names[kind.id] ?? kind.name)} · ${esc(d.buTunisia)}</b></p>`;
+  if (place) html += `<p class="line">${fill(d.opPeople, { people: number(lang, place.people, 0), all: number(lang, place.businesses_listed, 0) })}</p>`;
+  const around = [...(answer.governorate ? [answer.governorate] : []), ...answer.nearby];
+  if (around.length) html += `<p class="line"><b>${esc(d.opNear)}</b></p>${rows(d.opResult, around, (one) => `${label(one)}<br><small>${level(one)}</small>`)}`;
+  if (answer.governorates) html += both(d.opGovernorates, answer.governorates, (one) => esc(name(one)));
+  if (answer.towns) html += both(d.opTowns, answer.towns, (one) => label(one, true));
+  if (answer.kinds) html += both(d.opKinds, answer.kinds, (one) => esc(names[one.id] ?? one.name));
+  if (kind) html += `<p class="line"><b>${esc(d.opPermit)}</b></p><p class="line">${esc(/** @type {any} */ (d.opRules)[kind.permit.id] ?? kind.permit.text)}${/^https:\/\//.test(kind.permit.link) ? ` <small><a href="${esc(kind.permit.link)}">${esc(d.opLaw)}</a></small>` : ''}</p>`;
+  return `${html}<p class="line">${esc(d.opWalk)}</p>`;
+}
+
 /** Which kinds of business have a website, as bars. @param {any} answer @param {string} lang @param {Strings} t */
 function business(answer, lang, t) {
   const d = t.demo;
@@ -1041,6 +1074,11 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'opening') {
+    const text = !input.kind ? t.demo.asks.openingKinds : input.place ? t.demo.asks.opening : t.demo.asks.openingWhere;
+    input = { kind: /** @type {any} */ (t.demo.buNames)[input.kind] ?? input.kind, place: input.place };
+    return esc(text).replace(/\{(\w+)\}/g, (_, key) => `<bdi>${esc(input[key])}</bdi>`);
+  }
   if (tool === 'business') {
     const text = input.kind ? t.demo.asks.business : t.demo.asks.businessAll;
     input = { kind: /** @type {any} */ (t.demo.buNames)[input.kind] ?? input.kind, place: input.governorate || t.demo.buTunisia };
@@ -1055,7 +1093,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, business, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, opening, business, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */
