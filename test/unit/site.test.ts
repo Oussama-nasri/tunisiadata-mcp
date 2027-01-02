@@ -28,6 +28,7 @@ import { input as tv } from '../../src/tools/tv.ts';
 import { input as ramadan } from '../../src/tools/ramadan.ts';
 import { input as business } from '../../src/tools/business.ts';
 import { input as opening } from '../../src/tools/open.ts';
+import { input as newyear, newYear, people } from '../../src/tools/new-year.ts';
 import { input as farm } from '../../src/tools/farm.ts';
 import { input as visit } from '../../src/tools/coming-home.ts';
 import { input as customs } from '../../src/tools/customs.ts';
@@ -54,7 +55,7 @@ import { input as weather } from '../../src/tools/weather.ts';
 const get = (path: string) => worker.fetch(new Request(`https://example.test${path}`));
 
 test('every page opens, and no link between pages is broken', async () => {
-  expect(addresses).toHaveLength(132);
+  expect(addresses).toHaveLength(135);
   const pages = new Map(await Promise.all(addresses.map(async (path) => [path, await (await get(path)).text()] as const)));
   for (const [path, html] of pages) {
     expect(html, path).not.toMatch(/undefined|\[object|NaN| style="/);
@@ -83,7 +84,7 @@ test('fixes a missing slash, and says when a page does not exist', async () => {
 });
 
 test('what the site says about the tools is true', () => {
-  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain: complaint, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, opening, business, places, louage, metro, coaches, bills, car };
+  const shapes = { day, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain: complaint, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, opening, newyear, business, places, louage, metro, coaches, bills, car };
   for (const lang of langs)
     for (const id of toolIds)
       expect(strings[lang].tools.list[id].inputs.map(([name]) => name).sort(), `${lang} ${id}`).toEqual(Object.keys(shapes[id].shape).sort());
@@ -175,6 +176,12 @@ test('draws hostile, empty and overnight answers safely', () => {
     expect(draw('visit', { ...trip, warnings: [], strikes: { list: [], not_read: [] } }, lang, strings[lang])).toContain(strings[lang].demo.hmFine);
   }
   for (const lang of languages) {
+    for (const who of people) {
+      const year = newYear({ now: () => new Date('2027-07-01T08:00:00Z') }, newyear.parse({ who, language: lang }));
+      expect(draw('newyear', year, lang, strings[lang]), who).not.toMatch(/undefined|null|NaN|\[object/);
+      const risky = { ...year, who: evil, yours: { what: 'net_pay', before: 1, after: evil }, changes: [{ ...year.changes[0], title: evil, before: evil, after: evil, todo: evil, articles: evil, source_url: 'javascript:alert(1)' }], unchanged: [{ text: evil, source_url: 'javascript:alert(1)' }] };
+      expect(draw('newyear', risky, lang, strings[lang])).not.toMatch(/<img|javascript:|undefined|null/);
+    }
     const shop = examples.opening.answer;
     const risky = { ...shop, kind: { ...shop.kind, id: 'x', name: evil, permit: { id: 'x', text: evil, link: 'javascript:alert(1)' } }, place: { ...shop.place, name: evil, name_ar: evil }, here: { ...shop.here, level: evil }, nearby: [{ ...shop.nearby[0], name: evil, name_ar: evil }], towns: { fewer: [{ ...shop.nearby[0], name: evil, name_ar: evil, governorate: evil, governorate_ar: evil }], more: [] } };
     expect(draw('opening', risky, lang, strings[lang])).not.toMatch(/<img|javascript:|undefined|null|NaN/);

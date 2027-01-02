@@ -361,6 +361,30 @@ function farm(answer, lang, t) {
   return html;
 }
 
+/** What changed on 1 January 2027 for one kind of person. @param {any} answer @param {string} lang @param {Strings} t */
+function newyear(answer, lang, t) {
+  const d = t.demo;
+  /** @type {any} */
+  const words = d;
+  const { yours } = answer;
+  /** @param {number} value */
+  const money = (value) => number(lang, value, yours.per === 'once' ? 0 : 3);
+  /** @param {any} item */
+  const one = (item) => `<li><b>${esc(item.title)}</b>${words.nyStatus[item.status] ? ` <small>· ${esc(words.nyStatus[item.status])}</small>` : ''}
+    ${item.before ? `<br><small>${esc(d.nyBefore)}:</small> ${esc(item.before)}` : ''}<br><small>${esc(d.nyNow)}:</small> ${esc(item.after)}${item.todo ? `<br>→ ${esc(item.todo)}` : ''}
+    <br><small>${item.deadline ? `<b>${esc(d.nyUntil)} ${esc(day(lang, item.deadline))}${item.days_left < 0 ? ` (${esc(d.nyLate)})` : ''}</b> · ` : ''}${item.articles ? `${esc(d.nyArticle)} ${ltr(esc(item.articles))} · ` : ''}${/^https:\/\//.test(item.source_url) ? `<a href="${esc(item.source_url)}">${ltr(esc(new URL(item.source_url).host.replace('www.', '')))}</a>` : ''}</small></li>`;
+  /** @param {string} name @param {any[]} items @param {(item: any) => string} draw */
+  const part = (name, items, draw) => (items.length ? `<details class="stage"><summary><span>${esc(name)}</span><small>${items.length}</small></summary><ul class="papers">${items.map(draw).join('')}</ul></details>` : '');
+  const sum = yours && words.nyYours[yours.what].replace('{after}', money(yours.after)).replace('{diff}', `${yours.after > yours.before ? '+' : '−'}${money(Math.abs(yours.after - (yours.before ?? 0)))}`);
+  return `<p class="line"><b>${esc(words.nyPeople[answer.who] ?? answer.who)}</b></p>${answer.started ? '' : `<p class="line">${esc(d.nySoon)}</p>`}
+  ${yours ? `<p class="figure">${ltr(`${esc(money(yours.after))} TND`)}</p><p class="line">${esc(sum)}</p>` : ''}
+  <ul class="papers">${answer.changes.map(one).join('')}</ul>
+  ${part(d.nyEveryone, answer.for_everyone, one)}
+  ${part(d.nySame, answer.unchanged, (item) => `<li>${esc(item.text)}${/^https:\/\//.test(item.source_url) ? ` <small><a href="${esc(item.source_url)}">${ltr(esc(new URL(item.source_url).host.replace('www.', '')))}</a></small>` : ''}</li>`)}
+  <p class="line">${esc(d.nyPrices)}</p>
+  <p class="line">${esc(d.lastRead)} ${esc(day(lang, answer.checked_on))}</p>`;
+}
+
 /** Whether a kind of business is rare or common in a town. @param {any} answer @param {string} lang @param {Strings} t */
 function opening(answer, lang, t) {
   const d = t.demo;
@@ -1074,6 +1098,7 @@ export function ask(tool, input, lang, t) {
   if (tool === 'banks') input = { ...input, service: t.demo.bankServices[/** @type {keyof typeof t.demo.bankServices} */ (input.service)] };
   if (tool === 'student') input = { ...input, year: t.demo.studyYears[/** @type {keyof typeof t.demo.studyYears} */ (input.year_of_study)] };
   if (tool === 'university' || (tool === 'school' && input.bac)) input = { ...input, bac: t.demo.bacs[/** @type {keyof Strings['demo']['bacs']} */ (input.bac)] };
+  if (tool === 'newyear') input = { who: t.demo.nyPeople[/** @type {keyof Strings['demo']['nyPeople']} */ (input.who)] };
   if (tool === 'opening') {
     const text = !input.kind ? t.demo.asks.openingKinds : input.place ? t.demo.asks.opening : t.demo.asks.openingWhere;
     input = { kind: /** @type {any} */ (t.demo.buNames)[input.kind] ?? input.kind, place: input.place };
@@ -1093,7 +1118,7 @@ export function ask(tool, input, lang, t) {
   return esc(text).replace(/\{(\w+)\}/g, (_, key) => (key === 'date' && input.date ? esc(day(lang, input.date, { day: 'numeric', month: 'long' })) : `<bdi>${esc(input[key] ?? '…')}</bdi>`));
 }
 
-const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, opening, business, places, louage, metro, coaches, bills, car };
+const drawers = { day: myDay, ramadan, tv, cheap, check, changed, events, trip, pharmacy, cuts, history, strikes, rates, weather, trains, prayer, salary, jobs, paycheck, complain, rumour, holidays, fuel, food, paperwork, university, school, student, banks, plans, visit, customs, farm, opening, newyear, business, places, louage, metro, coaches, bills, car };
 /** @param {ToolId} tool @param {any} answer @param {string} lang @param {Strings} t */
 export const draw = (tool, answer, lang, t) => drawers[tool](answer, lang, t);
 /** What the AI sends, as text. @param {object} input */

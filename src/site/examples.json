@@ -1209,6 +1209,13 @@
       ]
     }
   },
+  "newyear": {
+    "recorded": "2027-01-02",
+    "input": {
+      "who": "employee",
+      "gross_monthly": 1500
+    }
+  },
   "events": {
     "recorded": "2026-12-30",
     "input": {

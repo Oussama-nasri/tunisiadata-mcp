@@ -32,6 +32,7 @@ import { input as ramadanInput, topics as ramadanTopics } from '../tools/ramadan
 import { cropIds, cropNames } from '../crops.ts';
 import { input as businessInput, kindIds, kindNames } from '../tools/business.ts';
 import { input as openInput } from '../tools/open.ts';
+import { input as newYearInput, newYear, people } from '../tools/new-year.ts';
 import { input as farmInput } from '../tools/farm.ts';
 import { childrenKinds, countries, input as visitInput, moneyIn, ways } from '../tools/coming-home.ts';
 import { engines, input as customsInput, topics as customsTopics } from '../tools/customs.ts';
@@ -54,7 +55,7 @@ import questions from './questions.json' with { type: 'json' };
 import { langNames, langs, strings, toolIds, toolNames, type Lang, type Strings, type ToolId } from './strings.ts';
 
 const repo = 'https://github.com/Oussama-nasri/tunisiadata-mcp';
-const inputs = { day: dayInput, ramadan: ramadanInput, tv: tvInput, cheap: cheapInput, check: checkInput, events: eventInput, changed: changedInput, trip: tripInput, pharmacy: pharmacyInput, cuts: cutsInput, history: historyInput, strikes: strikesInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, jobs: jobsInput, paycheck: payCheckInput, complain: complainInput, rumour: rumourInput, visit: visitInput, farm: farmInput, opening: openInput, business: businessInput, holidays: holidayInput, fuel: fuelInput, food: foodInput, paperwork: paperInput, university: universityInput, school: schoolInput, student: studentInput, banks: bankInput, plans: planInput, customs: customsInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
+const inputs = { day: dayInput, ramadan: ramadanInput, tv: tvInput, cheap: cheapInput, check: checkInput, events: eventInput, changed: changedInput, trip: tripInput, pharmacy: pharmacyInput, cuts: cutsInput, history: historyInput, strikes: strikesInput, rates: rateInput, weather: weatherInput, trains: trainInput, prayer: prayerInput, salary: salaryInput, jobs: jobsInput, paycheck: payCheckInput, complain: complainInput, rumour: rumourInput, visit: visitInput, farm: farmInput, opening: openInput, newyear: newYearInput, business: businessInput, holidays: holidayInput, fuel: fuelInput, food: foodInput, paperwork: paperInput, university: universityInput, school: schoolInput, student: studentInput, banks: bankInput, plans: planInput, customs: customsInput, places: placesInput, louage: louageInput, metro: metroInput, coaches: coachInput, bills: billInput, car: carInput };
 /** The recorded example. Paperwork answers in the language it was asked in, so that one follows the page. */
 const medicine: Record<Lang, string> = { en: 'Medicine', fr: 'Médecine', ar: 'الطب' };
 const rumourText: Record<Lang, string> = { en: 'China cancels the visa for Tunisians', fr: 'La Chine supprime le visa pour les Tunisiens', ar: 'الصين تلغي التأشيرة على التونسيين' };
@@ -64,6 +65,10 @@ const example = (id: ToolId, lang: Lang) => {
   if (id === 'complain') {
     const { problem, place } = examples.complain.input as { problem: 'product'; place: string };
     return { input: { problem, place, language: lang }, answer: complain(problem, lang, place) };
+  }
+  if (id === 'newyear') {
+    const input = { ...examples.newyear.input, who: 'employee' as const, language: lang };
+    return { input, answer: newYear({ now: () => new Date() }, input) };
   }
   if (id === 'visit') return { input: { ...examples.visit.input, language: lang }, answer: examples.visit.answers[lang] };
   if (id !== 'paperwork') return examples[id];
@@ -372,6 +377,13 @@ function demo({ lang, t }: View) {
       }).join('') +
       field('customs-engine', d.cusEngine, pickText('customs-engine', 'engine', engines.map((id) => [id, d.cusEngines[id]]), examples.customs.input.engine).replace('<select ', '<select data-for="car" ')) +
       field('customs-cc', d.cusCc, `<input id="customs-cc" name="cc" type="number" inputmode="numeric" data-optional data-for="car" min="50" max="10000" value="${examples.customs.input.cc}">`),
+    newyear:
+      `<input type="hidden" name="language" value="${lang}">` +
+      field('newyear-who', d.nyWho, pickText('newyear-who', 'who', people.map((id) => [id, d.nyPeople[id]]), examples.newyear.input.who)) +
+      ([
+        ['gross_monthly', d.nyGross, 'employee solar', 1500], ['pension_monthly', d.nyPension, 'retired', 1200], ['home_price', d.nyPrice, 'home_buyer', 200000],
+        ['home_size', d.nySize, 'home_buyer', 110], ['solar_cost', d.nySolar, 'solar', 9000], ['battery_cost', d.nyBattery, 'solar', ''],
+      ] as const).map(([name, label, about, value]) => field(`newyear-${name}`, label, `<input id="newyear-${name}" name="${name}" type="number" inputmode="numeric" data-optional data-for="${about}" min="1" max="${name === 'home_size' ? 100000 : 100000000}" value="${value}">`)).join(''),
     opening:
       field('opening-kind', d.buKind, `<select id="opening-kind" name="kind" data-optional><option value="">${esc(d.opAny)}</option>${kindIds.map((id) => `<option value="${id}"${id === examples.opening.input.kind ? ' selected' : ''}>${esc(kindNames(lang)[id])}</option>`).join('')}</select>`) +
       field('opening-place', d.opPlace, optional('opening-place', 'place', 'towns', examples.opening.input.place)),
@@ -389,7 +401,7 @@ function demo({ lang, t }: View) {
   <div class="chat"><div class="chat-head"><div class="tabs" role="tablist" aria-labelledby="demo-title">${toolIds.map((id, i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t.tools.list[id].name)}</button>`).join('')}</div></div>
   ${toolIds.map((id, i) => {
     const { input, answer } = example(id, lang);
-    const recorded = id === 'day' || id === 'ramadan' || id === 'tv' || id === 'cheap' || id === 'check' || id === 'events' || id === 'changed' || id === 'trip' || id === 'pharmacy' || id === 'cuts' || id === 'history' || id === 'strikes' || id === 'jobs' || id === 'paycheck' || id === 'complain' || id === 'rumour' || id === 'visit' || id === 'farm' || id === 'opening' || id === 'business' || id === 'food' || id === 'university' || id === 'school' || id === 'student' || id === 'banks' || id === 'plans' || id === 'customs' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
+    const recorded = id === 'day' || id === 'ramadan' || id === 'tv' || id === 'cheap' || id === 'check' || id === 'events' || id === 'changed' || id === 'trip' || id === 'pharmacy' || id === 'cuts' || id === 'history' || id === 'strikes' || id === 'jobs' || id === 'paycheck' || id === 'complain' || id === 'rumour' || id === 'visit' || id === 'farm' || id === 'opening' || id === 'newyear' || id === 'business' || id === 'food' || id === 'university' || id === 'school' || id === 'student' || id === 'banks' || id === 'plans' || id === 'customs' || id === 'places' || id === 'louage' || id === 'metro' || id === 'coaches' || id === 'bills' || id === 'car' ? examples[id].recorded : examples.recorded;
     return `<form class="turn" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tool="${id}" data-name="${toolNames[id]}"${i ? ' hidden' : ''}>
     <button type="submit" class="run">${again}<span>${esc(d.check)}</span></button>
     <p class="q">${ask(id, input, lang, t)}</p>
